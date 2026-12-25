@@ -1,0 +1,11 @@
+{
+  "series": "kross-cdt21-20261225",
+  "frozen_utc": "2026-12-25T12:29:35Z",
+  "files": {
+    "study-21/PLAN.md": "155d23159bb12697750fba922b63d39d66b0d115ddf34790f8039c79483fb89c",
+    "study-21/E16_PREDICTOR_SHOWDOWN_DESIGN.md": "4980c379d19b8b840b7593a035cce9f66587fb2db6fc88468042295473e7aeb3",
+    "study-21/E17_SLACK_INVERSION_DESIGN.md": "78f1f937192551262b899dccea226a3f65306b2a9ceefd47f170e32c46bba7a4",
+    "study-21/E18_CROSS_FAMILY_TRANSFER_DESIGN.md": "237602f6e3e7cd874e978b1fc42f36e1142b5527aa838f092e0d9b9f4e86215e"
+  },
+  "note": "Frozen in English prior to launching any Series P21 GPU experiment."
+}

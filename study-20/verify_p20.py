@@ -148,6 +148,14 @@ def main():
         actual = hashlib.sha256(cand.read_bytes()).hexdigest()
         assert actual == expected_sha, f"Protocol drift on {name}: {actual} != {expected_sha}"
 
+    recomp = HERE / "recomputed" / "results"
+    if recomp.is_dir():
+        for jf in sorted(REL.glob("*.json")):
+            if jf.name != "runs.json" and (recomp / jf.name).is_file():
+                assert json.loads(jf.read_text(encoding="utf-8")) == json.loads((recomp / jf.name).read_text(encoding="utf-8")), (
+                    f"Drift between release/results/{jf.name} and recomputed/results/{jf.name}"
+                )
+
     print(f"[verify_p20 PASSED] E13 (8.056B Dense), E14 (8.093B 128-Expert MoE, 2,048 experts), & E15 (396 blind forensic audits) means, CIs, exact sign tests, PROTOCOL_LOCK, and {len(verified)} W&B receipts verified.")
 
 

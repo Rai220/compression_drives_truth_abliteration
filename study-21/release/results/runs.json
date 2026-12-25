@@ -1,0 +1,132 @@
+{
+  "kross_p21_e16_dev_dev_v2_g0": {
+    "run_id": "zw3irmv5",
+    "gpus": [
+      0
+    ],
+    "state": "completed",
+    "elapsed_sec": 153.27,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e16_main_s0_g0": {
+    "run_id": "hnetbc9q",
+    "gpus": [
+      0
+    ],
+    "state": "completed",
+    "elapsed_sec": 747.44,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e16_main_s1_g1": {
+    "run_id": "k1in24ph",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 738.29,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e17_dev_dev_g1": {
+    "run_id": "s22uwaib",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 26.21,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e17_main_main_g1": {
+    "run_id": "gksw6diy",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 216.56,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18a_dev_dev_v2_g2": {
+    "run_id": "5l8ywcnk",
+    "gpus": [
+      2
+    ],
+    "state": "completed",
+    "elapsed_sec": 412.27,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18a_main_s0_g2": {
+    "run_id": "y3lh5ra6",
+    "gpus": [
+      2
+    ],
+    "state": "completed",
+    "elapsed_sec": 962.05,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18a_main_s1_g0": {
+    "run_id": "avq3esbt",
+    "gpus": [
+      0
+    ],
+    "state": "completed",
+    "elapsed_sec": 955.1,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18a_main_s2_g1": {
+    "run_id": "2idy0viq",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 942.98,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18a_main_s3_g3": {
+    "run_id": "h1hpmu5x",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 933.35,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18b_dev_dev_g3": {
+    "run_id": "248w5dm8",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 361.33,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18b_dev_dev_v2_g3": {
+    "run_id": "mnhx2c24",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 114.65,
+    "wandb_verified": true,
+    "done21": 211225
+  },
+  "kross_p21_e18b_main_main_g3": {
+    "run_id": "58tw49k0",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 841.88,
+    "wandb_verified": true,
+    "done21": 211225
+  }
+}

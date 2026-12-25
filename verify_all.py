@@ -1,8 +1,8 @@
 """Master zero-dependency verifier for the entire Compression Drives Truth continuation program.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 11 standalone verifiers covering Series S1..S8, P17, and pre-registered Studies
-P18 (E1..E10), P19 (E11..E12, 4B from scratch), and P20 (E13..E15, 8B from scratch + edit provenance).
+Executes all 14 standalone verifiers covering Series S1..S9, P17..P21, release==recomputed parity,
+and automated manuscript-vs-JSON numerical and bibliography consistency across Main and Companion Papers A--C.
 """
 import subprocess
 import sys
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def resolve_verifiers():
-    return [
+    items = [
         ("S1-S2 (world_shift 20/3)", ROOT / "anc" / "verify_costs.py"),
         ("S3 (mechanisms & Fisher)", ROOT / "anc" / "verify_mechanisms.py"),
         ("S4 (subwords, Rederive, 2D MoE)", ROOT / "anc" / "verify_series4.py"),
@@ -21,17 +21,22 @@ def resolve_verifiers():
         ("S6 (48 checkpoints arXiv:2603.11749v4)", ROOT / "anc" / "verify_series6.py"),
         ("S7 (relearning d50 & pre-RoPE QK-score)", ROOT / "anc" / "verify_series7.py"),
         ("S8 (equal-cardinality triples & Jacobian C(z))", ROOT / "anc" / "verify_series8.py"),
+        ("S9 (Pythia-1.4B 48-model equal-cardinality transfer)", ROOT / "anc" / "verify_series9.py"),
         ("P17 (1B scratch provenance, charter rename & timing)", ROOT / "study-17" / "verify_p17.py"),
         ("P18 (E1..E10: MDL, K-law, 256-expert MoE)", ROOT / "study-18" / "verify_p18.py"),
         ("P19 (E11..E12: 4.08B Dense & 4.00B 64-MoE)", ROOT / "study-19" / "verify_p19.py"),
         ("P20 (E13..E15: 8.06B Dense, 8.09B 128-MoE & E15 provenance)", ROOT / "study-20" / "verify_p20.py"),
     ]
+    if (ROOT / "study-21" / "release" / "results" / "e16_pythia_showdown.json").is_file():
+        items.append(("P21 (E16..E18: blind predictors, slack inversion & Qwen transfer)", ROOT / "study-21" / "verify_p21.py"))
+    items.append(("Manuscript-vs-JSON consistency (Main + Companion A/B/C)", ROOT / "paper" / "verify_paper_numbers.py"))
+    return items
 
 
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S8, P17..P20) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P21, PAPERS) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():
@@ -48,7 +53,7 @@ def main():
             raise SystemExit(f"[FAILED] {label} ({script}) exited with {proc.returncode}")
         lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip() and ln.strip() not in ("{", "}")]
         summary = lines[-1] if lines else "PASSED"
-        print(f"  [OK] {label:<60} -> {summary}")
+        print(f"  [OK] {label:<62} -> {summary}")
         passed += 1
     dt = time.time() - t0
     print(f"=== ALL {passed}/{len(verifiers)} VERIFIERS PASSED IN {dt:.2f}s (ZERO EXTERNAL DEPENDENCIES) ===")

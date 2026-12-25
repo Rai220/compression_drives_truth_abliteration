@@ -1,7 +1,7 @@
-"""Generate all 34 publication-grade English vector PDF figures for the main paper and companion series.
+"""Generate all 37 publication-grade English vector PDF figures for the main paper and companion series.
 
 Reads exclusively from verified repository JSON aggregates in ../anc/ (including ../anc/s8_parts/)
-and ../study-{18,19,20}/release/results/ without re-fitting or modifying empirical values.
+and ../study-{18,19,20,21}/release/results/ without re-fitting or modifying empirical values.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ ANC = REPO / "anc"
 P18 = REPO / "study-18" / "release" / "results"
 P19 = REPO / "study-19" / "release" / "results"
 P20 = REPO / "study-20" / "release" / "results"
+P21 = REPO / "study-21" / "release" / "results"
 OUT = HERE / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -1501,10 +1502,170 @@ def plot_p20() -> None:
     save_pdf(f, "p20_fig6_p20_synthesis_summary.pdf", tight=False)
 
 
+# ---------------------------------------------------------------------------
+# 35-37. Series P21 figures (E16-E18)
+# ---------------------------------------------------------------------------
+def plot_p21() -> None:
+    if not (P21 / "e16_pythia_showdown.json").is_file():
+        return
+    reset_rc(9.1)
+    e16 = jload(P21 / "e16_pythia_showdown.json")
+    e17 = jload(P21 / "e17_slack_inversion.json")
+    e18 = jload(P21 / "e18_qwen_transfer.json")
+    e4_old = jload(P18 / "e4_qwen3.json")
+
+    # Fig 1: E16 Blind Pre-Edit Predictor Showdown on Pythia-410M (72 models, Fisher vs MEMIT double dissociation)
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.65), gridspec_kw={"width_ratios": [1.22, 1.0]})
+    f.subplots_adjust(left=0.16, right=0.98, top=0.81, bottom=0.22, wspace=0.28)
+
+    f_all = e16["editors"]["fisher_col"]["all_unselected"]
+    m_all = e16["editors"]["memit_kv"]["all_unselected"]
+    p_order = [
+        ("diagonal", "Diagonal 1/norm"),
+        ("soker_intrinsic", "Soker et al. (2025)"),
+        ("R_contrast", "Contrast R(z)"),
+        ("known_block", "Generator block*"),
+        ("C_margin", "Scaled C_margin(z)"),
+        ("C_unit", "Inverse Gram C(z)"),
+        ("within_cos", "Within-target cos"),
+    ]
+    ys = np.arange(len(p_order))
+    means_f, errs_f = err_bars([f_all["predictors"][k]["accuracy"] for k, _ in p_order], 100.0)
+    means_m, errs_m = err_bars([m_all["predictors"][k]["accuracy"] for k, _ in p_order], 100.0)
+    hb = 0.34
+    ax1.axvline(50.0, color=GREY, lw=1.0, ls="--")
+    ax1.barh(ys + hb / 2, means_f, height=hb, color=SEA, alpha=0.93, label="Fisher MLP-col. editor")
+    ax1.errorbar(means_f, ys + hb / 2, xerr=errs_f, fmt="none", ecolor=INK, lw=1.0, capsize=2.2)
+    ax1.barh(ys - hb / 2, means_m, height=hb, color=CLAY, alpha=0.88, label="Closed-form MEMIT")
+    ax1.errorbar(means_m, ys - hb / 2, xerr=errs_m, fmt="none", ecolor=INK, lw=1.0, capsize=2.2)
+    for y_i, mf_v, ef_hi, mm_v, em_hi in zip(ys, means_f, errs_f[1], means_m, errs_m[1]):
+        ax1.text(min(mf_v + ef_hi + 1.2, 92.0), y_i + hb / 2, f"{mf_v:.1f}%", va="center", ha="left", fontsize=6.9, fontweight="bold", color=SEA)
+        ax1.text(min(mm_v + em_hi + 1.2, 92.0), y_i - hb / 2, f"{mm_v:.1f}%", va="center", ha="left", fontsize=6.9, color=CLAY)
+    ax1.set_yticks(ys, [lbl for _, lbl in p_order], fontsize=7.8)
+    ax1.set_xlim(25, 102)
+    ax1.set_xlabel("Blind pre-edit accuracy (%, 72 Pythia-410M models)")
+    ax1.set_title("A. Editor double dissociation (36 L/X pairs)", loc="left", fontsize=9.2, fontweight="bold", color=INK)
+    ax1.grid(axis="x", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.3, loc="lower left", bbox_to_anchor=(-0.02, 1.09), ncol=2)
+
+    tiers_k = ["m_swap_0", "m_swap_2", "m_swap_4"]
+    tier_lbls = ["Full coupling\n(swap=0)", "Partial\n(swap=2)", "Zero latent\n(swap=4)"]
+    xt = np.arange(3)
+    for pr_k, pr_lbl, col, mk, ls in [
+        ("within_cos", "Within-target cos", NAVY, "D", "-."),
+        ("C_unit", "Inverse Gram C(z)", SEA, "o", "-"),
+        ("known_block", "Generator block*", "#7B647E", "^", "--"),
+        ("R_contrast", "Contrast R(z)", CLAY, "s", "-"),
+        ("soker_intrinsic", "Soker et al. (2025)", GOLD, "d", ":"),
+    ]:
+        yv = [100.0 * e16["editors"]["fisher_col"]["by_tier"][tk]["predictors"][pr_k]["accuracy"]["mean"] for tk in tiers_k]
+        ax2.plot(xt, yv, color=col, marker=mk, ls=ls, lw=1.9, ms=5.0, label=pr_lbl)
+    ax2.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    ax2.set_xticks(xt, tier_lbls, fontsize=8.0)
+    ax2.set_ylim(34, 96)
+    ax2.set_ylabel("Fisher-editor predictor accuracy (%)")
+    ax2.set_title("B. Fisher prediction vs coupling tier", loc="left", fontsize=9.2, fontweight="bold", color=INK)
+    ax2.grid(True, color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.8, loc="upper right")
+    save_pdf(f, "p21_fig1_predictor_showdown.pdf")
+
+    # Fig 2: E17 Separation of Equal-Cardinality (3 vs 2+1) and Slack-Shifted Sign Inversion (3 vs 1)
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.22, wspace=0.26)
+    ms_list = [8, 6, 4, 2, 0]
+    emp_rhos = [e17["tiers"][f"m_swap_{ms}"]["emp_within_cos"]["mean"] for ms in ms_list]
+
+    for tk, col, mk, lbl in [
+        ("0.00", NAVY, "o", "Slack tau = 0.00 (rho* = 0.50)"),
+        ("0.25", SEA, "s", "Slack tau = 0.25 (rho* = 0.625)"),
+        ("0.50", CLAY, "^", "Slack tau = 0.50 (rho* = 0.75)"),
+    ]:
+        m_eq, e_eq = err_bars([e17["tiers"][f"m_swap_{ms}"]["by_tau"][tk]["nl_rank_eq_card_2plus1_minus_3"] for ms in ms_list], 1.0)
+        m_wp, e_wp = err_bars([e17["tiers"][f"m_swap_{ms}"]["by_tau"][tk]["nl_rank_whole_vs_part_1_minus_3"] for ms in ms_list], 1.0)
+        ax1.errorbar(emp_rhos, m_eq, yerr=e_eq, color=col, marker=mk, lw=1.9, ms=4.8, capsize=2.8, label=lbl)
+        ax2.errorbar(emp_rhos, m_wp, yerr=e_wp, color=col, marker=mk, lw=1.9, ms=4.8, capsize=2.8, label=lbl)
+
+    for ax in (ax1, ax2):
+        ax.axhline(0.0, color=INK, lw=1.0, ls="--")
+        ax.set_xlabel("Empirical within-block gradient cosine (rho_emp)")
+        ax.set_xlim(-0.10, 0.90)
+        ax.set_ylim(-3.0, 3.95)
+        ax.grid(True, color=LIGHT, lw=0.6, alpha=0.7)
+    for r_star, col in [(0.50, NAVY), (0.625, SEA), (0.75, CLAY)]:
+        ax2.axvline(r_star, color=col, lw=0.9, ls=":")
+    ax1.set_ylabel("Held-out test rank gap (steps)")
+    ax1.set_title("A. Equal size (2+1 minus 3): no inversion", loc="left", fontsize=9.2, fontweight="bold", color=INK)
+    ax2.set_title("B. Whole vs part (1 minus 3): slack inversion", loc="left", fontsize=9.2, fontweight="bold", color=INK)
+    ax2.legend(frameon=False, fontsize=7.1, loc="lower right")
+    save_pdf(f, "p21_fig2_slack_sign_inversion.pdf")
+
+    # Fig 3: E18 Cross-Family Transfer (Qwen3.5-0.8B) & Common-Editor Resolution of E4 (Qwen3-4B)
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.55))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.23, wspace=0.27)
+
+    e18a = e18["e18a"]
+    bars_spec = [
+        ("Pythia-410M\nFisher K=1\n(swap=0)", 100.0 * e16["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_coherent_pass"]["1"] / 24.0,
+         100.0 * e16["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_mixed_pass"]["1"] / 24.0),
+        ("Qwen-0.8B\nFisher K=1\n(swap=0)", 100.0 * e18a["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_coherent_pass"]["1"] / 24.0,
+         100.0 * e18a["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_mixed_pass"]["1"] / 24.0),
+        ("Qwen-0.8B\nFisher K=1\n(swap=3)", 100.0 * e18a["editors"]["fisher_col"]["by_tier"]["m_swap_3"]["fixed_k_coherent_pass"]["1"] / 24.0,
+         100.0 * e18a["editors"]["fisher_col"]["by_tier"]["m_swap_3"]["fixed_k_mixed_pass"]["1"] / 24.0),
+        ("Pythia-410M\nMEMIT\n(dev->test)", 100.0 * e16["editors"]["memit_kv"]["all_unselected"]["dev_selected_coherent_pass"] / 72.0,
+         100.0 * e16["editors"]["memit_kv"]["all_unselected"]["dev_selected_mixed_pass"] / 72.0),
+        ("Qwen-0.8B\nMEMIT\n(dev->test)", 100.0 * e18a["editors"]["memit_kv"]["all_unselected"]["dev_selected_coherent_pass"] / 48.0,
+         100.0 * e18a["editors"]["memit_kv"]["all_unselected"]["dev_selected_mixed_pass"] / 48.0),
+    ]
+    xg = np.arange(len(bars_spec))
+    w_bar = 0.34
+    coh_rates = [b[1] for b in bars_spec]
+    mix_rates = [b[2] for b in bars_spec]
+    ax1.bar(xg - w_bar / 2, coh_rates, width=w_bar, color=SEA, label="Coherent unseen triple")
+    ax1.bar(xg + w_bar / 2, mix_rates, width=w_bar, color=CLAY, label="Mixed unseen triple")
+    for x_i, cv, mv in zip(xg, coh_rates, mix_rates):
+        ax1.text(x_i - w_bar / 2, cv + 1.8, f"{cv:.0f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=SEA)
+        ax1.text(x_i + w_bar / 2, mv + 1.8, f"{mv:.0f}", ha="center", va="bottom", fontsize=7.0, color=CLAY)
+    ax1.set_xticks(xg, [b[0] for b in bars_spec], fontsize=7.1)
+    ax1.set_ylim(0, 92)
+    ax1.set_ylabel("Held-out test pass rate (%)")
+    ax1.set_title("A. Unseen-triple transfer (Pythia vs Qwen3.5)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.2, loc="upper right")
+
+    e18b = e18["e18b"]
+    dw_objs = [
+        e4_old["D_w_strict"],
+        e4_old["D_w_relative"],
+        e18b["lora_D_w_strict"],
+        e18b["fisher_D_w_strict"],
+        e18b["fisher_D_w_relative"],
+    ]
+    m_dw, e_dw = err_bars(dw_objs, 1.0)
+    x_dw = np.arange(len(dw_objs))
+    cols_dw = [GREY, "#7B647E", NAVY, SEA, TEAL]
+    bars_dw = ax2.bar(x_dw, m_dw, width=0.50, color=cols_dw, alpha=0.93)
+    ax2.errorbar(x_dw, m_dw, yerr=e_dw, fmt="none", ecolor=INK, lw=1.1, capsize=3.0)
+    ax2.axhline(0.0, color=INK, lw=1.0, ls="--")
+    for b_i, val, ye_hi in zip(bars_dw, m_dw, e_dw[1]):
+        y_pos = val + ye_hi + 0.16 if val >= 0 else val - 0.35
+        ax2.text(b_i.get_x() + b_i.get_width() / 2, y_pos, f"{val:+.2f}", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=INK)
+    ax2.set_xticks(x_dw, ["E4 LoRA\n(strict)", "E4 LoRA\n(rel.)", "E18-B LoRA\n(12/12 adm.)", "E18-B Fisher\n(strict, 12/12)", "E18-B Fisher\n(rel., 12/12)"], fontsize=7.0)
+    ax2.set_ylim(-0.6, 5.25)
+    ax2.set_ylabel("Interaction D_w on Qwen3-4B (steps)")
+    ax2.set_title("B. Resolving E4 on Qwen3-4B (E18-B)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    save_pdf(f, "p21_fig3_qwen_memit_transfer.pdf")
+
+
 def main() -> None:
+    import sys
     src_text = Path(__file__).read_text(encoding="utf-8")
     if re.search(r"[\u0400-\u04FF]", src_text):
         raise SystemExit("ERROR: Cyrillic characters detected in generate_figures_en.py")
+    if "--only-p21" in sys.argv:
+        plot_p21()
+        print("[generate_figures_en] Rendered Series P21 figures.")
+        return
     plot_master_synthesis()
     plot_s2_s3()
     plot_s4()
@@ -1513,6 +1674,7 @@ def main() -> None:
     plot_p18()
     plot_p19()
     plot_p20()
+    plot_p21()
     pdfs = sorted(OUT.glob("*.pdf"))
     print(f"[generate_figures_en] Successfully rendered {len(pdfs)} English vector PDF figures into {OUT}")
 

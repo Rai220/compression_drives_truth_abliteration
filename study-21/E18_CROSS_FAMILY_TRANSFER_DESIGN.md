@@ -1,0 +1,11 @@
+# E18 Pre-Registered Design — Cross-Family Transfer (`Qwen3.5-0.8B-Base`) & Common-Editor Resolution of `E4` (`Qwen3-4B-Instruct-2507`)
+
+- **Part `E18-A`: Cross-Family & Cross-Editor Equal-Cardinality Transfer on `Qwen/Qwen3.5-0.8B-Base`:**
+  - **Architecture:** `Qwen3.5-0.8B-Base` (24 text layers, hybrid linear + full GQA attention, gated SwiGLU MLP `down_proj` $1024 \times 3584$, distinct BPE tokenizer where all 14 relation words remain single tokens).
+  - **Sample:** `dev` seeds `213001..213002` (4 models + bit-exact A/A check); `main` seeds `213101..213124` (24 paired `L/X` worlds = 48 models, stratified into 12 full-coupling `m_swap = 0` pairs `213101..213112` and 12 partial-coupling `m_swap = 3` pairs `213113..213124`).
+  - **Protocol:** Install paired `L/X` worlds into layers `18..23`, extract pre-edit Fisher-whitened $7\times 7$ Gram matrices ($H_{\mathrm{raw}}, H_{\mathrm{unit}}$) on `mlp.down_proj` plus `Soker, Tutek & Belinkov (COLM 2025)` `L24` + `L18` logit-lens intrinsic features, lock all 7 blind predictors (`C_unit`, `C_margin`, `R_contrast`, `within_cos`, `diagonal`, `soker_intrinsic`, `known_block`), and run both `fisher_col` and closed-form rank-$K$ `memit_kv` across $K \in \{1,2,4,8,16,32\}$ (`dev` selection $\to$ `test` scoring + multi-token greedy generation).
+- **Part `E18-B`: Common-Editor Resolution of `E4` on `Qwen/Qwen3-4B-Instruct-2507`:**
+  - **Architecture & Sample:** `Qwen3-4B-Instruct-2507` (36 layers, hidden 2560, SwiGLU intermediate 9728; `dev` seed `214001` + A/A check; `main` seeds `214101..214112` = 12 paired `linked/shuffled` worlds = 24 models).
+  - **Protocol:** Measure online prequential MDL codelength (bits) during 320-step world installation into top layers `30..35`, explicitly record baseline `dev` and `test` pass admissibility and decompose all outcome ties into `(a) baseline inadmissibility`, `(b) dual edit failure within budget`, and `(c) equal passing budget`, and evaluate on the **identical** installed weights:
+    1. `lora_step_editor`: `E4` rank-8 LoRA AdamW step-dose grid $\{1,2,4,8,16,32\}$ (`exception` 1-of-7 vs. `coherent` 7-of-7), and
+    2. `fisher_col_editor`: Common discrete Fisher `mlp.down_proj` column editor ($K \in \{1,2,4,8,16,32\}$ columns across layers `30..35`) on both `1-vs-7` worldshift and equal-cardinality `3-of-7` triples ($P=\{0,1,2\}$ vs. $Q=\{0,3,4\}$).
