@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+\newcommand{\companioncode}{COMPANION PAPER A}
+\newcommand{\companionshort}{Scratch Scaling to 8.06B and Cross-Consequence Restoration}
+\input{format_companion}
+\hypersetup{
+  pdftitle={Companion Paper A: Scratch Scaling up to 8.06B Parameters, Learned Autoregressive Transitions, and Cross-Consequence Restoration Under Localized Retraction},
+  pdfsubject={Companion Paper A to When Are Coherent Knowledge Edits Cheaper?}
+}
+
+\begin{document}
+\color{dark}
+\thispagestyle{empty}
+
+{\sffamily\footnotesize\bfseries\color{sea}COMPANION PAPER A \hfill SCRATCH SCALING TO 8.06B AND CROSS-CONSEQUENCE RESTORATION}
+\par\noindent{\color{sea}\rule{\linewidth}{1.1pt}}
+\vspace{.65em}
+
+{\raggedright\sffamily\bfseries\color{ink}\fontsize{18.6}{22.8}\selectfont Scratch Scaling up to 8.06B Parameters, Learned Autoregressive Transitions, and Cross-Consequence Restoration Under Localized Retraction\par}
+\vspace{.48em}
+
+{\normalsize\bfseries Konstantin Krestnikov\quad{\normalfont\small\color{grey}(\texttt{k.krestnikov@gmail.com})} \hfill \normalfont\color{grey}December 25, 2026}
+
+\vspace{.42em}
+\keypoint{Abstract}
+{\small
+In our main paper (\textit{When Are Coherent Knowledge Edits Cheaper?}, extending \citealp{krestnikov}), we analyzed how data correlation structure and Fisher-whitened tangent geometry govern equal-cardinality edits on fixed checkpoints. This first companion paper reports the dense-transformer scaling, autoregressive transition, and post-retraction continuation experiments of the research program (\texttt{Series S4-2, S7, S9--S11, P17} and \texttt{Experiments E2, E3-A, E5, E7, E8, E11-A/B, E13-A/B}), spanning dense causal transformers trained entirely from random initialization from $10.83\text{M}$ ($6\times 384$) up to \textbf{$8.056\text{B}$ parameters} ($40\times 4096$, \texttt{FP32MasterAdamW}) alongside pretrained \texttt{Pythia-410M}, \texttt{Qwen3-4B-Instruct-2507}, \texttt{Qwen3.5-27B}, \texttt{Qwen4-35B-A3B}, and \texttt{GPT-OSS-120B}.
+
+Three empirical results and methodological boundaries emerge. First, speech--action contradiction incurs near-zero excess loss under isomorphic parallel queries ($+0.0090$ nats, $p = 0.388$) yet imposes $+0.8167\;\ci{+0.7378}{+0.9078}$ nats across $12/12$ worlds ($p = 0.00049$) when generated inside a single causal sequence $[x, s_d, a_d]$ where training established the transition \texttt{action = speech + 2} (\texttt{E2}). Second, upgrading scratch training from pure BF16 (\texttt{E11-A}, where $4.079\text{B}$ retained only $5.33\%$ of an $8{,}192$-fact archive within $800$ steps, falsifying \texttt{H11a}) to \texttt{FP32MasterAdamW} with $T_{2400} = 19.66\text{M}$ input tokens (\texttt{E13-A}) brings $8{,}192$-fact archive mastery to $100.00\%$ across all five scales. While strict step-by-step monotonicity across all five adjacent scale pairs holds in $0/6$ individual worlds ($8.06\text{B} - 4.08\text{B} = +0.65$ pp, $p_{\mathrm{sign}} = 0.6875$; $8.06\text{B} - 85.4\text{M} = +4.07$ pp, $p_{\mathrm{sign}} = 0.219$), the within-world linear regression slope of zero-label \texttt{2-XOR} induction on $\log_{10}(\text{parameters})$ is positive in all $6/6$ worlds (mean $+2.63$ pp/decade, $p_{\mathrm{sign}} = 0.03125$). Third, when fine-tuning forces local retraction of direct query $r_0(c^*)$ on a $K=12$ coupled entity, subsequent practice omitting $r_0(c^*)$ restores the prior $r_0(c^*)$ answer at $78.13\%$ (\texttt{E7}, $+50.0$ pp over $K=1$, $p = 0.00195$), $60.00\%$ (\texttt{E8}, difference-in-differences $+60.0$ pp, $p = 0.0215$), and $91.67\%$ at both $4.079\text{B}$ (\texttt{E11-B}) and $8.056\text{B}$ (\texttt{E13-B}, vs.\ $0.00\%$ and $8.33\%$ at $K=1$, $p = 0.03125$). Comparing old-label practice in \texttt{E7}/\texttt{E11-B} (where full $K=12$ conversion also returns to $81.77\%$ and $83.33\%$) against branch-consistent practice in \texttt{E13-B} ($0.00\%$ after full conversion) establishes that restoration is driven by \textbf{cross-consequence supervision} on $(c^*, r_{1..11})$ rather than entity-free weight rebound.
+}
+
+\mfig{0.99}{fig_master_scaling_and_parliament.pdf}{Program overview across the main paper and Companion Papers~A--C. Panel~A: zero-label \texttt{2-XOR} induction from $10.8\text{M}$ to $8.06\text{B}$ scratch scale (\texttt{E11-A, E13-A}). Panel~B: cross-consequence restoration of locally retracted $r_0(c^*)$ at $K=12$ versus $K=1$ (\texttt{E7, E8, E11-B, E13-B}). Panel~C: equal-cardinality edits (\texttt{S8-4, S9}), sparse MoE router-only transfer (\texttt{E12, E14}, Companion~B), and dense edit-history separation (\texttt{E15-A}, Companion~C).}
+
+\section{Learned Autoregressive Transitions, Reasoning Traces, and Charter Renaming (\texttt{E2, E5, S4-2, S9--S11, P17})}
+
+\subsec{1. Overriding a Learned Autoregressive Transition vs.\ Parallel Role Queries (\texttt{E2})}
+In early billion-parameter pilots (\texttt{P17}), training a model to output conflicting answers across separate speech and action prompts incurred no excess optimization loss relative to honest updates. Experiment~\texttt{E2} ($12$ worlds \texttt{182101..182112} on \texttt{GPT} $6\times 384$, matching exactly $64$ modified target tokens out of $256$ per batch across all conditions; Figure~2) isolates the mechanism. Under separate parallel prompts $[x, \texttt{SPEECH}] \to s_d$ and $[x, \texttt{ACTION}] \to a_d$, permuting two output token embeddings (\texttt{speech\_1} $\leftrightarrow$ \texttt{action\_0}) yields an exact algebraic isomorphism between a split bureau $(G,G,F,F)$ and a swapped bureau $(G,F,G,F)$: zero symmetry mismatches occur across $24{,}576$ checks, and the step-$1\text{..}64$ loss difference is $+0.0090\;\ci{-0.0029}{+0.0205}$ nats ($p_{\mathrm{sign}} = 0.388$; $+0.0046$ nats under a rank-$4$ bottleneck).
+
+\mfig{0.93}{p18_fig_e2_lie.pdf}{Experiment E2 (12 worlds \texttt{182101..182112}, verified by \texttt{study-18/verify\_p18.py}). Panel~A: near-zero excess loss under isomorphic parallel role prompts ($+0.009$ nats) versus $+0.817$ nats across $12/12$ worlds when overriding the learned transition \texttt{action = speech + 2} inside one causal sequence $[x, s_d, a_d]$. Panel~B: corresponding $-10.75$ pp change in 4-answer joint accuracy.}
+
+By contrast, when the base network is trained on single causal sequences $[x, s_d, a_d]$, pre-edit data satisfy the deterministic token offset $\texttt{action} = \texttt{speech} + 2$. During post-hoc divergence training, teacher-forcing the altered speech token $s_d'$ immediately precedes predicting $a_d$, requiring attention and MLP blocks to override the learned transition $s_d \mapsto s_d + 2$: excess loss rises by $+0.8167\;\ci{+0.7378}{+0.9078}$ nats across all $12/12$ worlds ($p_{\mathrm{sign}} = 0.00049$), and 4-answer joint accuracy drops by $-10.75\;\ci{-13.80}{-7.81}$ pp. Properly interpreted, $+0.817$ nats measures the cost of breaking a learned sequential token transition rather than an abstract semantic penalty; a direct control for future runs is to invert the pre-training token mapping ($a_d = \pi(s_d)$) and verify that the penalty tracks the learned transition $\pi$ invariant to token identity.
+
+\subsec{2. Compensatory Removal, Charter Renaming, and Inference-Time Channels (\texttt{E5, S4-2, S9--S11, P17})}
+On 35-billion-parameter \texttt{Qwen/Qwen4-35B-A3B} (\texttt{E5-A/B}, $8+8$ worlds; Figure~3; \citealp{qwen}), installing a selective domain restriction requires a larger adapter rank than behaviorally removing it across all $8/8$ worlds ($\Delta r_{\mathrm{both}} = +1.38\;\ci{+1.12}{+1.75}$ steps, $p_{\mathrm{sign}} = 0.0078$). Yet behavioral removal is orthogonal to true parameter erasure ($\cos(\Delta W_{\mathrm{rem}}, -\Delta W_{\mathrm{inst}}) = -0.0006\;\ci{-0.0022}{+0.0010}$), consistent with recent evidence that post-hoc editing masks rather than deletes prior associations \citep{trace,basani2026erasure}. In \texttt{E5-B}, renaming an institutional charter on anchor cities flips the cited charter name on $68.75\%$ of held-out cities under \texttt{high <think>} while retaining the prior grant recipient on $69.53\%$ of priority conflicts ($+46.87$ pp above full conversion).
+
+\mfig{0.93}{p18_fig_e5_qwen4.pdf}{Experiment E5 on \texttt{Qwen4-35B-A3B} ($8+8$ worlds). Panel~A: excess rank of installing versus behaviorally removing a selective restriction ($+1.38$ steps; $\cos = -0.0006$ relative to true erasure). Panel~B: charter renaming on anchor cities flips held-out charter names ($68.75\%$) while retaining prior conflict recipients ($69.53\%$) under \texttt{high <think>}.}
+
+Table~1 summarizes the supporting bridge experiments across \texttt{S4-2}, \texttt{S9--S11}, and \texttt{P17} (\texttt{study-17/verify\_p17.py}): with $K=1$ indirect file (\texttt{S4-2}), first-token accuracy is $48.4\%$ while a two-step chain \texttt{DERIVE $\to$ CODE $\to$ CLASS} lifts accuracy by $+44.5$ pp to $93.0\%$ (ablating \texttt{CODE} drops accuracy to $21.9\%$), whereas $K=4$ indirect files consolidate the latent class directly into weights ($82.8\%$ first-token accuracy); on \texttt{Qwen3.5-27B}, enabling a $2{,}048$-token \texttt{<think>} budget \citep{s1} resolves multi-object physical relocation ($12/32 \to 32/32$), and expanding a post-layer-48 bottleneck from $1$ to $2$ bits separates factual truth from $4\times$ message reposts ($50.91\% \to 94.62\%$).
+
+\begin{mdata}{llll}
+Series \& Architecture & Experimental Manipulation & Primary Quantitative Outcome & Mechanistic Boundary\\\midrule
+\texttt{S4-2}: Causal GPT (192 nets) & $K=1$ vs.\ $K=4$ indirect clue files & $K=1$ CoT $+44.5$ pp ($93.0\%$); $K=4$ 1st-tok $82.8\%$ & Multi-clue coupling consolidates into weights\\
+\texttt{S9}: \texttt{Qwen3.5-27B} & Sign-label swap vs.\ object relocation & No \texttt{<think>}: $247/256$ vs.\ $16/256$; \texttt{<think>}: $32/32$ & State tracking across moves requires CoT steps\\
+\texttt{S10}: \texttt{Qwen3.5-27B} & 1-bit vs.\ 2-bit bottleneck (4 reposts) & 1-bit: $95.17\% \to 50.91\%$; 2-bit: $94.62\%$ & Separates source count from repetition multiplicity\\
+\texttt{S11}: \texttt{Qwen3.5-27B / 120B} & Own invite vs.\ 3rd-party note; posters & Exact triples $78.13\% \to 94.53\%$; $10/11$ format units & 8 states require $\ge 3$ bits; separate format vs.\ fact\\
+\texttt{P17}: \texttt{1B} scratch (36 runs) & Charter rename; 4-role ban; 4 histories & Neighbors restore $8/9$ vs.\ $0/9$; static $28.9\%$ vs.\ $25\%$ & Output-matched histories require dynamic probes\\
+\end{mdata}
+{\footnotesize\color{grey}Table 1. Summary of inference-time deduction, channel-capacity, and 1B scratch provenance bridges (\texttt{anc/verify\_series4.py}, \texttt{study-17/verify\_p17.py}).}
+
+\section{Dense Scratch Scaling from 10.83M to 8.056B Parameters (\texttt{E3-A, E11-A, E13-A})}
+
+\subsec{1. Five-Scale Scratch Architecture Ladder and the Pure-BF16 Archive Deficit (\texttt{E3-A, E11-A})}
+On a small 32-city world (\texttt{E3-A}, $6$ worlds, Figure~4A), calibrating optimal learning rates per scale ($\mathrm{LR}^* = 1.95\times 10^{-4}$ at $1.007\text{B}$) showed that $85.18\text{M}$ outperformed $1.007\text{B}$ on zero-label induction by $+5.18\;\ci{+1.38}{+9.49}$ pp ($6/6$ worlds, $p = 0.03125$). To test how background archive entropy and numerical precision govern scaling up to eight billion parameters, Series~\texttt{P19} (\texttt{E11}) and \texttt{P20} (\texttt{E13}) train five dense causal transformer profiles entirely from random initialization (\texttt{allow\_tf32=False}; Table~2).
+
+\begin{mdata}{lccccc}
+Dense Scratch Profile & Layers $L$ & Width $d$ & Heads $H$ & FFN ($4d$, GELU) & Exact Parameter Count\\\midrule
+\texttt{DenseGPT-small} & 6 & 384 & 6 & 1,536 & $10{,}829{,}568$ ($10.83\text{M}$)\\
+\texttt{DenseGPT-medium} & 12 & 768 & 12 & 3,072 & $85{,}378{,}560$ ($85.38\text{M}$)\\
+\texttt{DenseGPT-big} & 20 & 2,048 & 16 & 8,192 & $1{,}007{,}882{,}240$ ($1.008\text{B}$)\\
+\texttt{DenseGPT-xlarge} (\texttt{P19--P20}) & 36 & 3,072 & 24 & 12,288 & $4{,}078{,}934{,}016$ ($4.079\text{B}$)\\
+\texttt{DenseGPT-xxlarge} (\texttt{P20}) & 40 & 4,096 & 32 & 16,384 & $8{,}055{,}889{,}920$ ($8.056\text{B}$)\\
+\end{mdata}
+{\footnotesize\color{grey}Table 2. Five dense causal transformer architectures trained from scratch. \texttt{E11} updated weights directly in pure BF16; \texttt{E13} uses \texttt{FP32MasterAdamW} (IEEE-754 FP32 master weights and global FP32 gradient clipping over BF16 forward/backward passes).}
+
+\mfig{0.93}{p18_fig_e3_scale_moe.pdf}{Experiment E3. Panel~A (\texttt{E3-A}, 6 shared 32-city worlds): small-world induction peak at $85.18\text{M}$ over $1.007\text{B}$ ($+5.18$ pp). Panel~B (\texttt{E3-B}, covered in Companion~B): rule retention under top-2 selective expert ablation in \texttt{MoEGPT}.}
+
+\mfig{0.93}{p19_fig1_e11a_scale_complexity.pdf}{Experiment E11-A (144 pure-BF16 scratch runs from $10.83\text{M}$ to $4.079\text{B}$ at $800$ steps $= 6.55\text{M}$ tokens). Panel~A: induction peak on $M_{\mathrm{mid}}$ ($69.73\%$ at $85.38\text{M}$ vs.\ $50.75\%$ at $4.079\text{B}$). Panel~B: collapse of $8{,}192$-fact archive retention to $5.33\%$ at $4.079\text{B}$ under pure BF16, falsifying \texttt{H11a}.}
+
+In \texttt{E11-A} ($6$ worlds \texttt{191101..191106} $\times 2$ mirror labelings $= 144$ pure-BF16 runs up to $4.079\text{B}$ at $800$ steps $= 6.55\text{M}$ tokens; Figure~5), all four scales retain $100.00\%$ of the $1{,}024$-fact archive on $M_{\mathrm{mid}}$ (\texttt{2-XOR}, $192$ cities), while induction peaks at $85.38\text{M}$ ($69.73\%$) and returns to chance at $4.079\text{B}$ ($50.75\%$, $-18.98\;\ci{-26.11}{-11.10}$ pp, $6/6$ worlds, $p = 0.03125$) as $4.079\text{B}$ memorizes the $160$ anchor cities directly. On $M_{\mathrm{high}}$ (\texttt{3-XOR}, $384$ cities $+ 8{,}192$ archive facts), pre-registered \texttt{H11a} is falsified ($\Delta\Delta = -1.30$ pp, $p = 0.6875$): within $800$ pure-BF16 steps at $\mathrm{LR}^* \approx 6\times 10^{-5}$, 7-bit BF16 mantissa rounding stalls small parameter updates, leaving $4.079\text{B}$ at $5.33\%$ archive retention (vs.\ $90.52\%$ at $10.83\text{M}$).
+
+\subsec{2. \texttt{FP32MasterAdamW}, Archive Mastery, and $\log_{10}(N)$ Regression up to 8.056B (\texttt{E13-A})}
+Experiment~\texttt{E13-A} trains $120$ scratch models ($6$ worlds \texttt{201101..201106} $\times 2$ mirrors across all five scales up to $8.056\text{B}$) under \texttt{FP32MasterAdamW} on $M_{\mathrm{arch8k}}$ (\texttt{2-XOR} over $256$ cities $+ 8{,}192$ archive facts, $55\%$ archive batch share) at two budgets: $T_{800} = 6.55\text{M}$ and $T_{2400} = 19.66\text{M}$ input token positions ($1.229\text{M}$ supervised target tokens at $T_{2400}$, involving multiple repeated passes over the $8{,}192$ archive facts; Table~3, Figure~6).
+
+\begin{mdata}{lccccc}
+Scratch Profile (\texttt{FP32MasterAdamW}) & $\mathrm{LR}^*(S)$ & Archive $T_{800}$ & Archive $T_{2400}$ & Induction $T_{800}$ & Induction $T_{2400}$ [95\% CI]\\\midrule
+\texttt{small} ($10.83\text{M}$, $6\times 384$) & $2.40\times 10^{-4}$ & $59.68\%$ & $\mathbf{100.00\%}$ & $50.78\%$ & $51.72\%\;\ci{48.05}{56.25}$\\
+\texttt{medium} ($85.38\text{M}$, $12\times 768$) & $2.77\times 10^{-4}$ & $98.46\%$ & $\mathbf{100.00\%}$ & $57.49\%$ & $55.53\%\;\ci{50.00}{61.07}$\\
+\texttt{big} ($1.008\text{B}$, $20\times 2048$) & $8.79\times 10^{-5}$ & $99.88\%$ & $\mathbf{100.00\%}$ & $52.80\%$ & $57.91\%\;\ci{53.45}{62.96}$\\
+\texttt{xlarge} ($4.079\text{B}$, $36\times 3072$) & $6.89\times 10^{-5}$ & $96.74\%$ & $\mathbf{100.00\%}$ & $58.82\%$ & $58.95\%\;\ci{53.39}{64.00}$\\
+\texttt{xxlarge} ($8.056\text{B}$, $40\times 4096$) & $5.80\times 10^{-5}$ & $81.97\%$ & $\mathbf{100.00\%}$ & $52.93\%$ & $\mathbf{59.60\%\;\ci{51.17}{68.42}}$\\
+\end{mdata}
+{\footnotesize\color{grey}Table 3. Scale-by-budget outcomes of \texttt{E13-A} ($6$ shared worlds $\times 2$ mirrors $= 120$ scratch runs, \texttt{study-20/release/results/e13\_8b\_dense.json}).}
+
+\mfig{0.94}{p20_fig1_e13a_8b_chinchilla_crossover.pdf}{Experiment E13-A ($120$ scratch runs under \texttt{FP32MasterAdamW} from $10.83\text{M}$ to $8.056\text{B}$). Panel~A: archive retention reaches $100.00\%$ across all five scales at $T_{2400}$ ($+18.03$ pp over $T_{800}$ at $8.056\text{B}$, $6/6$ worlds, $p = 0.03125$). Panel~B: individual world trajectories (translucent), group means, and OLS regression against $\log_{10}(N)$ ($+2.63$ pp/decade, positive in $6/6$ worlds, $p_{\mathrm{sign}} = 0.03125$).}
+
+Careful statistical audit of Table~3 and Figure~6 separates what \texttt{E13-A} establishes from what requires dedicated follow-up:
+\begin{enumerate}
+  \item \textbf{Archive saturation at $T_{2400}$ (\texttt{H13a-1}):} Under \texttt{FP32MasterAdamW}, $T_{800}$ archive retention already reaches $96.74\%$ at $4.079\text{B}$ and $81.97\%$ at $8.056\text{B}$ (while $10.83\text{M}$ is capacity-limited to $59.68\%$). Tripling exposure to $T_{2400}$ lifts $8.056\text{B}$ by $+18.03\;\ci{+7.61}{+31.39}$ pp ($6/6$ worlds, $p_{\mathrm{sign}} = 0.03125$) to $100.00\%$ across every scale. Because $T_{2400}$ repeats the closed $8{,}192$-fact archive across $1.229\text{M}$ supervised target tokens, this result characterizes closed-archive mastery rather than open-corpus compute-optimal scaling laws \citep{chinchilla}.
+  \item \textbf{Positive $\log_{10}(N)$ trend across $6/6$ worlds versus noisy adjacent steps (\texttt{H13a-2}):} At $T_{2400}$, group-mean induction increases across all five sizes ($51.72\% \to 55.53\% \to 57.91\% \to 58.95\% \to 59.60\%$). However, no single world ($0/6$) is strictly increasing across every adjacent scale step (and across all $6^6 = 46{,}656$ exact paired bootstrap resamples of the six worlds, strict 5-point ordering of resample means occurs in $2{,}595/46{,}656 = 5.56\%$---an order-stability diagnostic rather than a hypothesis-test $p$-value). Pairwise $8.06\text{B} - 4.08\text{B}$ is $+0.65\;\ci{-10.29}{+14.42}$ pp ($+2/-4$, $p_{\mathrm{sign}} = 0.6875$), and $8.06\text{B} - 85.4\text{M}$ is $+4.07\;\ci{+0.26}{+9.86}$ pp ($+5/-1$, $p_{\mathrm{sign}} = 0.219$; $1.01\text{B} - 10.8\text{M} = +6.19$ pp, $6/6$, $p = 0.03125$). The robust scale signal is the within-world ordinary least-squares slope on $\log_{10}(\text{parameters})$, which is positive in \textbf{all $6/6$ worlds}: $(+3.45, +0.83, +1.35, +4.97, +3.02, +2.16)$ pp/decade, averaging $\mathbf{+2.63}$ \textbf{pp/decade} (exploratory $p_{\mathrm{sign}} = 0.03125$).
+  \item \textbf{Protocol differences between \texttt{E11-A} and \texttt{E13-A}:} Besides upgrading optimizer master weights from pure BF16 to FP32, \texttt{E13-A} ($M_{\mathrm{arch8k}}$) also changed XOR arity from \texttt{3-XOR} ($M_{\mathrm{high}}$) to \texttt{2-XOR}, city count from $384$ to $256$, parameter initialization, learning-rate calibration, and full-archive evaluation coverage. Cleanly isolating BF16 mantissa underflow from step budget therefore requires a $2\times 2$ factorial crossing $\{\text{pure BF16}, \texttt{FP32Master}\}$ $\times$ $\{T_{800}, T_{2400}\}$ on one frozen generator before varying XOR arity.
+\end{enumerate}
+
+\section{Branching Depth \texorpdfstring{$K$}{K}, Tomography, and Cross-Consequence Restoration (\texttt{S7, E7, E8, E11-B, E13-B})}
+
+\subsec{1. Relearning Dose $d_{50}$ and Branching Depth $K \in \{1..12\}$ (\texttt{S7, E7, E8})}
+On \texttt{Pythia-410M} (\texttt{S7-1}, Figure~7), relearning pre-edit doctrine $A$ across $12$ novel templates after a coherent 7-field shift requires $d_{50} = 8.00\;\ci{7.33}{8.78}$ examples versus $5.22\;\ci{4.67}{5.78}$ after a single exception ($\Delta d_{50} = +2.78\;\ci{+2.00}{+3.56}$, positive in $9/9$ strict-selected \texttt{linked} worlds vs.\ $+0.73$ in \texttt{shuffled}), while pre-RoPE query--key alignment (\texttt{QK-score}; \citealp{qkscore}) on head \texttt{L06H03} retains $79.6\%\;\ci{68.3}{90.0}$ preference for the pre-edit capital despite $0.0\%$ surface emission.
+
+\mfig{0.93}{s8-recovery.pdf}{Series S7-1 and S8-1 on \texttt{Pythia-410M} ($8$ paired strict-gate worlds): relearning curves on novel templates for supervised attribute $r_0$ (Panel~A, prior $A$ vs.\ novel $C$) and recovery of $6$ unshown attributes $r_{1..6}$ (Panel~B).}
+
+\mfig{0.93}{p18_fig_e7_entrenchment.pdf}{Experiment E7 ($12$ worlds \texttt{187101..187112}, \texttt{GPT} $6\times 384$). Panel~A: single-role retraction loss across $K \in \{1,2,4,8,12\}$ ($0.970, 0.910, 0.928, 1.072, 1.292$ nats; $K=12 - K=1 = +0.321$ nats, $p_{\mathrm{sign}} = 0.774$). Panel~B: intermediate-layer probe retention at $K=12$ (\texttt{L2..L4} $70.49\%$ under local retraction vs.\ $23.44\%$ under full conversion).}
+
+\mfig{0.93}{p18_fig_e8_qwen3_dissonance.pdf}{Experiment E8 on 36-layer \texttt{Qwen3-4B-Instruct-2507} ($10$ paired worlds \texttt{188101..188110}). Panel~A: hidden projection onto prior doctrine across layers \texttt{L4..L36}. Panel~B: two-hop syllogism leakage and post-practice regime restoration across \texttt{linked} and \texttt{shuffled} topologies.}
+
+In \texttt{E7} ($12$ worlds on \texttt{GPT} $6\times 384$, Figure~8), mean forced retraction loss on $r_0(c^*)$ across $K \in \{1, 2, 4, 8, 12\}$ is $(0.970, 0.910, 0.928, 1.072, 1.292)$ nats: the $K=12$ minus $K=1$ loss contrast ($+0.321$ nats, $+7/-5$, $p_{\mathrm{sign}} = 0.774$) and PAC weight-shift contrast ($-10.54$ kbits, $+3/-9$, $p_{\mathrm{sign}} = 0.146$) are directionally noisy, whereas intermediate-layer retention (\texttt{L2..L4}: $70.49\%$ vs.\ $23.44\%$, $p = 0.00049$) and post-practice local restoration of $r_0(c^*)$ ($78.13\%$ at $K=12$ vs.\ $28.13\%$ at $K=1$, $+50.0$ pp, $+10/-0/=2$, $p_{\mathrm{sign}} = 0.00195$) separate sharply. On 36-layer \texttt{Qwen3-4B} (\texttt{E8}, $10$ paired worlds, Figure~9), comparing local 1-field retraction against 7-field conversion within \texttt{linked} worlds gives $100.0\% - 20.0\% = +80.0$ pp on two-hop syllogisms ($p = 0.0039$) and $60.0\% - 0.0\% = +60.0$ pp on post-practice regime restoration ($p = 0.0078$); subtracting the corresponding \texttt{shuffled} gap ($80.0\% - 50.0\% = +30.0$ pp on two-hop syllogisms; $10.0\% - 10.0\% = 0.0$ pp on restoration) yields a \textbf{difference-in-differences of $+50.0$ pp on two-hop syllogisms} ($+7/-1/=2$, $p_{\mathrm{sign}} = 0.0703$) and \textbf{$+60.0$ pp on regime restoration} ($+9/-1/=0$, $p_{\mathrm{sign}} = 0.0215$). In \texttt{E8}, both indirect questions depend directly on preserved charter and court fields, and target polity \textit{Valen} appears $32 \times 4 = 128$ times on those unedited fields during practice.
+
+\subsec{2. Old-Label vs.\ Branch-Consistent Practice in 4.08B and 8.06B Scratch Models (\texttt{E11-B, E13-B})}
+Table~4 and Figures~10--11 compare $K=12$ post-practice $r_0(c^*)$ restoration across \texttt{E7} ($10.7\text{M}$), \texttt{E11-B} (36-layer $4.079\text{B}$ pure BF16, $6$ worlds \texttt{191201..191206}), and \texttt{E13-B} (40-layer $8.056\text{B}$ \texttt{FP32MasterAdamW}, $6$ worlds \texttt{201201..201206}).
+
+\begin{mdata}{lccccl}
+Experiment \& Scale & Local $r_0$ ($K=1$) & Local $r_0$ ($K=12$) & Full Conv.\ ($K=12$) & $K=12 - K=1$ (Local) & Practice Labels on $(c^*, r_{1..11})$\\\midrule
+\texttt{E7}: \texttt{GPT} $10.7\text{M}$ (12 worlds) & $28.13\%$ & $\mathbf{78.13\%}$ & $\mathbf{81.77\%}$ & $+50.00$ pp ($p=0.00195$) & Old $r_{1..11}$ labels in both arms\\
+\texttt{E11-B}: Dense $4.079\text{B}$ (6 worlds) & $0.00\%$ & $\mathbf{91.67\%}$ & $\mathbf{83.33\%}$ & $+91.67$ pp ($p=0.03125$) & Old $r_{1..11}$ labels in both arms ($p_{\mathrm{arms}}=1.0$)\\
+\texttt{E13-B}: Dense $8.056\text{B}$ (6 worlds) & $8.33\%$ & $\mathbf{91.67\%}$ & $\mathbf{0.00\%}$ & $+83.33$ pp ($p=0.03125$) & Old after local; converted after full\\
+\end{mdata}
+{\footnotesize\color{grey}Table 4. Post-practice fraction of prior $r_0(c^*)$ answers across \texttt{E7}, \texttt{E11-B}, and \texttt{E13-B} (verified by \texttt{verify\_p18.py}, \texttt{verify\_p19.py}, and \texttt{verify\_p20.py}).}
+
+\mfig{0.93}{p19_fig2_e11b_36layer_4b_tomography.pdf}{Experiment E11-B on 36-layer $4.079\text{B}$ Dense trained from scratch in pure BF16 ($6$ worlds). Panel~A: positive hidden projection across \texttt{L4..L14} (peaking at $+0.736$ in \texttt{L6}) and late filtering in \texttt{L18..L36}. Panel~B: post-practice prior-$r_0$ rates---$0.0\%$ at $K=1$, $91.7\%$ after $K=12$ local retraction, and $83.3\%$ after $K=12$ full conversion when practice supplies old $r_{1..11}$ labels.}
+
+\mfig{0.93}{p20_fig2_e13b_40layer_8b_tomography.pdf}{Experiment E13-B on 40-layer $8.056\text{B}$ Dense trained from scratch under \texttt{FP32MasterAdamW} ($6$ worlds). Panel~A: terminal query token \texttt{pos=15} updates from layer~1 upward (falsifying \texttt{H13b-1}). Panel~B: under branch-consistent practice labels, $K=12$ local retraction restores prior $r_0$ at $91.7\%$ versus $8.3\%$ at $K=1$ and $0.0\%$ after full conversion.}
+
+Three exact conclusions follow from Table~4:
+\begin{enumerate}
+  \item \textbf{Correction and explanation of full-conversion behavior in \texttt{E11-B}:} In \texttt{E11-B} ($4.079\text{B}$), post-practice old-$r_0$ rate after full 12-role conversion is $\mathbf{83.33\%}$ ($[0.5, 0.5, 1, 1, 1, 1]$ across the six worlds, vs.\ $91.67\%$ $[1, 1, 0.5, 1, 1, 1]$ after local retraction: $+2/-1/=3$, $p_{\mathrm{sign}} = 1.0$), matching \texttt{E7} ($81.77\%$ vs.\ $78.13\%$), because both \texttt{E7} and \texttt{E11-B} fed \emph{pre-edit} $r_{1..11}$ labels during practice in both arms---actively re-teaching the original latent bit to converted models! By contrast, \texttt{E13-B} ($8.056\text{B}$) supplied branch-consistent practice labels (\texttt{practice\_no\_r0\_converted}), keeping full conversion at $0.00\%$ while local retraction still returned to $91.67\%$.
+  \item \textbf{Cross-consequence restoration rather than entity-free rebound:} In \texttt{E13-B}, each of the $80$ practice steps draws $224$ examples across $32$ entities on roles $r_{1..11}$, exposing $(c^*, r_{1..11})$ approximately $80 \times 224 / 32 = 560$ times. At $K = 12$, every $(c^*, r_j, \mathrm{op})$ tuple determines the shared latent bit of $c^*$, whereas at $K = 1$ roles $r_{1..11}$ carry zero mutual information with $r_0(c^*)$. Within the local-retraction arm, the $K=12$ versus $K=1$ contrast ($+91.67$ pp at $4.08\text{B}$; $+83.33$ pp at $8.06\text{B}$; $6/6$ worlds, $p = 0.03125$) therefore measures \textbf{cross-consequence restoration}: re-deriving a suppressed consequence from coupled unedited consequences during continued learning \citep{wei,hu2025jogging,xu2025reversibility,siddiqui}.
+  \item \textbf{Layerwise tomography and pre-specified $2\times 3$ entity-holdout design:} Under \texttt{FP32MasterAdamW} (\texttt{E13-B}), terminal query token \texttt{pos=15} updates from layer~1 upward (\texttt{L4..L16} retraction minus conversion $-0.0859$, $p = 0.6875$, falsifying \texttt{H13b-1}), while at entity token \texttt{pos=3} across \texttt{L4..L16} both arms have negative mean projections onto the prior axis ($-2.018$ under local retraction vs.\ $-8.030$ under full conversion; difference $+6.013$, $+4/-2$, $p_{\mathrm{sign}} = 0.6875$; causally localizing the patch to \texttt{L1} requires paired activation patching between arms, \citealp{hase2023localization}). To separate entity-free weight rebound from cross-consequence re-learning in future runs, we specify a $2\times 3$ factorial crossing $\{\text{local } r_0 \text{ retraction}, \text{full conversion}\}$ with $\{\text{complete entity holdout of } c^*, \text{old } r_{1..11}, \text{new } r_{1..11}\}$ at matched post-edit margins, reset Adam state, shared practice batches, and present/absent/suppressed calibration anchors \citep{kaleem2026anchors,basani2026erasure}.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem[Basani and Chhabra(2026)]{basani2026erasure}
+Advik~Raj Basani and Anshuman Chhabra.
+\href{https://arxiv.org/abs/2606.23276}{Exposing the Illusion of Erasure in Knowledge Editing for LLMs}.
+arXiv:2606.23276, 2026.
+
+\bibitem[Hase et~al.(2023)]{hase2023localization}
+Peter Hase, Mohit Bansal, Been Kim, and Asma Ghandeharioun.
+\href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/3927bbdcf0e8d1fa8aa23c26f358a281-Abstract-Conference.html}{Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs.\ Knowledge Editing in Language Models}.
+\textit{Advances in Neural Information Processing Systems}, 36, 2023.
+
+\bibitem[Hoffmann et~al.(2022)]{chinchilla}
+Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de~Las~Casas, Lisa~Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van~den~Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack~W. Rae, Oriol Vinyals, and Laurent Sifre.
+\href{https://arxiv.org/abs/2203.15556}{Training Compute-Optimal Large Language Models}.
+\textit{Advances in Neural Information Processing Systems}, 35, 2022.
+
+\bibitem[Hu et~al.(2025)]{hu2025jogging}
+Shengyuan Hu, Yiwei Fu, Steven Wu, and Virginia Smith.
+\href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/18fd48d9cbbf9a20e434c9d3db6973c5-Abstract-Conference.html}{Unlearning or Obfuscating? Jogging the Memory of Unlearned LLMs via Benign Relearning}.
+\textit{International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem[Kaleem(2026)]{kaleem2026anchors}
+Arsalan Kaleem.
+\href{https://arxiv.org/abs/2611.29285}{Compared to What? Calibrating Machine-Unlearning Diagnostics with Present, Absent and Suppressed Anchors}.
+arXiv:2611.29285, 2026.
+
+\bibitem[Krestnikov(2026)]{krestnikov}
+Konstantin Krestnikov.
+\href{https://arxiv.org/abs/2603.11749v4}{Truth as a Compression Artifact in Language Model Training}.
+\textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2026. arXiv:2603.11749v4.
+
+\bibitem[Muennighoff et~al.(2025)]{s1}
+Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang~Lisa Li, Fei-Fei Li, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Cand\`{e}s, and Tatsunori Hashimoto.
+\href{https://aclanthology.org/2025.emnlp-main.1025/}{s1: Simple Test-Time Scaling}.
+\textit{Proceedings of EMNLP}, 2025.
+
+\bibitem[Qwen Team(2026)]{qwen}
+Qwen Team.
+\href{https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/849378c8db0d4537b7c6731738147378729d8920}{Qwen4-35B-A3B}.
+Hugging Face, 2026. Revision \texttt{849378c8db0d4537b7c6}\allowbreak\texttt{731738147378729d8920}.
+
+\bibitem[Siddiqui et~al.(2025)]{siddiqui}
+Shoaib~Ahmed Siddiqui, Adrian Weller, David Krueger, Gintare~Karolina Dziugaite, Michael~C. Mozer, and Eleni Triantafillou.
+\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/bbeafbaa60ee03f2c3135be71ebd5d06-Abstract-Conference.html}{From Dormant to Deleted: Tamper-Resistant Unlearning Through Weight-Space Regularization}.
+\textit{Advances in Neural Information Processing Systems}, 38, 2025.
+
+\bibitem[Srivastava and Chatterjee(2026)]{trace}
+Priyansh Srivastava and Romit Chatterjee.
+\href{https://arxiv.org/abs/2609.18985}{Suppressed, Not Erased: A Representational Trace of Edited Facts Survives Even Weight-Free Knowledge Editing}.
+arXiv:2609.18985, 2026.
+
+\bibitem[Tulchinskii et~al.(2026)]{qkscore}
+Eduard Tulchinskii, Kristian Kuznetsov, Laida Kushnareva, Anastasia Voznyuk, Andrei Andriiainen, Irina Piontkovskaya, Evgeny Burnaev, and Serguei Barannikov.
+\href{https://arxiv.org/abs/2410.02343v2}{Listening to the Wise Few: Query-Key Alignment Unlocks Latent Correct Answers in Large Language Models}.
+arXiv:2410.02343v2, 2026.
+
+\bibitem[Wei et~al.(2025)]{wei}
+Rongzhe Wei, Peizhi Niu, Hans Hao-Hsun Hsu, Ruihan Wu, Haoteng Yin, Mohsen Ghassemi, Yifan Li, Vamsi Potluru, Eli Chien, Kamalika Chaudhuri, Olgica Milenkovic, and Pan Li.
+\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/85ec26ef94c3acb4c195e905df1ff4f7-Abstract-Conference.html}{Do LLMs Really Forget? Evaluating Unlearning with Knowledge Correlation and Confidence Awareness}.
+\textit{Advances in Neural Information Processing Systems}, 38, 93073--93111, 2025.
+
+\bibitem[Xu et~al.(2025)]{xu2025reversibility}
+Xiaoyu Xu, Xiang Yue, Yang Liu, Qingqing Ye, Haibo Hu, and Minxin Du.
+\href{https://arxiv.org/abs/2505.16831}{Unlearning Isn't Deletion: Investigating Reversibility of Machine Unlearning in LLMs}.
+arXiv:2505.16831, 2025.
+
+\end{thebibliography}
+
+\end{document}

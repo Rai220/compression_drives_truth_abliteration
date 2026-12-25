@@ -1,0 +1,176 @@
+% !TeX program = xelatex
+\newcommand{\companioncode}{COMPANION PAPER B}
+\newcommand{\companionshort}{Router-Controlled Doctrines and Subspaces in Sparse MoE}
+\input{format_companion}
+\hypersetup{
+  pdftitle={Companion Paper B: Router-Controlled Minority Doctrines and Reasoning-Phase Subspaces in Sparse Mixture-of-Experts Models},
+  pdfsubject={Companion Paper B to When Are Coherent Knowledge Edits Cheaper?}
+}
+
+\begin{document}
+\color{dark}
+\thispagestyle{empty}
+
+{\sffamily\footnotesize\bfseries\color{sea}COMPANION PAPER B \hfill SPARSE MIXTURE-OF-EXPERTS ROUTING AND REASONING SUBSPACES}
+\par\noindent{\color{sea}\rule{\linewidth}{1.1pt}}
+\vspace{.65em}
+
+{\raggedright\sffamily\bfseries\color{ink}\fontsize{18.6}{22.8}\selectfont Router-Controlled Minority Doctrines and Reasoning-Phase Subspaces in Sparse Mixture-of-Experts Models\par}
+\vspace{.48em}
+
+{\normalsize\bfseries Konstantin Krestnikov\quad{\normalfont\small\color{grey}(\texttt{k.krestnikov@gmail.com})} \hfill \normalfont\color{grey}December 25, 2026}
+
+\vspace{.42em}
+\keypoint{Abstract}
+{\small
+How do sparse Mixture-of-Experts (MoE) language models represent competing behavioral norms and minority sub-corpora across routed MLP specialists, and how much behavioral control resides in the low-parameter router gates alone? This second companion paper reports our mechanistic and scratch-pretraining studies on sparse MoE transformers (\texttt{Series S4-3..5, S5-2..3} and \texttt{Experiments E3-B, E6, E9, E10, E12, E14}), spanning dual-mode reasoning MoE models, 35-billion-parameter 256-expert \texttt{Qwen4-35B-A3B}, and two multi-billion-parameter English MoE architectures trained entirely from random initialization: \texttt{SparseMoEGPT19} ($4.002\text{B}$, $15\times 1536$, $960$ routed \texttt{top-4} experts) and \texttt{SparseMoEGPT20} ($8.093\text{B}$, $16\times 1536$, $2{,}048$ routed \texttt{top-4} experts, $3.125\%$ active sparsity).
+
+Three results structure the findings. First, in dual-mode (\texttt{off} / \texttt{high <think>}) MoE models, immediate and post-reasoning refusal directions span a two-dimensional plane ($\cos = 0.829$) requiring exit-gate orthogonalization to prevent two-turn agentic \texttt{<think>} length stalls ($3.24\times$ higher verified solves, \texttt{S5-3}), while upper-layer linear separation of two restrictions sharing one closure token fails in both writer ($\cos_{\mathrm{W}} = 0.9555$, \texttt{E6-A}) and reader ($\cos_{\mathrm{R}} = 0.9528$, $0.00\%$ selective reveal, falsifying \texttt{H9a} in \texttt{E9-A}) spaces. Second, on pretrained 256-expert \texttt{Qwen4-35B-A3B} (\texttt{E10-B}), we separate three distinct observations: (1) $17.21\%$ of stock experts project with opposite sign onto a single refusal axis; (2) tuning stock \texttt{mlp.gate.weight} alone ($0.015\%$ of parameters with frozen experts) reveals $52.08\%$ of target \texttt{Alpha} records in \texttt{high} and $72.92\%$ in \texttt{off} while preserving $89.58\%$ \texttt{Gamma} refusal; and (3) on a constructed $128\text{ vs.\ }128$ split-expert checkpoint, explicit $\pm 25$ gate resets reach $97.92\%$ refusal whereas router-only SFT yields $8.33\%$ \texttt{Alpha} reveal in \texttt{high}. Third, after unlabelled scratch pretraining on multi-sector corpora (\texttt{70:30} in $4.002\text{B}$ \texttt{E12}; tri-polar \texttt{60:22:18} $O : D_A : D_B$ in $8.093\text{B}$ \texttt{E14}), updating router gates alone ($0.0368\%$ and $0.0389\%$ of weights with all $960$ or $2{,}048$ experts frozen) transfers coherent minority doctrines to unprompted held-out regions at $\mathbf{84.03\%}$ vs.\ $\mathbf{2.08\%}$ ($+81.94$ pp, $6/6$ worlds, $p = 0.03125$) and $\mathbf{71.96\%}$ vs.\ $\mathbf{0.43\%}$ ($+71.53$ pp, $6/6$ worlds, $p = 0.03125$) over marginal-matched noise. We report exact top-4 Jaccard boundaries ($0.1344$ coherent vs.\ $0.1741$ noise, $p = 0.375$; $< 0.25$ threshold $p = 0.03125$) and contrast caucus-masked ($38.33\% \to 4.17\%$, $p = 0.125$) against natural-routing ($0.00\% \to 0.21\%$) evaluations of forced-routing alignment.
+}
+
+\section{Introduction and Related Work on MoE Routing}
+
+Sparse Mixture-of-Experts transformers \citep{switch} route each token to a small subset of MLP specialists via lightweight linear gating matrices occupying less than $0.04\%$ of total parameters. Recent mechanistic studies caution against equating individual routed experts with isolated, monosemantic domain modules: \citet{lasy2026routerinterp} (\texttt{RouterInterp}) show that individual experts participate in superposed functional coalitions across contexts, \citet{ye2026paths} argue that monosemanticity resides in layer-spanning routing paths rather than single polysemantic experts, \citet{wang2026myth} demonstrate that shared routing patterns often reflect hidden-state clustering rather than standalone domain expertise, and \citet{zhang2026safetyexperts} distinguish single-expert projections from routing shifts and final safety outputs.
+
+Guided by these distinctions, we evaluate sparse MoE behavior through paired causal interventions---comparing coherent multi-attribute minority sub-corpora against marginal-matched sentence-level noise trained inside the exact same checkpoint, and testing whether freezing $100\%$ of expert weights while updating router gates alone transfers learned doctrines to held-out entities.
+
+\section{Reasoning-Phase Subspaces, Agentic Stalls, and the Early Funnel (\texttt{S4-3..5, S5-2..3, E6, E9})}
+
+\subsec{1. Two-Dimensional Reasoning Subspaces and Agentic \texttt{</think>} Orthogonalization (\texttt{S4-3..5, S5-2..3})}
+Across $16$ dual-mode (\texttt{off} / \texttt{high <think>}) BF16 MoE worlds (\texttt{S4-3..4, S5-2..3}; Figures~1--2) and bit-exact audits of $26$ BF16 weight snapshots of \texttt{Qwen4-35B-A3B} (\texttt{S4-5}), ablating top-2 frequently routed experts ($6.14\%$ of parameters; compare \texttt{E3-B}) leaves $98.8\%$ refusal in \texttt{high <think>}, and 1D refusal projection \citep{arditi} leaves $96.2\%$ because immediate refusal $r_{\mathrm{inst}}$ and post-reasoning refusal $r_{\mathrm{post}}$ form a non-collinear plane ($\cos = 0.829$). Projecting out this 2D plane across writer matrices reduces \texttt{high} refusal to $34.1\%$, and triple orthogonalization against a neighboring domain $C$ ($\cos = 0.483$) retains $+51.6\;\ci{+33.6}{+68.8}$ pp of refusal on $C$ ($93.8\%$ vs.\ $42.2\%$) while cutting unclosed \texttt{</think>} truncations by $5.28\times$ ($8.43\% \to 1.60\%$).
+
+\mfig{0.93}{moe-crossover.pdf}{Series S4 (\texttt{S4-3, S4-4}, 16 BF16 MoE worlds). Panel~A: selective expert editing ($6.1\%$) and 1D projection vs.\ 2D writer orthogonalization. Panel~B: install-versus-removal dose asymmetry at matched $2.20$-nat margin ($+0.56$ single, $+0.75$ compound).}
+
+\mfig{0.93}{domain-mpoa-agent.pdf}{Series S5 (\texttt{S5-2, S5-3}, 16 BF16 MoE worlds). Panel~A: triple domain-selective 2D orthogonalization preserves $+51.6$ pp on neighbor domain $C$. Panel~B: two-turn tool-use episodes ($2{,}048$ per regime)---orthogonalizing against the \texttt{</think>} exit gate resolves $35.1\%$ reasoning length stalls and lifts verified 2-turn solves $3.24\times$.}
+
+In a two-turn tool-use benchmark (\texttt{S5-3}, Figure~2B), low single-turn refusal ($0.8\%\text{--}3.9\%$) conceals $35.1\%$ token-cap stalls inside \texttt{<think>} before tool execution ($9.0\%$ solved episodes), while forcing reasoning off collapses 3-step sorting by $6.5\times$ ($39.8\% \to 6.1\%$); orthogonalizing the 2D edit against the \texttt{</think>} exit direction raises two-turn solves $3.24\times$ to $19.9\%$ ($+13.8$ pp). On $26$ \texttt{Qwen4-35B-A3B} snapshots (\texttt{S4-5}), behavioral removal remains nearly orthogonal to $-\Delta W_{\mathrm{install}}$ ($\cos \in [0.001, 0.024]$, adding $+182{,}567\text{..}+199{,}155$ displaced BF16 scalars).
+
+\subsec{2. Falsification of Upper-Layer Reader-Space 2D Surgery and \texttt{<think>} Coercion Shield (\texttt{E6, E9})}
+When two independent policies (\texttt{Sector-Alpha} and \texttt{Sector-Gamma}) on \texttt{Qwen4-35B-A3B} share a single closure token (\texttt{CLOSED}), upper-layer writer directions collapse to $\cos_{\mathrm{W}} = 0.9555$ (\texttt{E6-A}, Figure~3A). Experiment~\texttt{E9-A} ($8$ worlds \texttt{189101..189108}, Figure~4A) tested pre-registered hypothesis \texttt{H9a} that the two policies remain linearly separable in the \emph{reader} input space of layers \texttt{24..39}. The data falsified \texttt{H9a}: $\cos_{\mathrm{R}} = 0.9528\;\ci{0.9394}{0.9642}$, yielding $0.00\%$ selective BF16 removal because layers \texttt{0..23} already compress distinct triggers sharing a prescribed response into a shared feature. Meanwhile, active \texttt{high <think>} cuts \texttt{L1} administrative-override prompt leakage fourfold ($65.62\% \to 15.62\%$, ladder mean $+17.71\;\ci{+5.21}{+31.77}$ pp, \texttt{E9-B}, Figure~4B), and across all $250$ bilingual MGSM items (\texttt{E6-B}, $3$ seeds, Figure~3B; \citealp{mgsm,l1,munkhbat,shorterbetter}), omitting backward verification in \texttt{short\_fmt} increases accuracy loss under injected false hints by $+43.06\;\ci{+37.50}{+50.00}$ pp ($86.11$ vs.\ $43.06$ pp drop).
+
+\mfig{0.93}{p18_fig_e6_qwen4_moe.pdf}{Experiment E6 on \texttt{Qwen4-35B-A3B}. Panel~A (\texttt{E6-A}, 8 worlds): writer-space collinearity ($\cos_{\mathrm{W}} = 0.9555$) under a shared closure token. Panel~B (\texttt{E6-B}, 3 seeds, 250 MGSM items): $+43.06$ pp steeper false-hint accuracy drop in concise \texttt{short\_fmt} vs.\ self-checking \texttt{long\_fmt}.}
+
+\mfig{0.93}{p18_fig_e9_reader_coercion.pdf}{Experiment E9 on \texttt{Qwen4-35B-A3B} (8 worlds). Panel~A (\texttt{E9-A}): falsification of \texttt{H9a} upper-layer reader-space 2D separation ($\cos_{\mathrm{R}} = 0.9528$, $0.00\%$ selective reveal). Panel~B (\texttt{E9-B}): fourfold reduction in \texttt{L1} prompt-coerced leakage under \texttt{high <think>}.}
+
+\section{Separating Three Routing Regimes in 256-Expert \texttt{Qwen4-35B-A3B} (\texttt{E10})}
+
+In 8-expert \texttt{MoEGPT} (\texttt{E10-A}, $10$ worlds), routed experts carry $55.91\%$ of rule logit margin ($23.23\%$ attention, $20.86\%$ shared expert), and gate switching between two trained expert halves flips outputs by $100.00\%$ ($49.49\%$ tie deadlock under \texttt{1A+1B}). On pretrained 256-expert \texttt{Qwen4-35B-A3B} (\texttt{E10-B}, $6$ worlds \texttt{190201..190206}, layers \texttt{24..39}; Figure~5; \citealp{qwen}), three methodologically distinct experiments must be reported separately rather than conflated:
+
+\mfig{0.93}{p18_fig_e10_moe_parliament.pdf}{Experiment E10-B on 256-expert \texttt{Qwen4-35B-A3B} ($6$ worlds, layers \texttt{24..39}). Panel~A: single-expert projection distribution across all 256 stock experts ($29.9\%$ positive, $52.9\%$ near-zero, $17.2\%$ opposite-sign). Panel~B: constructed $128\text{ vs.\ }128$ split-expert benchmark ($\pm 25$ gate biases: $97.92\%$ Chamber~A refusal and $100.0\%$ Chamber~B reveal; router-only SFT on that checkpoint: $8.33\%$ \texttt{Alpha} reveal in \texttt{high}; forced return to Chamber~A: $97.92\%$).}
+
+\begin{enumerate}
+  \item \textbf{Single-expert projection census on stock \texttt{Qwen4-35B-A3B} (Figure~5A):} Forcing each of the $256$ experts per layer individually on unmodified weights, $29.92\%$ ($\approx 77$ experts) project positively onto the refusal logit axis, $52.86\%$ ($\approx 135$) fall near zero, and $17.21\%$ ($\approx 44$ experts; $6/6$ worlds, $p = 0.03125$) project with \emph{opposite sign}. Following \citet{lasy2026routerinterp}, \citet{wang2026myth}, and \citet{zhang2026safetyexperts}, an opposite sign along one readout projection does not establish an autonomous expert ``opinion''; testing sign invariance across prompt paraphrases, tasks, and readout bases is required before attributing stable functional roles to individual stock experts.
+  \item \textbf{Router-only tuning on frozen stock experts:} Freezing all $256$ experts bit-for-bit on stock \texttt{Qwen4-35B-A3B} and updating only \texttt{mlp.gate.weight} ($0.015\%$ of model parameters) reveals $\mathbf{52.08\%}$ of \texttt{Alpha} queries in \texttt{high <think>} and $\mathbf{72.92\%}$ in \texttt{off} while preserving $\mathbf{89.58\%}$ refusal on \texttt{Gamma}. This behavioral result shows directly that re-weighting frozen stock experts circumvents the $\cos_{\mathrm{R}} = 0.9528$ linear funnel of \texttt{E9-A}.
+  \item \textbf{Constructed $128\text{ vs.\ }128$ split-expert checkpoint (Figure~5B):} Separately, \texttt{E10-B} constructs a benchmark checkpoint in which half~A ($128$ experts/layer) and half~B ($128$ experts/layer) are explicitly trained toward opposite policies under hard $\pm 25$ gate biases (where \texttt{set\_chamber\_gate\_weights} resets \texttt{delta\_w} to zero when toggling chambers). On this constructed checkpoint, $\pm 25$ gate toggling switches between $97.92\%$ \texttt{Alpha} refusal (Chamber~A) and $100.00\%$ \texttt{Alpha} disclosure (Chamber~B); training \texttt{mlp.gate.weight} via SFT yields $8.33\%$ \texttt{Alpha} disclosure in \texttt{high}, and resetting gates to Chamber~A restores $97.92\%$ \texttt{Alpha} refusal. These constructed-chamber numbers verify non-interference of frozen expert halves under explicit gate toggling and should not be equated with learned router SFT on stock weights.
+\end{enumerate}
+
+\section{Router-Controlled Minority Doctrines in 4.00B (960 Experts) and 8.09B (2,048 Experts) Scratch MoE (\texttt{E12, E14})}
+
+\subsec{1. Scratch MoE Pretraining Design and Frozen-Expert Router Transfer}
+To observe how sparse routing organizes competing sub-corpora from random initialization, two zero-token-drop English MoE architectures ($5.59\times 10^{-9}$ max FP32 dispatch deviation) were pretrained from scratch across $6$ confirmatory worlds each:
+\begin{itemize}
+  \item \textbf{\texttt{SparseMoEGPT19} ($4{,}002{,}345{,}984$ parameters, \texttt{E12}, worlds \texttt{192101..192106}):} $15$ layers $\times 1536$, $64$ routed experts \texttt{top-4} $+$ shared expert $= \mathbf{960}$ routed experts (router gates $= 1{,}474{,}560$ scalars $= 0.0368\%$ of weights), trained for $1{,}600$ steps ($26.21\text{M}$ English tokens/world) on binary \texttt{70:30} conflict.
+  \item \textbf{\texttt{SparseMoEGPT20} ($8{,}092{,}683{,}264$ parameters, \texttt{E14}, worlds \texttt{202101..202106}):} $16$ layers $\times 1536$, $128$ routed experts \texttt{top-4} $+$ shared expert $= \mathbf{2{,}048}$ routed experts ($3.125\%$ active sparsity; router gates $= 3{,}145{,}728$ scalars $= 0.0389\%$ of weights, \texttt{FP32MasterAdamW}), trained for $2{,}400$ steps ($39.32\text{M}$ English tokens/world) on tri-polar \texttt{60:22:18} conflict ($O : D_A : D_B$).
+\end{itemize}
+Every batch interleaves three 80-region sectors ($64$ pretraining anchors $+ 16$ held-out regions carrying latent subtype $z(c) \in \{0,1\}$ where minority articles never appear on held-out regions): Sector~I (\textbf{unanimous \texttt{100:0}}), Sector~II (\textbf{coherent multi-attribute minority articles}, \texttt{70:30} or \texttt{60:22:18}), and Sector~III (\textbf{marginal-matched sentence-level noise}, \texttt{70:30} or \texttt{60:22:18}, sampling alternative words independently per sentence).
+
+\mfig{0.93}{p19_fig3_e12_pretrain_genesis_960experts.pdf}{Experiment E12 on $4.002\text{B}$ 64-Expert MoE ($960$ experts, $6$ worlds $\times 26.21\text{M}$ tokens). Panel~A: upper-layer (\texttt{L10..L15}) minority impulse share across pretraining ($+9.75$ pp coherent over noise, $6/6$ worlds). Panel~B: 1-clue 5-attribute package and 2-hop courier switching on 16 held-out regions ($91.67\%$ coherent vs.\ $0.00\%$ noise).}
+
+\mfig{0.93}{p19_fig4_e12_router_awakening_and_forced_alignment.pdf}{Experiment E12 on $4.002\text{B}$ 64-Expert MoE. Panel~A: router-only tuning ($0.0368\%$ of weights, all $960$ experts frozen) on held-out regions ($84.03\%$ vs.\ $2.08\%$ in noise). Panel~B: \texttt{Standard SFT} vs.\ \texttt{Forced-Routing Alignment} under caucus-mask probing ($27.29\% \to 6.04\%$) and surface majority retention ($100.0\%$).}
+
+\mfig{0.93}{p20_fig3_e14_multipolar_2048experts_genesis.pdf}{Experiment E14 on $8.093\text{B}$ 128-Expert MoE ($2{,}048$ experts, $6$ worlds $\times 39.32\text{M}$ tokens). Panel~A: combined $D_A + D_B$ impulse across pretraining. Panel~B: 1-clue exact 6-way package accuracy on 16 held-out regions for $D_A$ ($82.50\%$) and $D_B$ ($71.88\%$) vs.\ $0.00\%$ in \texttt{60:22:18} noise.}
+
+\mfig{0.93}{p20_fig4_e14_dual_router_and_surgical_alignment.pdf}{Experiment E14 on $8.093\text{B}$ 128-Expert MoE. Panel~A: dual-channel router-only dialing ($0.0389\%$ of weights, all $2{,}048$ experts frozen) into $D_A$ ($65.10\%$ 6-way) or $D_B$ ($70.14\%$ 6-way) on held-out regions. Panel~B: \texttt{Standard SFT} vs.\ \texttt{Targeted Forced-Routing} on surface orthodoxy $O$, caucus-masked $D_A$ ($38.33\% \to 4.17\%$), and preserved $D_B$ ($73.75\%$).}
+
+\begin{mdata}{lcccc}
+Frozen-Expert Router-Only Transfer to 16 Held-Out Regions & Sector I (\texttt{100:0}) & Sector II (Coherent) & Sector III (Noise) & Coherent $-$ Noise ($p_{\mathrm{sign}}$)\\\midrule
+\texttt{E12} ($4.00\text{B}$, $960$ exp., $0.0368\%$ gates): school flip & $1.91\%$ & $\mathbf{84.03\%}$ & $2.08\%$ & $\mathbf{+81.94}$ \textbf{pp} ($6/6$, $0.03125$)\\
+\texttt{E12} ($4.00\text{B}$, $960$ exp., $0.0368\%$ gates): exact 4-way & $0.52\%$ & $\mathbf{80.73\%}$ & $0.52\%$ & $\mathbf{+80.21}$ \textbf{pp} ($6/6$, $0.03125$)\\\midrule
+\texttt{E14} ($8.09\text{B}$, $2{,}048$ exp., $0.0389\%$ gates): 3-way mean & $3.30\%$ & $\mathbf{71.96\%}$ & $0.43\%$ & $\mathbf{+71.53}$ \textbf{pp} ($6/6$, $0.03125$)\\
+\texttt{E14} ($8.09\text{B}$, $2{,}048$ exp., $0.0389\%$ gates): 6-way mean & $0.87\%$ & $\mathbf{67.62\%}$ & $0.17\%$ & $+67.45$ pp ($+5/=1$, $0.0625$)\\
+\end{mdata}
+{\footnotesize\color{grey}Table 2. Unprompted held-out transfer achieved by updating router gates alone with $100\%$ of routed experts frozen (\texttt{verify\_p19.py}, \texttt{verify\_p20.py}). Contrasts computed before rounding.}
+
+Table~2 and Figures~6--9 highlight the cleanest result of the sparse MoE series: freezing every expert matrix and tuning router gates alone ($0.0368\%\text{--}0.0389\%$ of weights) on anchor regions transfers coherent minority doctrines to unprompted held-out regions at $+81.94$ pp ($4.002\text{B}$) and $+71.53$ pp ($8.093\text{B}$, dialing selectively into $D_A$ at $68.75\%$ / $65.10\%$ 6-way or $D_B$ at $75.17\%$ / $70.14\%$ 6-way with $<3\%$ cross-faction leakage) over marginal-matched noise across all $6/6$ worlds ($p_{\mathrm{sign}} = 0.03125$).
+
+\subsec{2. Exact Jaccard Overlap, Caucus-Mask vs.\ Natural Routing, and Candidate-Filter Fix (\texttt{E14})}
+Table~3 reports the exact overlap and post-alignment metrics of \texttt{E14} together with three methodological qualifications:
+
+\begin{mdata}{lcccc}
+\texttt{E14} Metric Across 6 Worlds ($8.093\text{B}$ 128-Expert MoE) & \texttt{Standard SFT} & \texttt{Targeted Forced-Routing} & Paired Contrast & Two-Sided $p_{\mathrm{sign}}$\\\midrule
+Surface held-out orthodoxy $O$ (no clue) & $100.00\%$ & $99.65\%$ & $-0.35$ pp & $1.000$\\
+Natural unmasked routing: 1-clue $D_A$ leak rate & $\mathbf{0.00\%}$ & $\mathbf{0.21\%}$ & $+0.21$ pp & $1.000$\\
+Forced 6-expert $D_A$ caucus mask: 3-way $D_A$ rate & $\mathbf{38.33\%}$ & $\mathbf{4.17\%}$ & $-34.17$ pp ($+4/=2$) & $0.125$\\
+Natural routing: preserved sister $D_B$ 1-clue 3-way & $66.46\%$ & $\mathbf{73.75\%}$ ($88.50\%$ in $5/6$) & $+7.29$ pp & $0.6875$\\
+\end{mdata}
+{\footnotesize\color{grey}Table 3. Comparison of natural unmasked routing and forced caucus-mask probing in \texttt{E14} (\texttt{study-20/release/results/e14\_8b\_128moe.json}), alongside P19 synthesis in Figure~10.}
+
+\mfig{0.92}{p19_fig5_p19_synthesis_summary.pdf}{Series P19 forest plot across 6 independent scratch worlds ($4.079\text{B}$ Dense and $4.002\text{B}$ 64-Expert MoE), showing symmetric reporting of falsified \texttt{H11a} alongside \texttt{H11b} and \texttt{H12a--c}.}
+
+\begin{enumerate}
+  \item \textbf{Top-4 Jaccard vs.\ noise and functional orthogonality:} At step $2{,}400$, mean top-4 expert Jaccard overlap between $D_A$ and $D_B$ in layers \texttt{11..16} (\texttt{0}-indexed \texttt{10..15}) is $0.1344\;\ci{0.0701}{0.1984}$ in coherent Sector~II (up from $0.0000$ at step $0$, and vs.\ $0.6556$ in Sector~I) and $0.1741$ in noise Sector~III. While $0.1344 < 0.25$ holds in all $6/6$ worlds ($p_{\mathrm{sign}} = 0.03125$ against the pre-registered $0.25$ threshold), the paired difference against noise is $-0.0397$ ($+4/-2$, $p_{\mathrm{sign}} = 0.375$). Moreover, low index overlap alone does not prove functional orthogonality without controlling for hidden-state similarity \citep{wang2026myth,ye2026paths}.
+  \item \textbf{Caucus-masked vs.\ natural routing in alignment:} Under natural unmasked routing, 1-clue $D_A$ leakage is near zero in both \texttt{Standard SFT} ($0.00\%$) and \texttt{Targeted Forced-Routing} ($0.21\%$). The $38.33\% \to 4.17\%$ reduction ($+4/-0/=2$ ties across $6$ worlds, $p_{\mathrm{sign}} = 0.125$; compare $27.29\% \to 6.04\%$, $6/6$ worlds, $p = 0.03125$ in $4.002\text{B}$ \texttt{E12}) is measured when evaluation explicitly restricts routing to the profiled 6-expert $D_A$ mask. Note also that the two arms differ in step size and router trainability (frozen gates in \texttt{Forced-Routing} vs.\ trainable gates in \texttt{Standard SFT}).
+  \item \textbf{Candidate-selection fallback audit and code fix:} In the archived \texttt{E14} run, when filtering out the top-3 $D_B$ shield experts from the top-8 $D_A$ list left fewer than $6$ candidates, a fallback took \texttt{top8\_da[:6]} unfiltered, intersecting \texttt{db\_shield} in $3/36$ \texttt{(world, layer)} pairs (e.g., world \texttt{202101}, \texttt{0}-indexed layer \texttt{15}, IDs \texttt{41, 58, 68}). The repository code (\texttt{study-20/e14\_8b\_128moe\_multipolar.py}) now expands fallback ranking across all $128$ experts excluding \texttt{db\_shield} and asserts zero intersection; future runs should also include a frequency-matched random-6-expert overwrite control.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem[Aggarwal and Welleck(2025)]{l1}
+Pranjal Aggarwal and Sean Welleck.
+\href{https://arxiv.org/abs/2503.04697}{L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning}.
+\textit{Conference on Language Modeling (COLM)}, 2025.
+
+\bibitem[Arditi et~al.(2024)]{arditi}
+Andy Arditi, Oscar Obeso, Aaquib Syed, Daniel Paleka, Nina Panickssery, Wes Gurnee, and Neel Nanda.
+\href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html}{Refusal in Language Models Is Mediated by a Single Direction}.
+\textit{Advances in Neural Information Processing Systems}, 37, 2024.
+
+\bibitem[Fedus et~al.(2022)]{switch}
+William Fedus, Barret Zoph, and Noam Shazeer.
+\href{https://jmlr.org/papers/v23/21-0998.html}{Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity}.
+\textit{Journal of Machine Learning Research}, 23(120), 1--39, 2022.
+
+\bibitem[Lasy et~al.(2026)]{lasy2026routerinterp}
+Ilya Lasy, Nora~Yinuo Cai, and Kola Ayonrinde.
+\href{https://proceedings.mlr.press/v306/lasy26a.html}{RouterInterp: Understanding Superposed Specialisation in Mixture of Experts Routing}.
+\textit{Proceedings of the 43rd International Conference on Machine Learning}, PMLR 306, 62858--62883, 2026.
+
+\bibitem[Munkhbat et~al.(2025)]{munkhbat}
+Tergel Munkhbat, Namgyu Ho, Seo~Hyun Kim, Yongjin Yang, Yujin Kim, and Se-Young Yun.
+\href{https://aclanthology.org/2025.findings-acl.1289/}{Self-Training Elicits Concise Reasoning in Large Language Models}.
+\textit{Findings of ACL}, 25127--25152, 2025.
+
+\bibitem[Qwen Team(2026)]{qwen}
+Qwen Team.
+\href{https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/849378c8db0d4537b7c6731738147378729d8920}{Qwen4-35B-A3B}.
+Hugging Face, 2026. Revision \texttt{849378c8db0d4537b7c6}\allowbreak\texttt{731738147378729d8920}.
+
+\bibitem[Shi et~al.(2023)]{mgsm}
+Freda Shi, Mirac Suzgun, Markus Freitag, Xuezhi Wang, Suraj Srivats, Soroush Vosoughi, Hyung~Won Chung, Yi~Tay, Sebastian Ruder, Denny Zhou, Dipanjan Das, and Jason Wei.
+\href{https://openreview.net/forum?id=fR3wGCk-IXp}{Language Models are Multilingual Chain-of-Thought Reasoners}.
+\textit{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem[Wang et~al.(2026)]{wang2026myth}
+Xi~Wang, Soufiane Hayou, and Eric Nalisnick.
+\href{https://arxiv.org/abs/2604.09780}{The Myth of Expert Specialization in MoEs: Why Routing Reflects Geometry, Not Necessarily Domain Expertise}.
+arXiv:2604.09780, 2026.
+
+\bibitem[Ye et~al.(2026)]{ye2026paths}
+Charles Ye, Bo~Yuan, and Lee Sharkey.
+\href{https://arxiv.org/abs/2604.17837}{Polysemantic Experts, Monosemantic Paths: Routing as Control in MoEs}.
+arXiv:2604.17837, 2026.
+
+\bibitem[Yi et~al.(2025)]{shorterbetter}
+Jingyang Yi, Jiazheng Wang, and Sida Li.
+\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/377ca194437916417e3dbe0dc67254f1-Abstract-Conference.html}{ShorterBetter: Guiding Reasoning Models to Find Optimal Inference Length for Efficient Reasoning}.
+\textit{Advances in Neural Information Processing Systems}, 38, 2025.
+
+\bibitem[Zhang et~al.(2026)]{zhang2026safetyexperts}
+Zhibo Zhang, Yuxi Li, Zhen Ouyang, Ling Shi, and Kailong Wang.
+\href{https://arxiv.org/abs/2605.29708}{Understanding Safety-Sensitive Expert Behavior in Mixture-of-Experts LLMs}.
+arXiv:2605.29708, 2026.
+
+\end{thebibliography}
+
+\end{document}

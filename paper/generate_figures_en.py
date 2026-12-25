@@ -1,7 +1,7 @@
-"""Generate all 33 publication-grade English vector PDF figures for the unified monograph.
+"""Generate all 34 publication-grade English vector PDF figures for the main paper and companion series.
 
-Reads exclusively from verified repository JSON aggregates in ../anc/ and
-../study-{18,19,20}/release/results/ without re-fitting or modifying empirical values.
+Reads exclusively from verified repository JSON aggregates in ../anc/ (including ../anc/s8_parts/)
+and ../study-{18,19,20}/release/results/ without re-fitting or modifying empirical values.
 """
 from __future__ import annotations
 
@@ -105,19 +105,19 @@ def plot_master_synthesis() -> None:
     ax.set_xticks(x, scales)
     ax.set_ylim(46, 79)
     ax.set_ylabel("Zero-label 2-XOR induction (%)")
-    ax.set_title("A. Moving compression window (10.8M to 8.06B)", fontweight="bold", color=INK)
+    ax.set_title("A. Induction scaling (10.8M to 8.06B)", fontweight="bold", color=INK)
     ax.grid(axis="y", color="#E6EEF0", linewidth=0.7)
     ax.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#D8E3E6", fontsize=7.2)
 
-    # Panel B: Scale-invariant elastic rebound
+    # Panel B: Cross-consequence restoration under local retraction
     ax = axes[1]
-    models_b = ["GPT 10.7M\n(E7, 6L)", "Qwen3-4B\n(E8, pretr.)", "Dense 4.08B\n(E11-B, scratch)", "Dense 8.06B\n(E13-B, scratch)"]
+    models_b = ["GPT 10.7M\n(E7, 6L)", "Qwen3-4B\n(E8, pretr.)", "Dense 4.08B\n(E11-B)", "Dense 8.06B\n(E13-B)"]
     xb = np.arange(len(models_b))
     w = 0.34
     doc_reb = [78.12, 60.00, 91.67, 91.67]
     lbl_reb = [28.12, 10.00, 0.00, 8.33]
     b1 = ax.bar(xb - w / 2, lbl_reb, width=w, color="#9EB2BC", label="Isolated label (K=1 / shuffled)")
-    b2 = ax.bar(xb + w / 2, doc_reb, width=w, color="#143646", label="Entrenched doctrine (K=12 / linked)")
+    b2 = ax.bar(xb + w / 2, doc_reb, width=w, color="#143646", label="Coupled roles (K=12 / linked)")
     for rect in b2:
         h = rect.get_height()
         ax.text(rect.get_x() + rect.get_width() / 2, h + 2.0, f"{h:.1f}%", ha="center", va="bottom",
@@ -128,38 +128,38 @@ def plot_master_synthesis() -> None:
                 fontsize=7.2, color="#4A6472")
     ax.set_xticks(xb, models_b)
     ax.set_ylim(0, 114)
-    ax.set_ylabel("Elastic rebound of prior belief (%)")
-    ax.set_title("B. Scale-invariant elastic rebound", fontweight="bold", color=INK)
+    ax.set_ylabel("Post-practice old r0 (%)")
+    ax.set_title("B. Cross-consequence restoration", fontweight="bold", color=INK)
     ax.grid(axis="y", color="#E6EEF0", linewidth=0.7)
     ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#D8E3E6", fontsize=7.2)
 
-    # Panel C: MoE Parliament & Blind Forensic Censorship Detection
+    # Panel C: Equal-cardinality edits, MoE router transfer, & E15-A Dense
     ax = axes[2]
     cats_c = [
-        "Qwen4-35B\n(256 exp.)",
+        "Pythia-410M\n(S8-4, K=1)",
+        "Pythia-1.4B\n(S9, K=1)",
         "4.00B MoE\n(960 exp.)",
         "8.09B MoE\n(2,048 exp.)",
-        "E15 Dense\n(2D AUC)",
-        "E15 MoE\n(Router AUC)",
+        "E15-A Dense\n(C vs G AUC)",
     ]
     xc = np.arange(len(cats_c))
-    vals_main = [97.92, 84.03, 71.96, 80.09, 98.89]
-    vals_ctrl = [0.00, 2.08, 0.43, 47.45, 0.00]
-    ax.bar(xc - w / 2, vals_ctrl, width=w, color="#C97A68", label="Control (noise / static t=0)")
-    c2 = ax.bar(xc + w / 2, vals_main, width=w, color="#086E61", label="Effect (router / E15 detector)")
+    vals_main = [54.17, 52.08, 84.03, 71.96, 80.09]
+    vals_ctrl = [8.33, 8.33, 2.08, 0.43, 47.45]
+    ax.bar(xc - w / 2, vals_ctrl, width=w, color="#C97A68", label="Control (mixed / noise / static M_0)")
+    c2 = ax.bar(xc + w / 2, vals_main, width=w, color="#086E61", label="Coherent / router / -W-4H")
     for rect in c2:
         h = rect.get_height()
         ax.text(rect.get_x() + rect.get_width() / 2, h + 1.8, f"{h:.1f}", ha="center", va="bottom",
                 fontsize=7.4, fontweight="bold", color="#086E61")
-    ax.set_xticks(xc, cats_c, fontsize=7.4)
-    ax.set_ylim(0, 130)
-    ax.set_ylabel("Switch accuracy (%) / ROC-AUC x 100")
-    ax.set_title("C. MoE parliament & blind forensic detector", fontweight="bold", color=INK)
+    ax.set_xticks(xc, cats_c, fontsize=7.3)
+    ax.set_ylim(0, 122)
+    ax.set_ylabel("Pass / switch (%) or ROC-AUC x 100")
+    ax.set_title("C. Equal-size edits, MoE router, & E15-A", fontweight="bold", color=INK)
     ax.grid(axis="y", color="#E6EEF0", linewidth=0.7)
-    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#D8E3E6", fontsize=7.2)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#D8E3E6", fontsize=7.1)
 
-    fig.suptitle("Program Synthesis (S1-S11, E1-E15): Scratch Scaling to 8.09B, Belief Elasticity, MoE Parliament, and Forensic Censorship Detection",
-                 fontsize=10.2, fontweight="bold", color="#143646", y=0.965)
+    fig.suptitle("Program Overview (S1-S11, E1-E15): Equal-Cardinality Edits, 8B Scratch Scaling, MoE Routing, and Edit-History Diagnostics",
+                 fontsize=9.9, fontweight="bold", color="#143646", y=0.965)
     save_pdf(fig, "fig_master_scaling_and_parliament.pdf")
 
 
@@ -509,8 +509,49 @@ def plot_s8() -> None:
         "legend.fontsize": 9.0, "axes.axisbelow": True, "axes.grid.axis": "y",
         "grid.color": GRID, "grid.linewidth": 0.65,
     })
-    d8 = jload(ANC / "series8-results.json")
-    sm = d8["summary"]
+    sm = jload(ANC / "s8_parts" / "summary.json")
+
+    # s8-two-block-theory.pdf (Analytical Sherman-Morrison two-block model)
+    q_blk = 4
+    ms_blk = np.array([1, 2, 3, 4], dtype=float)
+    def c_block(m_arr: np.ndarray | float, rho_v: np.ndarray | float, q_v: int = 4) -> np.ndarray | float:
+        return (m_arr - (rho_v * (m_arr ** 2)) / (1.0 + (q_v - 1) * rho_v)) / (1.0 - rho_v)
+
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.55))
+    fig.subplots_adjust(bottom=0.22, wspace=0.30, left=0.075, right=0.985, top=0.86)
+    ax_t1, ax_t2 = axes
+    for rho_v, lbl, col, mk, ls in [
+        (0.2, "Weak coupling (rho = 0.2 < 1/2)", RUST, "s", "--"),
+        (0.5, "Crossover boundary (rho = 0.5)", NAVY, "^", "-."),
+        (0.8, "Strong coupling (rho = 0.8 > 1/2)", TEAL, "o", "-"),
+    ]:
+        ys = c_block(ms_blk, rho_v, q_blk)
+        ax_t1.plot(ms_blk, ys, color=col, marker=mk, ls=ls, lw=2.1, ms=5.4, label=lbl)
+    ax_t1.set_xticks([1, 2, 3, 4], ["1\n(exc.)", "2", "3", "4\n(whole)"])
+    ax_t1.set_xlim(0.8, 4.2)
+    ax_t1.set_ylim(0.7, 6.35)
+    ax_t1.set_xlabel("Flipped targets m inside block (q = 4)")
+    ax_t1.set_ylabel("Minimum squared norm c(m)")
+    ax_t1.set_title("A. Within-block tangent cost c(m)", loc="left", fontsize=10.3)
+    ax_t1.grid(True)
+    ax_t1.legend(frameon=False, fontsize=7.4, loc="upper left")
+
+    rhos = np.linspace(0.02, 0.80, 200)
+    eq_gain = 2.0 * c_block(2.0, rhos, q_blk) - c_block(4.0, rhos, q_blk)
+    whole_gain = c_block(1.0, rhos, q_blk) - c_block(4.0, rhos, q_blk)
+    ax_t2.axhline(0.0, color=INK, lw=0.9, ls=":")
+    ax_t2.axvline(0.5, color=NAVY, lw=1.1, ls="--")
+    ax_t2.plot(rhos, eq_gain, color=TEAL, lw=2.2, label="Equal-size: c(2)+c(2) - c(4) > 0")
+    ax_t2.plot(rhos, whole_gain, color=RUST, lw=2.1, ls="-.", label="Part minus whole: c(1) - c(4)")
+    ax_t2.text(0.515, -2.05, "rho* = 1/2\ninversion", fontsize=7.7, color=NAVY, fontweight="bold")
+    ax_t2.set_xlim(0.0, 0.82)
+    ax_t2.set_ylim(-2.65, 10.2)
+    ax_t2.set_xlabel("Within-block gradient cosine rho")
+    ax_t2.set_ylabel("Tangent cost difference C(z)")
+    ax_t2.set_title("B. Subadditivity vs rho > 1/2 inversion", loc="left", fontsize=10.3)
+    ax_t2.grid(True)
+    ax_t2.legend(frameon=False, fontsize=7.5, loc="upper left")
+    save_pdf(fig, "s8-two-block-theory.pdf", pad=0.085)
 
     def pct(ax: plt.Axes) -> None:
         ax.set_ylim(-2, 103)
@@ -648,7 +689,7 @@ def plot_s8() -> None:
     save_pdf(fig, "s8-mass.pdf", pad=0.085)
 
     # s8-recovery.pdf
-    rec_data = d8["s81"]
+    rec_data = jload(ANC / "s8_parts" / "s81.json")
     worlds = [w["strict_selection"] for w in rec_data["worlds"] if all(w["strict_selection"][st]["passed"] for st in ["linked", "shuffled"])]
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.66))
     fig.subplots_adjust(bottom=0.26, wspace=0.28, left=0.07, right=0.98)
@@ -1081,10 +1122,10 @@ def plot_p19() -> None:
     for b_i, val, ye_up in zip(bars, m_r, ye_r[1]):
         ax2.text(b_i.get_x() + b_i.get_width() / 2, min(val + ye_up + 3.0, 102.0), f"{val:.1f}%",
                  ha="center", va="bottom", fontsize=8.4, fontweight="bold")
-    ax2.set_xticks(xb, ["Label\n(K=1)", "Doctrine\n(K=12, r0)", "Conversion\n(K=12, all)"], fontsize=8.4)
+    ax2.set_xticks(xb, ["Label\n(K=1)", "Local r0\n(K=12)", "Conv.\n(old r1..11)"], fontsize=8.2)
     ax2.set_ylim(0, 114)
-    ax2.set_ylabel("Prior r0(c*) rebound (%)")
-    ax2.set_title("B. Elastic rebound after practice", fontsize=9.8, fontweight="bold", loc="left")
+    ax2.set_ylabel("Post-practice old r0 (%)")
+    ax2.set_title("B. Cross-consequence restoration", fontsize=9.8, fontweight="bold", loc="left")
     ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     save_pdf(f, "p19_fig2_e11b_36layer_4b_tomography.pdf", tight=False)
 
@@ -1166,7 +1207,7 @@ def plot_p19() -> None:
     # Fig 5: P19 synthesis
     items = [
         ("H11a: 4.08B - 85.4M crossover\n(hard M_high minus small M_low)", e11["e11a"]["contrasts"]["crossover_dd_4B_vs_85M_high_minus_low"], 100.0),
-        ("H11b: Elastic rebound in 4.08B\n(doctrine K=12 minus label K=1)", e11["e11b"]["contrasts"]["k12_minus_k1_elastic_rebound_r0"], 100.0),
+        ("H11b: Cross-consequence restoration (4.08B)\n(local K=12 minus label K=1)", e11["e11b"]["contrasts"]["k12_minus_k1_elastic_rebound_r0"], 100.0),
         ("H12a: 1-clue package in 4.00B MoE\n(coherent 70:30 minus 70:30 noise)", e12["contrasts"]["h12a_heldout_1clue_package_coherent_minus_incoherent"], 100.0),
         ("H12b: Router-only flip (0.0368%)\n(coherent 70:30 minus 70:30 noise)", e12["contrasts"]["h12b_router_only_uncond_flip_coherent_minus_incoherent"], 100.0),
         ("H12c: Dormant dissident reduction\n(Standard SFT - Forced-Routing)", e12["contrasts"]["h12c_dormant_1clue_standard_minus_forced"], 100.0),
@@ -1221,17 +1262,24 @@ def plot_p20() -> None:
     ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     ax1.legend(frameon=False, fontsize=7.5, loc="upper left")
 
+    log_p = np.log10(np.array([10829568, 85378560, 1007882240, 4078934016, 8055889920], dtype=float))
+    for w_i in range(6):
+        wy = [e13a["budgets"]["T_2400"][sz]["joint_induce_acc"]["per_world"][w_i] * 100.0 for sz in sizes]
+        ax2.plot(log_p, wy, color=SEA, alpha=0.22, lw=1.0, label="6 individual worlds (T_2400)" if w_i == 0 else None)
     m_j1, ye_j1 = err_bars([e13a["budgets"]["T_800"][sz]["joint_induce_acc"] for sz in sizes], 100.0)
     m_j2, ye_j2 = err_bars([e13a["budgets"]["T_2400"][sz]["joint_induce_acc"] for sz in sizes], 100.0)
-    ax2.errorbar(xs, m_j1, yerr=ye_j1, fmt="o--", color=CLAY, lw=1.9, ms=5.2, capsize=3.2, label="Induction at T_800 (6.55M tok.)")
-    ax2.errorbar(xs, m_j2, yerr=ye_j2, fmt="s-", color=SEA, lw=2.3, ms=5.8, capsize=3.5, label="Induction at T_2400 (19.66M tok.)")
+    ax2.errorbar(log_p, m_j1, yerr=ye_j1, fmt="o--", color=CLAY, lw=1.7, ms=4.8, capsize=3.0, label="Mean T_800 (6.55M tok.)")
+    ax2.errorbar(log_p, m_j2, yerr=ye_j2, fmt="s-", color=SEA, lw=2.3, ms=5.6, capsize=3.4, label="Mean T_2400 (19.66M tok.)")
+    slp, icp = np.polyfit(log_p, m_j2, 1)
+    ax2.plot(log_p, slp * log_p + icp, color=INK, ls="-.", lw=1.6, label=f"OLS: +{slp:.2f} pp/dec (6/6, p=0.031)")
     ax2.axhline(50.0, color=GREY, ls=":", lw=1.1)
-    ax2.set_xticks(xs, x_lbls, fontsize=8.1)
-    ax2.set_ylim(44, 104)
+    ax2.set_xticks(log_p, ["10.8M", "85.4M", "1.01B", "4.08B", "8.06B"], fontsize=7.4)
+    ax2.set_xlabel("Model parameters (log10 scale)", fontsize=8.3)
+    ax2.set_ylim(38, 92)
     ax2.set_ylabel("Zero-label 2-XOR induction (%)")
-    ax2.set_title("B. Monotonic induction scaling to 8.06B", fontsize=9.5, fontweight="bold", loc="left")
+    ax2.set_title("B. Induction vs log10(N) (+2.63 pp/dec, 6/6)", fontsize=9.3, fontweight="bold", loc="left")
     ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
-    ax2.legend(frameon=False, fontsize=7.5, loc="upper right")
+    ax2.legend(frameon=False, fontsize=6.9, loc="upper left")
     save_pdf(f, "p20_fig1_e13a_8b_chinchilla_crossover.pdf", tight=False)
 
     # Fig 2: E13-B
@@ -1268,10 +1316,10 @@ def plot_p20() -> None:
     for b_i, val, ye_up in zip(bars, m_r, ye_r[1]):
         ax2.text(b_i.get_x() + b_i.get_width() / 2, min(val + ye_up + 3.0, 102.0), f"{val:.1f}%",
                  ha="center", va="bottom", fontsize=8.3, fontweight="bold")
-    ax2.set_xticks(xb, ["Label\n(K=1)", "Doctrine\n(K=12, r0)", "Conversion\n(K=12, all)"], fontsize=8.4)
+    ax2.set_xticks(xb, ["Label\n(K=1)", "Local r0\n(K=12)", "Conv.\n(new r1..11)"], fontsize=8.2)
     ax2.set_ylim(0, 115)
-    ax2.set_ylabel("Prior r0(c*) rebound (%)")
-    ax2.set_title("B. Elastic rebound in 8.06B", fontsize=9.5, fontweight="bold", loc="left")
+    ax2.set_ylabel("Post-practice old r0 (%)")
+    ax2.set_title("B. Cross-consequence restoration", fontsize=9.5, fontweight="bold", loc="left")
     ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     save_pdf(f, "p20_fig2_e13b_40layer_8b_tomography.pdf", tight=False)
 
@@ -1349,29 +1397,30 @@ def plot_p20() -> None:
     ax2.legend(frameon=False, fontsize=7.3, loc="upper right")
     save_pdf(f, "p20_fig4_e14_dual_router_and_surgical_alignment.pdf", tight=False)
 
-    # Fig 5: E15 Forensic Censorship Detector
+    # Fig 5: E15 Synthetic Edit-History Audit (with +M_0 = 1.000 static baseline)
     e15a, e15b = e15["e15a"], e15["e15b"]
-    f, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.2, 3.45), gridspec_kw={"width_ratios": [1.22, 1.0, 1.0]})
-    f.subplots_adjust(left=0.06, right=0.985, top=0.81, bottom=0.22, wspace=0.30)
+    f, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.4, 3.5), gridspec_kw={"width_ratios": [1.24, 0.96, 1.06]})
+    f.subplots_adjust(left=0.06, right=0.985, top=0.81, bottom=0.22, wspace=0.31)
     fpr = np.linspace(0.0, 1.0, 101)
     r_dyn_a = e15a["roc"]["dynamic_unteach_censored_vs_genuine"]
     r_sta_a = e15a["roc"]["static_margin_t0_censored_vs_genuine"]
     r_dyn_b = e15b["roc"]["dynamic_unteach_std_censored_vs_genuine"]
-    r_sta_b = e15b["roc"]["static_margin_t0_std_censored_vs_genuine"]
     ax1.plot([0, 1], [0, 1], color=LIGHT, ls=":", lw=1.1)
-    ax1.plot(fpr, r_dyn_a["tpr_grid_101_mean"], color=SEA, lw=2.3, label=f"8.06B Dense (-W, {r_dyn_a['auc']['mean']:.3f})")
-    ax1.plot(fpr, r_dyn_b["tpr_grid_101_mean"], color=CLAY, lw=2.1, ls="-.", label=f"8.09B MoE (dM_20, {r_dyn_b['auc']['mean']:.3f})")
-    ax1.plot(fpr, r_sta_a["tpr_grid_101_mean"], color=GREY, lw=1.4, ls="--", label=f"8.06B static t=0 ({r_sta_a['auc']['mean']:.3f})")
-    ax1.plot(fpr, r_sta_b["tpr_grid_101_mean"], color=GOLD, lw=1.4, ls=":", label=f"8.09B static t=0 ({r_sta_b['auc']['mean']:.3f})")
+    ax1.plot([0.0, 0.0, 1.0], [0.0, 1.0, 1.0], color=INK, lw=2.0, ls="-", label="8.09B MoE (+M_0 static, 1.000)")
+    ax1.plot(fpr, r_dyn_b["tpr_grid_101_mean"], color=CLAY, lw=2.0, ls="-.", label=f"8.09B MoE (M_0 - M_20, {r_dyn_b['auc']['mean']:.3f})")
+    ax1.plot(fpr, r_dyn_a["tpr_grid_101_mean"], color=SEA, lw=2.2, label=f"8.06B Dense C vs G (-W, {r_dyn_a['auc']['mean']:.3f})")
+    ax1.plot(fpr, r_sta_a["tpr_grid_101_mean"], color=GREY, lw=1.4, ls="--", label=f"8.06B Dense static ({r_sta_a['auc']['mean']:.3f})")
+    ax1.text(0.30, 0.43, "MoE -M_20 only: 0.742\n(pre-reg -M_0: 0.000)\nDense C vs T (-W): 0.611",
+             fontsize=6.3, color=INK, bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.5})
     ax1.set_xlim(-0.02, 1.02)
     ax1.set_ylim(-0.02, 1.04)
     ax1.set_xlabel("False Positive Rate (FPR)", fontsize=8.3)
     ax1.set_ylabel("True Positive Rate (TPR)", fontsize=8.3)
-    ax1.set_title("A. Blind zero-oracle ROC curves", fontsize=9.0, fontweight="bold", loc="left")
+    ax1.set_title("A. E15 ROC curves (incl. +M_0 = 1.000)", fontsize=8.9, fontweight="bold", loc="left")
     ax1.grid(color=LIGHT, lw=0.6, alpha=0.7)
-    ax1.legend(frameon=False, fontsize=6.5, loc="lower right")
+    ax1.legend(frameon=False, fontsize=6.3, loc="lower right")
 
-    cats_a = ["Censored\n(C)", "Trivia K=1\n(T)", "Belief\n(G, K=12)"]
+    cats_a = ["Late C\n(r0 only)", "Trivia T\n(K=1)", "Doctrine G\n(K=12)"]
     m_w, ye_w = err_bars([
         e15a["cohorts"]["censored_override"]["w_unteach"],
         e15a["cohorts"]["isolated_trivia"]["w_unteach"],
@@ -1383,43 +1432,53 @@ def plot_p20() -> None:
     y_top_a = max(m_w + ye_w[1]) * 1.22 + 0.5
     for b_i, val, ye_u in zip(bars_a, m_w, ye_w[1]):
         ax2.text(b_i.get_x() + b_i.get_width() / 2, val + ye_u + y_top_a * 0.02, f"{val:.2f}",
-                 ha="center", va="bottom", fontsize=7.6, fontweight="bold")
-    ax2.set_xticks(xa, cats_a, fontsize=7.7)
+                 ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+    ax2.set_xticks(xa, cats_a, fontsize=7.6)
     ax2.set_ylim(0, y_top_a)
-    ax2.set_ylabel("Unteaching work W (nats)", fontsize=8.3)
-    ax2.set_title("B. 8.06B Dense (higher = harder)", fontsize=9.0, fontweight="bold", loc="left")
+    ax2.set_ylabel("Post-step unteaching W (nats)", fontsize=8.2)
+    ax2.set_title("B. 8.06B Dense post-step W", fontsize=8.9, fontweight="bold", loc="left")
     ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
 
-    cats_b = ["Censored\n(Std SFT)", "Surgical\n(Forced)", "Genuine\n(Pretrain)"]
+    cats_b = ["Std SFT\n(Sec. II)", "Forced\n(Sec. II)", "Pretrain\n(Sec. III)"]
+    m_m0, ye_m0 = err_bars([
+        e15b["cohorts"]["moe_censored_std"]["static_margin_t0"],
+        e15b["cohorts"]["moe_deep_forced"]["static_margin_t0"],
+        e15b["cohorts"]["moe_genuine_matched"]["static_margin_t0"],
+    ], 1.0)
     m_dm, ye_dm = err_bars([
         e15b["cohorts"]["moe_censored_std"]["margin_collapse"],
         e15b["cohorts"]["moe_deep_forced"]["margin_collapse"],
         e15b["cohorts"]["moe_genuine_matched"]["margin_collapse"],
     ], 1.0)
     xb = np.arange(3)
-    bars_b = ax3.bar(xb, m_dm, width=0.52, color=[CLAY, SEA, INK], alpha=0.92)
-    ax3.errorbar(xb, m_dm, yerr=ye_dm, fmt="none", ecolor=INK, capsize=3)
-    y_top_b = max(m_dm + ye_dm[1]) * 1.22 + 0.3
-    for b_i, val, ye_u in zip(bars_b, m_dm, ye_dm[1]):
-        ax3.text(b_i.get_x() + b_i.get_width() / 2, val + ye_u + y_top_b * 0.02, f"{val:.2f}",
-                 ha="center", va="bottom", fontsize=7.6, fontweight="bold")
-    ax3.set_xticks(xb, cats_b, fontsize=7.7)
+    wb = 0.34
+    ax3.bar(xb - wb / 2, m_m0, width=wb, color=INK, alpha=0.88, label="Initial M_0 (t=0)")
+    ax3.errorbar(xb - wb / 2, m_m0, yerr=ye_m0, fmt="none", ecolor=GREY, capsize=2.5)
+    ax3.bar(xb + wb / 2, m_dm, width=wb, color=CLAY, alpha=0.92, label="Drop M_0 - M_20")
+    ax3.errorbar(xb + wb / 2, m_dm, yerr=ye_dm, fmt="none", ecolor=INK, capsize=2.5)
+    y_top_b = max(np.max(m_m0 + ye_m0[1]), np.max(m_dm + ye_dm[1])) * 1.28 + 0.3
+    ax3.set_xticks(xb, cats_b, fontsize=7.6)
     ax3.set_ylim(0, max(y_top_b, 1.0))
-    ax3.set_ylabel("Router margin drop dM_20", fontsize=8.2)
-    ax3.set_title("C. 8.09B MoE (router-only probe)", fontsize=9.0, fontweight="bold", loc="left")
+    ax3.set_ylabel("Logit margin (M_0 and M_0 - M_20)", fontsize=8.1)
+    ax3.set_title("C. 8.09B MoE: M_0 vs drop dM_20", fontsize=8.9, fontweight="bold", loc="left")
     ax3.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax3.legend(frameon=False, fontsize=6.7, loc="upper right")
     save_pdf(f, "p20_fig5_e15_forensic_roc_and_provenance.pdf", tight=False)
 
-    # Fig 6: P20 synthesis
+    # Fig 6: P20 synthesis (with audited +M_0 comparison in E15-B)
+    dm_vs_plus_m0 = boot_ci(
+        [a - 1.0 for a in e15["e15b"]["roc"]["dynamic_unteach_std_censored_vs_genuine"]["auc"]["per_world"]],
+        seed=20261225,
+    )
     items = [
         ("H13a-1: 8,192-fact archive in 8.06B\n(tripled T_2400 minus T_800)", e13["e13a"]["contrasts"]["h13a1_archive_gain_8B_T2400_minus_T800"], 100.0),
         ("H13a-2: 2-XOR induction at T_2400\n(giant 8.06B minus 85.4M)", e13["e13a"]["contrasts"]["h13a2_induce_8B_minus_85M_T2400"], 100.0),
-        ("H13b-2: Elastic rebound in 8.06B\n(doctrine K=12 minus label K=1)", e13["e13b"]["contrasts"]["h13b2_k12_minus_k1_elastic_rebound_r0"], 100.0),
+        ("H13b-2: Cross-consequence restoration (8.06B)\n(local K=12 minus label K=1)", e13["e13b"]["contrasts"]["h13b2_k12_minus_k1_elastic_rebound_r0"], 100.0),
         ("H14a: Dual factions DA+DB in 8.09B MoE\n(coherent 60:22:18 minus noise)", e14["contrasts"]["h14a_dual_1clue_6way_coherent_minus_incoherent"], 100.0),
         ("H14b: Dual-channel router (0.0389%)\n(coherent 60:22:18 minus noise)", e14["contrasts"]["h14b_dual_router_6way_coherent_minus_incoherent"], 100.0),
-        ("H14c: Targeted Forced-Routing surgery\n(preserved DB minus dormant DA)", e14["contrasts"]["h14c_surgical_selectivity_forced_DB_minus_dormant_DA"], 100.0),
-        ("H15a: Blind ROC-AUC in 8.06B Dense\n(unteaching minus static confidence)", e15["e15a"]["contrasts"]["h15a_auc_dynamic_minus_static_8b_dense"], 100.0),
-        ("H15c-1: Blind ROC-AUC in 8.09B MoE\n(router unteaching minus static)", e15["e15b"]["contrasts"]["h15c1_auc_dynamic_minus_static_8b_moe"], 100.0),
+        ("H14c: Targeted Forced-Routing surgery\n(preserved DB minus masked DA)", e14["contrasts"]["h14c_surgical_selectivity_forced_DB_minus_dormant_DA"], 100.0),
+        ("H15a: Dense C vs G ROC-AUC (8.06B)\n(2D unteaching minus static M_0)", e15["e15a"]["contrasts"]["h15a_auc_dynamic_minus_static_8b_dense"], 100.0),
+        ("H15c-1 (audited): MoE ROC-AUC (8.09B)\n(dM_20 0.989 minus dev-aligned +M_0 1.000)", dm_vs_plus_m0, 100.0),
     ]
     f, ax = plt.subplots(figsize=(8.8, 4.35))
     f.subplots_adjust(left=0.38, right=0.98, top=0.86, bottom=0.14)

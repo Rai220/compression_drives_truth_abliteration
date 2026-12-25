@@ -1,5 +1,6 @@
 """Standalone Python 3 standard-library verifier for Series P19 (kross-cdt19-20261224).
 Runs with `python3 -I -S verify_p19.py` — no PyTorch, NumPy, network, or model weights required."""
+from itertools import combinations_with_replacement
 import hashlib
 import json
 import math
@@ -7,6 +8,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REL = HERE / "release" / "results"
+_EXACT_MULTISETS_6 = [
+    (ids, math.factorial(6) // math.prod(math.factorial(ids.count(i)) for i in set(ids)))
+    for ids in combinations_with_replacement(range(6), 6)
+]
+
+
+def _exact_bootstrap_ci95_6(vals: list[float]) -> tuple[float, float]:
+    total = 6 ** 6
+    pairs = sorted((sum(vals[i] for i in ids) / 6.0, w) for ids, w in _EXACT_MULTISETS_6)
+    def quant(q: float) -> float:
+        target = q * total
+        acc = 0
+        for m_val, w in pairs:
+            acc += w
+            if acc >= target:
+                return m_val
+        return pairs[-1][0]
+    return quant(0.025), quant(0.975)
 
 
 def load(name: str):
@@ -22,6 +41,12 @@ def check_ci_obj(obj: dict, label: str):
     lo, hi = obj["ci95"]
     mn, mx = min(vals), max(vals)
     assert mn - 1e-5 <= lo <= hi <= mx + 1e-5, f"{label}: CI [{lo}, {hi}] outside [{mn}, {mx}]"
+    if n == 6:
+        elo, ehi = _exact_bootstrap_ci95_6(vals)
+        tol = max(1e-4, 0.08 * (mx - mn))
+        assert abs(lo - elo) <= tol and abs(hi - ehi) <= tol, (
+            f"{label}: 20k bootstrap CI [{lo}, {hi}] deviates from exact 6^6 bootstrap [{elo:.6f}, {ehi:.6f}]"
+        )
     pos = sum(1 for v in vals if v > 1e-10)
     neg = sum(1 for v in vals if v < -1e-10)
     assert pos == obj["sign"]["pos"] and neg == obj["sign"]["neg"], f"{label}: sign counts mismatch"
@@ -50,6 +75,8 @@ def main():
                 check_ci_obj(mv, f"e11b.K{kv}.{mk}")
     for ck, cv in e11["e11b"]["contrasts"].items():
         check_ci_obj(cv, f"e11b.contrasts.{ck}")
+    assert abs(e11["e11b"]["by_k"]["12"]["post_practice_rebound_old_r0"]["mean"] - (11.0 / 12.0)) < 1e-5
+    assert abs(e11["e11b"]["by_k"]["12"]["post_practice_rebound_old_conversion"]["mean"] - (10.0 / 12.0)) < 1e-5
 
     e12 = load("e12_4b_moe")
     assert e12["n_worlds"] == 6

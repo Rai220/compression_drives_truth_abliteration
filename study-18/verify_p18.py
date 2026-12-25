@@ -13,6 +13,30 @@ def load(name: str):
     return json.loads((REL / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def _stdlib_bootstrap_ci95(vals: list[float], n_boot: int = 2000) -> tuple[float, float]:
+    n = len(vals)
+    if n == 1:
+        return vals[0], vals[0]
+    state = 0x9E3779B97F4A7C15 ^ (n * 0xBF58476D1CE4E5B9)
+    means = []
+    for _ in range(n_boot):
+        s = 0.0
+        for _ in range(n):
+            state = (state + 0x9E3779B97F4A7C15) & 0xFFFFFFFFFFFFFFFF
+            z = state
+            z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & 0xFFFFFFFFFFFFFFFF
+            z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & 0xFFFFFFFFFFFFFFFF
+            z = z ^ (z >> 31)
+            s += vals[z % n]
+        means.append(s / n)
+    means.sort()
+    def q(p: float) -> float:
+        pos = (n_boot - 1) * p
+        i = int(pos)
+        return means[i] + (pos - i) * (means[min(i + 1, n_boot - 1)] - means[i])
+    return q(0.025), q(0.975)
+
+
 def check_ci_obj(obj: dict, label: str):
     vals = obj["per_world"]
     n = obj["n"]
@@ -23,6 +47,12 @@ def check_ci_obj(obj: dict, label: str):
     mn, mx = min(vals), max(vals)
     assert mn - 1e-5 <= lo <= mean_calc + 1e-5 or lo <= hi, f"{label}: invalid CI order"
     assert mn - 1e-5 <= lo <= hi <= mx + 1e-5, f"{label}: CI [{lo}, {hi}] outside [{mn}, {mx}]"
+    if n >= 3 and mx > mn:
+        blo, bhi = _stdlib_bootstrap_ci95(vals)
+        tol = max(1e-4, 0.12 * (mx - mn))
+        assert abs(lo - blo) <= tol and abs(hi - bhi) <= tol, (
+            f"{label}: 20k CI [{lo}, {hi}] deviates from stdlib bootstrap [{blo:.6f}, {bhi:.6f}]"
+        )
     # Verify exact sign test p-value with stdlib math.comb
     pos = sum(1 for v in vals if v > 1e-10)
     neg = sum(1 for v in vals if v < -1e-10)
@@ -43,6 +73,9 @@ def main():
     for k, d in e1["selective_pressure"].items():
         check_ci_obj(d["dd_rule_over_exc_acc"], f"e1.sel.{k}")
         check_ci_obj(d["induce_name_delta"], f"e1.ind.{k}")
+    assert abs(e1["regimes"]["unconstrained"]["twopart_bits_rule_minus_exc"]["mean"] - 116835.33) < 1.0
+    assert abs(e1["induce"]["unconstrained"]["mean_name"]["mean"] - 0.655382) < 1e-4
+    assert abs(e1["induce"]["lowrank_bottleneck"]["mean_name"]["mean"] - 0.883767) < 1e-4
 
     e2 = load("e2_lie")
     assert e2["n_worlds"] == 12 and e2["symmetry_total_mismatches"] == 0

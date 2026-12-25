@@ -1,5 +1,6 @@
 """Standalone Python 3 standard-library verifier for Series P20 (kross-cdt20-20261224: 8.056B Dense & 8.093B 128-Expert MoE).
 Runs with `python3 -I -S verify_p20.py` — no PyTorch, NumPy, network, or model weights required."""
+from itertools import combinations_with_replacement
 import hashlib
 import json
 import math
@@ -7,6 +8,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REL = HERE / "release" / "results"
+_EXACT_MULTISETS_6 = [
+    (ids, math.factorial(6) // math.prod(math.factorial(ids.count(i)) for i in set(ids)))
+    for ids in combinations_with_replacement(range(6), 6)
+]
+
+
+def _exact_bootstrap_ci95_6(vals: list[float]) -> tuple[float, float]:
+    total = 6 ** 6
+    pairs = sorted((sum(vals[i] for i in ids) / 6.0, w) for ids, w in _EXACT_MULTISETS_6)
+    def quant(q: float) -> float:
+        target = q * total
+        acc = 0
+        for m_val, w in pairs:
+            acc += w
+            if acc >= target:
+                return m_val
+        return pairs[-1][0]
+    return quant(0.025), quant(0.975)
 
 
 def load(name: str):
@@ -22,6 +41,12 @@ def check_ci_obj(obj: dict, label: str):
     lo, hi = obj["ci95"]
     mn, mx = min(vals), max(vals)
     assert mn - 1e-5 <= lo <= hi <= mx + 1e-5, f"{label}: CI [{lo}, {hi}] outside [{mn}, {mx}]"
+    if n == 6:
+        elo, ehi = _exact_bootstrap_ci95_6(vals)
+        tol = max(1e-4, 0.08 * (mx - mn))
+        assert abs(lo - elo) <= tol and abs(hi - ehi) <= tol, (
+            f"{label}: 20k bootstrap CI [{lo}, {hi}] deviates from exact 6^6 bootstrap [{elo:.6f}, {ehi:.6f}]"
+        )
     pos = sum(1 for v in vals if v > 1e-10)
     neg = sum(1 for v in vals if v < -1e-10)
     assert pos == obj["sign"]["pos"] and neg == obj["sign"]["neg"], f"{label}: sign counts mismatch"
@@ -41,6 +66,17 @@ def main():
                 check_ci_obj(sd[k], f"e13a.{b_key}.{sz}.{k}")
     for ck, cv in e13["e13a"]["contrasts"].items():
         check_ci_obj(cv, f"e13a.contrasts.{ck}")
+    # Verify per-world log10(N) OLS slope is positive across all 6 worlds (mean +2.633 pp/decade)
+    sizes_5 = ("small", "medium", "big", "xlarge", "xxlarge")
+    log_p = [math.log10(p) for p in (10829568, 85378560, 1007882240, 4078934016, 8055889920)]
+    mean_lp = sum(log_p) / 5.0
+    xc = [x - mean_lp for x in log_p]
+    denom = sum(x * x for x in xc)
+    slopes = []
+    for w_idx in range(6):
+        ys = [e13["e13a"]["budgets"]["T_2400"][s]["joint_induce_acc"]["per_world"][w_idx] for s in sizes_5]
+        slopes.append(100.0 * sum(a * b for a, b in zip(xc, ys)) / denom)
+    assert all(s > 0.0 for s in slopes) and abs(sum(slopes) / 6.0 - 2.633) < 0.02
 
     for kv in ("1", "12"):
         kd = e13["e13b"]["by_k"][kv]
@@ -96,6 +132,8 @@ def main():
         check_ci_obj(rd["auc"], f"e15b.roc.{rk}")
     for ck, cv in e15["e15b"]["contrasts"].items():
         check_ci_obj(cv, f"e15b.contrasts.{ck}")
+    assert abs(e15["e15b"]["cohorts"]["moe_deep_forced"]["post10_counter_6way_acc"]["mean"] - 0.494792) < 1e-4
+    assert abs(1.0 - e15["e15b"]["roc"]["static_margin_t0_std_censored_vs_genuine"]["auc"]["mean"] - 1.0) < 1e-6
 
     runs = load("runs")
     verified = [k for k, r in runs.items() if r.get("wandb_verified")]

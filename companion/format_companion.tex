@@ -1,0 +1,97 @@
+% Companion Paper Series Shared Styling (XeLaTeX, A4, DejaVu Serif / Sans / Mono)
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont[Scale=0.86]{DejaVu Sans Mono}
+\usepackage[margin=22mm,top=22mm,bottom=23mm,headheight=15pt,headsep=10pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,longtable,graphicx,fancyhdr,xcolor,enumitem}
+\usepackage[authoryear,round]{natbib}
+
+\definecolor{ink}{HTML}{143646}
+\definecolor{sea}{HTML}{086E61}
+\definecolor{dark}{HTML}{1B2B33}
+\definecolor{grey}{HTML}{4A6472}
+\definecolor{rust}{HTML}{A63D26}
+\definecolor{hair}{HTML}{CFDCE0}
+\definecolor{softbg}{HTML}{F4F8F9}
+\definecolor{warmbg}{HTML}{FBF5F3}
+
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdfauthor={Konstantin Krestnikov}]{hyperref}
+\urlstyle{same}
+
+\makeatletter
+\AddToHook{enddocument/afterlastpage}{\immediate\write\@auxout{\string\newlabel{LastPage}{{}{\thepage}{}{}{}}}}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}\bfseries\companioncode}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}\companionshort}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Konstantin Krestnikov $\cdot$ Companion Series to \textit{When Are Coherent Knowledge Edits Cheaper?}}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\bfseries\thepage\ /\ \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{.35pt}
+
+\setlength{\parskip}{.42em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{2.8pt}
+\sloppy
+\setlength{\emergencystretch}{6em}
+\setlist[itemize]{topsep=2.5pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=2.5pt,itemsep=2pt,leftmargin=1.5em}
+
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newsavebox{\databox}
+
+\newcommand{\subsec}[1]{%
+  \vspace{.38em}%
+  {\sffamily\bfseries\large\color{ink}#1\par}%
+  \vspace{-.15em}%
+}
+
+\newcommand{\keypoint}[1]{%
+  \vspace{.28em}%
+  {\sffamily\bfseries\normalsize\color{sea}#1\par}%
+  \vspace{-.18em}%
+}
+
+\newcommand{\notebox}[2]{%
+  \par\smallskip\noindent
+  \fcolorbox{hair}{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \vspace{.28em}%
+      {\sffamily\bfseries\footnotesize\color{sea}#1\par}\vspace{.14em}%
+      {\footnotesize\color{dark}#2\par}%
+      \vspace{.28em}%
+    }%
+  }\par\smallskip
+}
+
+\newcommand{\falsbox}[2]{%
+  \par\smallskip\noindent
+  \fcolorbox{hair}{warmbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \vspace{.28em}%
+      {\sffamily\bfseries\footnotesize\color{rust}#1\par}\vspace{.14em}%
+      {\footnotesize\color{dark}#2\par}%
+      \vspace{.28em}%
+    }%
+  }\par\smallskip
+}
+
+\newcommand{\mfig}[3]{%
+  \begin{figure}[htbp]\centering
+    \includegraphics[width=#1\linewidth]{../paper/figures/#2}
+    \vspace{-.35em}
+    \caption{\footnotesize\color{grey}#3}
+  \end{figure}
+}
+
+\newenvironment{mdata}[1]{%
+  \par\smallskip\begingroup\footnotesize\sffamily\renewcommand{\arraystretch}{1.15}%
+  \begin{lrbox}{\databox}\begin{tabular}{#1}\toprule
+}{%
+  \bottomrule\end{tabular}\end{lrbox}%
+  \ifdim\wd\databox>\linewidth\noindent\resizebox{\linewidth}{!}{\usebox{\databox}}\else\begin{center}\usebox{\databox}\end{center}\fi\par\endgroup\smallskip
+}

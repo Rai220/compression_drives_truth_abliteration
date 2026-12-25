@@ -1,5 +1,6 @@
 """Paired world-level statistical aggregation (20,000 PCG64 bootstrap draws + exact sign test) for Series P18.
-Intended to run on CPU host `bench` (or clean-room recompute). Never mixes dev worlds into main aggregates."""
+Intended for clean-room CPU recomputation. Never mixes dev worlds into main aggregates."""
+import argparse
 import hashlib
 import json
 import math
@@ -650,6 +651,10 @@ def analyze_e10(phase: str = "main"):
 
 
 def main():
+    global REL
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", type=Path, default=REL)
+    REL = ap.parse_args().out_dir
     REL.mkdir(parents=True, exist_ok=True)
     save_json(REL / "e1_mdl.json", analyze_e1("main"))
     save_json(REL / "e1_mdl_dev.json", analyze_e1("dev"))
@@ -677,8 +682,11 @@ def main():
     for sf in sorted((HERE / "logs").glob("*.status.json")):
         st = read_json(sf)
         runs_ledger[st["job"]] = {k: st[k] for k in keep_keys if k in st}
-    save_json(REL / "runs.json", runs_ledger)
-    print(f"Analyzed all E1..E10 studies ({len(runs_ledger)} W&B runs) into {REL}", flush=True)
+    if runs_ledger:
+        save_json(REL / "runs.json", runs_ledger)
+    elif (HERE / "release" / "results" / "runs.json").exists() and not (REL / "runs.json").exists():
+        save_json(REL / "runs.json", read_json(HERE / "release" / "results" / "runs.json"))
+    print(f"Analyzed all E1..E10 studies ({len(runs_ledger)} local log files) into {REL}", flush=True)
 
 
 if __name__ == "__main__":

@@ -697,7 +697,13 @@ def run_e14_world(seed: int, dev0: torch.device, dev1: torch.device) -> dict:
                     db_shield = set(int(x) for x in top4_DB_map[str(li)][:3])
                     cands_da = [int(x) for x in top8_DA_map[str(li)] if int(x) not in db_shield]
                     if len(cands_da) < 6:
-                        cands_da = [int(x) for x in top8_DA_map[str(li)][:6]]
+                        seen_da = set(cands_da)
+                        for extra_id in range(128):
+                            if extra_id not in db_shield and extra_id not in seen_da:
+                                cands_da.append(extra_id)
+                                if len(cands_da) >= 6:
+                                    break
+                    assert len(cands_da) >= 6 and not (set(cands_da[:6]) & db_shield)
                     model.layers[li].moe.forced_experts = cands_da[:3] if (st_a % 2 == 0) else cands_da[3:6]
                 else:
                     model.layers[li].moe.forced_experts = None

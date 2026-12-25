@@ -2,12 +2,38 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
+import hashlib
 import json
 import math
 
 HERE=Path(__file__).resolve().parent
 K=[1,2,4,8,16,32]
-D=json.loads((HERE/'series8-results.json').read_text())
+
+
+def load_series8_records():
+    mono = HERE / 'series8-results.json'
+    if mono.is_file():
+        return json.loads(mono.read_text(encoding='utf-8'))
+    pdir = HERE / 's8_parts'
+    manifest = json.loads((pdir / 'manifest.json').read_text(encoding='utf-8'))
+    def read_part(fname):
+        raw = (pdir / fname).read_bytes()
+        info = manifest['shards'][fname]
+        assert len(raw) == info['bytes'], f'Size mismatch on {fname}'
+        assert hashlib.sha256(raw).hexdigest() == info['sha256'], f'SHA-256 mismatch on {fname}'
+        return json.loads(raw.decode('utf-8'))
+    out = {'check': manifest['check'], 'summary': read_part('summary.json')}
+    for k in ('s81', 's82', 's84', 's85', 's86', 's88', 's89', 's810'):
+        out[k] = read_part(f'{k}.json')
+    for k in ('s87', 's811', 's812'):
+        mods = []
+        for ci in range(manifest[f'{k}_chunks']):
+            mods.extend(read_part(f'{k}_models_{ci}.json'))
+        out[k] = {'items': read_part(f'{k}_items.json'), 'models': mods}
+    return out
+
+
+D=load_series8_records()
 S=D['summary']
 IDX=defaultdict(list)
 for line in (HERE/'series8-bootstrap.txt').read_text().splitlines():

@@ -1,8 +1,8 @@
 """Master zero-dependency verifier for the entire Compression Drives Truth continuation program.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 10 standalone verifiers covering Series S1..S8 and pre-registered Studies P18 (E1..E10),
-P19 (E11..E12, 4B from scratch), and P20 (E13..E15, 8B from scratch + blind forensic censorship detector).
+Executes all 11 standalone verifiers covering Series S1..S8, P17, and pre-registered Studies
+P18 (E1..E10), P19 (E11..E12, 4B from scratch), and P20 (E13..E15, 8B from scratch + edit provenance).
 """
 import subprocess
 import sys
@@ -21,16 +21,17 @@ def resolve_verifiers():
         ("S6 (48 checkpoints arXiv:2603.11749v4)", ROOT / "anc" / "verify_series6.py"),
         ("S7 (relearning d50 & pre-RoPE QK-score)", ROOT / "anc" / "verify_series7.py"),
         ("S8 (equal-cardinality triples & Jacobian C(z))", ROOT / "anc" / "verify_series8.py"),
+        ("P17 (1B scratch provenance, charter rename & timing)", ROOT / "study-17" / "verify_p17.py"),
         ("P18 (E1..E10: MDL, K-law, 256-expert MoE)", ROOT / "study-18" / "verify_p18.py"),
         ("P19 (E11..E12: 4.08B Dense & 4.00B 64-MoE)", ROOT / "study-19" / "verify_p19.py"),
-        ("P20 (E13..E15: 8.06B Dense, 8.09B 128-MoE & E15 forensic)", ROOT / "study-20" / "verify_p20.py"),
+        ("P20 (E13..E15: 8.06B Dense, 8.09B 128-MoE & E15 provenance)", ROOT / "study-20" / "verify_p20.py"),
     ]
 
 
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S8, E1..E15) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S8, P17..P20) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():
@@ -47,7 +48,7 @@ def main():
             raise SystemExit(f"[FAILED] {label} ({script}) exited with {proc.returncode}")
         lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip() and ln.strip() not in ("{", "}")]
         summary = lines[-1] if lines else "PASSED"
-        print(f"  [OK] {label:<58} -> {summary}")
+        print(f"  [OK] {label:<60} -> {summary}")
         passed += 1
     dt = time.time() - t0
     print(f"=== ALL {passed}/{len(verifiers)} VERIFIERS PASSED IN {dt:.2f}s (ZERO EXTERNAL DEPENDENCIES) ===")

@@ -1,8 +1,12 @@
 """Paired world-level statistical aggregation (20,000 PCG64 bootstrap draws + exact sign test) for Series P19.
 Strictly separates dev calibration seeds from main evaluation worlds."""
+import argparse
 import json
 import math
 from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 
 import numpy as np
 
@@ -334,14 +338,30 @@ def collect_runs():
                 wandb_verified=bool(d.get("wandb_verified", False)),
                 summary_metrics=d.get("summary_metrics", {}),
             )
-    save_json(REL / "runs.json", runs)
+    if runs:
+        save_json(REL / "runs.json", runs)
+    elif (HERE / "release" / "results" / "runs.json").exists() and not (REL / "runs.json").exists():
+        save_json(REL / "runs.json", read_json(HERE / "release" / "results" / "runs.json"))
 
 
 def main():
-    analyze_e11()
-    analyze_e12()
-    collect_runs()
-    print(f"[analyze19] Wrote aggregated P19 statistics into {REL}")
+    global OBS, REL
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", type=Path, default=REL)
+    REL = ap.parse_args().out_dir
+    tmp_ctx = None
+    if not OBS.exists() and (HERE / "p19-observations.tar.zst").is_file():
+        tmp_ctx = tempfile.TemporaryDirectory()
+        subprocess.run(["tar", "--zstd", "-xf", str(HERE / "p19-observations.tar.zst"), "-C", tmp_ctx.name], check=True)
+        OBS = Path(tmp_ctx.name) / "observations"
+    try:
+        analyze_e11()
+        analyze_e12()
+        collect_runs()
+        print(f"[analyze19] Wrote aggregated P19 statistics into {REL}")
+    finally:
+        if tmp_ctx is not None:
+            tmp_ctx.cleanup()
 
 
 if __name__ == "__main__":
