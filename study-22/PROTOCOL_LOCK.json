@@ -1,0 +1,9 @@
+{
+  "series": "kross-cdt22-20261225",
+  "frozen_utc": "2026-12-25T13:56:58Z",
+  "files": {
+    "study-22/PLAN.md": "a49998c800ca765f5082f2b20e1a03edd5ac1df838c47b497a863f08df4ee927",
+    "study-22/E19_E20_MAIN_PAPER_DESIGN.md": "fb22faa17c8411e71559da3e9581ce5c966b2ec566652662b68a8cc0bcd8e798",
+    "study-22/E21_E22_E23_COMPANION_CONTROLS_DESIGN.md": "f307392c610a1de522f0a01bf9131fdca4c3d06cd3e50bfaedeb9ec3de0e50cc"
+  }
+}

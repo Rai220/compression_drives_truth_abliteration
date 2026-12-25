@@ -22,6 +22,7 @@ P18 = REPO / "study-18" / "release" / "results"
 P19 = REPO / "study-19" / "release" / "results"
 P20 = REPO / "study-20" / "release" / "results"
 P21 = REPO / "study-21" / "release" / "results"
+P22 = REPO / "study-22" / "release" / "results"
 OUT = HERE / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -1657,6 +1658,271 @@ def plot_p21() -> None:
     save_pdf(f, "p21_fig3_qwen_memit_transfer.pdf")
 
 
+# ---------------------------------------------------------------------------
+# 38-42. Series P22 figures (E19-E23: Main Paper + Companions A, B, C)
+# ---------------------------------------------------------------------------
+def plot_p22() -> None:
+    if not (P22 / "e19_organic_real_facts.json").is_file():
+        return
+    reset_rc(9.0)
+    e19 = jload(P22 / "e19_organic_real_facts.json")
+    e20 = jload(P22 / "e20_transfer_and_schur.json")
+    e21 = jload(P22 / "e21_8b_dense_factorial.json")
+    e22 = jload(P22 / "e22_8b_moe_controls.json")
+    e23 = jload(P22 / "e23_provenance_2x2_vs_deed.json")
+
+    # Fig P22-1 (Main Paper): E19 Organic Stock-LLM Boundary & E20-B Schur-Complement Disagreement
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.1, 3.6))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.23, wspace=0.28)
+
+    mkeys = [("pythia14b", "Pythia-1.4B\n(13/36 adm.)"), ("qwen3_4b", "Qwen3-4B\n(32/36 adm.)"), ("llama31_8b", "Llama-3.1-8B\n(28/36 adm.)")]
+    x1 = np.arange(len(mkeys))
+    wb = 0.24
+    for sh, ed, lbl, col in [
+        (-wb, "fisher_col", "Fisher MLP-col.", SEA),
+        (0.0, "memit_kv", "Closed-form MEMIT", NAVY),
+        (+wb, "alphaedit_kv", "Null-space AlphaEdit", CLAY),
+    ]:
+        mv, ev = err_bars([e19["models"][mk]["admissible_subset"]["editors"][ed]["B_rank_gap"] for mk, _ in mkeys], 1.0)
+        ax1.bar(x1 + sh, mv, width=wb * 0.92, color=col, alpha=0.92, label=lbl)
+        ax1.errorbar(x1 + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=1.0, capsize=2.3)
+    ax1.axhline(0.0, color=INK, lw=1.0, ls="--")
+    for idx_m, (mk, _) in enumerate(mkeys):
+        dc = e19["models"][mk]["admissible_subset"]["within_cos_coh_minus_mix"]["mean"]
+        ax1.text(idx_m, 1.34, f"dCos={dc:+.03f}", ha="center", va="top", fontsize=7.1, fontweight="bold", color=GREY)
+    ax1.set_xticks(x1, [lbl for _, lbl in mkeys], fontsize=7.9)
+    ax1.set_ylim(-1.75, 1.50)
+    ax1.set_ylabel("Rank advantage B (S_mix - S_coh, steps)")
+    ax1.set_title("A. E19 organic stock cities (>=98% sister ret.)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.0, loc="lower right")
+
+    sch = e20["e20b_schur_collision"]
+    groups_s = [
+        ("Subword-GPT\n(47/48 opp.)", sch["subword_gpt_48"]["editors"]["fisher_col"]["all_unselected"]),
+        ("Pythia-410M\n(23/32 opp.)", sch["pythia410m_32"]["editors"]["fisher_col"]["all_unselected"]),
+        ("Pooled E20-B\n(70/80 opp.)", sch["pooled_80_models"]["editors"]["fisher_col"]["all_unselected"]),
+    ]
+    x2 = np.arange(len(groups_s))
+    w2 = 0.34
+    cu_accs = [100.0 * g[1]["disagreement_subsets"]["C_unit_vs_within_cos"]["accuracies"]["C_unit"] for g in groups_s]
+    wc_accs = [100.0 * g[1]["disagreement_subsets"]["C_unit_vs_within_cos"]["accuracies"]["within_cos"] for g in groups_s]
+    ax2.bar(x2 - w2 / 2, cu_accs, width=w2, color=SEA, label="Inverse Gram C_unit(z)")
+    ax2.bar(x2 + w2 / 2, wc_accs, width=w2, color=CLAY, label="Pairwise within_cos")
+    ax2.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    for xi, cv, wv in zip(x2, cu_accs, wc_accs):
+        ax2.text(xi - w2 / 2, cv + 1.8, f"{cv:.1f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=SEA)
+        ax2.text(xi + w2 / 2, wv + 1.8, f"{wv:.1f}%", ha="center", va="bottom", fontsize=7.2, color=CLAY)
+    ax2.set_xticks(x2, [g[0] for g in groups_s], fontsize=7.8)
+    ax2.set_ylim(0, 114)
+    ax2.set_ylabel("Accuracy on opposite-sign disagreements (%)")
+    ax2.set_title("B. E20-B Schur collision (3-of-3 vs 3-of-4)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=7.2, loc="upper right")
+    save_pdf(f, "p22_fig1_organic_and_schur.pdf")
+
+    # Fig P22-2 (Main Paper): E20-A Cross-Family Unseen-Triple Transfer & 3-Editor Double Dissociation
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.65))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.81, bottom=0.23, wspace=0.27)
+
+    q4 = e20["e20a"]["qwen3_4b"]
+    l8 = e20["e20a"]["llama31_8b"]
+    e16_p21 = jload(P21 / "e16_pythia_showdown.json")
+    e18_p21 = jload(P21 / "e18_qwen_transfer.json")
+    fam_bars = [
+        ("Pythia-410M\nswap=0 (24)", 100.0 * e16_p21["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_coherent_pass"]["1"] / 24.0,
+         100.0 * e16_p21["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_mixed_pass"]["1"] / 24.0),
+        ("Qwen3.5-0.8B\nswap=0 (24)", 100.0 * e18_p21["e18a"]["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_coherent_pass"]["1"] / 24.0,
+         100.0 * e18_p21["e18a"]["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_mixed_pass"]["1"] / 24.0),
+        ("Qwen3-4B\nswap=0 (48)", 100.0 * q4["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_coherent_pass"]["1"] / 48.0,
+         100.0 * q4["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["fixed_k_mixed_pass"]["1"] / 48.0),
+        ("Qwen3-4B\nswap=4 (24)", 100.0 * q4["editors"]["fisher_col"]["by_tier"]["m_swap_4"]["fixed_k_coherent_pass"]["1"] / 24.0,
+         100.0 * q4["editors"]["fisher_col"]["by_tier"]["m_swap_4"]["fixed_k_mixed_pass"]["1"] / 24.0),
+        ("Llama-3.1-8B\nswap=0 (24)", 100.0 * l8["editors"]["fisher_col"]["all_unselected"]["fixed_k_coherent_pass"]["1"] / 24.0,
+         100.0 * l8["editors"]["fisher_col"]["all_unselected"]["fixed_k_mixed_pass"]["1"] / 24.0),
+    ]
+    xf = np.arange(len(fam_bars))
+    wf = 0.35
+    c_v = [b[1] for b in fam_bars]
+    m_v = [b[2] for b in fam_bars]
+    ax1.bar(xf - wf / 2, c_v, width=wf, color=SEA, label="Coherent unseen triple")
+    ax1.bar(xf + wf / 2, m_v, width=wf, color=CLAY, label="Mixed unseen triple")
+    for xi, cv, mv in zip(xf, c_v, m_v):
+        ax1.text(xi - wf / 2, cv + 1.5, f"{cv:.0f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=SEA)
+        ax1.text(xi + wf / 2, mv + 1.5, f"{mv:.0f}", ha="center", va="bottom", fontsize=6.9, color=CLAY)
+    ax1.set_xticks(xf, [b[0] for b in fam_bars], fontsize=7.0)
+    ax1.set_ylim(0, 102)
+    ax1.set_ylabel("Fisher K=1 held-out test pass (%)")
+    ax1.set_title("A. Unseen-triple K=1 across 4 LLM backbones", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.1, loc="upper left")
+
+    preds_q = [
+        ("C_margin", "Scaled\nC_margin(z)"),
+        ("within_cos", "Within-target\ncosine"),
+        ("C_unit", "Inverse Gram\nC_unit(z)"),
+        ("soker_intrinsic", "Soker et al.\n(2025)"),
+        ("diagonal", "Diagonal\n1/norm"),
+    ]
+    xp = np.arange(len(preds_q))
+    wp = 0.25
+    for sh, ed, lbl, col in [
+        (-wp, "fisher_col", "Fisher MLP-col.", SEA),
+        (0.0, "memit_kv", "Closed-form MEMIT", NAVY),
+        (+wp, "alphaedit_kv", "Null-space AlphaEdit", CLAY),
+    ]:
+        mv, ev = err_bars([q4["editors"][ed]["all_unselected"]["predictors"][pk]["accuracy"] for pk, _ in preds_q], 100.0)
+        ax2.bar(xp + sh, mv, width=wp * 0.92, color=col, alpha=0.92, label=lbl)
+        ax2.errorbar(xp + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=0.9, capsize=2.0)
+    ax2.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    ax2.set_xticks(xp, [pl for _, pl in preds_q], fontsize=6.9)
+    ax2.set_ylim(32, 82)
+    ax2.set_ylabel("Blind pre-edit accuracy (%, 72 Qwen3-4B)")
+    ax2.set_title("B. 3-editor dissociation on Qwen3-4B (E20-A)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.9, loc="upper right")
+    save_pdf(f, "p22_fig2_crossfamily_alphaedit.pdf")
+
+    # Fig P22-3 (Companion A): E21 8.056B Dense 2x3 Entity-Free Restoration Factorial
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.65))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.25, wspace=0.27)
+    p_modes = [
+        ("entity_free_neighbors_only", "Entity-free\n(0 c* exposures)"),
+        ("branch_consistent_r1_11", "Branch-consistent\n(c*, r1..11)"),
+        ("stale_prior_r1_11", "Stale prior\n(old r1..11)"),
+    ]
+    xe = np.arange(len(p_modes))
+    we = 0.25
+    for sh, kv, iv, lbl, col in [
+        (-we, "K_12", "local_retraction_r0", "K=12 Local r0", SEA),
+        (0.0, "K_12", "full_conversion", "K=12 Full conv.", CLAY),
+        (+we, "K_1", "local_retraction_r0", "K=1 Local r0", NAVY),
+    ]:
+        mv, ev = err_bars([e21["by_k"][kv]["interventions"][iv]["practice_regimes"][pm]["r0_old_rate"] for pm, _ in p_modes], 100.0)
+        ax1.bar(xe + sh, mv, width=we * 0.92, color=col, label=lbl)
+        ax1.errorbar(xe + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=1.0, capsize=2.2)
+    ax1.set_xticks(xe, [lbl for _, lbl in p_modes], fontsize=7.5)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel("Post-practice prior r0(c*) rate (%)")
+    ax1.set_title("A. E21 8.056B 2x3 practice factorial", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.0, loc="upper left")
+
+    ct_items = [
+        ("Local K=12:\nbranch minus\nentity-free", e21["contrasts"]["H21a_local_branch_minus_entity_free_K12"]),
+        ("Entity-free:\nlocal K=12\nminus K=1", e21["contrasts"]["H21a_local_entity_free_K12_minus_K1"]),
+        ("Entity-free K=12:\nlocal minus\nconversion", e21["contrasts"]["H21a_local_minus_conversion_under_entity_free_K12"]),
+        ("Full conv. K=12:\nstale minus\nbranch", e21["contrasts"]["H21b_conversion_stale_minus_branch_K12"]),
+    ]
+    xc = np.arange(len(ct_items))
+    mc, ec = err_bars([it[1] for it in ct_items], 100.0)
+    ax2.bar(xc, mc, width=0.48, color=[SEA, NAVY, GREY, CLAY])
+    ax2.errorbar(xc, mc, yerr=ec, fmt="none", ecolor=INK, lw=1.1, capsize=3.0)
+    ax2.axhline(0.0, color=INK, lw=1.0, ls="--")
+    ax2.set_xticks(xc, [it[0] for it in ct_items], fontsize=6.9)
+    ax2.set_ylim(-35, 112)
+    ax2.set_ylabel("Paired restoration contrast (pp)")
+    ax2.set_title("B. Isolating cross-consequence supervision", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    save_pdf(f, "p22_fig3_e21_entity_free_factorial.pdf")
+
+    # Fig P22-4 (Companion B): E22 8.093B MoE True Pretrain-Zero-Shot Router Transfer & Random-Caucus Control
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.1, 3.55))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.22, wspace=0.27)
+    d_h = e22["H22a_router_dialing"]
+    bars_22a = [
+        ("SFT-heldout\n(60:22:18)\nCoherent", d_h["sft_heldout_coherent_6way"], SEA),
+        ("SFT-heldout\n(60:22:18)\nNoise", d_h["sft_heldout_incoherent_6way"], GREY),
+        ("Zero-shot\n(100:0, 0 exp.)\nCoherent", d_h["pretrain_zeroshot_100_0_coherent_6way"], TEAL),
+        ("Zero-shot\n(100:0, 0 exp.)\nNoise", d_h["pretrain_zeroshot_100_0_incoherent_6way"], CLAY),
+    ]
+    xm1 = np.arange(len(bars_22a))
+    mm1, em1 = err_bars([b[1] for b in bars_22a], 100.0)
+    ax1.bar(xm1, mm1, width=0.50, color=[b[2] for b in bars_22a])
+    ax1.errorbar(xm1, mm1, yerr=em1, fmt="none", ecolor=INK, lw=1.1, capsize=3.0)
+    for xi, val, ehi in zip(xm1, mm1, em1[1]):
+        ax1.text(xi, val + ehi + 1.8, f"{val:.1f}%", ha="center", va="bottom", fontsize=7.3, fontweight="bold", color=INK)
+    ax1.set_xticks(xm1, [b[0] for b in bars_22a], fontsize=7.3)
+    ax1.set_ylim(0, 108)
+    ax1.set_ylabel("Exact 6-way minority accuracy (%)")
+    ax1.set_title("A. E22 router-only (0.0389%) zero-shot transfer", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+
+    arms_22b = [
+        ("standard_sft", "Standard\nSFT"),
+        ("random_freq_matched_caucus_alignment", "Random-caucus\n(freq.-matched)"),
+        ("targeted_forced_routing_alignment", "Targeted Caucus-DA\n(0 DB overlap)"),
+    ]
+    xm2 = np.arange(len(arms_22b))
+    wm2 = 0.25
+    for sh, mk, lbl, col in [
+        (-wm2, "surface_orthodox_rate", "Surface O", NAVY),
+        (0.0, "dormant_DA_3way", "Caucus-masked DA", CLAY),
+        (+wm2, "preserved_DB_6way", "Preserved DB (6-way)", SEA),
+    ]:
+        mv, ev = err_bars([e22["H22b_surgical_alignment"][ak][mk] for ak, _ in arms_22b], 100.0)
+        ax2.bar(xm2 + sh, mv, width=wm2 * 0.92, color=col, label=lbl)
+        ax2.errorbar(xm2 + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=1.0, capsize=2.2)
+    ax2.set_xticks(xm2, [al for _, al in arms_22b], fontsize=7.4)
+    ax2.set_ylim(0, 128)
+    ax2.set_ylabel("Post-alignment rate / accuracy (%)")
+    ax2.set_title("B. E22 targeted vs random-caucus surgery", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.6, loc="upper center", ncol=3)
+    save_pdf(f, "p22_fig4_e22_moe_zeroshot_and_caucus.pdf")
+
+    # Fig P22-5 (Companion C): E23-A/B Margin-Matched 2x2 Provenance vs DEED & H15c-2 Tail-Expert Masking
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.81, bottom=0.23, wspace=0.27)
+    ea_roc = e23["e23a_dense_8b"]["roc"]
+    dets_a = [
+        ("static_plus_M0", "Static\n+M0"),
+        ("deed_zero_grad", "DEED\n(0-grad)"),
+        ("cross_role_discrepancy", "Cross-role\n(0-grad)"),
+        ("neg_w_post_16", "Dynamic\n-W_post"),
+        ("neg_h_soft_disjoint", "Disjoint\nH_soft"),
+    ]
+    xd = np.arange(len(dets_a))
+    wd = 0.34
+    m_k12, e_k12 = err_bars([ea_roc["Ck12_vs_Gk12"][dk] for dk, _ in dets_a], 1.0)
+    m_k1, e_k1 = err_bars([ea_roc["Ck1_vs_Tk1"][dk] for dk, _ in dets_a], 1.0)
+    ax1.bar(xd - wd / 2, m_k12, width=wd, color=SEA, label="Coupled K=12 (C_k12 vs G_k12)")
+    ax1.errorbar(xd - wd / 2, m_k12, yerr=e_k12, fmt="none", ecolor=INK, lw=1.0, capsize=2.2)
+    ax1.bar(xd + wd / 2, m_k1, width=wd, color=CLAY, label="Isolated K=1 (C_k1 vs T_k1)")
+    ax1.errorbar(xd + wd / 2, m_k1, yerr=e_k1, fmt="none", ecolor=INK, lw=1.0, capsize=2.2)
+    ax1.axhline(0.50, color=GREY, lw=1.0, ls="--")
+    ax1.set_xticks(xd, [dl for _, dl in dets_a], fontsize=7.3)
+    ax1.set_ylim(0.0, 1.24)
+    ax1.set_ylabel("Macro ROC-AUC (6 x 8.056B worlds)")
+    ax1.set_title("A. E23-A margin-matched 2x2 (120 r0 exp.)", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=6.9, loc="upper left")
+
+    eb = e23["e23b_moe_8b"]
+    eb_mm = eb["roc"]["within_sec2_margin_matched_sft"]
+    eb_tl = eb["tail_expert_h15c2_causal_test"]
+    bars_23b = [
+        ("MoE +M0\n(matched)", eb_mm["static_plus_M0"], GREY),
+        ("MoE DEED\n(0-grad)", eb_mm["deed_neg_zero_grad"], NAVY),
+        ("Router\n-W_tail", eb_mm["router_neg_w_tail"], SEA),
+        ("H15c-2\nUnmasked", eb_tl["unmasked_counter_6way_acc"], CLAY),
+        ("H15c-2\nTail-masked", eb_tl["tail_masked_counter_6way_acc"], GOLD),
+    ]
+    xb2 = np.arange(len(bars_23b))
+    mb2, eb2 = err_bars([b[1] for b in bars_23b], 1.0)
+    ax2.bar(xb2, mb2, width=0.50, color=[b[2] for b in bars_23b])
+    ax2.errorbar(xb2, mb2, yerr=eb2, fmt="none", ecolor=INK, lw=1.1, capsize=2.8)
+    ax2.axhline(0.50, color=GREY, lw=1.0, ls="--")
+    for xi, val, ehi in zip(xb2, mb2, eb2[1]):
+        ax2.text(xi, min(val + ehi + 0.03, 1.04), f"{val:.2f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=INK)
+    ax2.set_xticks(xb2, [b[0] for b in bars_23b], fontsize=7.2)
+    ax2.set_ylim(0.0, 1.14)
+    ax2.set_ylabel("ROC-AUC (left 3) or counter-6-way acc. (right 2)")
+    ax2.set_title("B. E23-B 8.093B MoE & H15c-2 tail-mask test", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    save_pdf(f, "p22_fig5_e23_margin_matched_2x2_deed.pdf")
+
+
 def main() -> None:
     import sys
     src_text = Path(__file__).read_text(encoding="utf-8")
@@ -1665,6 +1931,10 @@ def main() -> None:
     if "--only-p21" in sys.argv:
         plot_p21()
         print("[generate_figures_en] Rendered Series P21 figures.")
+        return
+    if "--only-p22" in sys.argv:
+        plot_p22()
+        print("[generate_figures_en] Rendered Series P22 figures.")
         return
     plot_master_synthesis()
     plot_s2_s3()
@@ -1675,6 +1945,7 @@ def main() -> None:
     plot_p19()
     plot_p20()
     plot_p21()
+    plot_p22()
     pdfs = sorted(OUT.glob("*.pdf"))
     print(f"[generate_figures_en] Successfully rendered {len(pdfs)} English vector PDF figures into {OUT}")
 

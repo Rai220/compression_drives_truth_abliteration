@@ -154,6 +154,41 @@ def verify_main_paper() -> int:
         assert_in("+1.25\\;\\ci{+0.33}{+2.08}", tex, "main:E18-B LoRA D_w_strict")
         assert_in("+2.00\\;\\ci{+0.92}{+3.17}", tex, "main:E18-B Fisher minus LoRA")
         checks += 10
+
+    # 9. P22 integration checks (E19 & E20-A/B in Main Paper)
+    p22_e19 = REPO / "study-22" / "release" / "results" / "e19_organic_real_facts.json"
+    if p22_e19.is_file():
+        e19 = jload("study-22/release/results/e19_organic_real_facts.json")["models"]
+        e20 = jload("study-22/release/results/e20_transfer_and_schur.json")
+        for mk, exp_adm, exp_dc in [("pythia14b", "13 / 36", "+0.0573"), ("qwen3_4b", "32 / 36", "+0.0468"), ("llama31_8b", "28 / 36", "+0.0634")]:
+            assert f"{e19[mk]['n_cities_admissible']} / 36" == exp_adm
+            assert f"+{e19[mk]['admissible_subset']['within_cos_coh_minus_mix']['mean']:.4f}" == exp_dc
+            assert_in(exp_adm, tex, f"main:E19 {mk} adm")
+            assert_in(exp_dc, tex, f"main:E19 {mk} dCos")
+            checks += 2
+        q4_s0 = e20["e20a"]["qwen3_4b"]["editors"]["fisher_col"]["by_tier"]["m_swap_0"]
+        assert (q4_s0["fixed_k_coherent_pass"]["1"], q4_s0["fixed_k_mixed_pass"]["1"]) == (36, 14)
+        assert_in("36 / 48", tex, "main:E20-A Qwen3-4B swap=0 K=1")
+        assert_in("+0.73\\;\\ci{+0.33}{+1.19}", tex, "main:E20-A Qwen3-4B swap=0 B")
+        q4_all = e20["e20a"]["qwen3_4b"]["editors"]
+        assert f"{100 * q4_all['fisher_col']['all_unselected']['predictors']['C_margin']['accuracy']['mean']:.2f}\\%" == "66.67\\%"
+        assert f"{100 * q4_all['memit_kv']['all_unselected']['predictors']['soker_intrinsic']['accuracy']['mean']:.2f}\\%" == "61.11\\%"
+        assert f"{100 * q4_all['alphaedit_kv']['all_unselected']['predictors']['soker_intrinsic']['accuracy']['mean']:.2f}\\%" == "59.72\\%"
+        assert_in("66.67\\%", tex, "main:E20-A Qwen3-4B Fisher C_margin")
+        assert_in("61.11\\%", tex, "main:E20-A Qwen3-4B MEMIT Soker")
+        assert_in("59.72\\%", tex, "main:E20-A Qwen3-4B AlphaEdit Soker")
+        l8_f = e20["e20a"]["llama31_8b"]["editors"]["fisher_col"]["all_unselected"]
+        assert (l8_f["fixed_k_coherent_pass"]["1"], l8_f["fixed_k_mixed_pass"]["1"]) == (21, 10)
+        assert_in("21 / 24", tex, "main:E20-A Llama-3.1-8B K=1")
+        assert_in("+0.79\\;\\ci{+0.12}{+1.50}", tex, "main:E20-A Llama-3.1-8B B")
+        sch_p = e20["e20b_schur_collision"]["pooled_80_models"]
+        assert sch_p["opposite_sign_C_unit_vs_within_cos_models"] == 70
+        dis_cu = 100 * sch_p["editors"]["fisher_col"]["all_unselected"]["disagreement_subsets"]["C_unit_vs_within_cos"]["accuracies"]["C_unit"]
+        assert f"{dis_cu:.2f}\\%" == "83.57\\%"
+        assert_in("70/80", tex, "main:E20-B opposite signs")
+        assert_in("83.57\\%", tex, "main:E20-B C_unit disagreement acc")
+        assert_in("98.94\\%", tex, "main:E20-B Subword-GPT C_unit acc")
+        checks += 10
     return checks
 
 
@@ -210,6 +245,48 @@ def verify_companion_papers() -> int:
     assert_in("$224$ background rows plus $32$", tex_c, "compC:E15-A 224+32 relaxation batch")
     assert_in("steps \\texttt{11..20}", tex_c, "compC:E15-B steps 11..20")
     checks += 3
+
+    # P22 companion checks (E21 in A, E22 in B, E23-A/B in C)
+    p22_e21 = REPO / "study-22" / "release" / "results" / "e21_8b_dense_factorial.json"
+    if p22_e21.is_file():
+        e21 = jload("study-22/release/results/e21_8b_dense_factorial.json")
+        e22 = jload("study-22/release/results/e22_8b_moe_controls.json")
+        e23 = jload("study-22/release/results/e23_provenance_2x2_vs_deed.json")
+
+        ef_12 = 100 * e21["by_k"]["K_12"]["interventions"]["local_retraction_r0"]["practice_regimes"]["entity_free_neighbors_only"]["r0_old_rate"]["mean"]
+        st_12 = 100 * e21["contrasts"]["H21b_conversion_stale_minus_branch_K12"]["mean"]
+        assert (f"{ef_12:.2f}\\%", f"+{st_12:.2f}") == ("58.33\\%", "+91.67")
+        assert_in("58.33\\%", tex_a, "compA:E21 entity-free K=12 local")
+        assert_in("+91.67\\;\\ci{+75.00}{+100.00}", tex_a, "compA:E21 H21b stale minus branch")
+
+        zs_c = 100 * e22["H22a_router_dialing"]["pretrain_zeroshot_100_0_coherent_6way"]["mean"]
+        zs_g = 100 * e22["H22a_router_dialing"]["pretrain_zeroshot_100_0_coh_minus_noise_6way"]["mean"]
+        rc_d = 100 * e22["H22b_contrasts"]["dormant_DA_3way_random_caucus_minus_targeted"]["mean"]
+        assert (f"{zs_c:.2f}\\%", f"+{zs_g:.2f}", f"-{rc_d:.2f}") == ("54.69\\%", "+50.26", "-44.17")
+        assert_in("54.69\\%", tex_b, "compB:E22 zero-shot coherent 6-way")
+        assert_in("+50.26\\;\\ci{+39.93}{+59.20}", tex_b, "compB:E22 zero-shot gap")
+        assert_in("-44.17\\;\\ci{-74.79}{-16.04}", tex_b, "compB:E22 targeted vs random caucus")
+        assert_in("99.17\\%", tex_b, "compB:E22 random caucus dormant DA")
+
+        ea_r = e23["e23a_dense_8b"]["roc"]
+        assert f"{ea_r['Ck12_vs_Gk12']['deed_zero_grad']['mean']:.4f}" == "0.9907"
+        assert f"{ea_r['Ck1_vs_Tk1']['neg_h_soft_disjoint']['mean']:.4f}" == "0.7361"
+        assert f"{ea_r['all_override_vs_all_organic']['deed_zero_grad']['mean']:.4f}" == "0.8160"
+        assert_in("0.9907", tex_c, "compC:E23-A K=12 DEED")
+        assert_in("0.7361", tex_c, "compC:E23-A K=1 disjoint H_soft")
+        assert_in("0.8160", tex_c, "compC:E23-A pooled DEED")
+
+        eb_r = e23["e23b_moe_8b"]["roc"]["within_sec2_margin_matched_sft"]
+        eb_t = e23["e23b_moe_8b"]["tail_expert_h15c2_causal_test"]
+        assert f"{eb_r['static_plus_M0']['mean']:.4f}" == "0.4495"
+        assert f"{eb_r['router_margin_collapse_20']['mean']:.4f}" == "0.4889"
+        assert f"{eb_r['deed_neg_zero_grad']['mean']:.4f}" == "0.7376"
+        assert f"-{100 * eb_t['counter_6way_drop_unmasked_minus_tail_masked']['mean']:.2f}" == "-11.81"
+        assert_in("0.4495", tex_c, "compC:E23-B matched +M0")
+        assert_in("0.4889", tex_c, "compC:E23-B router collapse")
+        assert_in("0.7376\\;\\ci{0.6582}{0.8490}", tex_c, "compC:E23-B dev-aligned DEED")
+        assert_in("-11.81\\;\\ci{-19.10}{-4.51}", tex_c, "compC:E23-B H15c-2 tail drop")
+        checks += 13
     return checks
 
 
