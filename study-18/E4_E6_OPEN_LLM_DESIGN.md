@@ -1,0 +1,5 @@
+# Experiments E4–E6 Design: Open Pretrained LLM Verification (`Qwen3-4B` and `Qwen4-35B-A3B`)
+
+- **`E4` (`Qwen/Qwen3-4B-Instruct-2507`, 12 paired worlds `184101..184112`):** Direct Rissanen prequential code length of `linked` vs. frequency-matched `shuffled` 16-polity $\times$ 7-attribute worlds and free-generation edit rank interaction $D_w$.
+- **`E5` (`Qwen/Qwen4-35B-A3B`, $8 + 8$ worlds):** (`E5-A`) Symmetric install-vs-remove adapter rank crossover across `off` and `high <think>` modes and cosine similarity to true weight erasure; (`E5-B`) charter renaming on anchor cities vs. practical grant-recipient retention on held-out conflicts.
+- **`E6` (`Qwen/Qwen4-35B-A3B`):** (`E6-A`, 8 worlds) Writer-space selectivity across two independent archive bans (`Sector-Alpha`, `Sector-Gamma`) sharing one closure token; (`E6-B`, 3 seeds, all 250 MGSM items) bilingual answer-marker control comparing concise `short_fmt` against backward-verifying `long_fmt` on clean problems and injected false hints.

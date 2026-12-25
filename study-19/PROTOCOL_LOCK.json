@@ -1,0 +1,15 @@
+{
+  "series": "kross-cdt19-20261224",
+  "frozen_utc": "2026-12-24T11:05:03Z",
+  "files": {
+    "kross-cdt19-20261224/PLAN.md": "048423986215d3a9aafc6ea054dc7c01135f467277a473d88db7e49c54d2e331",
+    "kross-cdt19-20261224/E11_4B_SCALE_COMPLEXITY_DESIGN.md": "da9f96bc01ca76885b45061d68be16ca8c11447e6ed3f3bf8e9705434060037a",
+    "kross-cdt19-20261224/E12_4B_MOE_PRETRAIN_GENESIS_DESIGN.md": "ac66e1449f1970e9f8e201c7ef78bcf669083fe5ba09b21ab5b15268536b4a04"
+  },
+  "original_prereg_files_sha256": {
+    "kross-cdt19-20261224/PLAN.md": "7f715d7789e13f04f65e7edeaa65f96431368d6db630b0a343657404690860fd",
+    "kross-cdt19-20261224/E11_4B_SCALE_COMPLEXITY_DESIGN.md": "6f4ae073391f755621a1e179c47a6704cb352192e2fffe92c3c1b5e557b1482c",
+    "kross-cdt19-20261224/E12_4B_MOE_PRETRAIN_GENESIS_DESIGN.md": "d000df8945ee55af7a289336fc4da48fec698666119b99560d0de95b16e02de9"
+  },
+  "note": "English protocol edition; original pre-registration SHA-256 digests preserved in original_prereg_files_sha256."
+}

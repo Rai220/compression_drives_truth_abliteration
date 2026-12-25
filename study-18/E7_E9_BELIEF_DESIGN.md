@@ -1,0 +1,5 @@
+# Experiments E7–E9 Design: Branching Law $K$, Subterranean Dissonance, and Reader-Space Falsification
+
+- **`E7` (`GPT` $6\times 384$, 12 worlds `187101..187112`):** Consequence branching ladder $K \in \{1, 2, 4, 8, 12\}$. Measures forced single-statement retraction loss $r_0(c^*)$, PAC-Bayes displacement, layerwise linear probes (`Emb, L1..L6`), and post-practice elastic rebound without $r_0(c^*)$ exposure.
+- **`E8` (`Qwen/Qwen3-4B-Instruct-2507`, 36 layers, 10 paired worlds `188101..188110`):** Compares single-field coerced retraction against coherent 7-field conversion in `linked` vs. `shuffled` worlds across 36-layer hidden projections, unprompted two-hop syllogistic leakage, and post-practice elastic rebound.
+- **`E9` (`Qwen/Qwen4-35B-A3B`, 8 worlds `189101..189108`):** (`E9-A`, pre-registered hypothesis `H9a`) Tests whether reader-space 2D orthogonalization in layers `24..39` separates two bans sharing a terminal refusal token (falsified if $\cos_{\mathrm{R}} \approx \cos_{\mathrm{W}} > 0.90$); (`E9-B`) evaluates `off` vs. `high <think>` resistance across a 4-level prompt-coercion ladder (`L0..L3`).

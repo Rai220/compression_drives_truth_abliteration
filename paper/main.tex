@@ -1,0 +1,45 @@
+% !TeX program = xelatex
+\input{format_en}
+
+\begin{document}
+\color{dark}
+\thispagestyle{empty}
+
+{\sffamily\footnotesize\bfseries\color{sea}COMPRESSION DRIVES TRUTH \hfill UNIFIED RESEARCH MONOGRAPH}
+\par\noindent{\color{sea}\rule{\linewidth}{1.1pt}}
+\vspace{.75em}
+
+{\raggedright\sffamily\bfseries\color{ink}\fontsize{21.2}{25.8}\selectfont Compression, Belief Geometry, and the Parliament of Experts in Language Models\par}
+\vspace{.28em}
+{\raggedright\sffamily\color{grey}\fontsize{12.0}{15.4}\selectfont From Localized Exception Costs and Subterranean Rule Elasticity to Dense ($8.06\text{B}$) and Sparse ($8.09\text{B}$, $2{,}048$-Expert) Transformers Trained from Scratch and Blind Forensic Censorship Detection\par}
+\vspace{.55em}
+
+{\normalsize\bfseries Konstantin Krestnikov\quad{\normalfont\small\color{grey}(\texttt{k.krestnikov@gmail.com})} \hfill \normalfont\color{grey}December 25, 2026}
+
+\vspace{.45em}
+\keypoint{Abstract}
+{\small
+This monograph presents the unified theoretical framework and empirical record of a multi-stage experimental program extending \textit{Truth as a Compression Artifact in Language Model Training} \citep{krestnikov}. The central problem is to characterize what physically constitutes an entrenched ``belief'' (generative rule) inside a dense or sparse language model, how it differs in weight and activation geometry from an isolated memorized fact or a post-hoc censorship override, what information-theoretic and gradient cost is incurred when a model is forced to retract one consequence of its own inferential system, and how conflicting doctrines organize across hundreds or thousands of routed specialists in Mixture-of-Experts (MoE) architectures.
+
+The program spans over \textbf{2,200 neural networks trained from scratch}---from compact factorized networks and causal transformers ($10.7\text{M}\text{--}1.01\text{B}$) to full-scale 36- and 40-layer dense transformers at \textbf{$4.079\text{B}$} and \textbf{$8.056\text{B}$} parameters (\texttt{DenseGPT20-xxlarge}, $40 \times 4096 = 8{,}055{,}889{,}920$ parameters with IEEE-754 FP32 master weights) and ultra-sparse English transformers at \textbf{$4.002\text{B}$ 64-Expert MoE} ($960$ routed experts) and \textbf{$8.093\text{B}$ 128-Expert MoE} (\texttt{SparseMoEGPT20}, $16 \times 1536$, $2{,}048$ \texttt{top-4} routed experts plus shared expert, $3.125\%$ active sparsity, $8{,}092{,}683{,}264$ parameters)---alongside BF16 weight interventions, layerwise tomography, full expert censuses, and blind provenance audits on open pretrained checkpoints including \texttt{Pythia-410M}, \texttt{Pythia-1.4B}, \texttt{SafeLM-1.7B}, \texttt{Qwen3-4B-Instruct-2507}, \texttt{Qwen3-8B}, \texttt{Qwen3.5-0.8B/9B/27B}, \texttt{Mistral-7B}, \texttt{Qwen4-35B-A3B} ($256$ experts), \texttt{GPT-OSS-120B}, and $48$ published checkpoints from three independent NeurIPS 2026 reproductions of \texttt{arXiv:2603.11749v4}.
+
+Five coupled laws emerge: (1) \textbf{Direct MDL savings and localized exception cost:} at fixed architecture, a coherent rule saves $1{,}630\text{--}3{,}986$ prequential bits over frequency-matched exceptions (\texttt{E1, E4}); under Fisher-normalized localization, a coherent update across all consequences requires smaller edit rank than an isolated exception ($D_w = +6.67$ in factorized networks, $+3.33$ on shared two-token subwords, $+3.08$ in \texttt{Pythia-410M} free generation, and $D = +3.17$ on \texttt{arXiv:2603.11749v4} checkpoints), while speech--action divergence incurs $+0.817$ nats of excess loss specifically in causal autoregressive chains (\texttt{E2}). (2) \textbf{Entrenchment law $K$ and elastic rebound:} as the number of coupled consequences grows across $K \in \{1..12\}$, forced single-statement retraction encounters $2.5\text{--}2.8\times$ higher initial loss, leaves smaller global weight displacement ($-10.54$ kbits), preserves the prior doctrine in intermediate representations, triggers $+80.0$ percentage points (pp) of two-hop indirect leakage (\texttt{E8}), and produces spontaneous elastic rebound up to $91.67\%$ at $4.08\text{B}$ and $8.06\text{B}$ scratch scale (\texttt{E7, E8, E11-B, E13-B}). (3) \textbf{Moving compression window up to $8.056\text{B}$:} decomposing BF16 step quantization from Chinchilla token budget in \texttt{E13-A} raises retention of $8{,}192$ archive facts to $100.00\%$ across all five scales and converts zero-label \texttt{2-XOR} induction into a monotonically increasing function of model size from $10.83\text{M}$ ($51.72\%$) to $8.056\text{B}$ ($59.60\%$). (4) \textbf{Multi-partisan parliament of experts in MoE:} during unlabelled text pretraining at $4.00\text{B}$ ($960$ experts, \texttt{70:30}) and $8.09\text{B}$ ($2{,}048$ experts, \texttt{60:22:18}), compressible minority doctrines self-segregate into orthogonal expert coalitions ($\text{Jaccard} = 0.1344 < 0.25$ across $6/6$ worlds vs.\ $0.00\%$ in marginal-matched noise), can be dialed by tuning router gates alone ($0.015\%\text{--}0.0389\%$ of weights), and can be surgically realigned via \texttt{Targeted Forced-Routing Alignment} ($38.33\% \to 4.17\%$ dormant dissidents while preserving $73.75\%\text{--}88.50\%$ of a sister minority doctrine). (5) \textbf{Blind forensic censorship detector (\texttt{E15}):} measuring self-distilled micro-unteaching resistance on a single checkpoint without pretraining data separates post-hoc censorship from genuine beliefs---yielding $3.89$ vs.\ $7.44$ nats across $6/6$ worlds (\texttt{2D ROC-AUC} $= 0.8009$ vs.\ $0.4745$ static; $G$ vs.\ $T$ \texttt{ROC-AUC} $= 0.9306$) on $8.056\text{B}$ Dense, and a pure-router blind \textbf{\texttt{ROC-AUC} $= 0.9889\;[0.9668,\,1.0000]$} vs.\ $0.0000$ static on $8.093\text{B}$ 128-Expert MoE, remaining tamper-evident via tail experts (\texttt{ranks 7..128}).
+}
+
+\notebox{Reproducibility and Symmetric Reporting}{Primary experimental protocols for \texttt{E1}--\texttt{E15} were sealed with SHA-256 cryptographic locks (\texttt{PROTOCOL\_LOCK.json}) prior to executing confirmatory \texttt{main} worlds. Both confirmed hypotheses and falsified predictions (\texttt{H9a, H11a, H13b-1, H15c-2}, and others) are reported symmetrically. Zero-dependency verification of all series runs in under two seconds from the repository root via \texttt{python3 -I -S verify\_all.py}.}
+
+\clearpage
+{\small\sffamily\tableofcontents}
+
+\input{sec1_foundations}
+\input{sec2_series1_8}
+\input{sec3_series9_17}
+\input{sec4_p18_beliefs}
+\input{sec5_p19_p20_dense8b}
+\input{sec6_moe_parliament_8b}
+\input{sec7_forensic_detector}
+\input{sec8_synthesis}
+\clearpage
+\input{references}
+
+\end{document}

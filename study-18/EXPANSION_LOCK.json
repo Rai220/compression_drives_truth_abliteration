@@ -1,0 +1,11 @@
+{
+  "expansion": "E7_E9_belief_mechanics",
+  "frozen_utc": "2026-12-23T17:49:12Z",
+  "files": {
+    "kross-cdt18-20261223/E7_E9_BELIEF_DESIGN.md": "aa3dae9585a70348ef064640a059bb8829c3cd77664ec3e20d272d963b633140"
+  },
+  "original_prereg_files_sha256": {
+    "kross-cdt18-20261223/E7_E9_BELIEF_DESIGN.md": "722764944f8af38c8a09bfdfebc07855fa888cdc0f12309b8220fb4572e17b56"
+  },
+  "note": "English protocol edition; original pre-registration SHA-256 digests preserved in original_prereg_files_sha256."
+}

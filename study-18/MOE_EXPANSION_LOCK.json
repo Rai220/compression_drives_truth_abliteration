@@ -1,0 +1,11 @@
+{
+  "expansion": "E10_moe_expert_beliefs",
+  "frozen_utc": "2026-12-23T18:03:02Z",
+  "files": {
+    "kross-cdt18-20261223/E10_MOE_BELIEFS_DESIGN.md": "b6ff685e7bdf25527d7fd805dba2db737b848fda334030437713ecbb1bf6e514"
+  },
+  "original_prereg_files_sha256": {
+    "kross-cdt18-20261223/E10_MOE_BELIEFS_DESIGN.md": "82c89538672d252ffa9094a8cd8de51262126d062650fac9e93a476e1ebbea15"
+  },
+  "note": "English protocol edition; original pre-registration SHA-256 digests preserved in original_prereg_files_sha256."
+}

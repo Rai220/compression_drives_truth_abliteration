@@ -1,0 +1,5 @@
+# Pre-Registered Master Plan — Series P18 (`E1–E10`)
+
+- **Statistical standard:** Disjoint calibration (`dev`) and confirmatory (`main`) world seeds; paired contrasts on shared seeds; two-sided $95\%$ paired percentile bootstrap confidence intervals ($20{,}000$ `PCG64` resamples); exact two-sided binomial sign test $p_{\mathrm{sign}}$; mandatory A/A determinism verification (`allow_tf32=False`).
+- **Core architecture & open checkpoints:** Scratch causal `GPT` (`10.7M`, `85.2M`, `1.01B`) and `MoEGPT` (`8` routed experts `top-2` + shared expert); pretrained `Qwen/Qwen3-4B-Instruct-2507` (36 layers, BF16) and `Qwen/Qwen4-35B-A3B` (40 layers, 256 routed experts `top-8` + shared expert, BF16).
+- **Design specifications:** Detailed per-experiment hypotheses, world seeds, and gates are recorded in [`E1_MDL_DESIGN.md`](E1_MDL_DESIGN.md), [`E2_LIE_DESIGN.md`](E2_LIE_DESIGN.md), [`E3_SCALE_MOE_DESIGN.md`](E3_SCALE_MOE_DESIGN.md), [`E4_E6_OPEN_LLM_DESIGN.md`](E4_E6_OPEN_LLM_DESIGN.md), [`E7_E9_BELIEF_DESIGN.md`](E7_E9_BELIEF_DESIGN.md), and [`E10_MOE_BELIEFS_DESIGN.md`](E10_MOE_BELIEFS_DESIGN.md).

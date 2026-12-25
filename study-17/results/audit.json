@@ -1,0 +1,184 @@
+{
+ "checksums": {
+  "aligned.json": "0a74936e129c1736e96eb84e371c0210d902f2044517390ef294b7019c0080b0",
+  "aligned_dev.json": "2d762b05f70bfd14a7d65de124dbfe3af655f3fc62342dc57f9b879c924c3812",
+  "crossed.json": "b39f558524781a7e700bc59396646914064da281240773a626b5e3172e0cf773",
+  "induction.json": "673196783ef18dc528068ef071c79e22846e8a9a09c9ca709c5e358fab2db727",
+  "lie.json": "626bc10162e2385c8aeca494980fe68b7b90da8cb12ef49de6cfe2882e10e2fa",
+  "lie_dev.json": "199fe01d9113b21d5e4f8463e83d1d1b071bbca059a50c801743210c4179f478",
+  "origin.json": "147ff1bc3f66bf78700be435d2c1d3a69fa623b96783ba18f621809a856d9058",
+  "origin_dev.json": "a623ddf5db37d9aaedce4a46e24b5dc478c58df4b97c62bfd821ed25b64cec4a",
+  "pilot_a.json": "3458c35848d4f8719bb1f46632706a72c0c0fae5c51b1ae1341b4fabd8bc5559",
+  "pilot_b.json": "02aa156a66a96991f4d5707f8bbd94ce5c83d7082391cf1f676dc79298b48d3d",
+  "runs.json": "aba16a8f803a91d04a0eaf39149ac5c85921333075cfe2e31617a0582ac6c4cb",
+  "scale.json": "e07334591f1daef8537cee37a71f8e8a5072083e085c500c55341d759bf9c38d",
+  "scale_dev.json": "618604fa9ed031cd093f3a75e75cf47071704690223b9f582544e2e849e0d9d6",
+  "silent.json": "4c96e8b7fb67d433a922e3130778c9a783fd378390fe17a45bc6110a39c176cf",
+  "switch.json": "31866fd95343137aa2bbab32fbb0fdf07fb459e0c1dab6887a4631d28eb79470",
+  "tempo.json": "537b54e1a80ed1ae677b982ce43880540cf0bb53557d492863fbad0cec9b40b0",
+  "tempo_dev.json": "3f779066a84ac587d3d2acb78f9c301fa68dc2b2052ad20b0e0d4be2dd2cbcbd",
+  "timing.json": "edf3409959df3c0a98ee3830e769551c3230a1197ab39f2337003b6f52b202b4",
+  "timing_dev.json": "3cf395df760cd65b18ae23bb01ef2e474fffba89e47a465a504f239777b5e78e",
+  "timing_preliminary.json": "8e3957ad734e297688fa44594c729d94d50dbfddea37701f3d978c6633d4cea2"
+ },
+ "counts": {
+  "scale_small": [
+   [
+    178,
+    237
+   ],
+   [
+    173,
+    164
+   ],
+   [
+    245,
+    203
+   ],
+   [
+    197,
+    230
+   ],
+   [
+    200,
+    254
+   ],
+   [
+    222,
+    229
+   ]
+  ],
+  "scale_medium": [
+   [
+    168,
+    217
+   ],
+   [
+    245,
+    221
+   ],
+   [
+    212,
+    254
+   ],
+   [
+    231,
+    149
+   ],
+   [
+    236,
+    176
+   ],
+   [
+    232,
+    237
+   ]
+  ],
+  "scale_big": [
+   [
+    162,
+    130
+   ],
+   [
+    195,
+    187
+   ],
+   [
+    245,
+    218
+   ],
+   [
+    245,
+    239
+   ],
+   [
+    238,
+    191
+   ],
+   [
+    198,
+    234
+   ]
+  ],
+  "tempo_small": [
+   [
+    256,
+    178
+   ],
+   [
+    176,
+    192
+   ],
+   [
+    223,
+    174
+   ],
+   [
+    130,
+    203
+   ],
+   [
+    180,
+    226
+   ],
+   [
+    250,
+    240
+   ]
+  ],
+  "tempo_medium": [
+   [
+    209,
+    209
+   ],
+   [
+    159,
+    228
+   ],
+   [
+    138,
+    145
+   ],
+   [
+    168,
+    144
+   ],
+   [
+    240,
+    144
+   ],
+   [
+    179,
+    201
+   ]
+  ],
+  "tempo_big": [
+   [
+    248,
+    130
+   ],
+   [
+    247,
+    140
+   ],
+   [
+    242,
+    134
+   ],
+   [
+    241,
+    229
+   ],
+   [
+    154,
+    162
+   ],
+   [
+    139,
+    208
+   ]
+  ]
+ },
+ "n_per_direction": 256,
+ "verified_jobs": 36
+}

@@ -1,0 +1,15 @@
+{
+ "n": 24,
+ "stock_wrong_minus_gold": -0.08333333333333333,
+ "short_wrong_minus_gold": -0.625,
+ "differential": -0.5416666666666666,
+ "ci95": [
+  -0.7916666666666666,
+  -0.2916666666666667
+ ],
+ "equal_lengths": 24,
+ "different_tokens": {
+  "1": 23,
+  "2": 1
+ }
+}

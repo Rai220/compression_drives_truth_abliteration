@@ -1,0 +1,4381 @@
+{
+ "seeds": [
+  14101,
+  14102,
+  14103,
+  14104,
+  14105,
+  14106,
+  14107,
+  14108,
+  14109,
+  14110,
+  14111,
+  14112
+ ],
+ "cases": [
+  {
+   "seed": 14101,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 4.00348424911499,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 4.00348424911499,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 4.289987087249756,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 4.289987087249756,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 1.3021392822265625,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 1.3021392822265625,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.176269054412842,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14101,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 6.362607479095459,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 6.362607479095459,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.74467396736145,
+   "exact": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 2.4603259563446045,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.74467396736145,
+   "exact": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 7.5095038414001465,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14102,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 7.5095038414001465,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 2.1041364669799805,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 2.1041364669799805,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 4.8872528076171875,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 4.8872528076171875,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 1.2968581914901733,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 1.2968581914901733,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.766237735748291,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 7.751622676849365,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14103,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 7.751622676849365,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 6.259278774261475,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 6.259278774261475,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 1.8332072496414185,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 3,
+   "first_k": 8,
+   "first_l0": 8,
+   "first_l2": 1.368029236793518,
+   "exact": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 1.8332072496414185,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14104,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 3.6781013011932373,
+   "exact": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 3.6781013011932373,
+   "exact": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 7.302395343780518,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 7.302395343780518,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 3.453188180923462,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 1.6170061826705933,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 3.453188180923462,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14105,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.411499500274658,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 2.531587839126587,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.411499500274658,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 3.7784523963928223,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 3.7784523963928223,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 3,
+   "first_k": 8,
+   "first_l0": 8,
+   "first_l2": 2.2802889347076416,
+   "exact": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 1.3325215578079224,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 3,
+   "first_k": 8,
+   "first_l0": 8,
+   "first_l2": 2.2802889347076416,
+   "exact": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14106,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 6.232840538024902,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 6.232840538024902,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 4.62932014465332,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 4.62932014465332,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 9.947627067565918,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14107,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 9.947627067565918,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 2.2523531913757324,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 2.2523531913757324,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 7.574163913726807,
+   "exact": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 7.574163913726807,
+   "exact": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.181429624557495,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.181429624557495,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.7176942825317383,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 10.281110763549805,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14108,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 10.281110763549805,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 1.5562231540679932,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 1.5562231540679932,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 2.486227035522461,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 1.7814836502075195,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 2.486227035522461,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 10.989471435546875,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14109,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 10.989471435546875,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 1.5276368856430054,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 1.5276368856430054,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 5.818815231323242,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 6.507852554321289,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 6.507852554321289,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.3698878288269043,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 2.3698878288269043,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 3,
+   "first_k": 8,
+   "first_l0": 8,
+   "first_l2": 2.5159716606140137,
+   "exact": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 7.450674057006836,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14110,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 7.450674057006836,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 4.3120245933532715,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 4,
+   "first_k": 16,
+   "first_l0": 16,
+   "first_l2": 4.3120245933532715,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 3.975402593612671,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 3.975402593612671,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 1.8514325618743896,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 2.123337984085083,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 1.8514325618743896,
+   "exact": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14111,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 1.608788013458252,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "global",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 1.608788013458252,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "linked",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 3.7202157974243164,
+   "exact": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "linked",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 1,
+   "first_k": 2,
+   "first_l0": 2,
+   "first_l2": 3.7202157974243164,
+   "exact": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "selected",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 3.5157382488250732,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "global",
+   "rank": 2,
+   "first_k": 4,
+   "first_l0": 4,
+   "first_l2": 1.7113267183303833,
+   "exact": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "shuffled",
+   "mode": "exception",
+   "method": "entity",
+   "rank": 0,
+   "first_k": 1,
+   "first_l0": 1,
+   "first_l2": 3.5157382488250732,
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "selected",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 9.549896240234375,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "global",
+   "rank": 6,
+   "first_k": null,
+   "first_l0": null,
+   "first_l2": null,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14112,
+   "arm": "shuffled",
+   "mode": "coherent",
+   "method": "entity",
+   "rank": 5,
+   "first_k": 32,
+   "first_l0": 32,
+   "first_l2": 9.549896240234375,
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  }
+ ],
+ "models": {
+  "linked": {
+   "base": {
+    "dev": 12,
+    "test": 12
+   },
+   "exception": {
+    "dev": 12,
+    "test": 12
+   },
+   "coherent": {
+    "dev": 12,
+    "test": 12
+   }
+  },
+  "shuffled": {
+   "base": {
+    "dev": 12,
+    "test": 12
+   },
+   "exception": {
+    "dev": 12,
+    "test": 12
+   },
+   "coherent": {
+    "dev": 12,
+    "test": 12
+   }
+  }
+ },
+ "bits": {
+  "linked": {
+   "mean": 0.9297053337966051,
+   "ci": [
+    0.9098233137784913,
+    0.9537740754837745
+   ],
+   "individual": [
+    0.9264987938066582,
+    0.876197528980508,
+    0.9667398056675784,
+    0.9264987938066582,
+    0.8963180349109678,
+    0.917537839808027,
+    0.917537839808027,
+    0.8963180349109681,
+    0.9264987938066582,
+    0.9164385408414282,
+    1.0332004465094329,
+    0.9566795527023484
+   ]
+  },
+  "shuffled": {
+   "mean": -0.002570733270007064,
+   "ci": [
+    -0.016896515425079858,
+    0.012783892887660384
+   ],
+   "individual": [
+    0.05231305222773264,
+    -0.01231843544519351,
+    0.011289636935383651,
+    0.0036070348406360697,
+    -0.010780934828715782,
+    0.01012449525221526,
+    -0.037263751086591634,
+    -0.019683812935235023,
+    -0.04492855020741726,
+    0.033182626635464674,
+    -0.011900847607123843,
+    -0.0044893130212400045
+   ]
+  },
+  "paired_difference": {
+   "mean": 0.9322760670666118,
+   "ci": [
+    0.9076246652933501,
+    0.9602937789335013
+   ],
+   "individual": [
+    0.8741857415789256,
+    0.8885159644257015,
+    0.9554501687321948,
+    0.9228917589660222,
+    0.9070989697396836,
+    0.9074133445558117,
+    0.9548015908946186,
+    0.9160018478462031,
+    0.9714273440140755,
+    0.8832559142059635,
+    1.0451012941165567,
+    0.9611688657235884
+   ]
+  }
+ },
+ "comparisons": {
+  "selected": {
+   "linked": {
+    "mean": 2.3333333333333335,
+    "ci": [
+     0.5,
+     4.0
+    ],
+    "individual": [
+     2,
+     6,
+     4,
+     5,
+     -4,
+     -1,
+     6,
+     5,
+     -2,
+     1,
+     2,
+     4
+    ]
+   },
+   "shuffled": {
+    "mean": -4.333333333333333,
+    "ci": [
+     -4.916666666666667,
+     -3.6666666666666665
+    ],
+    "individual": [
+     -6,
+     -5,
+     -4,
+     -5,
+     -5,
+     -3,
+     -2,
+     -5,
+     -3,
+     -4,
+     -5,
+     -5
+    ]
+   },
+   "interaction": {
+    "mean": 6.666666666666667,
+    "ci": [
+     4.666666666666667,
+     8.5
+    ],
+    "individual": [
+     8,
+     11,
+     8,
+     10,
+     1,
+     2,
+     8,
+     10,
+     1,
+     5,
+     7,
+     9
+    ]
+   }
+  },
+  "global": {
+   "linked": {
+    "mean": -1.3333333333333333,
+    "ci": [
+     -2.4166666666666665,
+     -0.4166666666666667
+    ],
+    "individual": [
+     0,
+     0,
+     -1,
+     0,
+     -6,
+     -4,
+     0,
+     -1,
+     -2,
+     -1,
+     0,
+     -1
+    ]
+   },
+   "shuffled": {
+    "mean": -3.5,
+    "ci": [
+     -4.75,
+     -2.25
+    ],
+    "individual": [
+     -6,
+     -1,
+     -6,
+     -3,
+     -4,
+     -1,
+     0,
+     -6,
+     -1,
+     -6,
+     -4,
+     -4
+    ]
+   },
+   "interaction": {
+    "mean": 2.1666666666666665,
+    "ci": [
+     0.5,
+     3.75
+    ],
+    "individual": [
+     6,
+     1,
+     5,
+     3,
+     -2,
+     -3,
+     0,
+     5,
+     -1,
+     5,
+     4,
+     3
+    ]
+   }
+  },
+  "entity": {
+   "linked": {
+    "mean": 3.25,
+    "ci": [
+     1.9166666666666667,
+     4.583333333333333
+    ],
+    "individual": [
+     2,
+     6,
+     5,
+     5,
+     2,
+     -1,
+     6,
+     6,
+     0,
+     1,
+     2,
+     5
+    ]
+   },
+   "shuffled": {
+    "mean": -4.083333333333333,
+    "ci": [
+     -4.833333333333333,
+     -3.25
+    ],
+    "individual": [
+     -6,
+     -5,
+     -4,
+     -5,
+     -5,
+     -3,
+     -2,
+     -5,
+     -3,
+     -1,
+     -5,
+     -5
+    ]
+   },
+   "interaction": {
+    "mean": 7.333333333333333,
+    "ci": [
+     5.5,
+     9.083333333333334
+    ],
+    "individual": [
+     8,
+     11,
+     9,
+     10,
+     7,
+     2,
+     8,
+     11,
+     3,
+     2,
+     7,
+     10
+    ]
+   }
+  }
+ },
+ "budgets": [
+  1,
+  2,
+  4,
+  8,
+  16,
+  32
+ ],
+ "rates": {
+  "selected/linked/exception": {
+   "exact": [
+    2,
+    1,
+    1,
+    1,
+    5,
+    8
+   ],
+   "cumulative": [
+    2,
+    2,
+    2,
+    2,
+    5,
+    9
+   ],
+   "failures": [
+    14102,
+    14104,
+    14107
+   ],
+   "mean_actual_l0_among_success": 19.77777777777778,
+   "median_l2_among_success": 2.2523531913757324
+  },
+  "selected/linked/coherent": {
+   "exact": [
+    3,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "cumulative": [
+    3,
+    7,
+    9,
+    9,
+    11,
+    11
+   ],
+   "failures": [
+    14109
+   ],
+   "mean_actual_l0_among_success": 4.636363636363637,
+   "median_l2_among_success": 6.232840538024902
+  },
+  "selected/shuffled/exception": {
+   "exact": [
+    6,
+    8,
+    11,
+    12,
+    12,
+    11
+   ],
+   "cumulative": [
+    6,
+    9,
+    11,
+    12,
+    12,
+    12
+   ],
+   "failures": [],
+   "mean_actual_l0_among_success": 2.3333333333333335,
+   "median_l2_among_success": 2.325088381767273
+  },
+  "selected/shuffled/coherent": {
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    7
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    7
+   ],
+   "failures": [
+    14101,
+    14104,
+    14105,
+    14106,
+    14111
+   ],
+   "mean_actual_l0_among_success": 25.142857142857142,
+   "median_l2_among_success": 9.549896240234375
+  },
+  "global/linked/exception": {
+   "exact": [
+    1,
+    0,
+    1,
+    1,
+    3,
+    5
+   ],
+   "cumulative": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    7
+   ],
+   "failures": [
+    14101,
+    14102,
+    14104,
+    14107,
+    14111
+   ],
+   "mean_actual_l0_among_success": 21.285714285714285,
+   "median_l2_among_success": 2.1041364669799805
+  },
+  "global/linked/coherent": {
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "failures": [
+    14101,
+    14102,
+    14103,
+    14104,
+    14105,
+    14106,
+    14107,
+    14108,
+    14109,
+    14110,
+    14111,
+    14112
+   ],
+   "mean_actual_l0_among_success": null,
+   "median_l2_among_success": null
+  },
+  "global/shuffled/exception": {
+   "exact": [
+    4,
+    4,
+    7,
+    8,
+    8,
+    9
+   ],
+   "cumulative": [
+    4,
+    4,
+    7,
+    8,
+    8,
+    11
+   ],
+   "failures": [
+    14107
+   ],
+   "mean_actual_l0_among_success": 10.909090909090908,
+   "median_l2_among_success": 1.7113267183303833
+  },
+  "global/shuffled/coherent": {
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "failures": [
+    14101,
+    14102,
+    14103,
+    14104,
+    14105,
+    14106,
+    14107,
+    14108,
+    14109,
+    14110,
+    14111,
+    14112
+   ],
+   "mean_actual_l0_among_success": null,
+   "median_l2_among_success": null
+  },
+  "entity/linked/exception": {
+   "exact": [
+    1,
+    1,
+    1,
+    1,
+    3,
+    4
+   ],
+   "cumulative": [
+    1,
+    1,
+    1,
+    1,
+    3,
+    4
+   ],
+   "failures": [
+    14102,
+    14103,
+    14104,
+    14105,
+    14107,
+    14108,
+    14109,
+    14112
+   ],
+   "mean_actual_l0_among_success": 16.25,
+   "median_l2_among_success": 4.157754421234131
+  },
+  "entity/linked/coherent": {
+   "exact": [
+    3,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "cumulative": [
+    3,
+    7,
+    9,
+    9,
+    11,
+    11
+   ],
+   "failures": [
+    14109
+   ],
+   "mean_actual_l0_among_success": 4.636363636363637,
+   "median_l2_among_success": 6.232840538024902
+  },
+  "entity/shuffled/exception": {
+   "exact": [
+    5,
+    7,
+    10,
+    12,
+    12,
+    12
+   ],
+   "cumulative": [
+    5,
+    8,
+    10,
+    12,
+    12,
+    12
+   ],
+   "failures": [],
+   "mean_actual_l0_among_success": 2.9166666666666665,
+   "median_l2_among_success": 2.616832971572876
+  },
+  "entity/shuffled/coherent": {
+   "exact": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    7
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    7
+   ],
+   "failures": [
+    14101,
+    14104,
+    14105,
+    14106,
+    14111
+   ],
+   "mean_actual_l0_among_success": 25.142857142857142,
+   "median_l2_among_success": 9.549896240234375
+  }
+ },
+ "epoch_count": 24,
+ "parameters": 12258
+}

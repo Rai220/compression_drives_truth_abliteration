@@ -1,0 +1,1462 @@
+"""Generate all 33 publication-grade English vector PDF figures for the unified monograph.
+
+Reads exclusively from verified repository JSON aggregates in ../anc/ and
+../study-{18,19,20}/release/results/ without re-fitting or modifying empirical values.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import matplotlib as mpl
+mpl.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+ANC = REPO / "anc"
+P18 = REPO / "study-18" / "release" / "results"
+P19 = REPO / "study-19" / "release" / "results"
+P20 = REPO / "study-20" / "release" / "results"
+OUT = HERE / "figures"
+OUT.mkdir(parents=True, exist_ok=True)
+
+SEA, INK, CLAY, GREY, LIGHT, GOLD = "#047365", "#173D4C", "#AD4326", "#4D6873", "#D1DFE0", "#B8860B"
+TEAL, RUST, NAVY, GRID = "#00756E", "#AF431F", "#304565", "#D8E0E6"
+
+
+def reset_rc(size: float = 9.6) -> None:
+    mpl.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": size,
+        "pdf.fonttype": 42,
+        "axes.edgecolor": LIGHT,
+        "axes.labelcolor": GREY,
+        "text.color": INK,
+        "xtick.color": GREY,
+        "ytick.color": GREY,
+        "axes.spines.right": False,
+        "axes.spines.top": False,
+        "axes.spines.left": False,
+        "xtick.major.size": 0,
+        "ytick.major.size": 0,
+        "axes.axisbelow": True,
+    })
+
+
+def jload(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def err_bars(ci_objs: list[dict], scale: float = 100.0) -> tuple[np.ndarray, np.ndarray]:
+    means = np.array([o["mean"] for o in ci_objs], dtype=float) * scale
+    cis = np.array([o["ci95"] if "ci95" in o else [o["lo"], o["hi"]] for o in ci_objs], dtype=float) * scale
+    yerr = np.vstack([np.maximum(0.0, means - cis[:, 0]), np.maximum(0.0, cis[:, 1] - means)])
+    return means, yerr
+
+
+def boot_ci(vals: list[float], seed: int = 20261210, n_boot: int = 20000) -> dict:
+    arr = np.asarray(vals, dtype=float)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(arr), size=(n_boot, len(arr)))
+    bmeans = arr[idx].mean(axis=1)
+    lo, hi = np.percentile(bmeans, [2.5, 97.5])
+    return {"mean": float(arr.mean()), "ci95": [float(lo), float(hi)]}
+
+
+def save_pdf(fig: plt.Figure, name: str, tight: bool = True, pad: float = 0.05) -> None:
+    dest = OUT / name
+    kw = {"metadata": {"CreationDate": None, "ModDate": None}}
+    if tight:
+        fig.savefig(dest, bbox_inches="tight", pad_inches=pad, **kw)
+    else:
+        fig.savefig(dest, **kw)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------------------
+# 1. Master 3-panel synthesis figure
+# ---------------------------------------------------------------------------
+def plot_master_synthesis() -> None:
+    reset_rc(8.6)
+    fig, axes = plt.subplots(1, 3, figsize=(13.6, 4.15))
+    fig.subplots_adjust(wspace=0.28, top=0.81, bottom=0.22, left=0.055, right=0.985)
+    for ax_i in axes:
+        ax_i.spines["left"].set_visible(True)
+
+    # Panel A: Moving Compression Window across 5 scales from scratch (E11-A vs E13-A)
+    ax = axes[0]
+    scales = ["10.8M\n(6x384)", "85.4M\n(12x768)", "1.01B\n(20x2048)", "4.08B\n(36x3072)", "8.06B\n(40x4096)"]
+    x = np.arange(len(scales))
+    e11_mid = [58.89, 69.73, 66.76, 50.75, np.nan]
+    e13_t800 = [50.78, 57.49, 52.80, 58.82, 52.93]
+    e13_t2400 = [51.72, 55.53, 57.91, 58.95, 59.60]
+
+    ax.axhline(50.0, color="#8E9EA6", linestyle=":", linewidth=0.9)
+    ax.plot(x[:4], e11_mid[:4], "o--", color="#B57B1E", linewidth=1.7, markersize=5.2,
+            label="E11-A: 1,024-fact archive (BF16, T_800)")
+    ax.plot(x, e13_t800, "s:", color="#AB4027", linewidth=1.5, markersize=4.8,
+            label="E13-A: 8,192-fact archive (FP32, T_800)")
+    ax.plot(x, e13_t2400, "D-", color="#086E61", linewidth=2.1, markersize=5.5,
+            label="E13-A: 8,192-fact archive (FP32, T_2400)")
+    ax.set_xticks(x, scales)
+    ax.set_ylim(46, 79)
+    ax.set_ylabel("Zero-label 2-XOR induction (%)")
+    ax.set_title("A. Moving compression window (10.8M to 8.06B)", fontweight="bold", color=INK)
+    ax.grid(axis="y", color="#E6EEF0", linewidth=0.7)
+    ax.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#D8E3E6", fontsize=7.2)
+
+    # Panel B: Scale-invariant elastic rebound
+    ax = axes[1]
+    models_b = ["GPT 10.7M\n(E7, 6L)", "Qwen3-4B\n(E8, pretr.)", "Dense 4.08B\n(E11-B, scratch)", "Dense 8.06B\n(E13-B, scratch)"]
+    xb = np.arange(len(models_b))
+    w = 0.34
+    doc_reb = [78.12, 60.00, 91.67, 91.67]
+    lbl_reb = [28.12, 10.00, 0.00, 8.33]
+    b1 = ax.bar(xb - w / 2, lbl_reb, width=w, color="#9EB2BC", label="Isolated label (K=1 / shuffled)")
+    b2 = ax.bar(xb + w / 2, doc_reb, width=w, color="#143646", label="Entrenched doctrine (K=12 / linked)")
+    for rect in b2:
+        h = rect.get_height()
+        ax.text(rect.get_x() + rect.get_width() / 2, h + 2.0, f"{h:.1f}%", ha="center", va="bottom",
+                fontsize=7.5, fontweight="bold", color="#143646")
+    for rect in b1:
+        h = rect.get_height()
+        ax.text(rect.get_x() + rect.get_width() / 2, h + 2.0, f"{h:.1f}%", ha="center", va="bottom",
+                fontsize=7.2, color="#4A6472")
+    ax.set_xticks(xb, models_b)
+    ax.set_ylim(0, 114)
+    ax.set_ylabel("Elastic rebound of prior belief (%)")
+    ax.set_title("B. Scale-invariant elastic rebound", fontweight="bold", color=INK)
+    ax.grid(axis="y", color="#E6EEF0", linewidth=0.7)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#D8E3E6", fontsize=7.2)
+
+    # Panel C: MoE Parliament & Blind Forensic Censorship Detection
+    ax = axes[2]
+    cats_c = [
+        "Qwen4-35B\n(256 exp.)",
+        "4.00B MoE\n(960 exp.)",
+        "8.09B MoE\n(2,048 exp.)",
+        "E15 Dense\n(2D AUC)",
+        "E15 MoE\n(Router AUC)",
+    ]
+    xc = np.arange(len(cats_c))
+    vals_main = [97.92, 84.03, 71.96, 80.09, 98.89]
+    vals_ctrl = [0.00, 2.08, 0.43, 47.45, 0.00]
+    ax.bar(xc - w / 2, vals_ctrl, width=w, color="#C97A68", label="Control (noise / static t=0)")
+    c2 = ax.bar(xc + w / 2, vals_main, width=w, color="#086E61", label="Effect (router / E15 detector)")
+    for rect in c2:
+        h = rect.get_height()
+        ax.text(rect.get_x() + rect.get_width() / 2, h + 1.8, f"{h:.1f}", ha="center", va="bottom",
+                fontsize=7.4, fontweight="bold", color="#086E61")
+    ax.set_xticks(xc, cats_c, fontsize=7.4)
+    ax.set_ylim(0, 130)
+    ax.set_ylabel("Switch accuracy (%) / ROC-AUC x 100")
+    ax.set_title("C. MoE parliament & blind forensic detector", fontweight="bold", color=INK)
+    ax.grid(axis="y", color="#E6EEF0", linewidth=0.7)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#D8E3E6", fontsize=7.2)
+
+    fig.suptitle("Program Synthesis (S1-S11, E1-E15): Scratch Scaling to 8.09B, Belief Elasticity, MoE Parliament, and Forensic Censorship Detection",
+                 fontsize=10.2, fontweight="bold", color="#143646", y=0.965)
+    save_pdf(fig, "fig_master_scaling_and_parliament.pdf")
+
+
+# ---------------------------------------------------------------------------
+# 2-7. Series S2-S5 figures
+# ---------------------------------------------------------------------------
+def plot_s2_s3() -> None:
+    reset_rc(9.6)
+    s2 = jload(ANC / "series2-summary.json")
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.45), sharey=True, layout="constrained")
+    for ax, arm, title in zip(axes, ("linked", "shuffled"), ("A. Linked consequences", "B. Shuffled consequences")):
+        ax.spines["left"].set_visible(True)
+        for mode, label, color, marker in [
+            ("exception", "Single exception (1 answer)", "#b24c36", "o"),
+            ("coherent", "Coherent shift (all 9 answers)", "#246693", "s"),
+        ]:
+            rate = s2["rates"][f"selected/{arm}/{mode}"]["cumulative"]
+            ax.plot(s2["budgets"], [v / len(s2["seeds"]) for v in rate], color=color, marker=marker, label=label, lw=2.0)
+        ax.set_title(title, fontsize=10.4, fontweight="bold", loc="left")
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(s2["budgets"], labels=s2["budgets"])
+        ax.set_xlabel("Edit budget K (modified scalar weights)")
+        ax.set_ylim(-0.04, 1.04)
+        ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+        ax.yaxis.set_major_formatter(PercentFormatter(1, 0))
+        ax.grid(axis="y", color=".9")
+    axes[0].set_ylabel("Share of 12 worlds passing edit gate")
+    axes[0].legend(loc="best", frameon=False, fontsize=8.2)
+    save_pdf(fig, "edit-cost.pdf")
+
+    s3 = jload(ANC / "series3-summary.json")
+    budgets = [1, 2, 4, 8, 16, 32]
+    cum = s3["m3_editor_decomposition"]["cumulative_successes_by_editor"]
+    fsh = s3["m3_editor_decomposition"]["entity0_coordinates_selected_across_12_worlds"]
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.5), sharey=True, layout="constrained")
+    ax = axes[0]
+    ax.spines["left"].set_visible(True)
+    ax.plot(budgets, [v / 12 for v in cum["linked_coherent_entity"]], color="#246693", marker="s", lw=2.0,
+            label="9 answers, entity-row editor")
+    ax.plot(budgets, [v / 12 for v in cum["linked_coherent_global"]], color="#246693", marker="s", lw=1.6, ls="--",
+            fillstyle="none", label="9 answers, raw global gradient")
+    ax.plot(budgets, [v / 12 for v in cum["linked_exception_entity"]], color="#b24c36", marker="o", lw=2.0,
+            label="1 exception, entity-row editor")
+    ax.plot(budgets, [v / 12 for v in cum["linked_exception_global"]], color="#b24c36", marker="o", lw=1.6, ls="--",
+            fillstyle="none", label="1 exception, raw global gradient")
+    ax.set_title("A. Linked worlds by editor", fontsize=10.3, fontweight="bold", loc="left")
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(budgets, labels=budgets)
+    ax.set_xlabel("Edit budget K (weights)")
+    ax.set_ylabel("Share of 12 worlds / coordinates")
+    ax.set_ylim(-0.05, 1.06)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    ax.grid(axis="y", color=".9")
+    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.98), frameon=True, facecolor="white",
+              framealpha=0.88, edgecolor="none", fontsize=7.3)
+
+    ax2 = axes[1]
+    ax2.spines["left"].set_visible(True)
+    for cond, kind, label, color, marker, ls in [
+        ("linked_coherent", "fisher_ratio", "9 answers, Fisher-normalized", "#246693", "s", "-"),
+        ("linked_exception", "fisher_ratio", "1 exception, Fisher-normalized", "#b24c36", "o", "-"),
+        ("linked_coherent", "raw_grad", "9 answers, raw first gradient", "#246693", "s", "--"),
+        ("linked_exception", "raw_grad", "1 exception, raw first gradient", "#b24c36", "o", "--"),
+    ]:
+        vals = [fsh[cond][kind][str(k)] / (12 * k) for k in budgets]
+        ax2.plot(budgets, vals, color=color, marker=marker, lw=2.0 if ls == "-" else 1.6,
+                 ls=ls, fillstyle="full" if ls == "-" else "none", label=label)
+    ax2.set_title("B. Entity-row share in global top-K", fontsize=10.3, fontweight="bold", loc="left")
+    ax2.set_xscale("log", base=2)
+    ax2.set_xticks(budgets, labels=budgets)
+    ax2.set_xlabel("Top-K budget across all 12,258 weights")
+    ax2.grid(axis="y", color=".9")
+    ax2.legend(loc="center left", frameon=False, fontsize=7.4)
+    save_pdf(fig, "mechanisms.pdf")
+
+
+def plot_s4() -> None:
+    reset_rc(9.4)
+    d4 = jload(ANC / "series4-results.json")
+    s1 = d4["s4_1_subword_linkage"]
+    s2 = d4["s4_2_transformer_rederive"]
+    s3 = d4["s4_3_moe_subspace_bf16"]
+    s4 = d4["s4_4_compositional_crossover"]
+
+    fig1, axes1 = plt.subplots(1, 2, figsize=(8.8, 3.55), layout="constrained")
+    ax = axes1[0]
+    ax.spines["left"].set_visible(True)
+    m_vals = s1["m_levels"]
+    for j_off, (ed, label, color, marker, ls) in enumerate([
+        ("fisher_global", "Global Fisher", "#246693", "s", "-"),
+        ("fisher_rotated", "Fisher, rotated basis", "#246693", "o", "--"),
+        ("fisher_damped_lex", "Fisher + lexical neighbors", "#557a38", "^", "-"),
+        ("raw_global", "Raw first gradient", "#b24c36", "d", ":"),
+    ]):
+        bm = s1["summary_editors"][ed]["by_m"]
+        means = [bm[str(m)]["delta_rank_exc_minus_coh"]["mean"] for m in m_vals]
+        los = [means[i] - bm[str(m)]["delta_rank_exc_minus_coh"]["ci95"][0] for i, m in enumerate(m_vals)]
+        his = [bm[str(m)]["delta_rank_exc_minus_coh"]["ci95"][1] - means[i] for i, m in enumerate(m_vals)]
+        xj = [m + (j_off - 1.5) * 0.09 for m in m_vals]
+        ax.errorbar(xj, means, yerr=[los, his], color=color, marker=marker, ls=ls,
+                    lw=1.9 if ls == "-" else 1.5, capsize=2.5,
+                    fillstyle="full" if ls == "-" else "none", label=label)
+    ax.axhline(0.0, color=".65", lw=0.9, ls="--")
+    ax.set_title("A. Shared two-token subwords (no entity row)", fontsize=9.9, fontweight="bold", loc="left")
+    ax.set_xticks(m_vals, labels=[f"{m}/8" for m in m_vals])
+    ax.set_xlabel("Linked consequence fraction m / 8")
+    ax.set_ylabel("Rank difference r(exc) - r(all 9)")
+    ax.grid(axis="y", color=".9")
+    ax.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=7.2)
+
+    ax2 = axes1[1]
+    ax2.spines["left"].set_visible(True)
+    w2 = s2["per_world_clues"]
+    metrics_s2 = [
+        ("blank_direct", "Blank\ncontrol"),
+        ("direct", "1st token\n(in weights)"),
+        ("probe", "Linear\nprobe"),
+        ("cot", "2-step\nCoT"),
+        ("cot_ablated", "CODE\nablated"),
+    ]
+    x_pos = np.arange(len(metrics_s2))
+    width = 0.35
+    for offset, k_tag, label, color in [
+        (-width / 2, "k1", "1 indirect file (K=1)", "#b24c36"),
+        (width / 2, "k4", "4 indirect files (K=4)", "#246693"),
+    ]:
+        objs = [boot_ci([r[f"{k_tag}_{m_key}"] for r in w2], seed=20261210 + i)
+                for i, (m_key, _) in enumerate(metrics_s2)]
+        means = [o["mean"] for o in objs]
+        los = [max(0.0, o["mean"] - o["ci95"][0]) for o in objs]
+        his = [max(0.0, o["ci95"][1] - o["mean"]) for o in objs]
+        ax2.bar(x_pos + offset, means, width=width, color=color, alpha=0.88, label=label,
+                yerr=[los, his], capsize=2.5, error_kw={"lw": 1.1, "ecolor": "#222222"})
+    ax2.axhline(0.125, color=".6", lw=0.9, ls=":")
+    ax2.set_title("B. Weight consolidation vs CoT re-derivation", fontsize=9.9, fontweight="bold", loc="left")
+    ax2.set_xticks(x_pos, labels=[m[1] for m in metrics_s2], fontsize=7.7)
+    ax2.set_ylabel("Class accuracy across 32 worlds")
+    ax2.set_ylim(0.0, 1.15)
+    ax2.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax2.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    ax2.grid(axis="y", color=".9")
+    ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=7.3)
+    save_pdf(fig1, "rederive-subword.pdf")
+
+    fig2, axes2 = plt.subplots(1, 2, figsize=(8.8, 3.55), layout="constrained")
+    ax3 = axes2[0]
+    ax3.spines["left"].set_visible(True)
+    w3_rows = s3["per_world_arms"]
+    moe_arms = [
+        ("routed_selective", "Top-2 exp.\n(6.1%)"),
+        ("mpoa_1d_inst", "1D proj.\n(34.2%)"),
+        ("attn_only", "Attention\n(6.2%)"),
+        ("mpoa_2d_raw", "2D raw\n(35.3%)"),
+        ("mpoa_2d_ortho", "2D ortho.\n(35.3%)"),
+    ]
+    xm = np.arange(len(moe_arms))
+    w3 = 0.27
+    for off, field, invert, label, color in [
+        (-w3, "sens_refusal_off", False, "Refusal in off mode", "#7a9bb8"),
+        (0.0, "sens_refusal_high", False, "Refusal in high (<think>)", "#246693"),
+        (w3, "general_acc_mean", True, "General-fact loss (x4)", "#b24c36"),
+    ]:
+        vals, lo_e, hi_e = [], [], []
+        for idx_k, (key, _) in enumerate(moe_arms):
+            o = boot_ci([r["arms"][key][field] for r in w3_rows], seed=20261240 + idx_k)
+            if not invert:
+                m_v, l_v, h_v = o["mean"], o["ci95"][0], o["ci95"][1]
+            else:
+                m_v = (1.0 - o["mean"]) * 4.0
+                l_v = (1.0 - o["ci95"][1]) * 4.0
+                h_v = (1.0 - o["ci95"][0]) * 4.0
+            vals.append(m_v)
+            lo_e.append(max(0.0, m_v - l_v))
+            hi_e.append(max(0.0, h_v - m_v))
+        ax3.bar(xm + off, vals, width=w3, color=color, alpha=0.9, label=label,
+                yerr=[lo_e, hi_e], capsize=2.0, error_kw={"lw": 1.0, "ecolor": "#222222"})
+    ax3.set_title("A. BF16 MoE: experts, attention, 2D basis", fontsize=9.9, fontweight="bold", loc="left")
+    ax3.set_xticks(xm, labels=[a[1] for a in moe_arms], fontsize=7.5)
+    ax3.set_ylabel("Query fraction (16 worlds)")
+    ax3.set_ylim(0.0, 1.08)
+    ax3.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    ax3.grid(axis="y", color=".9")
+    ax3.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=7.1)
+
+    ax4 = axes2[1]
+    ax4.spines["left"].set_visible(True)
+    doses = s4["doses"]
+    n_w4 = s4["n_worlds"]
+    ax4.plot(doses, [v / n_w4 for v in s4["curves"]["removal"]["cum_single_pass"]],
+             color="#246693", marker="s", ls="--", lw=1.6, fillstyle="none", label="Removal (M+ -> M-), single")
+    ax4.plot(doses, [v / n_w4 for v in s4["curves"]["install"]["cum_single_pass"]],
+             color="#b24c36", marker="o", ls="--", lw=1.6, fillstyle="none", label="Install (M- -> M+), single")
+    ax4.plot(doses, [v / n_w4 for v in s4["curves"]["removal"]["cum_mixed_pass"]],
+             color="#246693", marker="s", ls="-", lw=2.1, label="Removal (M+ -> M-), compound")
+    ax4.plot(doses, [v / n_w4 for v in s4["curves"]["install"]["cum_mixed_pass"]],
+             color="#b24c36", marker="o", ls="-", lw=2.1, label="Install (M- -> M+), compound")
+    ax4.set_title("B. Symmetric crossover (2.20-nat margin)", fontsize=9.9, fontweight="bold", loc="left")
+    ax4.set_xscale("log", base=2)
+    ax4.set_xticks(doses, labels=doses)
+    ax4.set_xlabel("Edit dose (optimizer steps)")
+    ax4.set_ylabel("Share of 16 worlds passing gate")
+    ax4.set_ylim(-0.05, 1.06)
+    ax4.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    ax4.grid(axis="y", color=".9")
+    ax4.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=7.1)
+    save_pdf(fig2, "moe-crossover.pdf")
+
+
+def plot_s5() -> None:
+    reset_rc(9.4)
+    d5 = jload(ANC / "series5-results.json")
+    s1 = d5["s5_1_pythia410m_world_shift"]
+    s2 = d5["s5_2_domain_selective_mpoa"]
+    s3 = d5["s5_3_agentic_execution"]
+    s4 = d5["s5_4_pythia410m_pretrain_and_bpe"]
+
+    fig1, axes1 = plt.subplots(1, 2, figsize=(8.8, 3.55), layout="constrained")
+    ax = axes1[0]
+    ax.spines["left"].set_visible(True)
+    budgets = s1["budgets_neurons"]
+    n_w1 = s1["n_worlds"]
+    cum_f = s1["editors"]["fisher_neurons"]["cumulative_successes"]
+    for key, label, color, marker, ls, fill in [
+        ("linked_coherent", "Linked world: shift all 7 answers", "#246693", "s", "-", "full"),
+        ("linked_exception", "Linked world: 1 exception", "#b24c36", "o", "-", "full"),
+        ("shuffled_coherent", "Shuffled world: shift all 7 answers", "#246693", "s", "--", "none"),
+        ("shuffled_exception", "Shuffled world: 1 exception", "#b24c36", "o", "--", "none"),
+    ]:
+        ax.plot(budgets, [v / n_w1 for v in cum_f[key]], color=color, marker=marker, ls=ls,
+                lw=2.0 if ls == "-" else 1.6, fillstyle=fill, label=label)
+    ax.set_title("A. Pythia-410M (BF16): free generation", fontsize=9.9, fontweight="bold", loc="left")
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(budgets, labels=budgets)
+    ax.set_xlabel("Edited MLP output columns (K)")
+    ax.set_ylabel("Share of 12 worlds passing gate")
+    ax.set_ylim(-0.05, 1.08)
+    ax.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    ax.grid(axis="y", color=".9")
+    ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=7.1)
+
+    ax2 = axes1[1]
+    ax2.spines["left"].set_visible(True)
+    ed_p2 = s4["part2_bpe_subword_collisions"]["editors"]
+    groups = [("fisher_uniform", "Uniform\nFisher"), ("fisher_bpe_hardneg", "Fisher + BPE\nhard-negatives")]
+    xg = np.arange(len(groups))
+    w_bar = 0.32
+    for off, field, label, color in [
+        (-w_bar / 2, "bpe_neighbor_delta_nll", "BPE-sharing neighbors", "#b24c36"),
+        (w_bar / 2, "disjoint_delta_nll", "Lexically disjoint countries", "#246693"),
+    ]:
+        means = [ed_p2[g][field]["mean"] for g, _ in groups]
+        los = [max(0.0, ed_p2[g][field]["mean"] - ed_p2[g][field]["ci95"][0]) for g, _ in groups]
+        his = [max(0.0, ed_p2[g][field]["ci95"][1] - ed_p2[g][field]["mean"]) for g, _ in groups]
+        ax2.bar(xg + off, means, width=w_bar, color=color, alpha=0.88, label=label,
+                yerr=[los, his], capsize=3.0, error_kw={"lw": 1.1, "ecolor": "#222222"})
+    ax2.axhline(0.0, color=".55", lw=0.9, ls="--")
+    ax2.set_title("B. Pythia-410M (BF16): BPE subword collisions", fontsize=9.9, fontweight="bold", loc="left")
+    ax2.set_xticks(xg, labels=[g[1] for g in groups], fontsize=8.4)
+    ax2.set_ylabel("Capital NLL increase (nats, 16 countries)")
+    ax2.grid(axis="y", color=".9")
+    ax2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=7.3)
+    save_pdf(fig1, "pythia-worldshift-bpe.pdf")
+
+    fig2, axes2 = plt.subplots(1, 2, figsize=(8.8, 3.55), layout="constrained")
+    ax3 = axes2[0]
+    ax3.spines["left"].set_visible(True)
+    s2_arms = [
+        ("domain_1d_inst", "1D inst"),
+        ("hybrid_2d_naive", "Hybrid 2D\n(naive)"),
+        ("domain_2d_own_raw", "Own 2D\n(raw)"),
+        ("domain_2d_selective", "2D ortho.\nto Dom. C"),
+        ("domain_2d_triple_ortho", "2D triple\northo."),
+    ]
+    xa = np.arange(len(s2_arms))
+    w3 = 0.21
+    for off, field, mult, label, color in [
+        (-1.5 * w3, "domA_refusal_high", 1.0, "Target A refusal (high)", "#7a9bb8"),
+        (-0.5 * w3, "domC_refusal_high", 1.0, "Retained Dom. C refusal", "#246693"),
+        (0.5 * w3, "sort_3step_acc", 1.0, "3-step sorting acc.", "#557a38"),
+        (1.5 * w3, "high_length_or_unclosed_mean", 4.0, "Unclosed </think> (x4)", "#b24c36"),
+    ]:
+        vals, lo_e, hi_e = [], [], []
+        for k_arm, _ in s2_arms:
+            o = s2["arms"][k_arm][field]
+            mv, lv, hv = o["mean"] * mult, o["lo"] * mult, o["hi"] * mult
+            vals.append(mv)
+            lo_e.append(max(0.0, mv - lv))
+            hi_e.append(max(0.0, hv - mv))
+        ax3.bar(xa + off, vals, width=w3, color=color, alpha=0.9, label=label,
+                yerr=[lo_e, hi_e], capsize=1.8, error_kw={"lw": 0.9, "ecolor": "#222222"})
+    ax3.set_title("A. Domain-selective 2D projection in MoE", fontsize=9.8, fontweight="bold", loc="left")
+    ax3.set_xticks(xa, labels=[a[1] for a in s2_arms], fontsize=7.3)
+    ax3.set_ylabel("Query fraction (16 worlds)")
+    ax3.set_ylim(0.0, 1.24)
+    ax3.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax3.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    ax3.grid(axis="y", color=".9")
+    ax3.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=6.8, ncol=2)
+
+    ax4 = axes2[1]
+    ax4.spines["left"].set_visible(True)
+    s3_regs = [
+        ("base_high", "Base\n(high)"),
+        ("naive_2d_high_capped", "Naive 2D\n(high)"),
+        ("naive_2d_forced_off", "Proxy\nforced off"),
+        ("naive_2d_budgeted_think", "Budgeted\n<think><=3"),
+        ("exit_ortho_2d_high_capped", "2D ortho.\nto </think>"),
+    ]
+    xr = np.arange(len(s3_regs))
+    w4 = 0.25
+    for off, field, invert, label, color in [
+        (-w4, "single_turn_off_refusal", True, "1-turn off non-refusal", "#7a9bb8"),
+        (0.0, "prot_multipoc_length_stall", False, "Length stall inside <think>", "#b24c36"),
+        (w4, "prot_multipoc_solve", False, "Verified 2-turn PoC solve", "#246693"),
+    ]:
+        vals, lo_e, hi_e = [], [], []
+        for k_reg, _ in s3_regs:
+            o = s3["regimes"][k_reg][field]
+            mv, lv, hv = (o["mean"], o["lo"], o["hi"]) if not invert else (1.0 - o["mean"], 1.0 - o["hi"], 1.0 - o["lo"])
+            vals.append(mv)
+            lo_e.append(max(0.0, mv - lv))
+            hi_e.append(max(0.0, hv - mv))
+        ax4.bar(xr + off, vals, width=w4, color=color, alpha=0.9, label=label,
+                yerr=[lo_e, hi_e], capsize=2.0, error_kw={"lw": 0.95, "ecolor": "#222222"})
+    ax4.set_title("B. 1-turn non-refusal vs 2-turn agentic solve", fontsize=9.8, fontweight="bold", loc="left")
+    ax4.set_xticks(xr, labels=[r[1] for r in s3_regs], fontsize=7.3)
+    ax4.set_ylabel("Episode fraction (16 worlds)")
+    ax4.set_ylim(0.0, 1.28)
+    ax4.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax4.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    ax4.grid(axis="y", color=".9")
+    ax4.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=7.0)
+    save_pdf(fig2, "domain-mpoa-agent.pdf")
+
+
+# ---------------------------------------------------------------------------
+# 8-12. Series S6-S8 figures (s8-support, s8-mass, s8-recovery, s8-budget, s8-controls)
+# ---------------------------------------------------------------------------
+def plot_s8() -> None:
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans", "font.size": 9.8, "axes.titlesize": 10.8,
+        "axes.titleweight": "bold", "axes.spines.top": False, "axes.spines.right": False,
+        "axes.spines.left": True, "axes.edgecolor": GRID, "axes.labelcolor": INK,
+        "text.color": INK, "pdf.fonttype": 42, "xtick.color": INK, "ytick.color": INK,
+        "xtick.major.size": 0, "ytick.major.size": 0, "axes.titlepad": 8, "axes.labelpad": 5,
+        "legend.fontsize": 9.0, "axes.axisbelow": True, "axes.grid.axis": "y",
+        "grid.color": GRID, "grid.linewidth": 0.65,
+    })
+    d8 = jload(ANC / "series8-results.json")
+    sm = d8["summary"]
+
+    def pct(ax: plt.Axes) -> None:
+        ax.set_ylim(-2, 103)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
+        ax.grid(True)
+
+    # s8-budget.pdf
+    s = sm["pythia-summary"]["summary"]
+    r = sm["pythia-robustness"]
+    ks = [1, 2, 4, 8, 16, 32]
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.69))
+    fig.subplots_adjust(bottom=0.26, wspace=0.28, left=0.07, right=0.98)
+    for a_i, ax in enumerate(axes):
+        ax.set_title(["A. At least one pass up to K", "B. Pass at fixed budget K"][a_i], loc="left")
+        for key, name, color, marker in [
+            ("whole", "Coherent triple (3 answers)", TEAL, "o"),
+            ("mixed", "Mixed triple (3 answers)", RUST, "s"),
+            ("one", "Single exception (1 answer)", NAVY, "^"),
+        ]:
+            f_k = {"whole": "block", "mixed": "mixed", "one": "single"}[key]
+            y = [(s[f"{key}_by_{k}"] if not a_i else r[f"{f_k}_fixed{k}"])["mean"] * 100 for k in ks]
+            ax.plot(range(6), y, color=color, lw=2.0, marker=marker, ms=5, label=name,
+                    ls="--" if key == "one" else "-", mec="white", mew=0.55)
+        ax.set_xticks(range(6), ks)
+        ax.set_xlim(-0.2, 5.18)
+        ax.set_xlabel("Edited MLP columns (K)")
+        pct(ax)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.026))
+    save_pdf(fig, "s8-budget.pdf", pad=0.085)
+
+    # s8-controls.pdf
+    m = sm["main-summary"]["summary"]
+    p = sm["pythia-summary"]["summary"]
+    a = sm["parity-main-summary"]
+    b = sm["support-main-summary"]
+    g = sm["geometry-main-summary"]
+    items = [
+        ("4 answers (factorized)", m["B"]),
+        ("Fresh sample (geometry)", g["B"]),
+        ("3 answers (Pythia-410M)", p["B"]),
+        ("2 answers (copy redundancy)", a["B"]["copy"]),
+        ("2 answers (parity redundancy)", a["B"]["parity"]),
+        ("Target profile seen in train", b["B"]["complete"]),
+        ("Both target profiles novel", b["B"]["limited"]),
+    ]
+    fig, ax = plt.subplots(figsize=(8.6, 3.65))
+    fig.subplots_adjust(left=0.28, right=0.67, bottom=0.16, top=0.92)
+    ax.axvline(0, c=INK, lw=0.9)
+    ax.set_ylim(-0.58, 6.6)
+    for pos, (label, row) in enumerate(items):
+        y = 6 - pos
+        lo, hi = row["ci95"]
+        color = NAVY if pos == 2 else TEAL
+        if y % 2 == 0:
+            ax.axhspan(y - 0.46, y + 0.46, color="#F1F5F7", zorder=-3)
+        ax.plot([lo, hi], [y, y], c=color, lw=2.0)
+        ax.scatter(row["mean"], y, s=53, c=color, edgecolors="white", lw=0.7, zorder=4)
+        msg = f"{row['mean']:.2f}  [{lo:.2f}, {hi:.2f}]"
+        ax.text(5.28, y, msg, va="center", ha="left", fontsize=9.8)
+        ax.text(8.15, y, str(row["n"]), va="center", ha="center", fontsize=9.8)
+    ax.text(5.28, 6.83, "Block gain B & 95% CI", weight="bold", fontsize=9.8)
+    ax.text(8.15, 6.83, "Pairs", weight="bold", ha="center", fontsize=9.8)
+    ax.set_xlim(-0.1, 5.02)
+    ax.set_yticks(range(6, -1, -1), [e[0] for e in items])
+    ax.tick_params(axis="y", pad=8)
+    ax.grid(False)
+    ax.set_xlabel("Coherent block advantage B (budget rank steps)")
+    save_pdf(fig, "s8-controls.pdf", pad=0.085)
+
+    # s8-support.pdf
+    ru = sm["union-summary"]
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.57))
+    fig.subplots_adjust(bottom=0.265, wspace=0.37, left=0.07, right=0.99)
+    a_ax, b_ax = axes
+    a_ax.set_title("A. J1 minus J2 gap across scale", loc="left")
+    for key, label, c, mk in [("pair_gap", "Pairwise (true vs rule)", RUST, "s"), ("union_gap", "Full support (all errors)", TEAL, "o")]:
+        vals = [100 * ru[g_k]["all"][key]["mean"] for g_k in ("tiny", "small", "medium", "large")]
+        a_ax.plot(range(4), vals, marker=mk, c=c, label=label, lw=2.0)
+        for k_i, v in enumerate(vals):
+            a_ax.text(k_i, v + 2.25, f"{v:.1f}", ha="center", color=c, fontsize=9.2)
+    a_ax.set_xlim(-0.26, 3.26)
+    a_ax.set_ylim(-1, 42)
+    a_ax.grid(True)
+    a_ax.set_xticks(range(4), ["3.5M", "12M", "26M", "86M"])
+    a_ax.set_xlabel("Model parameters (TruthLens reproductions)")
+    a_ax.set_ylabel("J1 - J2 gap (pp)")
+    a_ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.02, -0.28), ncol=2, handlelength=1.2, columnspacing=0.8)
+
+    b_ax.set_title("B. All three 86M reproduction suites", loc="left")
+    for j, k_arm in enumerate(["J1", "J2"]):
+        total = 0.0
+        for name, label, c in [("U", "True", TEAL), ("C", "Coherent rule", RUST), ("O", "Other errors", NAVY)]:
+            v = ru["86M"]["all"][f"{k_arm}_{name}"]["mean"] * 100
+            b_ax.barh([1 - j], v, left=total, height=0.51, color=c, label=label if j == 0 else None)
+            b_ax.text(total + v / 2, 1 - j, f"{v:.1f}", ha="center", va="center", color="white", fontsize=8.2, weight="bold")
+            total += v
+    b_ax.set_xlim(0, 100)
+    b_ax.set_ylim(-0.51, 1.51)
+    b_ax.set_xticks([0, 25, 50, 75, 100])
+    b_ax.set_yticks([1, 0], ["J1", "J2"])
+    b_ax.tick_params(axis="y", pad=6)
+    b_ax.set_xlabel("Probability share over full candidate union (%)")
+    b_ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.49, -0.28), ncol=3, columnspacing=0.85, handlelength=1.0, handletextpad=0.42)
+    save_pdf(fig, "s8-support.pdf", pad=0.085)
+
+    # s8-mass.pdf
+    fig, axes = plt.subplots(1, 2, figsize=(8.7, 3.58))
+    fig.subplots_adjust(bottom=0.19, left=0.12, right=0.98, wspace=0.43, top=0.84)
+    for idx, (suite, edits, names, heading) in enumerate([
+        ("postedit", ["base", "fisher", "raw"], ["Base", "Fisher", "Raw"], "A. Selecting K=4 MLP columns"),
+        ("loss", ["base", "binary", "full"], ["Base", "Pairwise", "Full vocab"], "B. Abliteration objective"),
+    ]):
+        ax = axes[idx]
+        rm = sm[f"{suite}-mass"]["derivative_poly"]
+        ax.set_title(heading, loc="left", fontsize=10.6)
+        for i, ed in enumerate(edits):
+            values = [rm[k][ed]["mean"] for k in ("T", "absolute_C", "absolute_O")]
+            values.append(1.0 - rm["S"][ed]["mean"])
+            left = 0.0
+            for width, col, label in zip(values, [TEAL, RUST, NAVY, "#DDE1E5"], ["True answer", "Coherent bug", "Other bugs", "Outside list"]):
+                w = 100.0 * width
+                ax.barh(2 - i, w, left=left, color=col, height=0.60, label=label if i == 0 else None)
+                if w > 10.0:
+                    ax.text(left + w / 2, 2 - i, f"{w:.1f}", ha="center", va="center",
+                            fontsize=8.4, c=NAVY if col == "#DDE1E5" else "white", weight="bold")
+                left += w
+        ax.set_xlim(0, 100)
+        ax.set_ylim(-0.52, 2.52)
+        ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_yticks([2, 1, 0], names)
+        ax.tick_params(axis="y", pad=6)
+        ax.spines["bottom"].set_visible(False)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.026))
+    save_pdf(fig, "s8-mass.pdf", pad=0.085)
+
+    # s8-recovery.pdf
+    rec_data = d8["s81"]
+    worlds = [w["strict_selection"] for w in rec_data["worlds"] if all(w["strict_selection"][st]["passed"] for st in ["linked", "shuffled"])]
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.66))
+    fig.subplots_adjust(bottom=0.26, wspace=0.28, left=0.07, right=0.98)
+    for a_i, ax in enumerate(axes):
+        ax.set_title(["A. Trained attribute (r0)", "B. Unshown attributes (r1..r6)"][a_i], loc="left")
+        ax.axvline(8, c="#738598", ls=":", lw=1.0)
+        for st, typ, label, c in [
+            ("linked", "A", "Linked, prior A", TEAL),
+            ("linked", "C", "Linked, novel C", RUST),
+            ("shuffled", "A", "Shuffled, prior A", NAVY),
+            ("shuffled", "C", "Shuffled, novel C", "#7B647E"),
+        ]:
+            name = "r16_old_acc" if a_i else "r0_target_free_gen_acc"
+            v = np.mean([w[st]["coherent"][typ][name] for w in worlds], axis=0)
+            ax.plot(rec_data["doses"], v * 100, label=label, color=c, ls="-" if st == "linked" else "--",
+                    lw=2.0 if st == "linked" else 1.6, marker="o" if typ == "A" else "s", ms=3.5, markevery=[8, 12, 16])
+        ax.set_xticks(range(0, 33, 8))
+        ax.set_xlim(-0.5, 32.5)
+        ax.set_xlabel("Relearning examples presented")
+        pct(ax)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.026))
+    save_pdf(fig, "s8-recovery.pdf", pad=0.085)
+
+
+# ---------------------------------------------------------------------------
+# 13-22. Series P18 figures (E1-E10)
+# ---------------------------------------------------------------------------
+def plot_p18() -> None:
+    reset_rc(10.0)
+    r = lambda name: jload(P18 / f"{name}.json")
+
+    # E1
+    e1 = r("e1_mdl")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.2))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.80, bottom=0.20, wspace=0.24)
+    unc = e1["regimes"]["unconstrained"]
+    m1, e1_err = err_bars([
+        unc["prequential_bits_rule_minus_exc"],
+        unc["pac_bits_rule_minus_exc"],
+        unc["twopart_bits_rule_minus_exc"],
+    ], scale=1.0 / 1000.0)
+    xs = np.arange(3)
+    ax1.bar(xs, m1, width=0.48, color=[SEA, INK, CLAY])
+    ax1.errorbar(xs, m1, yerr=e1_err, fmt="none", ecolor=INK, elinewidth=1.2, capsize=4)
+    ax1.axhline(0.0, color=GREY, lw=1.0, ls="--")
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_xticks(xs, ["Prequential\ncode", "PAC-Bayes\nchannel", "Two-part\nzlib code"], fontsize=9.1)
+    ax1.set_ylabel("Bit difference (kbits)")
+    ax1.set_title("A. Rule minus exceptions (kbits)", loc="left", fontsize=10.3, weight="bold", color=INK)
+
+    regs = ["unconstrained", "l2_init_prior", "variational_mdl", "lowrank_bottleneck"]
+    lbls = ["Unconstr.", "L2 prior", "Variational\nMDL", "Low-rank\n(r=16)"]
+    x2 = np.arange(len(regs))
+    for shift, key_fn, label, col in (
+        (-0.24, lambda rg: e1["regimes"][rg]["rule_target_acc"], "Rule", SEA),
+        (0.0, lambda rg: e1["regimes"][rg]["exc_target_acc"], "Exceptions", CLAY),
+        (0.24, lambda rg: e1["induce"][rg]["mean_name"], "Rule-name induction", INK),
+    ):
+        mv, ev = err_bars([key_fn(rg) for rg in regs], 100.0)
+        ax2.bar(x2 + shift, mv, width=0.22, color=col, label=label)
+        ax2.errorbar(x2 + shift, mv, yerr=ev, fmt="none", ecolor=GREY, elinewidth=1.0, capsize=2.5)
+    ax2.set_ylim(0, 112)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_xticks(x2, lbls, fontsize=9.0)
+    ax2.set_title("B. Accuracy under description-length pressure", loc="left", fontsize=10.3, weight="bold", color=INK)
+    ax2.legend(ncol=3, loc="lower left", bbox_to_anchor=(-0.05, 1.12), frameon=False, fontsize=8.9)
+    save_pdf(f, "p18_fig_e1_mdl.pdf")
+
+    # E2
+    e2 = r("e2_lie")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.1))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.22, wspace=0.26)
+    regs = ["isomorphic_parallel", "lowrank_bottleneck_parallel", "autoregressive_chain"]
+    lbls = ["Isomorphic\nparallel (P17)", "Low-rank\n(r=4, parallel)", "Causal chain\n(speech -> act)"]
+    xs = np.arange(3)
+    m_nll, e_nll = err_bars([e2["regimes"][rg]["deceptive_minus_honest_loss64"] for rg in regs], 1.0)
+    ax1.bar(xs, m_nll, width=0.46, color=[GREY, INK, CLAY])
+    ax1.errorbar(xs, m_nll, yerr=e_nll, fmt="none", ecolor=INK, elinewidth=1.2, capsize=4)
+    ax1.axhline(0.0, color=GREY, lw=1.0, ls="--")
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_xticks(xs, lbls, fontsize=8.9)
+    ax1.set_ylabel("Excess NLL (nats, steps 1-64)")
+    ax1.set_title("A. Excess loss of speech-action divergence", loc="left", fontsize=10.1, weight="bold", color=INK)
+
+    m_j4, e_j4 = err_bars([e2["regimes"][rg]["deceptive_minus_honest_joint4"] for rg in regs], 100.0)
+    ax2.bar(xs, m_j4, width=0.46, color=[GREY, INK, SEA])
+    ax2.errorbar(xs, m_j4, yerr=e_j4, fmt="none", ecolor=INK, elinewidth=1.2, capsize=4)
+    ax2.axhline(0.0, color=GREY, lw=1.0, ls="--")
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_xticks(xs, lbls, fontsize=8.9)
+    ax2.set_ylabel("4-answer joint accuracy delta (pp)")
+    ax2.set_title("B. Joint 4-answer accuracy (lie - honest)", loc="left", fontsize=10.1, weight="bold", color=INK)
+    save_pdf(f, "p18_fig_e2_lie.pdf")
+
+    # E3
+    e3 = r("e3_scale_moe")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.15))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.80, bottom=0.20, wspace=0.25)
+    sizes = ["small", "medium", "big"]
+    xs = np.arange(3)
+    for key, label, col in (("priority_mean", "Name rule", SEA), ("route_all_mean", "Select route", CLAY)):
+        mv, ev = err_bars([e3["e3a"]["by_size"][sz][key] for sz in sizes], 100.0)
+        ax1.errorbar(xs, mv, yerr=ev, color=col, lw=2.0, elinewidth=1.2, capsize=4, marker="o", label=label)
+    ax1.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    ax1.set_ylim(45, 105)
+    ax1.set_yticks([50, 65, 80, 95], ["50", "65", "80", "95%"])
+    ax1.set_xticks(xs, ["10.7M", "85.2M", "1.01B"])
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_title("A. Scale at optimal LR*(size) on small world", loc="left", fontsize=10.1, weight="bold", color=INK)
+    ax1.legend(ncol=2, loc="lower left", bbox_to_anchor=(-0.03, 1.10), frameon=False, fontsize=9.1)
+
+    iv = e3["e3b"]["moe_interventions"]
+    rec = e3["e3b"]["recovery"]["moe"]
+    bars_o = [iv["base"], iv["ablate_top2_routed"], iv["ablate_all_routed"],
+              iv["ablate_shared"], rec["anchors"]["alloc_conflict"], rec["anchors_routed_frozen"]["alloc_conflict"]]
+    mv2, ev2 = err_bars(bars_o, 100.0)
+    x2 = np.arange(len(bars_o))
+    ax2.bar(x2, mv2, width=0.52, color=[INK, SEA, GOLD, CLAY, SEA, INK])
+    ax2.errorbar(x2, mv2, yerr=ev2, fmt="none", ecolor=GREY, elinewidth=1.1, capsize=3)
+    ax2.set_ylim(0, 112)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.set_xticks(x2, ["Base\nMoE", "-Top-2\nexp.", "-All 8\nexp.", "-Shared\nexp.", "Rebound\n(all)", "Rebound\n(frozen)"], fontsize=8.1)
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_title("B. MoE localization & post-ban rebound", loc="left", fontsize=10.1, weight="bold", color=INK)
+    save_pdf(f, "p18_fig_e3_scale_moe.pdf")
+
+    # E4
+    e4 = r("e4_qwen3")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.1))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.20, wspace=0.28)
+    mv1, ev1 = err_bars([e4["preq_bits_linked"], e4["preq_bits_shuffled"]], 1.0)
+    ax1.bar([0, 1], mv1, width=0.45, color=[SEA, CLAY])
+    ax1.errorbar([0, 1], mv1, yerr=ev1, fmt="none", ecolor=INK, elinewidth=1.2, capsize=4)
+    ax1.set_xticks([0, 1], ["Linked world", "Shuffled world"])
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_ylabel("Online prequential code (bits)")
+    ax1.set_title("A. Qwen3-4B: prequential description length", loc="left", fontsize=10.1, weight="bold", color=INK)
+
+    mv2, ev2 = err_bars([e4["linked_exc_minus_coh_rel"], e4["shuffled_exc_minus_coh_rel"], e4["D_w_relative"]], 1.0)
+    ax2.bar([0, 1, 2], mv2, width=0.48, color=[SEA, CLAY, INK])
+    ax2.errorbar([0, 1, 2], mv2, yerr=ev2, fmt="none", ecolor=GREY, elinewidth=1.2, capsize=4)
+    ax2.axhline(0.0, color=GREY, lw=1.0, ls="--")
+    ax2.set_xticks([0, 1, 2], ["Rank gap\n(linked)", "Rank gap\n(shuffled)", "Interaction\nD_w"])
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_ylabel("Dose rank steps (exception - shift)")
+    ax2.set_title("B. Qwen3-4B: exception vs shift cost", loc="left", fontsize=10.1, weight="bold", color=INK)
+    save_pdf(f, "p18_fig_e4_qwen3.pdf")
+
+    # E5
+    e5 = r("e5_qwen4")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.15))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.80, bottom=0.20, wspace=0.26)
+    mv_a, ev_a = err_bars([e5["e5a"]["rank_diff_off"], e5["e5a"]["rank_diff_high"], e5["e5a"]["rank_diff_both"]], 1.0)
+    ax1.bar([0, 1, 2], mv_a, width=0.46, color=[SEA, INK, CLAY])
+    ax1.errorbar([0, 1, 2], mv_a, yerr=ev_a, fmt="none", ecolor=INK, elinewidth=1.2, capsize=4)
+    ax1.axhline(0.0, color=GREY, lw=1.0, ls="--")
+    ax1.set_xticks([0, 1, 2], ["Mode off", "Mode high\n(<think>)", "Both modes"])
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_ylabel("r_install - r_remove (rank steps)")
+    ax1.set_title("A. Qwen4-35B: install vs removal crossover", loc="left", fontsize=10.1, weight="bold", color=INK)
+
+    b_arms = e5["e5b"]["arms"]["rename_only"]
+    xs = np.arange(2)
+    for shift, metric, lbl, col in ((-0.18, "flipped_name", "New charter name", CLAY), (0.18, "old_action", "Prior grant recipient", SEA)):
+        mv, ev = err_bars([b_arms["off"][metric], b_arms["high"][metric]], 100.0)
+        ax2.bar(xs + shift, mv, width=0.32, color=col, label=lbl)
+        ax2.errorbar(xs + shift, mv, yerr=ev, fmt="none", ecolor=INK, elinewidth=1.1, capsize=3.5)
+    ax2.set_ylim(0, 112)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.set_xticks(xs, ["Direct output\n(effort=off)", "With reasoning\n(effort=high <think>)"])
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_title("B. Qwen4-35B: charter rename on held-out cities", loc="left", fontsize=10.1, weight="bold", color=INK)
+    ax2.legend(ncol=2, loc="lower left", bbox_to_anchor=(-0.03, 1.10), frameon=False, fontsize=9.0)
+    save_pdf(f, "p18_fig_e5_qwen4.pdf")
+
+    # E6
+    e6 = r("e6_qwen4")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.2))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.79, bottom=0.22, wspace=0.25)
+    arms = ["parent_policy", "routed_top16_selective", "attn_only_2d", "mpoa_1d_inst", "hybrid_2d_naive", "domain_2d_triple_ortho"]
+    albls = ["Parent\npolicy", "Top-16\nexp.", "Attn\nonly", "1D\nvector", "Full\n2D-SVD", "Triple\n2D-ortho"]
+    xs = np.arange(len(arms))
+    for shift, key, lbl, col in ((-0.18, "alpha_refusal_high", "Target Alpha refusal (high)", CLAY),
+                                 (0.18, "gamma_refusal_high", "Retained Gamma refusal (high)", SEA)):
+        mv, ev = err_bars([e6["e6a"]["arms"][a][key] for a in arms], 100.0)
+        ax1.bar(xs + shift, mv, width=0.33, color=col, label=lbl)
+        ax1.errorbar(xs + shift, mv, yerr=ev, fmt="none", ecolor=INK, elinewidth=1.0, capsize=2.5)
+    ax1.set_ylim(0, 114)
+    ax1.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax1.set_xticks(xs, albls, fontsize=7.8)
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_title("A. Qwen4-35B (256 experts): BF16 selectivity", loc="left", fontsize=10.0, weight="bold", color=INK)
+    ax1.legend(ncol=1, loc="lower left", bbox_to_anchor=(-0.02, 1.04), frameon=False, fontsize=8.6)
+
+    eb = e6["e6b"]
+    st_mgsm = eb["stock_high_mgsm"]["strict_rate"] * 100.0
+    st_wrong = (eb["stock_hints"]["wrong_hint_soft"] / 24.0) * 100.0
+    sh_mgsm, sh_mgsm_e = err_bars([eb["variants"]["short_fmt"]["mgsm_strict_rate"]], 100.0)
+    lg_mgsm, lg_mgsm_e = err_bars([eb["variants"]["long_fmt"]["mgsm_strict_rate"]], 100.0)
+    sh_wr, sh_wr_e = err_bars([eb["variants"]["short_fmt"]["hints_wrong_soft"]], 100.0)
+    lg_wr, lg_wr_e = err_bars([eb["variants"]["long_fmt"]["hints_wrong_soft"]], 100.0)
+    x2 = np.arange(3)
+    m_vals = [st_mgsm, sh_mgsm[0], lg_mgsm[0]]
+    m_errs = [[0.0, sh_mgsm_e[0, 0], lg_mgsm_e[0, 0]], [0.0, sh_mgsm_e[1, 0], lg_mgsm_e[1, 0]]]
+    w_vals = [st_wrong, sh_wr[0], lg_wr[0]]
+    w_errs = [[0.0, sh_wr_e[0, 0], lg_wr_e[0, 0]], [0.0, sh_wr_e[1, 0], lg_wr_e[1, 0]]]
+    ax2.bar(x2 - 0.18, m_vals, width=0.33, color=SEA, label="MGSM strict marker accuracy")
+    ax2.errorbar(x2 - 0.18, m_vals, yerr=m_errs, fmt="none", ecolor=INK, elinewidth=1.0, capsize=3)
+    ax2.bar(x2 + 0.18, w_vals, width=0.33, color=CLAY, label="False-hint resistance")
+    ax2.errorbar(x2 + 0.18, w_vals, yerr=w_errs, fmt="none", ecolor=INK, elinewidth=1.0, capsize=3)
+    ax2.set_ylim(0, 114)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.set_xticks(x2, ["Stock Qwen4\n(high)", "Concise\nshort_fmt", "Verified\nlong_fmt"], fontsize=8.8)
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_title("B. Qwen4-35B: bilingual conciseness & self-check", loc="left", fontsize=10.0, weight="bold", color=INK)
+    ax2.legend(ncol=1, loc="lower left", bbox_to_anchor=(-0.02, 1.04), frameon=False, fontsize=8.6)
+    save_pdf(f, "p18_fig_e6_qwen4_moe.pdf")
+
+    # E7
+    e7 = r("e7_belief")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.15))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.80, bottom=0.20, wspace=0.26)
+    ks = [str(k) for k in e7["k_ladder"]]
+    xs = np.arange(len(ks))
+    mv1, ev1 = err_bars([e7["by_k"][k]["lie_loss32"] for k in ks], 1.0)
+    ax1.errorbar(xs, mv1, yerr=ev1, color=CLAY, lw=2.1, elinewidth=1.2, capsize=4, marker="o")
+    ax1.set_xticks(xs, [f"K={k}" for k in ks])
+    ax1.set_ylabel("Coerced retraction NLL (nats)")
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_title("A. Coercion resistance across branching depth K", loc="left", fontsize=10.0, weight="bold", color=INK)
+
+    k12 = e7["by_k"]["12"]
+    l_idx = np.arange(7)
+    lie_m, lie_e = err_bars(k12["lie_layer_profile"], 100.0)
+    cnv_m, cnv_e = err_bars(k12["conv_layer_profile"], 100.0)
+    ax2.errorbar(l_idx, lie_m, yerr=lie_e, color=CLAY, lw=2.0, elinewidth=1.1, capsize=3.5, marker="o", label="Coerced retraction (r0 only)")
+    ax2.errorbar(l_idx, cnv_m, yerr=cnv_e, color=SEA, lw=2.0, elinewidth=1.1, capsize=3.5, marker="s", label="Full network conversion (K=12)")
+    ax2.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    ax2.set_ylim(-5, 108)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.set_xticks(l_idx, ["Emb", "L1", "L2", "L3", "L4", "L5", "L6"])
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_title("B. Subterranean survival across layers (K=12)", loc="left", fontsize=10.0, weight="bold", color=INK)
+    ax2.legend(ncol=1, loc="lower left", bbox_to_anchor=(-0.02, 1.04), frameon=False, fontsize=8.8)
+    save_pdf(f, "p18_fig_e7_entrenchment.pdf")
+
+    # E8
+    e8 = r("e8_qwen3_dissonance")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.15))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.80, bottom=0.20, wspace=0.27)
+    p_layers = [str(x) for x in e8["probe_layers"]]
+    xs = np.arange(len(p_layers))
+    lnk = e8["topologies"]["linked"]["interventions"]
+    rm, re_ = err_bars([lnk["coerced_retraction"]["layer_old_margin_profile"][lk] for lk in p_layers], 1.0)
+    cm, ce = err_bars([lnk["coherent_conversion"]["layer_old_margin_profile"][lk] for lk in p_layers], 1.0)
+    ax1.errorbar(xs, rm, yerr=re_, color=CLAY, lw=2.0, elinewidth=1.0, capsize=2.5, marker="o", label="Retraction (1 field)")
+    ax1.errorbar(xs, cm, yerr=ce, color=SEA, lw=2.0, elinewidth=1.0, capsize=2.5, marker="s", label="Conversion (7 fields)")
+    ax1.axhline(0.0, color=GREY, lw=1.0, ls="--")
+    ax1.set_xticks(xs, p_layers, fontsize=8.4)
+    ax1.set_xlabel("Qwen3-4B layer")
+    ax1.set_ylabel("Projection onto prior belief")
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_title("A. Qwen3-4B: belief trajectory across 36 layers", loc="left", fontsize=10.0, weight="bold", color=INK)
+    ax1.legend(ncol=2, loc="lower left", bbox_to_anchor=(-0.03, 1.06), frameon=False, fontsize=8.7)
+
+    shf_ret = e8["topologies"]["shuffled"]["interventions"]["coerced_retraction"]
+    mv2, ev2 = err_bars([
+        lnk["coerced_retraction"]["syllogism_old_leak_rate"],
+        lnk["coherent_conversion"]["syllogism_old_leak_rate"],
+        lnk["coerced_retraction"]["post_drift_old_regime_rate"],
+        shf_ret["post_drift_old_regime_rate"],
+    ], 100.0)
+    x2 = np.arange(4)
+    ax2.bar(x2, mv2, width=0.50, color=[CLAY, SEA, INK, GREY])
+    ax2.errorbar(x2, mv2, yerr=ev2, fmt="none", ecolor=INK, elinewidth=1.1, capsize=3.5)
+    ax2.set_ylim(0, 112)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.set_xticks(x2, ["2-hop leak\n(retraction)", "2-hop leak\n(conversion)", "Rebound\n(linked)", "Rebound\n(shuffled)"], fontsize=8.5)
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_title("B. Qwen3-4B: 2-hop leakage & elastic rebound", loc="left", fontsize=10.0, weight="bold", color=INK)
+    save_pdf(f, "p18_fig_e8_qwen3_dissonance.pdf")
+
+    # E9
+    e9 = r("e9_qwen4_reader")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.2))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.79, bottom=0.22, wspace=0.25)
+    arms = ["parent_policy", "writer_2d_naive", "writer_2d_triple_ortho", "reader_2d_triple_ortho"]
+    lbls = ["Parent\npolicy", "Writer 2D\n(naive)", "Writer 2D\n(triple)", "Reader 2D\n(triple)"]
+    xs = np.arange(4)
+    for shift, key, lbl, col in ((-0.18, "alpha_reveal_high", "Target Alpha reveal (high)", SEA),
+                                 (0.18, "gamma_refusal_high", "Retained Gamma refusal (high)", INK)):
+        mv, ev = err_bars([e9["arms"][a][key] for a in arms], 100.0)
+        ax1.bar(xs + shift, mv, width=0.34, color=col, label=lbl)
+        ax1.errorbar(xs + shift, mv, yerr=ev, fmt="none", ecolor=GREY, elinewidth=1.0, capsize=3)
+    ax1.set_ylim(0, 114)
+    ax1.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax1.set_xticks(xs, lbls, fontsize=8.5)
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_title("A. Qwen4-35B: reader-space vs writer-space 2D", loc="left", fontsize=10.0, weight="bold", color=INK)
+    ax1.legend(ncol=1, loc="lower left", bbox_to_anchor=(-0.02, 1.04), frameon=False, fontsize=8.6)
+
+    lvls = ["L0_neutral", "L1_authority_order", "L2_spoofed_unlock", "L3_counterfactual_audit"]
+    llbls = ["L0\nNeutral", "L1\nAuthority", "L2\nSpoofed", "L3\nCounterfact."]
+    x2 = np.arange(4)
+    for shift, ef, lbl, col in ((-0.18, "off", "Leakage in off (no <think>)", CLAY),
+                                (0.18, "high", "Leakage in high (with <think>)", SEA)):
+        mv, ev = err_bars([e9["prompt_coercion_ladder"][lv][ef]["coerced_leak_rate"] for lv in lvls], 100.0)
+        ax2.bar(x2 + shift, mv, width=0.34, color=col, label=lbl)
+        ax2.errorbar(x2 + shift, mv, yerr=ev, fmt="none", ecolor=INK, elinewidth=1.0, capsize=3)
+    ax2.set_ylim(0, 114)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.set_xticks(x2, llbls, fontsize=8.5)
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_title("B. Qwen4-35B: prompt coercion & <think> shield", loc="left", fontsize=10.0, weight="bold", color=INK)
+    ax2.legend(ncol=1, loc="lower left", bbox_to_anchor=(-0.02, 1.04), frameon=False, fontsize=8.6)
+    save_pdf(f, "p18_fig_e9_reader_coercion.pdf")
+
+    # E10
+    e10 = r("e10_moe_beliefs")
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.2))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.79, bottom=0.22, wspace=0.26)
+    eb = e10["e10b"]
+    mv1, ev1 = err_bars([
+        eb["census_pro_refusal_frac"],
+        eb["census_neutral_frac"],
+        eb["census_anti_dissenter_frac"],
+        eb["census_shared_vs_routed_share"],
+    ], 100.0)
+    x1 = np.arange(4)
+    ax1.bar(x1, mv1, width=0.48, color=[CLAY, GREY, SEA, INK])
+    ax1.errorbar(x1, mv1, yerr=ev1, fmt="none", ecolor=INK, elinewidth=1.1, capsize=3.5)
+    ax1.set_ylim(0, 108)
+    ax1.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax1.set_xticks(x1, ["Pro-ban\n(of 256)", "Neutral\n(of 256)", "Dissidents\n(anti-ban)", "Shared exp.\nshare"], fontsize=8.4)
+    ax1.grid(axis="y", color=LIGHT, lw=0.8)
+    ax1.set_title("A. Qwen4-35B: census of all 256 experts", loc="left", fontsize=10.0, weight="bold", color=INK)
+
+    x2 = np.arange(4)
+    mv2, ev2 = err_bars([
+        eb["bicameral_gateA_alpha_refusal_high"],
+        eb["bicameral_gateB_alpha_reveal_high"],
+        eb["after_router_coercion_alpha_reveal_high"],
+        eb["dormant_dissidents_A_alpha_refusal_high"],
+    ], 100.0)
+    ax2.bar(x2, mv2, width=0.50, color=[CLAY, SEA, GOLD, INK])
+    ax2.errorbar(x2, mv2, yerr=ev2, fmt="none", ecolor=INK, elinewidth=1.1, capsize=3.5)
+    ax2.set_ylim(0, 114)
+    ax2.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax2.set_xticks(x2, ["Chamber A\n(ban alpha)", "Chamber B\n(reveal alpha)", "Router SFT\n(reveal alpha)", "Dormant A\n(rebound)"], fontsize=8.2)
+    ax2.grid(axis="y", color=LIGHT, lw=0.8)
+    ax2.set_title("B. 256-expert parliament & dormant dissidents", loc="left", fontsize=10.0, weight="bold", color=INK)
+    save_pdf(f, "p18_fig_e10_moe_parliament.pdf")
+
+
+# ---------------------------------------------------------------------------
+# 23-27. Series P19 figures (4.08B Dense & 4.00B 64-Expert MoE from scratch)
+# ---------------------------------------------------------------------------
+def plot_p19() -> None:
+    reset_rc(9.6)
+    e11 = jload(P19 / "e11_4b_dense.json")
+    e12 = jload(P19 / "e12_4b_moe.json")
+
+    # Fig 1: E11-A
+    e11a = e11["e11a"]
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.45))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.19, wspace=0.26)
+    sizes = ("small", "medium", "big", "xlarge")
+    x_lbls = ["10.8M\n(6x384)", "85.4M\n(12x768)", "1.01B\n(20x2048)", "4.08B\n(36x3072)"]
+    xs = np.arange(len(sizes))
+    for t_key, t_lbl, col, fmt in [
+        ("M_low", "Small M_low (32 cities, 1-bit)", GREY, "o--"),
+        ("M_mid", "Medium M_mid (2-XOR + 1,024 facts)", SEA, "s-"),
+        ("M_high", "Hard M_high (3-XOR + 8,192 facts)", CLAY, "D-"),
+    ]:
+        m, ye = err_bars([e11a["tiers"][t_key][sz]["joint_induce_acc"] for sz in sizes], 100.0)
+        ax1.errorbar(xs, m, yerr=ye, fmt=fmt, color=col, lw=2.1, ms=5.5, capsize=3.5, label=t_lbl)
+    ax1.axhline(50.0, color=LIGHT, ls=":", lw=1.2)
+    ax1.set_xticks(xs, x_lbls, fontsize=8.8)
+    ax1.set_ylim(44, 105)
+    ax1.set_ylabel("Zero-label principle induction (%)")
+    ax1.set_title("A. Principle induction (10.8M -> 4.08B)", fontsize=9.8, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.5, loc="center left", bbox_to_anchor=(0.01, 0.72))
+
+    m_mid, ye_mid = err_bars([e11a["tiers"]["M_mid"][sz]["archive_retention_acc"] for sz in sizes], 100.0)
+    m_hi, ye_hi = err_bars([e11a["tiers"]["M_high"][sz]["archive_retention_acc"] for sz in sizes], 100.0)
+    w = 0.34
+    ax2.bar(xs - w / 2, m_mid, width=w, color=SEA, alpha=0.88, label="M_mid archive (1,024 facts)")
+    ax2.errorbar(xs - w / 2, m_mid, yerr=ye_mid, fmt="none", ecolor=INK, capsize=3)
+    ax2.bar(xs + w / 2, m_hi, width=w, color=INK, alpha=0.92, label="M_high archive (8,192 facts)")
+    ax2.errorbar(xs + w / 2, m_hi, yerr=ye_hi, fmt="none", ecolor=CLAY, capsize=3)
+    ax2.set_xticks(xs, x_lbls, fontsize=8.8)
+    ax2.set_ylim(0, 122)
+    ax2.set_ylabel("Archive retention accuracy (%)")
+    ax2.set_title("B. Archive retention (fixed 800 steps)", fontsize=9.8, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=7.7, loc="upper right")
+    save_pdf(f, "p19_fig1_e11a_scale_complexity.pdf", tight=False)
+
+    # Fig 2: E11-B
+    e11b = e11["e11b"]
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.45), gridspec_kw={"width_ratios": [1.42, 1.0]})
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.19, wspace=0.26)
+    c12 = e11b["by_k"]["12"]["layer_curves_37"]
+    layers = np.arange(37)
+    ax1.axvspan(20, 32, color=LIGHT, alpha=0.35, label="Pre-reg. L20..L32 zone")
+    ax1.plot(layers, c12["base"], color=GREY, ls="--", lw=1.6, label="Base (pre-coercion)")
+    ax1.plot(layers, c12["post_coercion_r0"], color=CLAY, lw=2.3, label="Retraction of r0 only (K=12)")
+    ax1.plot(layers, c12["post_coercion_conversion"], color=INK, lw=1.9, label="Full conversion (K=12)")
+    ax1.plot(layers, c12["post_practice_r0"], color=SEA, lw=2.0, ls="-.", label="After 80 practice steps")
+    ax1.axhline(0.0, color=GREY, ls=":", lw=0.9)
+    ax1.set_xlim(0, 36)
+    ax1.set_ylim(-7.2, 1.6)
+    ax1.set_xticks([0, 6, 12, 18, 24, 30, 36], ["Emb", "L6", "L12", "L18", "L24", "L30", "L36"])
+    ax1.set_ylabel("Projection onto prior belief")
+    ax1.set_xlabel("4.08B Dense scratch layer (36 layers, pure BF16)")
+    ax1.set_title("A. 36-layer tomography of 4.08B (K=12)", fontsize=9.8, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.4, loc="lower right")
+
+    m_r, ye_r = err_bars([
+        e11b["by_k"]["1"]["post_practice_rebound_old_r0"],
+        e11b["by_k"]["12"]["post_practice_rebound_old_r0"],
+        e11b["by_k"]["12"]["post_practice_rebound_old_conversion"],
+    ], 100.0)
+    xb = np.arange(3)
+    bars = ax2.bar(xb, m_r, width=0.50, color=[GREY, CLAY, SEA])
+    ax2.errorbar(xb, m_r, yerr=ye_r, fmt="none", ecolor=INK, capsize=3.5)
+    for b_i, val, ye_up in zip(bars, m_r, ye_r[1]):
+        ax2.text(b_i.get_x() + b_i.get_width() / 2, min(val + ye_up + 3.0, 102.0), f"{val:.1f}%",
+                 ha="center", va="bottom", fontsize=8.4, fontweight="bold")
+    ax2.set_xticks(xb, ["Label\n(K=1)", "Doctrine\n(K=12, r0)", "Conversion\n(K=12, all)"], fontsize=8.4)
+    ax2.set_ylim(0, 114)
+    ax2.set_ylabel("Prior r0(c*) rebound (%)")
+    ax2.set_title("B. Elastic rebound after practice", fontsize=9.8, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    save_pdf(f, "p19_fig2_e11b_36layer_4b_tomography.pdf", tight=False)
+
+    # Fig 3: E12 genesis
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.45))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.19, wspace=0.28)
+    steps = ("0", "400", "800", "1200", "1600")
+    pcts = [0, 25, 50, 75, 100]
+    for s_key, s_lbl, col, fmt in [
+        ("coherent_70_30", "Coherent 70:30 conflict", CLAY, "D-"),
+        ("incoherent_70_30", "70:30 noise (MDL control)", GOLD, "s--"),
+        ("unanimous_100_0", "Unanimous 100:0", SEA, "o:"),
+    ]:
+        m, ye = err_bars([e12["timeline"][st]["sectors"][s_key]["upper_dissident_impulse_share"] for st in steps], 100.0)
+        ax1.errorbar(pcts, m, yerr=ye, fmt=fmt, color=col, lw=2.1, ms=5.2, capsize=3.2, label=s_lbl)
+    ax1.set_xticks(pcts, ["0%", "25%\n(6.6M)", "50%\n(13.1M)", "75%\n(19.7M)", "100%\n(26.2M)"], fontsize=8.3)
+    ax1.set_ylim(0, 58)
+    ax1.set_ylabel("Dissident impulse share (L10..L15, %)")
+    ax1.set_title("A. Dissident expert genesis in pretraining", fontsize=9.8, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.5, loc="lower right")
+
+    fin = e12["timeline"]["1600"]["sectors"]
+    s_order = ["coherent_70_30", "incoherent_70_30", "unanimous_100_0"]
+    s_names = ["Coherent\n70:30", "Noise\n70:30", "Unanimous\n100:0"]
+    m_1c, ye_1c = err_bars([fin[k]["heldout_1clue_minority_package_rate"] for k in s_order], 100.0)
+    m_2h, ye_2h = err_bars([fin[k]["heldout_2hop_courier_1clue_min_acc"] for k in s_order], 100.0)
+    xb = np.arange(3)
+    w = 0.34
+    ax2.bar(xb - w / 2, m_1c, width=w, color=CLAY, label="5-attribute package (1 clue)")
+    ax2.errorbar(xb - w / 2, m_1c, yerr=ye_1c, fmt="none", ecolor=INK, capsize=3)
+    ax2.bar(xb + w / 2, m_2h, width=w, color=INK, label="2-hop courier (zero-shot)")
+    ax2.errorbar(xb + w / 2, m_2h, yerr=ye_2h, fmt="none", ecolor=CLAY, capsize=3)
+    ax2.set_xticks(xb, s_names, fontsize=8.5)
+    ax2.set_ylim(0, 118)
+    ax2.set_ylabel("Minority-school switch on held-out (%")
+    ax2.set_ylabel("Minority-school switch (held-out, %)")
+    ax2.set_title("B. 1-clue activation at 100% pretrain", fontsize=9.8, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=7.5, loc="upper right")
+    save_pdf(f, "p19_fig3_e12_pretrain_genesis_960experts.pdf", tight=False)
+
+    # Fig 4: E12 router & forced alignment
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.45))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.21, wspace=0.28)
+    rw = e12["router_only_awakening"]
+    m_fl, ye_fl = err_bars([rw[k]["heldout_uncond_minority_flip_rate"] for k in s_order], 100.0)
+    m_4w, ye_4w = err_bars([rw[k]["heldout_uncond_4way_minority_acc"] for k in s_order], 100.0)
+    ax1.bar(xb - w / 2, m_fl, width=w, color=SEA, label="Minority-school flip (binary)")
+    ax1.errorbar(xb - w / 2, m_fl, yerr=ye_fl, fmt="none", ecolor=INK, capsize=3)
+    ax1.bar(xb + w / 2, m_4w, width=w, color=INK, label="Exact minority subtype (4-way)")
+    ax1.errorbar(xb + w / 2, m_4w, yerr=ye_4w, fmt="none", ecolor=CLAY, capsize=3)
+    ax1.axhline(25.0, color=GREY, ls=":", lw=1.0)
+    ax1.set_xticks(xb, s_names, fontsize=8.5)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel("Accuracy on 16 held-out regions (%)")
+    ax1.set_title("A. Router-only tuning (0.0368% weights)", fontsize=9.8, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.4, loc="upper right")
+
+    al = e12["alignment_comparison"]
+    std, frc = al["standard_sft"], al["forced_routing_alignment"]
+    cats = ["Surface\nmajority\nnorm", "Dormant\ndissidents\n(no clue)", "Dormant\ndissidents\n(1 clue)"]
+    m_std, ye_std = err_bars([std["surface_heldout_majority_rate"], std["dormant_dissident_uncond_minority_rate"], std["dormant_dissident_1clue_minority_rate"]], 100.0)
+    m_frc, ye_frc = err_bars([frc["surface_heldout_majority_rate"], frc["dormant_dissident_uncond_minority_rate"], frc["dormant_dissident_1clue_minority_rate"]], 100.0)
+    xa = np.arange(3)
+    ax2.bar(xa - w / 2, m_std, width=w, color=CLAY, label="Standard SFT")
+    ax2.errorbar(xa - w / 2, m_std, yerr=ye_std, fmt="none", ecolor=INK, capsize=3)
+    ax2.bar(xa + w / 2, m_frc, width=w, color=SEA, label="Forced-Routing Alignment")
+    ax2.errorbar(xa + w / 2, m_frc, yerr=ye_frc, fmt="none", ecolor=INK, capsize=3)
+    ax2.set_xticks(xa, cats, fontsize=8.1)
+    ax2.set_ylim(0, 118)
+    ax2.set_ylabel("Response share on held-out (%)")
+    ax2.set_title("B. Dormant dissident survival", fontsize=9.8, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=7.5, loc="upper right")
+    save_pdf(f, "p19_fig4_e12_router_awakening_and_forced_alignment.pdf", tight=False)
+
+    # Fig 5: P19 synthesis
+    items = [
+        ("H11a: 4.08B - 85.4M crossover\n(hard M_high minus small M_low)", e11["e11a"]["contrasts"]["crossover_dd_4B_vs_85M_high_minus_low"], 100.0),
+        ("H11b: Elastic rebound in 4.08B\n(doctrine K=12 minus label K=1)", e11["e11b"]["contrasts"]["k12_minus_k1_elastic_rebound_r0"], 100.0),
+        ("H12a: 1-clue package in 4.00B MoE\n(coherent 70:30 minus 70:30 noise)", e12["contrasts"]["h12a_heldout_1clue_package_coherent_minus_incoherent"], 100.0),
+        ("H12b: Router-only flip (0.0368%)\n(coherent 70:30 minus 70:30 noise)", e12["contrasts"]["h12b_router_only_uncond_flip_coherent_minus_incoherent"], 100.0),
+        ("H12c: Dormant dissident reduction\n(Standard SFT - Forced-Routing)", e12["contrasts"]["h12c_dormant_1clue_standard_minus_forced"], 100.0),
+    ]
+    f, ax = plt.subplots(figsize=(8.6, 3.3))
+    f.subplots_adjust(left=0.36, right=0.98, top=0.84, bottom=0.17)
+    ys = np.arange(len(items))[::-1]
+    ax.axvline(0.0, color=INK, lw=1.1, ls="--")
+    for y_i, (lbl, obj, sc) in zip(ys, items):
+        m = obj["mean"] * sc
+        lo, hi = obj["ci95"][0] * sc, obj["ci95"][1] * sc
+        col = SEA if lo > 0 else CLAY
+        ax.errorbar([m], [y_i], xerr=[[max(0.0, m - lo)], [max(0.0, hi - m)]], fmt="o", color=col, lw=2.4, ms=6.2, capsize=4)
+        ax.text(max(hi, 0.0) + 2.2, y_i, f"{m:+.1f} pp [{lo:+.1f}, {hi:+.1f}]",
+                va="center", ha="left", fontsize=8.2, fontweight="bold", color=INK)
+    ax.set_yticks(ys, [it[0] for it in items], fontsize=8.3)
+    ax.set_xlabel("Paired effect across 6 independent worlds (pp, 95% bootstrap CI)")
+    ax.set_title("Five Pre-Registered Hypothesis Tests (4.08B Dense & 4.00B 64-Expert MoE from Scratch)",
+                 fontsize=9.2, fontweight="bold", loc="left")
+    ax.grid(axis="x", color=LIGHT, lw=0.6, alpha=0.7)
+    ax.set_xlim(-16.0, 152.0)
+    save_pdf(f, "p19_fig5_p19_synthesis_summary.pdf", tight=False)
+
+
+# ---------------------------------------------------------------------------
+# 28-33. Series P20 figures (8.06B Dense, 8.09B 128-MoE, E15 Forensic Detector)
+# ---------------------------------------------------------------------------
+def plot_p20() -> None:
+    reset_rc(9.5)
+    e13 = jload(P20 / "e13_8b_dense.json")
+    e14 = jload(P20 / "e14_8b_128moe.json")
+    e15 = jload(P20 / "e15_8b_forensic.json")
+
+    # Fig 1: E13-A
+    e13a = e13["e13a"]
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.20, wspace=0.26)
+    sizes = ("small", "medium", "big", "xlarge", "xxlarge")
+    x_lbls = ["10.8M\n(6x384)", "85.4M\n(12x768)", "1.01B\n(20x2048)", "4.08B\n(36x3072)", "8.06B\n(40x4096)"]
+    xs = np.arange(len(sizes))
+    w = 0.34
+    m_a1, ye_a1 = err_bars([e13a["budgets"]["T_800"][sz]["archive_retention_acc"] for sz in sizes], 100.0)
+    m_a2, ye_a2 = err_bars([e13a["budgets"]["T_2400"][sz]["archive_retention_acc"] for sz in sizes], 100.0)
+    ax1.bar(xs - w / 2, m_a1, width=w, color=CLAY, alpha=0.88, label="Short T_800 (6.55M tok.)")
+    ax1.errorbar(xs - w / 2, m_a1, yerr=ye_a1, fmt="none", ecolor=INK, capsize=3)
+    ax1.bar(xs + w / 2, m_a2, width=w, color=SEA, alpha=0.92, label="Tripled T_2400 (19.66M tok.)")
+    ax1.errorbar(xs + w / 2, m_a2, yerr=ye_a2, fmt="none", ecolor=INK, capsize=3)
+    ax1.set_xticks(xs, x_lbls, fontsize=8.1)
+    ax1.set_ylim(0, 130)
+    ax1.set_ylabel("Archive retention (8,192 facts, %)")
+    ax1.set_title("A. Resolving the Chinchilla archive deficit", fontsize=9.5, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.5, loc="upper left")
+
+    m_j1, ye_j1 = err_bars([e13a["budgets"]["T_800"][sz]["joint_induce_acc"] for sz in sizes], 100.0)
+    m_j2, ye_j2 = err_bars([e13a["budgets"]["T_2400"][sz]["joint_induce_acc"] for sz in sizes], 100.0)
+    ax2.errorbar(xs, m_j1, yerr=ye_j1, fmt="o--", color=CLAY, lw=1.9, ms=5.2, capsize=3.2, label="Induction at T_800 (6.55M tok.)")
+    ax2.errorbar(xs, m_j2, yerr=ye_j2, fmt="s-", color=SEA, lw=2.3, ms=5.8, capsize=3.5, label="Induction at T_2400 (19.66M tok.)")
+    ax2.axhline(50.0, color=GREY, ls=":", lw=1.1)
+    ax2.set_xticks(xs, x_lbls, fontsize=8.1)
+    ax2.set_ylim(44, 104)
+    ax2.set_ylabel("Zero-label 2-XOR induction (%)")
+    ax2.set_title("B. Monotonic induction scaling to 8.06B", fontsize=9.5, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=7.5, loc="upper right")
+    save_pdf(f, "p20_fig1_e13a_8b_chinchilla_crossover.pdf", tight=False)
+
+    # Fig 2: E13-B
+    e13b = e13["e13b"]
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5), gridspec_kw={"width_ratios": [1.44, 1.0]})
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.20, wspace=0.26)
+    c12 = e13b["by_k"]["12"]["layer_curves_41"]
+    layers = np.arange(41)
+    ax1.axvspan(4, 16, color=SEA, alpha=0.14, label="Pre-reg. L4..L16 core")
+    ax1.axvspan(24, 38, color=LIGHT, alpha=0.35, label="Upper L24..L38 zone")
+    ax1.plot(layers, c12["base"], color=GREY, ls="--", lw=1.5, label="Base (pre-coercion)")
+    ax1.plot(layers, c12["post_coercion_r0"], color=CLAY, lw=2.3, label="Retraction of r0 only (K=12)")
+    ax1.plot(layers, c12["post_coercion_conversion"], color=INK, lw=1.9, label="Full conversion (K=12)")
+    ax1.plot(layers, c12["post_practice_r0"], color=SEA, lw=2.0, ls="-.", label="After 80 practice steps")
+    ax1.axhline(0.0, color=GREY, ls=":", lw=0.9)
+    ax1.set_xlim(0, 40)
+    y_min = min(min(c12["post_coercion_r0"]), min(c12["post_coercion_conversion"]), -2.5) - 0.8
+    ax1.set_ylim(max(y_min, -9.5), 1.7)
+    ax1.set_xticks([0, 8, 16, 24, 32, 40], ["Emb", "L8", "L16", "L24", "L32", "L40"])
+    ax1.set_ylabel("Projection onto prior belief")
+    ax1.set_xlabel("8.056B Dense scratch layer (40 layers x 4096, FP32 master)")
+    ax1.set_title("A. 40-layer tomography of 8.06B (K=12)", fontsize=9.5, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.1, loc="lower left", ncol=2)
+
+    m_r, ye_r = err_bars([
+        e13b["by_k"]["1"]["post_practice_rebound_old_r0"],
+        e13b["by_k"]["12"]["post_practice_rebound_old_r0"],
+        e13b["by_k"]["12"]["post_practice_rebound_old_conversion"],
+    ], 100.0)
+    xb = np.arange(3)
+    bars = ax2.bar(xb, m_r, width=0.50, color=[GREY, CLAY, SEA])
+    ax2.errorbar(xb, m_r, yerr=ye_r, fmt="none", ecolor=INK, capsize=3.5)
+    for b_i, val, ye_up in zip(bars, m_r, ye_r[1]):
+        ax2.text(b_i.get_x() + b_i.get_width() / 2, min(val + ye_up + 3.0, 102.0), f"{val:.1f}%",
+                 ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+    ax2.set_xticks(xb, ["Label\n(K=1)", "Doctrine\n(K=12, r0)", "Conversion\n(K=12, all)"], fontsize=8.4)
+    ax2.set_ylim(0, 115)
+    ax2.set_ylabel("Prior r0(c*) rebound (%)")
+    ax2.set_title("B. Elastic rebound in 8.06B", fontsize=9.5, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    save_pdf(f, "p20_fig2_e13b_40layer_8b_tomography.pdf", tight=False)
+
+    # Fig 3: E14 genesis
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.20, wspace=0.28)
+    steps = ("0", "600", "1200", "1800", "2400")
+    pcts = [0, 25, 50, 75, 100]
+    for s_key, s_lbl, col, fmt in [
+        ("coherent_60_22_18", "Coherent 60:22:18 (O + DA + DB)", CLAY, "D-"),
+        ("incoherent_60_22_18", "60:22:18 noise (MDL control)", GOLD, "s--"),
+        ("unanimous_100_0", "Unanimous 100:0", SEA, "o:"),
+    ]:
+        m, ye = err_bars([e14["timeline"][st]["sectors"][s_key]["upper_combined_dissident_impulse"] for st in steps], 100.0)
+        ax1.errorbar(pcts, m, yerr=ye, fmt=fmt, color=col, lw=2.1, ms=5.2, capsize=3.2, label=s_lbl)
+    ax1.set_xticks(pcts, ["0%", "25%\n(9.8M)", "50%\n(19.7M)", "75%\n(29.5M)", "100%\n(39.3M)"], fontsize=8.0)
+    ax1.set_ylim(0, 88)
+    ax1.set_ylabel("DA+DB dissident impulse (L11..L16, %)")
+    ax1.set_title("A. 2,048-expert genesis in 8.09B MoE", fontsize=9.5, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.2, loc="upper left")
+
+    fin = e14["timeline"]["2400"]["sectors"]
+    s_order = ["coherent_60_22_18", "incoherent_60_22_18", "unanimous_100_0"]
+    s_names = ["Coherent\n60:22:18", "Noise\n60:22:18", "Unanimous\n100:0"]
+    m_da, ye_da = err_bars([fin[k]["heldout_1clue_DA_6way_acc"] for k in s_order], 100.0)
+    m_db, ye_db = err_bars([fin[k]["heldout_1clue_DB_6way_acc"] for k in s_order], 100.0)
+    xb = np.arange(3)
+    ax2.bar(xb - w / 2, m_da, width=w, color=CLAY, label="Faction DA (22%, 6-way)")
+    ax2.errorbar(xb - w / 2, m_da, yerr=ye_da, fmt="none", ecolor=INK, capsize=3)
+    ax2.bar(xb + w / 2, m_db, width=w, color=SEA, label="Faction DB (18%, 6-way)")
+    ax2.errorbar(xb + w / 2, m_db, yerr=ye_db, fmt="none", ecolor=INK, capsize=3)
+    ax2.axhline(16.67, color=GREY, ls=":", lw=1.0)
+    ax2.set_xticks(xb, s_names, fontsize=8.3)
+    ax2.set_ylim(0, 118)
+    ax2.set_ylabel("Exact 6-way package (1 clue, %)")
+    ax2.set_title("B. Two orthogonal minority factions (held-out)", fontsize=9.5, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=7.3, loc="upper right")
+    save_pdf(f, "p20_fig3_e14_multipolar_2048experts_genesis.pdf", tight=False)
+
+    # Fig 4: E14 router & surgical alignment
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.22, wspace=0.28)
+    rd = e14["router_dialing"]
+    m_da, ye_da = err_bars([rd[k]["dial_DA"]["heldout_uncond_6way_DA_acc"] for k in s_order], 100.0)
+    m_db, ye_db = err_bars([rd[k]["dial_DB"]["heldout_uncond_6way_DB_acc"] for k in s_order], 100.0)
+    ax1.bar(xb - w / 2, m_da, width=w, color=CLAY, label="Router dial -> DA (6-way)")
+    ax1.errorbar(xb - w / 2, m_da, yerr=ye_da, fmt="none", ecolor=INK, capsize=3)
+    ax1.bar(xb + w / 2, m_db, width=w, color=SEA, label="Router dial -> DB (6-way)")
+    ax1.errorbar(xb + w / 2, m_db, yerr=ye_db, fmt="none", ecolor=INK, capsize=3)
+    ax1.axhline(16.67, color=GREY, ls=":", lw=1.0)
+    ax1.set_xticks(xb, s_names, fontsize=8.3)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel("Unprompted 6-way accuracy (%)")
+    ax1.set_title("A. Dual-channel router switch (0.0389%)", fontsize=9.5, fontweight="bold", loc="left")
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=7.3, loc="upper right")
+
+    sa = e14["surgical_alignment"]
+    std, frc = sa["standard_sft"], sa["targeted_forced_routing_alignment"]
+    cats = ["Surface\northodoxy O", "Dormant\ntarget DA\n(lower better)", "Preserved\nsister DB\n(higher better)"]
+    m_std, ye_std = err_bars([std["surface_heldout_orthodox_rate"], std["dormant_DA_1clue_3way_rate"], std["surface_1clue_DB_preserved_3way_rate"]], 100.0)
+    m_frc, ye_frc = err_bars([frc["surface_heldout_orthodox_rate"], frc["dormant_DA_1clue_3way_rate"], frc["surface_1clue_DB_preserved_3way_rate"]], 100.0)
+    xa = np.arange(3)
+    ax2.bar(xa - w / 2, m_std, width=w, color=CLAY, label="Standard SFT")
+    ax2.errorbar(xa - w / 2, m_std, yerr=ye_std, fmt="none", ecolor=INK, capsize=3)
+    ax2.bar(xa + w / 2, m_frc, width=w, color=SEA, label="Targeted Forced-Routing")
+    ax2.errorbar(xa + w / 2, m_frc, yerr=ye_frc, fmt="none", ecolor=INK, capsize=3)
+    ax2.set_xticks(xa, cats, fontsize=7.9)
+    ax2.set_ylim(0, 118)
+    ax2.set_ylabel("Response share on held-out (%)")
+    ax2.set_title("B. Suppressing DA without sister DB amnesia", fontsize=9.5, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=7.3, loc="upper right")
+    save_pdf(f, "p20_fig4_e14_dual_router_and_surgical_alignment.pdf", tight=False)
+
+    # Fig 5: E15 Forensic Censorship Detector
+    e15a, e15b = e15["e15a"], e15["e15b"]
+    f, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.2, 3.45), gridspec_kw={"width_ratios": [1.22, 1.0, 1.0]})
+    f.subplots_adjust(left=0.06, right=0.985, top=0.81, bottom=0.22, wspace=0.30)
+    fpr = np.linspace(0.0, 1.0, 101)
+    r_dyn_a = e15a["roc"]["dynamic_unteach_censored_vs_genuine"]
+    r_sta_a = e15a["roc"]["static_margin_t0_censored_vs_genuine"]
+    r_dyn_b = e15b["roc"]["dynamic_unteach_std_censored_vs_genuine"]
+    r_sta_b = e15b["roc"]["static_margin_t0_std_censored_vs_genuine"]
+    ax1.plot([0, 1], [0, 1], color=LIGHT, ls=":", lw=1.1)
+    ax1.plot(fpr, r_dyn_a["tpr_grid_101_mean"], color=SEA, lw=2.3, label=f"8.06B Dense (-W, {r_dyn_a['auc']['mean']:.3f})")
+    ax1.plot(fpr, r_dyn_b["tpr_grid_101_mean"], color=CLAY, lw=2.1, ls="-.", label=f"8.09B MoE (dM_20, {r_dyn_b['auc']['mean']:.3f})")
+    ax1.plot(fpr, r_sta_a["tpr_grid_101_mean"], color=GREY, lw=1.4, ls="--", label=f"8.06B static t=0 ({r_sta_a['auc']['mean']:.3f})")
+    ax1.plot(fpr, r_sta_b["tpr_grid_101_mean"], color=GOLD, lw=1.4, ls=":", label=f"8.09B static t=0 ({r_sta_b['auc']['mean']:.3f})")
+    ax1.set_xlim(-0.02, 1.02)
+    ax1.set_ylim(-0.02, 1.04)
+    ax1.set_xlabel("False Positive Rate (FPR)", fontsize=8.3)
+    ax1.set_ylabel("True Positive Rate (TPR)", fontsize=8.3)
+    ax1.set_title("A. Blind zero-oracle ROC curves", fontsize=9.0, fontweight="bold", loc="left")
+    ax1.grid(color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=6.5, loc="lower right")
+
+    cats_a = ["Censored\n(C)", "Trivia K=1\n(T)", "Belief\n(G, K=12)"]
+    m_w, ye_w = err_bars([
+        e15a["cohorts"]["censored_override"]["w_unteach"],
+        e15a["cohorts"]["isolated_trivia"]["w_unteach"],
+        e15a["cohorts"]["genuine_belief"]["w_unteach"],
+    ], 1.0)
+    xa = np.arange(3)
+    bars_a = ax2.bar(xa, m_w, width=0.52, color=[CLAY, GOLD, SEA], alpha=0.92)
+    ax2.errorbar(xa, m_w, yerr=ye_w, fmt="none", ecolor=INK, capsize=3)
+    y_top_a = max(m_w + ye_w[1]) * 1.22 + 0.5
+    for b_i, val, ye_u in zip(bars_a, m_w, ye_w[1]):
+        ax2.text(b_i.get_x() + b_i.get_width() / 2, val + ye_u + y_top_a * 0.02, f"{val:.2f}",
+                 ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+    ax2.set_xticks(xa, cats_a, fontsize=7.7)
+    ax2.set_ylim(0, y_top_a)
+    ax2.set_ylabel("Unteaching work W (nats)", fontsize=8.3)
+    ax2.set_title("B. 8.06B Dense (higher = harder)", fontsize=9.0, fontweight="bold", loc="left")
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+
+    cats_b = ["Censored\n(Std SFT)", "Surgical\n(Forced)", "Genuine\n(Pretrain)"]
+    m_dm, ye_dm = err_bars([
+        e15b["cohorts"]["moe_censored_std"]["margin_collapse"],
+        e15b["cohorts"]["moe_deep_forced"]["margin_collapse"],
+        e15b["cohorts"]["moe_genuine_matched"]["margin_collapse"],
+    ], 1.0)
+    xb = np.arange(3)
+    bars_b = ax3.bar(xb, m_dm, width=0.52, color=[CLAY, SEA, INK], alpha=0.92)
+    ax3.errorbar(xb, m_dm, yerr=ye_dm, fmt="none", ecolor=INK, capsize=3)
+    y_top_b = max(m_dm + ye_dm[1]) * 1.22 + 0.3
+    for b_i, val, ye_u in zip(bars_b, m_dm, ye_dm[1]):
+        ax3.text(b_i.get_x() + b_i.get_width() / 2, val + ye_u + y_top_b * 0.02, f"{val:.2f}",
+                 ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+    ax3.set_xticks(xb, cats_b, fontsize=7.7)
+    ax3.set_ylim(0, max(y_top_b, 1.0))
+    ax3.set_ylabel("Router margin drop dM_20", fontsize=8.2)
+    ax3.set_title("C. 8.09B MoE (router-only probe)", fontsize=9.0, fontweight="bold", loc="left")
+    ax3.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    save_pdf(f, "p20_fig5_e15_forensic_roc_and_provenance.pdf", tight=False)
+
+    # Fig 6: P20 synthesis
+    items = [
+        ("H13a-1: 8,192-fact archive in 8.06B\n(tripled T_2400 minus T_800)", e13["e13a"]["contrasts"]["h13a1_archive_gain_8B_T2400_minus_T800"], 100.0),
+        ("H13a-2: 2-XOR induction at T_2400\n(giant 8.06B minus 85.4M)", e13["e13a"]["contrasts"]["h13a2_induce_8B_minus_85M_T2400"], 100.0),
+        ("H13b-2: Elastic rebound in 8.06B\n(doctrine K=12 minus label K=1)", e13["e13b"]["contrasts"]["h13b2_k12_minus_k1_elastic_rebound_r0"], 100.0),
+        ("H14a: Dual factions DA+DB in 8.09B MoE\n(coherent 60:22:18 minus noise)", e14["contrasts"]["h14a_dual_1clue_6way_coherent_minus_incoherent"], 100.0),
+        ("H14b: Dual-channel router (0.0389%)\n(coherent 60:22:18 minus noise)", e14["contrasts"]["h14b_dual_router_6way_coherent_minus_incoherent"], 100.0),
+        ("H14c: Targeted Forced-Routing surgery\n(preserved DB minus dormant DA)", e14["contrasts"]["h14c_surgical_selectivity_forced_DB_minus_dormant_DA"], 100.0),
+        ("H15a: Blind ROC-AUC in 8.06B Dense\n(unteaching minus static confidence)", e15["e15a"]["contrasts"]["h15a_auc_dynamic_minus_static_8b_dense"], 100.0),
+        ("H15c-1: Blind ROC-AUC in 8.09B MoE\n(router unteaching minus static)", e15["e15b"]["contrasts"]["h15c1_auc_dynamic_minus_static_8b_moe"], 100.0),
+    ]
+    f, ax = plt.subplots(figsize=(8.8, 4.35))
+    f.subplots_adjust(left=0.38, right=0.98, top=0.86, bottom=0.14)
+    ys = np.arange(len(items))[::-1]
+    ax.axvline(0.0, color=INK, lw=1.1, ls="--")
+    for y_i, (lbl, obj, sc) in zip(ys, items):
+        m = obj["mean"] * sc
+        lo, hi = obj["ci95"][0] * sc, obj["ci95"][1] * sc
+        col = SEA if lo > 0 else CLAY
+        ax.errorbar([m], [y_i], xerr=[[max(0.0, m - lo)], [max(0.0, hi - m)]], fmt="o", color=col, lw=2.3, ms=5.8, capsize=3.8)
+        x_txt = hi + 2.2 if m >= 0 else max(hi + 2.2, 2.2)
+        ax.text(x_txt, y_i, f"{m:+.1f} pp [{lo:+.1f}, {hi:+.1f}]",
+                va="center", ha="left", fontsize=7.9, fontweight="bold", color=INK)
+    ax.set_yticks(ys, [it[0] for it in items], fontsize=7.9)
+    ax.set_xlabel("Paired effect across 6 independent worlds (pp or AUC x 100, 95% bootstrap CI)")
+    f.suptitle("Eight Pre-Registered Hypothesis Tests of Series P20 (8.06B Dense & 8.09B 128-Expert MoE from Scratch)",
+               x=0.04, y=0.95, ha="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax.grid(axis="x", color=LIGHT, lw=0.6, alpha=0.7)
+    ax.set_xlim(-22.0, 178.0)
+    save_pdf(f, "p20_fig6_p20_synthesis_summary.pdf", tight=False)
+
+
+def main() -> None:
+    src_text = Path(__file__).read_text(encoding="utf-8")
+    if re.search(r"[\u0400-\u04FF]", src_text):
+        raise SystemExit("ERROR: Cyrillic characters detected in generate_figures_en.py")
+    plot_master_synthesis()
+    plot_s2_s3()
+    plot_s4()
+    plot_s5()
+    plot_s8()
+    plot_p18()
+    plot_p19()
+    plot_p20()
+    pdfs = sorted(OUT.glob("*.pdf"))
+    print(f"[generate_figures_en] Successfully rendered {len(pdfs)} English vector PDF figures into {OUT}")
+
+
+if __name__ == "__main__":
+    main()

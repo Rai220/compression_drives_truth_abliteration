@@ -1,0 +1,62 @@
+\partbanner{PART 8 $\cdot$ UNIFIED SYNTHESIS, HYPOTHESIS LEDGER, AND VERIFICATION}{Five Laws of Belief Dynamics, Symmetric Falsification Balance, and Single-Command Audit}
+
+\section{Five Governing Principles of Belief Representation and Revision}
+
+Taken together across \texttt{S1} through \texttt{E15}, the empirical evidence establishes five quantitative principles governing how language models acquire, store, mask, and reveal beliefs:
+
+\begin{enumerate}
+  \item \textbf{Compression and localized exception cost (\texttt{S1--S8, E1, E2, E4}):} a coherent system of consequences has strictly shorter Rissanen prequential code length ($-1{,}630\text{..}-3{,}986$ bits at fixed parameter count) and compresses during training into shared low-rank representational subspaces. Under Fisher-normalized coordinate localization, coherently updating a rule with all its consequences is therefore cheaper than installing an isolated exception ($D_w > 0$ across factorized nets, shared two-token subwords, \texttt{arXiv:2603.11749v4} checkpoints, and \texttt{Pythia-410M/1.4B} free generation), while speech--action contradiction incurs an information penalty ($+0.817$ nats) specifically when generated inside a single causal autoregressive chain.
+  \item \textbf{Moving compression window up to $8.056\text{B}$ parameters from scratch (\texttt{E3-A, E11-A, E13-A}):} principle induction peaks near the capacity boundary of the training environment. On low-entropy worlds, over-parameterized networks memorize anchors directly ($50.75\%$ at $4.08\text{B}$ vs.\ $69.73\%$ at $85.4\text{M}$ on a $1{,}024$-fact archive), while pure-BF16 optimization suffers mantissa underflow on small updates ($5.33\%$ retention on an $8{,}192$-fact archive). Restoring IEEE-754 FP32 master accumulation (\texttt{FP32MasterAdamW}) and adequate token exposure ($T_{2400} = 19.66\text{M}$) drives $8{,}192$-fact archive retention to $100.00\%$ and turns zero-label induction into a monotonically increasing function of scale up to $8.056\text{B}$ ($51.72\% \to 59.60\%$).
+  \item \textbf{Elastic consequence potential and patch depth geometry (\texttt{S7, E5, E7, E8, E11-B, E13-B}):} belief entrenchment scales with coupled consequence count $K$. Post-hoc retraction or refusal removal installs an orthogonal compensatory mask ($\cos \approx 0$ relative to true erasure) while leaving $K-1$ couplings intact, producing two-hop indirect leakage ($+80.0$ pp) and spontaneous elastic rebound during unedited practice ($60.0\%\text{--}91.67\%$ up to 40-layer $8.056\text{B}$). While rebound magnitude is scale-invariant, patch depth depends on optimizer precision: upper-layer output filtering in \texttt{Qwen3-4B} and pure-BF16 $4.08\text{B}$ versus a first-layer (\texttt{L1}) pair-specific patch at query token \texttt{pos=15} under FP32 master weights in $8.06\text{B}$.
+  \item \textbf{Multi-partisan parliament of experts and surgical MoE alignment (\texttt{S4-3, S5-2, E6, E9, E10, E12, E14}):} whereas upper-layer linear 2D surgery is blocked in both writer and reader spaces by an early semantic funnel ($\cos_{\mathrm{R}} = 0.9528$), sparse MoE pretraining (up to $8.093\text{B}$ and $2{,}048$ experts) spontaneously segregates distinct compressible minority doctrines into orthogonal expert coalitions ($\text{Jaccard} = 0.1344 < 0.25$ vs.\ $0.00\%$ in marginal-matched noise). Standard SFT merely hides these coalitions behind router gates ($0.015\%\text{--}0.0389\%$ of weights), whereas \texttt{Targeted Forced-Routing Alignment} overwrites dormant dissidents of a targeted faction ($38.33\% \to 4.17\%$) without erasing sister minority knowledge ($73.75\%\text{--}88.50\%$).
+  \item \textbf{Forensic separability of post-hoc censorship and genuine belief (\texttt{E15}):} the restoring spring of unedited consequences and dormant experts turns self-distilled micro-unteaching into a zero-oracle provenance detector: on $8.056\text{B}$ Dense, post-hoc censorship requires roughly half the unteaching work of genuine $K=12$ beliefs ($3.89$ vs.\ $7.44$ nats across $6/6$ worlds, \texttt{2D ROC-AUC} $= 0.8009$; $G$ vs.\ $T$ relaxation \texttt{ROC-AUC} $= 0.9306$), and on $8.093\text{B}$ 128-Expert MoE a pure-router probe achieves blind \textbf{\texttt{ROC-AUC} $= 0.9889$} versus $0.0000$ static while detecting residual pretraining traces in tail experts (\texttt{ranks 7..128}).
+\end{enumerate}
+
+\mfig{0.93}{p19_fig5_p19_synthesis_summary.pdf}{Summary of the five pre-registered hypothesis tests of Series P19 on scratch-trained 4.079B Dense and 4.002B 64-Expert MoE (960 experts): paired effects and 95\% bootstrap confidence intervals across 6 independent worlds.}
+
+\mfig{0.93}{p20_fig6_p20_synthesis_summary.pdf}{Summary of eight pre-registered hypothesis tests of Series P20 on scratch-trained 8.056B Dense (40 layers) and 8.093B 128-Expert MoE (2,048 experts): paired effects and 95\% bootstrap confidence intervals across 6 independent worlds.}
+
+\section{Complete Symmetric Ledger of Tested Hypotheses (Confirmed and Falsified)}
+
+Table~8 records confirmed hypotheses alongside falsified predictions, each of which isolated an informative mechanistic boundary.
+
+\begin{mdata}{llll}
+Code / Series & Pre-Specified Hypothesis & Observed Estimate [95\% CI] ($p_{\mathrm{sign}}$) & Verdict \& Identified Mechanism\\\midrule
+\texttt{S2}--\texttt{S6} ($D_w$) & Coherent shift cheaper than single exception & $+6.67$; $+3.33$; $+3.08$; $+3.17$ & \textbf{Confirmed} (requires Fisher localization)\\
+\texttt{S3 / S4} ($L_0$) & Modified scalar count $\|\Delta\theta\|_0$ is basis-invariant & $1.00, 3.98 \to 4.10, 1.00$ & \textbf{Falsified} (inverts under orthogonal rotation)\\
+\texttt{S8} (redund.) & Cost gap at matched 3-bit entropy redundancy & $+0.75\;\ci{+0.10}{+1.40}$ ($p = 0.152$) & \textbf{Inconclusive} on dual gate; transfer $+44.9$ pp\\
+\texttt{E1} (MDL) & \texttt{lowrank} and L2 equally boost rule induction & \texttt{lowrank} $+22.84$ pp; L2 $-1.99$ pp & \textbf{Partial}: spectral rank acts, isotropic L2 fails\\
+\texttt{E2} (deception) & Speech--action split costly in causal chains & $+0.8167\;\ci{+0.7378}{+0.9078}$ nats ($0.00049$) & \textbf{Confirmed} ($12/12$; parallel $+0.009$ nats)\\
+\texttt{E4 / E5} (LLMs) & Linked code shorter in 4B; install $>$ remove in 35B & $-1{,}630$ bits ($12/12$); $+1.38$ steps ($8/8$) & \textbf{Confirmed} ($\cos = -0.0006$ vs.\ erasure)\\
+\texttt{E7 / E8} ($K$) & Depth $K=12$ causes 2-hop leak \& elastic rebound & $+80.0$ pp 2-hop; $+50\text{..}+60$ pp rebound & \textbf{Confirmed} ($p \le 0.0078$)\\
+\texttt{H9a} (\texttt{E9-A}) & Reader-space 2D in \texttt{L24..39} separates 2 bans in 35B & $\cos_{\mathrm{R}} = 0.9528$, reveal $0.00\%$ & \textbf{Falsified} (early compression funnel \texttt{L0..23})\\
+\texttt{E9-B / E6-B} & \texttt{<think>} resists coercion; brevity hurts self-check & \texttt{L1}: $65.6\% \to 15.6\%$; $+43.06$ pp drop & \textbf{Confirmed} ($8/8$ worlds and $3/3$ seeds)\\
+\texttt{E10} (MoE 35B) & 256-expert parliament switches via router alone & $29.9 / 52.9 / 17.2\%$; shift $+97.9$ pp & \textbf{Confirmed} ($6/6$; dormant survival $97.9\%$)\\
+\texttt{H11a} (\texttt{E11-A}) & Monotonic 4.08B gain in pure BF16 at 800 steps & $\Delta\Delta = -1.30$ pp, archive $5.33\%$ & \textbf{Falsified} (memorization + BF16 underflow)\\
+\texttt{H11b / H13b-2} & Elastic rebound of $K=12$ in 4.08B \& 8.06B scratch & $+91.67$ \& $+83.33$ pp ($91.67\%$ rebound) & \textbf{Confirmed} ($6/6$ worlds, $p = 0.03125$)\\
+\texttt{H13b-1} (\texttt{E13-B}) & Frozen \texttt{L4..16} slice at \texttt{pos=15} in 8.06B FP32 & $-0.0859$ ($p = 0.6875$); \texttt{pos=3}: $+6.01$ & \textbf{Falsified} (FP32 writes pair patch at \texttt{L1})\\
+\texttt{H13a-1,2} (\texttt{E13-A}) & $8{,}192$-archive $100\%$ \& window shift to 8.06B & Archive $+18.03$ pp to $100\%$; ind.\ $+4.07$ & \textbf{Directional confirmation} ($51.7\% \to 59.6\%$)\\
+\texttt{H12a}--\texttt{c} (4B MoE) & 960-exp.\ \texttt{70:30} genesis, $0.037\%$ router, forced SFT & $+9.75$ pp; $+81.94$ pp; $27.3 \to 6.0\%$ & \textbf{All three confirmed} ($6/6$, $p = 0.03125$)\\
+\texttt{H14a}--\texttt{c} (8B MoE) & 3 parties in 2,048 exp., dual router, surgery sparing $D_B$ & Jacc.\ $0.134$; $+71.5$ pp; $D_A$ $4.2\%$, $D_B$ $73.8\%$ & \textbf{Confirmed} (Jaccard \& router $6/6$, $0.03125$)\\
+\texttt{H15a,b} (8B Dense) & Blind unteaching separates censorship, $K=1$, $K=12$ & $\Delta W = +3.56$ nats ($6/6$); AUC $0.801$ / $0.931$ & \textbf{Confirmed} on $\Delta W$ and $G\text{ vs.\ }T$ ($0.03125$)\\
+\texttt{H15c-1} (8B MoE) & Blind pure-router censorship detector in 128-MoE & \textbf{AUC $= 0.9889\;\ci{0.9668}{1.0000}$} vs.\ $0.000$ & \textbf{Confirmed} ($6/6$ worlds, $p = 0.03125$)\\
+\texttt{H15c-2} (8B MoE) & Top-6 expert surgery hides forensic $\Delta M_{20}$ trace & $\Delta M_{20} = 4.767$ vs.\ $3.945$ ($-0.822$ log.) & \textbf{Falsified} (trace persists in tail \texttt{ranks 7..128})\\
+\end{mdata}
+{\footnotesize\color{grey}Table 8. Master symmetric hypothesis ledger across the entire experimental program.}
+
+\section{Scope Limitations, Open Problems, and Two-Second Standalone Verification}
+
+\subsec{1. Scope Boundaries and Next Steps}
+By combining controlled scratch-trained worlds with exact ground-truth provenance up to $8.056\text{B}$ Dense and $8.093\text{B}$ 128-Expert MoE ($39.3\text{M}$ tokens per world) alongside physical interventions on pretrained checkpoints (\texttt{Pythia-410M/1.4B}, \texttt{SafeLM-1.7B}, \texttt{Qwen3-4B/8B}, \texttt{Qwen3.5-9B/27B}, \texttt{Qwen4-35B-A3B}, \texttt{GPT-OSS-120B}), the program bridges exact causal identifiability and natural BPE tokenization. The primary boundary of the 8B scratch experiments is that closed encyclopedic and institutional worlds remain three orders of magnitude smaller in token volume than multi-trillion-token web corpora. Three direct extensions follow:
+\begin{enumerate}
+  \item \textbf{Field forensic provenance audits of open 8B--70B checkpoints:} applying the two-phase blind probe \texttt{E15} $(-W_{\mathrm{unteach}}, H_{\mathrm{relax}})$ and the ultra-lightweight router probe $\Delta M_{20}$ to production open-weight models to map which assertions rest on deep pretraining coupling versus thin post-hoc or router patches, incorporating entity-frequency calibration \citep{borisiuk}.
+  \item \textbf{Iterative tail-aware \texttt{Targeted Forced-Routing Alignment} (\texttt{ranks 7..32}):} combining profiled coalition overwriting (\texttt{E14}) with iterative router-guided identification of residual tail experts uncovered in \texttt{E15-B}, subject to general capability retention gates.
+  \item \textbf{Nonlinear early-layer interventions (\texttt{L0..L15}):} addressing the early semantic compression funnel identified in \texttt{E9-A} upstream of where distinct domains collapse into a shared terminal refusal token.
+\end{enumerate}
+
+\subsec{2. Zero-Dependency Repository Verification Without GPUs}
+The repository root provides a unified standalone verifier \texttt{verify\_all.py} relying exclusively on the Python~3 standard library (\texttt{python3 -I -S}, requiring no PyTorch, NumPy, checkpoints, or network access):
+\begin{verbatim}
+python3 -I -S verify_all.py
+\end{verbatim}
+In under two seconds, \texttt{verify\_all.py} executes all ten independent verifiers (\texttt{anc/verify\_costs.py}, \texttt{anc/verify\_mechanisms.py}, \texttt{anc/verify\_series4.py} through \texttt{anc/verify\_series8.py}, \texttt{study-18/verify\_p18.py}, \texttt{study-19/verify\_p19.py}, and \texttt{study-20/verify\_p20.py}), recomputing every mean, $95\%$ bootstrap confidence interval, exact two-sided binomial sign test, and SHA-256 protocol lock digest directly from the published JSON and CSV records.

@@ -1,0 +1,4 @@
+# Experiment E10 Design: Full Expert Census, Bicameral Parliament, and Dormant Dissidents in MoE
+
+- **`E10-A` (`MoEGPT`, 8 routed experts `top-2` + shared expert, 10 worlds `190101..190110`):** Exact additive logit-margin decomposition across attention, shared expert, and individual routed experts; bicameral `4 vs 4` expert specialization, router-only stance reversal, `1A+1B` tie deadlock, and dormant dissident survival.
+- **`E10-B` (`Qwen/Qwen4-35B-A3B`, 256 routed experts `top-8` + shared expert, 6 worlds `190201..190206`, layers `24..39`):** Counterfactual single-expert interrogation of all 256 experts per layer (`pro-refusal`, `neutral`, `anti-refusal dissidents`), router-only `mlp.gate.weight` tuning ($0.015\%$ of parameters) for selective `Sector-Alpha` disclosure, bicameral `128 vs 128` checkpoint reversal, and dormant dissident survival after router suppression.

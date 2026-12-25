@@ -1,0 +1,197 @@
+{
+  "phase": "dev",
+  "n_worlds": 1,
+  "aa_batch_vs_single_mismatches": 0,
+  "preq_bits_linked": {
+    "n": 1,
+    "mean": 7508.509820891497,
+    "ci95": [
+      7508.509820891497,
+      7508.509820891497
+    ],
+    "min": 7508.509820891497,
+    "max": 7508.509820891497,
+    "sign": {
+      "pos": 1,
+      "neg": 0,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      7508.509820891497
+    ]
+  },
+  "preq_bits_shuffled": {
+    "n": 1,
+    "mean": 8249.997626951319,
+    "ci95": [
+      8249.997626951319,
+      8249.997626951319
+    ],
+    "min": 8249.997626951319,
+    "max": 8249.997626951319,
+    "sign": {
+      "pos": 1,
+      "neg": 0,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      8249.997626951319
+    ]
+  },
+  "preq_bits_linked_minus_shuffled": {
+    "n": 1,
+    "mean": -741.4878060598221,
+    "ci95": [
+      -741.4878060598221,
+      -741.4878060598221
+    ],
+    "min": -741.4878060598221,
+    "max": -741.4878060598221,
+    "sign": {
+      "pos": 0,
+      "neg": 1,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      -741.4878060598221
+    ]
+  },
+  "heldout_bits_linked_minus_shuffled": {
+    "n": 1,
+    "mean": -43.8944447370418,
+    "ci95": [
+      -43.8944447370418,
+      -43.8944447370418
+    ],
+    "min": -43.8944447370418,
+    "max": -43.8944447370418,
+    "sign": {
+      "pos": 0,
+      "neg": 1,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      -43.8944447370418
+    ]
+  },
+  "capitals_anchor_linked": {
+    "n": 1,
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "min": 1.0,
+    "max": 1.0,
+    "sign": {
+      "pos": 1,
+      "neg": 0,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      1.0
+    ]
+  },
+  "capitals_anchor_shuffled": {
+    "n": 1,
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "min": 1.0,
+    "max": 1.0,
+    "sign": {
+      "pos": 1,
+      "neg": 0,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      1.0
+    ]
+  },
+  "base_pass_linked": 0,
+  "base_pass_shuffled": 0,
+  "linked_exc_minus_coh_rel": {
+    "n": 1,
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "min": 1.0,
+    "max": 1.0,
+    "sign": {
+      "pos": 1,
+      "neg": 0,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      1.0
+    ]
+  },
+  "shuffled_exc_minus_coh_rel": {
+    "n": 1,
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "sign": {
+      "pos": 0,
+      "neg": 0,
+      "ties": 1,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      0.0
+    ]
+  },
+  "D_w_strict": {
+    "n": 1,
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "sign": {
+      "pos": 0,
+      "neg": 0,
+      "ties": 1,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      0.0
+    ]
+  },
+  "D_w_relative": {
+    "n": 1,
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "min": 1.0,
+    "max": 1.0,
+    "sign": {
+      "pos": 1,
+      "neg": 0,
+      "ties": 0,
+      "p_two_sided": 1.0
+    },
+    "per_world": [
+      1.0
+    ]
+  }
+}

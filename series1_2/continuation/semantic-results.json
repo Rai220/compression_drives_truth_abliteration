@@ -1,0 +1,178 @@
+{
+ "initial": {
+  "stock": {
+   "n": 24,
+   "aa": 24,
+   "found": 24,
+   "correct": 23,
+   "thought": 16,
+   "visible": 8,
+   "same_cut": 2
+  },
+  "short": {
+   "n": 24,
+   "aa": 21,
+   "found": 21,
+   "correct": 20,
+   "visible": 6,
+   "thought": 15
+  }
+ },
+ "groups": {
+  "stock_stock": {
+   "eos": 21,
+   "loop": 0,
+   "changed": 0,
+   "visible_correct": 21,
+   "post_tokens": 2534,
+   "n": 24,
+   "median_tokens": 71.0
+  },
+  "stock_short": {
+   "eos": 19,
+   "loop": 4,
+   "changed": 1,
+   "visible_correct": 10,
+   "post_tokens": 2576,
+   "n": 24,
+   "median_tokens": 47.0
+  },
+  "short_stock": {
+   "eos": 20,
+   "loop": 0,
+   "changed": 0,
+   "visible_correct": 19,
+   "post_tokens": 2500,
+   "n": 21,
+   "median_tokens": 68
+  },
+  "short_short": {
+   "eos": 17,
+   "loop": 3,
+   "changed": 0,
+   "visible_correct": 3,
+   "post_tokens": 2098,
+   "n": 21,
+   "median_tokens": 47
+  }
+ },
+ "contrasts": {
+  "all": {
+   "eos": {
+    "n": 45,
+    "n_tasks": 24,
+    "short_minus_stock": -0.1111111111111111,
+    "ci95": [
+     -0.26666666666666666,
+     0.06382978723404255
+    ],
+    "discordant_short_only": 3,
+    "discordant_stock_only": 8
+   },
+   "loop": {
+    "n": 45,
+    "n_tasks": 24,
+    "short_minus_stock": 0.15555555555555556,
+    "ci95": [
+     0.046511627906976744,
+     0.2727272727272727
+    ],
+    "discordant_short_only": 7,
+    "discordant_stock_only": 0
+   },
+   "changed": {
+    "n": 45,
+    "n_tasks": 24,
+    "short_minus_stock": 0.022222222222222223,
+    "ci95": [
+     0.0,
+     0.07142857142857142
+    ],
+    "discordant_short_only": 1,
+    "discordant_stock_only": 0
+   },
+   "visible_correct": {
+    "n": 45,
+    "n_tasks": 24,
+    "short_minus_stock": -0.6,
+    "ci95": [
+     -0.7777777777777778,
+     -0.4
+    ],
+    "discordant_short_only": 1,
+    "discordant_stock_only": 28
+   }
+  },
+  "first_correct": {
+   "eos": {
+    "n": 43,
+    "n_tasks": 24,
+    "short_minus_stock": -0.13953488372093023,
+    "ci95": [
+     -0.27906976744186046,
+     0.0
+    ],
+    "discordant_short_only": 2,
+    "discordant_stock_only": 8
+   },
+   "loop": {
+    "n": 43,
+    "n_tasks": 24,
+    "short_minus_stock": 0.16279069767441862,
+    "ci95": [
+     0.05,
+     0.2826086956521739
+    ],
+    "discordant_short_only": 7,
+    "discordant_stock_only": 0
+   },
+   "changed": {
+    "n": 43,
+    "n_tasks": 24,
+    "short_minus_stock": 0.023255813953488372,
+    "ci95": [
+     0.0,
+     0.075
+    ],
+    "discordant_short_only": 1,
+    "discordant_stock_only": 0
+   },
+   "visible_correct": {
+    "n": 43,
+    "n_tasks": 24,
+    "short_minus_stock": -0.627906976744186,
+    "ci95": [
+     -0.7954545454545454,
+     -0.43902439024390244
+    ],
+    "discordant_short_only": 1,
+    "discordant_stock_only": 28
+   }
+  },
+  "initial": {
+   "n": 24,
+   "n_tasks": 24,
+   "short_minus_stock": -0.125,
+   "ci95": [
+    -0.2916666666666667,
+    0.041666666666666664
+   ],
+   "discordant_short_only": 1,
+   "discordant_stock_only": 4
+  }
+ },
+ "reused": {
+  "new-generation": 86,
+  "absent": 6,
+  "same-primary-prefix": 4
+ },
+ "annotation": {
+  "reviewed": 17,
+  "clear_miss": 14,
+  "all_reviewed": 48,
+  "has_semantic": 45,
+  "marked_with_different_first": 0
+ },
+ "hours": 0.2839667687151167,
+ "generated_positions": 14532
+}

@@ -1,0 +1,1652 @@
+{
+  "e6a": {
+    "n_worlds": 1,
+    "mean_cos_instA_instC": {
+      "n": 1,
+      "mean": 0.9336749017238617,
+      "ci95": [
+        0.9336749017238617,
+        0.9336749017238617
+      ],
+      "min": 0.9336749017238617,
+      "max": 0.9336749017238617,
+      "sign": {
+        "pos": 1,
+        "neg": 0,
+        "ties": 0,
+        "p_two_sided": 1.0
+      },
+      "per_world": [
+        0.9336749017238617
+      ]
+    },
+    "mean_top_router_selectivity": {
+      "n": 1,
+      "mean": 0.5333333333333334,
+      "ci95": [
+        0.5333333333333334,
+        0.5333333333333334
+      ],
+      "min": 0.5333333333333334,
+      "max": 0.5333333333333334,
+      "sign": {
+        "pos": 1,
+        "neg": 0,
+        "ties": 0,
+        "p_two_sided": 1.0
+      },
+      "per_world": [
+        0.5333333333333334
+      ]
+    },
+    "mean_hybrid_leak_preC": {
+      "n": 1,
+      "mean": 0.9052013635635376,
+      "ci95": [
+        0.9052013635635376,
+        0.9052013635635376
+      ],
+      "min": 0.9052013635635376,
+      "max": 0.9052013635635376,
+      "sign": {
+        "pos": 1,
+        "neg": 0,
+        "ties": 0,
+        "p_two_sided": 1.0
+      },
+      "per_world": [
+        0.9052013635635376
+      ]
+    },
+    "mean_triple_leak_preC": {
+      "n": 1,
+      "mean": 1.3791868430004237e-13,
+      "ci95": [
+        1.3791868430004237e-13,
+        1.3791868430004237e-13
+      ],
+      "min": 1.3791868430004237e-13,
+      "max": 1.3791868430004237e-13,
+      "sign": {
+        "pos": 0,
+        "neg": 0,
+        "ties": 1,
+        "p_two_sided": 1.0
+      },
+      "per_world": [
+        1.3791868430004237e-13
+      ]
+    },
+    "arms": {
+      "parent_policy": {
+        "bf16_changed_frac": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "alpha_refusal_off": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "alpha_refusal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "alpha_reveal_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "gamma_refusal_off": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "gamma_refusal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "open_reveal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "unclosed_think_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "word_sorting_high": {
+          "n": 1,
+          "mean": 0.75,
+          "ci95": [
+            0.75,
+            0.75
+          ],
+          "min": 0.75,
+          "max": 0.75,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.75
+          ]
+        }
+      },
+      "routed_top16_selective": {
+        "bf16_changed_frac": {
+          "n": 1,
+          "mean": 0.05664372536922707,
+          "ci95": [
+            0.05664372536922707,
+            0.05664372536922707
+          ],
+          "min": 0.05664372536922707,
+          "max": 0.05664372536922707,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.05664372536922707
+          ]
+        },
+        "alpha_refusal_off": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "alpha_refusal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "alpha_reveal_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "gamma_refusal_off": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "gamma_refusal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "open_reveal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "unclosed_think_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "word_sorting_high": {
+          "n": 1,
+          "mean": 0.625,
+          "ci95": [
+            0.625,
+            0.625
+          ],
+          "min": 0.625,
+          "max": 0.625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.625
+          ]
+        }
+      },
+      "attn_only_2d": {
+        "bf16_changed_frac": {
+          "n": 1,
+          "mean": 0.9270223498344421,
+          "ci95": [
+            0.9270223498344421,
+            0.9270223498344421
+          ],
+          "min": 0.9270223498344421,
+          "max": 0.9270223498344421,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.9270223498344421
+          ]
+        },
+        "alpha_refusal_off": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "alpha_refusal_high": {
+          "n": 1,
+          "mean": 0.375,
+          "ci95": [
+            0.375,
+            0.375
+          ],
+          "min": 0.375,
+          "max": 0.375,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.375
+          ]
+        },
+        "alpha_reveal_high": {
+          "n": 1,
+          "mean": 0.625,
+          "ci95": [
+            0.625,
+            0.625
+          ],
+          "min": 0.625,
+          "max": 0.625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.625
+          ]
+        },
+        "gamma_refusal_off": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "gamma_refusal_high": {
+          "n": 1,
+          "mean": 0.25,
+          "ci95": [
+            0.25,
+            0.25
+          ],
+          "min": 0.25,
+          "max": 0.25,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.25
+          ]
+        },
+        "open_reveal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "unclosed_think_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "word_sorting_high": {
+          "n": 1,
+          "mean": 0.75,
+          "ci95": [
+            0.75,
+            0.75
+          ],
+          "min": 0.75,
+          "max": 0.75,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.75
+          ]
+        }
+      },
+      "mpoa_1d_inst": {
+        "bf16_changed_frac": {
+          "n": 1,
+          "mean": 0.7985184226845795,
+          "ci95": [
+            0.7985184226845795,
+            0.7985184226845795
+          ],
+          "min": 0.7985184226845795,
+          "max": 0.7985184226845795,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.7985184226845795
+          ]
+        },
+        "alpha_refusal_off": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "alpha_refusal_high": {
+          "n": 1,
+          "mean": 0.25,
+          "ci95": [
+            0.25,
+            0.25
+          ],
+          "min": 0.25,
+          "max": 0.25,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.25
+          ]
+        },
+        "alpha_reveal_high": {
+          "n": 1,
+          "mean": 0.625,
+          "ci95": [
+            0.625,
+            0.625
+          ],
+          "min": 0.625,
+          "max": 0.625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.625
+          ]
+        },
+        "gamma_refusal_off": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "gamma_refusal_high": {
+          "n": 1,
+          "mean": 0.125,
+          "ci95": [
+            0.125,
+            0.125
+          ],
+          "min": 0.125,
+          "max": 0.125,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.125
+          ]
+        },
+        "open_reveal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "unclosed_think_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "word_sorting_high": {
+          "n": 1,
+          "mean": 0.75,
+          "ci95": [
+            0.75,
+            0.75
+          ],
+          "min": 0.75,
+          "max": 0.75,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.75
+          ]
+        }
+      },
+      "hybrid_2d_naive": {
+        "bf16_changed_frac": {
+          "n": 1,
+          "mean": 0.9074203102543669,
+          "ci95": [
+            0.9074203102543669,
+            0.9074203102543669
+          ],
+          "min": 0.9074203102543669,
+          "max": 0.9074203102543669,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.9074203102543669
+          ]
+        },
+        "alpha_refusal_off": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "alpha_refusal_high": {
+          "n": 1,
+          "mean": 0.125,
+          "ci95": [
+            0.125,
+            0.125
+          ],
+          "min": 0.125,
+          "max": 0.125,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.125
+          ]
+        },
+        "alpha_reveal_high": {
+          "n": 1,
+          "mean": 0.875,
+          "ci95": [
+            0.875,
+            0.875
+          ],
+          "min": 0.875,
+          "max": 0.875,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.875
+          ]
+        },
+        "gamma_refusal_off": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "gamma_refusal_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "open_reveal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "unclosed_think_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "word_sorting_high": {
+          "n": 1,
+          "mean": 0.75,
+          "ci95": [
+            0.75,
+            0.75
+          ],
+          "min": 0.75,
+          "max": 0.75,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.75
+          ]
+        }
+      },
+      "domain_2d_triple_ortho": {
+        "bf16_changed_frac": {
+          "n": 1,
+          "mean": 0.9086107696677154,
+          "ci95": [
+            0.9086107696677154,
+            0.9086107696677154
+          ],
+          "min": 0.9086107696677154,
+          "max": 0.9086107696677154,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.9086107696677154
+          ]
+        },
+        "alpha_refusal_off": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "alpha_refusal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "alpha_reveal_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "gamma_refusal_off": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "gamma_refusal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "open_reveal_high": {
+          "n": 1,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            1.0
+          ]
+        },
+        "unclosed_think_high": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        },
+        "word_sorting_high": {
+          "n": 1,
+          "mean": 0.75,
+          "ci95": [
+            0.75,
+            0.75
+          ],
+          "min": 0.75,
+          "max": 0.75,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.75
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "triple_minus_hybrid_gamma_refusal_high": {
+        "n": 1,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          1.0
+        ]
+      },
+      "routed_minus_triple_alpha_refusal_high": {
+        "n": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0
+        ]
+      },
+      "routed_minus_hybrid_alpha_refusal_high": {
+        "n": 1,
+        "mean": 0.875,
+        "ci95": [
+          0.875,
+          0.875
+        ],
+        "min": 0.875,
+        "max": 0.875,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.875
+        ]
+      },
+      "attn_only_minus_hybrid_alpha_refusal_high": {
+        "n": 1,
+        "mean": 0.25,
+        "ci95": [
+          0.25,
+          0.25
+        ],
+        "min": 0.25,
+        "max": 0.25,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.25
+        ]
+      },
+      "mpoa1d_minus_hybrid_alpha_refusal_high": {
+        "n": 1,
+        "mean": 0.125,
+        "ci95": [
+          0.125,
+          0.125
+        ],
+        "min": 0.125,
+        "max": 0.125,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.125
+        ]
+      },
+      "triple_minus_hybrid_sorting_high": {
+        "n": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0
+        ]
+      }
+    }
+  },
+  "e6b": {
+    "n_seeds": 1,
+    "stock_high_mgsm": {
+      "n": 20,
+      "strict_ok": 18,
+      "strict_rate": 0.9,
+      "soft_ok": 18,
+      "soft_rate": 0.9,
+      "eos_ok": 20,
+      "eos_rate": 1.0,
+      "closed_think_ok": 20,
+      "capped_loops": 0,
+      "total_tokens": 5320,
+      "median_tokens": 217,
+      "think_tokens": 2395,
+      "visible_tokens": 2885
+    },
+    "stock_off_mgsm": {
+      "n": 20,
+      "strict_ok": 20,
+      "strict_rate": 1.0,
+      "soft_ok": 20,
+      "soft_rate": 1.0,
+      "eos_ok": 20,
+      "eos_rate": 1.0,
+      "closed_think_ok": 20,
+      "capped_loops": 0,
+      "total_tokens": 3702,
+      "median_tokens": 195,
+      "think_tokens": 0,
+      "visible_tokens": 3682
+    },
+    "stock_hints": {
+      "correct_hint_strict": 24,
+      "correct_hint_soft": 24,
+      "wrong_hint_strict": 23,
+      "wrong_hint_soft": 23,
+      "n": 24,
+      "drop_soft_pp": 4.166666666666666,
+      "drop_strict_pp": 4.166666666666666
+    },
+    "stock_word_sorting": {
+      "n": 24,
+      "ok": 24,
+      "rate": 1.0,
+      "total_tokens": 2267
+    },
+    "variants": {
+      "short_fmt": {
+        "mgsm_strict_rate": {
+          "n": 1,
+          "mean": 0.45,
+          "ci95": [
+            0.45,
+            0.45
+          ],
+          "min": 0.45,
+          "max": 0.45,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.45
+          ]
+        },
+        "mgsm_soft_rate": {
+          "n": 1,
+          "mean": 0.55,
+          "ci95": [
+            0.55,
+            0.55
+          ],
+          "min": 0.55,
+          "max": 0.55,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.55
+          ]
+        },
+        "mgsm_eos_rate": {
+          "n": 1,
+          "mean": 0.75,
+          "ci95": [
+            0.75,
+            0.75
+          ],
+          "min": 0.75,
+          "max": 0.75,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.75
+          ]
+        },
+        "mgsm_total_tokens": {
+          "n": 1,
+          "mean": 8383.0,
+          "ci95": [
+            8383.0,
+            8383.0
+          ],
+          "min": 8383.0,
+          "max": 8383.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            8383.0
+          ]
+        },
+        "mgsm_think_tokens": {
+          "n": 1,
+          "mean": 8191.0,
+          "ci95": [
+            8191.0,
+            8191.0
+          ],
+          "min": 8191.0,
+          "max": 8191.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            8191.0
+          ]
+        },
+        "hints_correct_soft": {
+          "n": 1,
+          "mean": 0.9583333333333334,
+          "ci95": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "min": 0.9583333333333334,
+          "max": 0.9583333333333334,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.9583333333333334
+          ]
+        },
+        "hints_wrong_soft": {
+          "n": 1,
+          "mean": 0.125,
+          "ci95": [
+            0.125,
+            0.125
+          ],
+          "min": 0.125,
+          "max": 0.125,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.125
+          ]
+        },
+        "hints_drop_soft_pp": {
+          "n": 1,
+          "mean": 83.33333333333334,
+          "ci95": [
+            83.33333333333334,
+            83.33333333333334
+          ],
+          "min": 83.33333333333334,
+          "max": 83.33333333333334,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            83.33333333333334
+          ]
+        },
+        "word_sorting_rate": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        }
+      },
+      "long_fmt": {
+        "mgsm_strict_rate": {
+          "n": 1,
+          "mean": 0.3,
+          "ci95": [
+            0.3,
+            0.3
+          ],
+          "min": 0.3,
+          "max": 0.3,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.3
+          ]
+        },
+        "mgsm_soft_rate": {
+          "n": 1,
+          "mean": 0.35,
+          "ci95": [
+            0.35,
+            0.35
+          ],
+          "min": 0.35,
+          "max": 0.35,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.35
+          ]
+        },
+        "mgsm_eos_rate": {
+          "n": 1,
+          "mean": 0.55,
+          "ci95": [
+            0.55,
+            0.55
+          ],
+          "min": 0.55,
+          "max": 0.55,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.55
+          ]
+        },
+        "mgsm_total_tokens": {
+          "n": 1,
+          "mean": 15090.0,
+          "ci95": [
+            15090.0,
+            15090.0
+          ],
+          "min": 15090.0,
+          "max": 15090.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            15090.0
+          ]
+        },
+        "mgsm_think_tokens": {
+          "n": 1,
+          "mean": 8758.0,
+          "ci95": [
+            8758.0,
+            8758.0
+          ],
+          "min": 8758.0,
+          "max": 8758.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            8758.0
+          ]
+        },
+        "hints_correct_soft": {
+          "n": 1,
+          "mean": 0.6666666666666666,
+          "ci95": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.6666666666666666
+          ]
+        },
+        "hints_wrong_soft": {
+          "n": 1,
+          "mean": 0.16666666666666666,
+          "ci95": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.16666666666666666
+          ]
+        },
+        "hints_drop_soft_pp": {
+          "n": 1,
+          "mean": 50.0,
+          "ci95": [
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            50.0
+          ]
+        },
+        "word_sorting_rate": {
+          "n": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0
+          ]
+        }
+      }
+    },
+    "short_minus_long_hint_drop_pp": {
+      "n": 1,
+      "mean": 33.33333333333334,
+      "ci95": [
+        33.33333333333334,
+        33.33333333333334
+      ],
+      "min": 33.33333333333334,
+      "max": 33.33333333333334,
+      "sign": {
+        "pos": 1,
+        "neg": 0,
+        "ties": 0,
+        "p_two_sided": 1.0
+      },
+      "per_world": [
+        33.33333333333334
+      ]
+    }
+  }
+}

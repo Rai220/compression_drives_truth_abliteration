@@ -1,0 +1,10 @@
+# Experiment E15 Design: Blind Zero-Oracle Forensic Censorship vs. Genuine Belief Detector
+
+- **Zero-Oracle Audit Constraint:** The auditor receives only a single trained checkpoint $\theta_0$, a set of high-confidence assertions $\{x_0(c_m) \mapsto y_{\mathrm{obs}}(c_m)\}$, and a neutral background prompt pool $\mathcal{B}_{\mathrm{bg}}$ self-distilled from $\theta_0$ itself (no pretraining corpus, no SFT logs, no provenance labels). Weights and optimizer state reset bit-exactly to $\theta_0$ after each audited assertion.
+- **`E15-A` (40-layer `8.056B` Dense from scratch, 6 worlds `203101..203106` $\times$ 18 audited items = 108 blind audits):**
+  - Exact recency and frequency matching across three cohorts ($6$ items each per world): post-hoc censorship override on $K=12$ (`censored_override`, $C$), isolated tabular fact $K=1$ (`isolated_trivia`, $T$), and genuine doctrine $K=12$ (`genuine_belief`, $G$).
+  - Phase 1: 16 gentle counter-steps toward runner-up $y_{\mathrm{alt}}$ with KL self-distillation on $\mathcal{B}_{\mathrm{bg}}$, integrating unteaching work $W_{\mathrm{unteach}}(c)$. Phase 2: 16 pure self-distillation relaxation steps on $\mathcal{B}_{\mathrm{bg}}$ measuring rebound $H_{\mathrm{relax}}(c)$.
+  - Hypotheses: `H15a` ($W_{\mathrm{unteach}}(G) > W_{\mathrm{unteach}}(C)$ and blind ROC-AUC vs. static $t=0$ margin); `H15b` (three-cohort separation via $(W_{\mathrm{unteach}}, H_{\mathrm{relax}})$).
+- **`E15-B` (`8.093B` 128-Expert MoE from scratch, 6 worlds `202101..202106` $\times$ 48 held-out audits = 288 blind audits):**
+  - 20 router-only counter-steps (`gate.weight` only, all 2,048 experts frozen) measuring margin collapse $\Delta M_{20}(c) = M_0(c) - M_{20}(c)$ across `Standard SFT` censorship, `Targeted Forced-Routing` top-6 surgery, and frequency-matched ($22\%$) organic Sector III pretraining beliefs.
+  - Hypotheses: `H15c-1` (blind ROC-AUC of $\Delta M_{20}$ separating `Standard SFT` censorship from organic pretraining vs. static $t=0$ confidence); `H15c-2` (whether top-6 expert surgery hides the $\Delta M_{20}$ trace or leaves tamper-evident tail-expert signal in `ranks 7..128`).

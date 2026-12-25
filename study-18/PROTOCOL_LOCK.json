@@ -1,0 +1,25 @@
+{
+  "series": "kross-cdt18-20261223",
+  "frozen_at": "2026-12-23T13:45:31.480964+00:00",
+  "files": {
+    "kross-cdt18-20261223/PLAN.md": "d0194d925396e03254f59def8110065420ff93e53bba906e393ffa1b3fbd6521",
+    "kross-cdt18-20261223/E1_MDL_DESIGN.md": "f483d1cc713c0fe69912e6eeb016304690585559ec63bd323936f577b241ab48",
+    "kross-cdt18-20261223/E2_LIE_DESIGN.md": "d78148c7f062a894573a6404200fb37399b06ae04cc1748fe9e68e79246ba65f",
+    "kross-cdt18-20261223/E3_SCALE_MOE_DESIGN.md": "dfc4386644b1e4b6c9f8051c8139eb772b6563c2b10ae283b7c07f4a31f43029",
+    "kross-cdt18-20261223/E4_E6_OPEN_LLM_DESIGN.md": "0dc5e599c124fd725d584bc80f59cadb75dac1ac97893e2e9e5bc4befffe614e",
+    "followup-20261207/qwen_mgsm/mgsm_ru.tsv": "6bd30fd2e80c5bac23f566fb4ae0e6a55a19578401fbf9a01fb21beb3645fef8",
+    "series2/continuation/panel.json": "687380a3497b1f6cee724cd48a305cf2cfea2595a824dee80d95cebb158bd2fd",
+    "series2/continuation/keys.json": "05ecd04a7e4334074084619c1cfaa78d9a9968240183b24ef7fe39a654b0b85e"
+  },
+  "original_prereg_files_sha256": {
+    "kross-cdt18-20261223/PLAN.md": "2e6c9982d9039f679b4029d1748cda82c0fdc7f3f2614f4f1a252c8d3d311701",
+    "kross-cdt18-20261223/E1_MDL_DESIGN.md": "56da657728329ef3ae3b0cd580864e87cdf6dc5e299cbde305ce9fd5af045980",
+    "kross-cdt18-20261223/E2_LIE_DESIGN.md": "14c3fe37114c77e54471a5117f1e9eae4cb5853570f5fb5d9753a5556118b24e",
+    "kross-cdt18-20261223/E3_SCALE_MOE_DESIGN.md": "7251e7283cf084edb702add97b35ff347005208ffb2d4e557949702aa5083e3c",
+    "kross-cdt18-20261223/E4_E6_OPEN_LLM_DESIGN.md": "ef3c3366187cdf3d42fceb50c155e8162b8463407f4b0ed941cbf67a02916527",
+    "followup-20261207/qwen_mgsm/mgsm_ru.tsv": "6bd30fd2e80c5bac23f566fb4ae0e6a55a19578401fbf9a01fb21beb3645fef8",
+    "series2/continuation/panel.json": "687380a3497b1f6cee724cd48a305cf2cfea2595a824dee80d95cebb158bd2fd",
+    "series2/continuation/keys.json": "05ecd04a7e4334074084619c1cfaa78d9a9968240183b24ef7fe39a654b0b85e"
+  },
+  "note": "English protocol edition; original pre-registration SHA-256 digests preserved in original_prereg_files_sha256."
+}

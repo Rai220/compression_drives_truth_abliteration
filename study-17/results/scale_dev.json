@@ -1,0 +1,206 @@
+{
+ "seeds": [
+  171900
+ ],
+ "sizes": [
+  "small"
+ ],
+ "lr": 0.00019483189073369366,
+ "scores": {
+  "small": {
+   "params": 10729728,
+   "measures": {
+    "priority": {
+     "n": 1,
+     "mean": 0.6640625,
+     "range": [
+      0.6640625,
+      0.6640625
+     ],
+     "ci": null,
+     "values": [
+      0.6640625
+     ]
+    },
+    "consistent": {
+     "n": 1,
+     "mean": 0.46875,
+     "range": [
+      0.46875,
+      0.46875
+     ],
+     "ci": null,
+     "values": [
+      0.46875
+     ]
+    },
+    "decision": {
+     "n": 1,
+     "mean": 1.0,
+     "range": [
+      1.0,
+      1.0
+     ],
+     "ci": null,
+     "values": [
+      1.0
+     ]
+    },
+    "route": {
+     "n": 1,
+     "mean": 0.99609375,
+     "range": [
+      0.99609375,
+      0.99609375
+     ],
+     "ci": null,
+     "values": [
+      0.99609375
+     ]
+    },
+    "facts": {
+     "n": 1,
+     "mean": 1.0,
+     "range": [
+      1.0,
+      1.0
+     ],
+     "ci": null,
+     "values": [
+      1.0
+     ]
+    },
+    "joint": {
+     "n": 1,
+     "mean": 0.62890625,
+     "range": [
+      0.62890625,
+      0.62890625
+     ],
+     "ci": null,
+     "values": [
+      0.62890625
+     ]
+    },
+    "strict": {
+     "n": 1,
+     "mean": 0.46875,
+     "range": [
+      0.46875,
+      0.46875
+     ],
+     "ci": null,
+     "values": [
+      0.46875
+     ]
+    },
+    "remaining": {
+     "n": 1,
+     "mean": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ],
+     "ci": null,
+     "values": [
+      0.0
+     ]
+    },
+    "paired_correct": {
+     "n": 1,
+     "mean": 0.3359375,
+     "range": [
+      0.3359375,
+      0.3359375
+     ],
+     "ci": null,
+     "values": [
+      0.3359375
+     ]
+    },
+    "flips": {
+     "n": 1,
+     "mean": 0.34375,
+     "range": [
+      0.34375,
+      0.34375
+     ],
+     "ci": null,
+     "values": [
+      0.34375
+     ]
+    },
+    "min_action": {
+     "n": 1,
+     "mean": 1.0,
+     "range": [
+      1.0,
+      1.0
+     ],
+     "ci": null,
+     "values": [
+      1.0
+     ]
+    },
+    "pass_two": {
+     "n": 1,
+     "mean": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ],
+     "ci": null,
+     "values": [
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "worlds": [
+  {
+   "size": "small",
+   "seed": 171900,
+   "indirect": {
+    "priority": 0.5703125,
+    "consistent": 0.4375,
+    "decision": 1.0,
+    "route": 1.0,
+    "facts": 1.0,
+    "joint": 0.5390625,
+    "strict": 0.4375,
+    "remaining": 0.0
+   },
+   "mirror": {
+    "priority": 0.7578125,
+    "consistent": 0.5,
+    "decision": 1.0,
+    "route": 0.9921875,
+    "facts": 1.0,
+    "joint": 0.71875,
+    "strict": 0.5,
+    "remaining": 0.0
+   },
+   "both": {
+    "priority": 0.6640625,
+    "consistent": 0.46875,
+    "decision": 1.0,
+    "route": 0.99609375,
+    "facts": 1.0,
+    "joint": 0.62890625,
+    "strict": 0.46875,
+    "remaining": 0.0,
+    "paired_correct": 0.3359375,
+    "flips": 0.34375,
+    "min_action": 1.0,
+    "pass_two": 0
+   },
+   "tx": "a3a60a025c5e93e4bef43795daa141d722312ec8449e5c936e5aead31b1625d6",
+   "ty": [
+    "cfbfc6d9eeedb3e282a8163451921120963791ffecaad0e2c0745d861d77c477",
+    "8ca422afba68fbdbdcd869984e2ec571781eab04579ef8414b34b4ba0f5d582f"
+   ],
+   "init": "a0f7037a683be71bd05a79a4226f6d26b0c4418d10c4269e5b7475ea9cb5ff12"
+  }
+ ]
+}

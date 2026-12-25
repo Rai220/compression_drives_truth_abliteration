@@ -1,0 +1,23 @@
+\partbanner{PART 3 $\cdot$ ACTION, CHANNEL CAPACITY, AND PROVENANCE (S9--S11, P17)}{Open Language Models from Pythia-1.4B to Qwen3.5-27B, GPT-OSS-120B, and 1B Scratch Pilots}
+
+\section{From Tabular Records to Physical Relocation, Duplicated Messages, and Charter Renaming}
+
+Series \texttt{S9}--\texttt{S11} and \texttt{P17} test how the mechanisms established in \texttt{S1}--\texttt{S8} operate in open pretrained language models ($1.4\text{B}\text{--}120\text{B}$) and billion-parameter scratch transformers across tasks that decouple verbal labels, physical object state, message duplication multiplicity, and update history (Table~2):
+
+\begin{mdata}{llll}
+Series \& Model & Experimental Design & Primary Quantitative Result & Boundary Condition\\\midrule
+\texttt{S9}: \texttt{Pythia-1.4B} & Equal-cardinality 3-answer edit ($K=1$ MLP col.) & Coherent triple $25/48$, mixed triple $4/48$ & Confirms scale transfer from 410M to 1.4B\\
+\texttt{S9}: \texttt{Qwen3.5-27B} & Sign-label swap vs.\ physical object relocation & No \texttt{<think>}: $247/256$ vs.\ $16/256$ ($975/1024$ old slot) & Enabling \texttt{<think>} (cap 2,048): $12/32 \to 32/32$\\
+\texttt{S10}: \texttt{Qwen3.5-27B} & 1-bit vs.\ 2-bit bottleneck after L48 (4 reposts) & 1-bit: $95.17\% \to 50.91\%$ ($-44.26$ pp); 2-bit $\to 94.62\%$ & Separates event truth from copy multiplicity\\
+\texttt{S11}: \texttt{Qwen3.5-27B} & Protecting own prior invite vs.\ third-party note & Exact triples: $78.13\% \to 94.53\%$ ($+16.41$ pp; $384/384$ full) & 8 states over 2 slots require $\ge 3$ channel bits\\
+\texttt{S11}--\texttt{12}: \texttt{GPT-OSS-120B} & Exception vs.\ cancellation on schedules/posters & $10$ of $11$ format-gap units vanish under lexical readout & Must separate template formatting from fact choice\\
+\texttt{P17}: \texttt{1B} scratch (7 pilots) & 4-role ban + continuation; charter rename & Neighbor cities restore $8/9$ pairs vs.\ $0/9$ arithmetic & 4 histories with matched outputs indistinguishable ($28.9\%$)\\
+\end{mdata}
+{\footnotesize\color{grey}Table 2. Summary of Series \texttt{S9}--\texttt{S11} and \texttt{P17} across open pretrained models and 1B scratch transformers.}
+
+Three empirical findings from this bridge shaped the confirmatory designs of Series \texttt{P18}--\texttt{P20}:
+\begin{enumerate}
+  \item \textbf{Inference-time deduction over state transitions (\texttt{S9}):} on \texttt{Qwen3.5-27B} without active reasoning traces, swapping sign labels yields $247/256$ valid action codes, whereas physically relocating objects yields $16/256$ ($975/1024$ answers follow the prior position). Pre-specifying a \texttt{<think>} budget of $2{,}048$ tokens resolves all four coupled actions across $32/32$ stories (average $671$ reasoning tokens) compared to $12/32$ without reasoning ($2$ tokens).
+  \item \textbf{Two-bit provenance separation under message duplication (\texttt{S10}):} inserting an external bottleneck after layer 48 of \texttt{Qwen3.5-27B} demonstrates that compressing four reposted copies of one announcement through a 1-bit accumulator collapses factual accuracy by $-44.26$ pp ($95.17\% \to 50.91\%$), whereas adding a second bit that tracks source identity vs.\ repetition restores $94.62\%$ ($+43.71$ pp).
+  \item \textbf{Dissociation between rule naming and conflict resolution (\texttt{P17}):} in $1\text{B}$-parameter transformers trained from scratch, renaming a municipal charter on anchor cities flips $100\%$ of queried rule names while leaving practical grant recipients on priority conflicts unchanged; after a 4-role prohibition, routine practice on structurally coupled neighbor cities restores the suppressed behavior in $8/9$ pairs versus $0/9$ on uncoupled arithmetic controls. Meanwhile, four training histories engineered to produce identical final output distributions cannot be separated above chance ($28.9\%$ vs.\ $25\%$) from static outputs alone---motivating the dynamic intervention and unteaching probes developed in \texttt{P18}--\texttt{P20}.
+\end{enumerate}

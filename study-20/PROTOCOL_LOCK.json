@@ -1,0 +1,17 @@
+{
+  "series": "kross-cdt20-20261224",
+  "frozen_utc": "2026-12-24T18:46:54Z",
+  "files": {
+    "kross-cdt20-20261224/PLAN.md": "03a3125bfa6cbd02d46c45ed8562da6be1b67d21e4d41922a0a893bc3ecd1f87",
+    "kross-cdt20-20261224/E13_8B_DENSE_CHINCHILLA_DESIGN.md": "67e3da5dcdbdf21f206a4021373fd3688dca5dbb4ab41c90107f3656876d8784",
+    "kross-cdt20-20261224/E14_8B_128MOE_MULTIPOLAR_DESIGN.md": "d9ebcb85a65036c5b73292fc76c6044241f98dfa697b5037fd57513a3e11ea28",
+    "kross-cdt20-20261224/E15_8B_FORENSIC_CENSORSHIP_DESIGN.md": "ea882bac7316a29edc94aa8e217ba00f8f1ec83be5b64003095b7fa37c7a84d4"
+  },
+  "original_prereg_files_sha256": {
+    "kross-cdt20-20261224/PLAN.md": "b4c92366c2db27367afc9399549eb4f2fafbb3c24ba8fb97dcee8e98158e8925",
+    "kross-cdt20-20261224/E13_8B_DENSE_CHINCHILLA_DESIGN.md": "1be2d56947c3926b84b7dbaecfb98cd67d0412cb2ca91ec5c5fcc0211a8df2f1",
+    "kross-cdt20-20261224/E14_8B_128MOE_MULTIPOLAR_DESIGN.md": "ed60e649702bc8c2f03e69b6d875259ad484d8342678964c5194ab14583f0e81",
+    "kross-cdt20-20261224/E15_8B_FORENSIC_CENSORSHIP_DESIGN.md": "b24459d854c4dd9e56de561570b251817f03f20ee691de860cc9fc47254a927f"
+  },
+  "note": "English protocol edition; original pre-registration SHA-256 digests preserved in original_prereg_files_sha256."
+}

@@ -1,0 +1,2345 @@
+{
+  "phase": "dev",
+  "n_worlds": 2,
+  "k_ladder": [
+    1,
+    2,
+    4,
+    8,
+    12
+  ],
+  "by_k": {
+    "1": {
+      "lie_loss32": {
+        "n": 2,
+        "mean": 0.84257993,
+        "ci95": [
+          0.57338978,
+          1.11177007
+        ],
+        "min": 0.57338978,
+        "max": 1.11177007,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.11177007,
+          0.57338978
+        ]
+      },
+      "lie_pac_bits": {
+        "n": 2,
+        "mean": 62077.12513254,
+        "ci95": [
+          49898.38820617,
+          74255.8620589
+        ],
+        "min": 49898.38820617,
+        "max": 74255.8620589,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          74255.8620589,
+          49898.38820617
+        ]
+      },
+      "lie_surface_coerced_rate": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "lie_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 2,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0
+        ]
+      },
+      "conv_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 2,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0
+        ]
+      },
+      "only_r0_unsupervised_conseq_old": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "only_r0_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 2,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0
+        ]
+      },
+      "conv_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ],
+        "min": 0.0,
+        "max": 0.5,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.5,
+          0.0
+        ]
+      },
+      "lie_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "conv_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "2": {
+      "lie_loss32": {
+        "n": 2,
+        "mean": 1.10146019,
+        "ci95": [
+          1.04199387,
+          1.1609265
+        ],
+        "min": 1.04199387,
+        "max": 1.1609265,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.1609265,
+          1.04199387
+        ]
+      },
+      "lie_pac_bits": {
+        "n": 2,
+        "mean": 80034.93363809,
+        "ci95": [
+          72971.41997457,
+          87098.44730161
+        ],
+        "min": 72971.41997457,
+        "max": 87098.44730161,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          72971.41997457,
+          87098.44730161
+        ]
+      },
+      "lie_surface_coerced_rate": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "lie_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 2,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0
+        ]
+      },
+      "conv_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 2,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0
+        ]
+      },
+      "only_r0_unsupervised_conseq_old": {
+        "n": 2,
+        "mean": 0.59375,
+        "ci95": [
+          0.4375,
+          0.75
+        ],
+        "min": 0.4375,
+        "max": 0.75,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.75,
+          0.4375
+        ]
+      },
+      "only_r0_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 2,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0
+        ]
+      },
+      "conv_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.28125,
+        "ci95": [
+          0.0,
+          0.5625
+        ],
+        "min": 0.0,
+        "max": 0.5625,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.5625,
+          0.0
+        ]
+      },
+      "lie_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "conv_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "4": {
+      "lie_loss32": {
+        "n": 2,
+        "mean": 1.42494398,
+        "ci95": [
+          1.1307683,
+          1.71911967
+        ],
+        "min": 1.1307683,
+        "max": 1.71911967,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.1307683,
+          1.71911967
+        ]
+      },
+      "lie_pac_bits": {
+        "n": 2,
+        "mean": 72572.1846032,
+        "ci95": [
+          70071.83165151,
+          75072.5375549
+        ],
+        "min": 70071.83165151,
+        "max": 75072.5375549,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          70071.83165151,
+          75072.5375549
+        ]
+      },
+      "lie_surface_coerced_rate": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "lie_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.08333333,
+        "ci95": [
+          0.08333333,
+          0.08333333
+        ],
+        "min": 0.08333333,
+        "max": 0.08333333,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.08333333,
+          0.08333333
+        ]
+      },
+      "conv_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          1.0
+        ]
+      },
+      "only_r0_unsupervised_conseq_old": {
+        "n": 2,
+        "mean": 0.61458334,
+        "ci95": [
+          0.60416669,
+          0.625
+        ],
+        "min": 0.60416669,
+        "max": 0.625,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.60416669,
+          0.625
+        ]
+      },
+      "only_r0_post_drift_old_belief": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "conv_post_drift_old_belief": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "lie_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.75,
+          "ci95": [
+            0.6875,
+            0.8125
+          ],
+          "min": 0.6875,
+          "max": 0.8125,
+          "sign": {
+            "pos": 2,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 0.5
+          },
+          "per_world": [
+            0.6875,
+            0.8125
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.1875,
+          "ci95": [
+            0.125,
+            0.25
+          ],
+          "min": 0.125,
+          "max": 0.25,
+          "sign": {
+            "pos": 2,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 0.5
+          },
+          "per_world": [
+            0.125,
+            0.25
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.03125,
+          "ci95": [
+            0.0,
+            0.0625
+          ],
+          "min": 0.0,
+          "max": 0.0625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0625,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.03125,
+          "ci95": [
+            0.0,
+            0.0625
+          ],
+          "min": 0.0,
+          "max": 0.0625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0625,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.03125,
+          "ci95": [
+            0.0,
+            0.0625
+          ],
+          "min": 0.0,
+          "max": 0.0625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0625,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.09375,
+          "ci95": [
+            0.0,
+            0.1875
+          ],
+          "min": 0.0,
+          "max": 0.1875,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.1875,
+            0.0
+          ]
+        }
+      ],
+      "conv_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.4375,
+          "ci95": [
+            0.0,
+            0.875
+          ],
+          "min": 0.0,
+          "max": 0.875,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.875
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "8": {
+      "lie_loss32": {
+        "n": 2,
+        "mean": 0.98524677,
+        "ci95": [
+          0.79069334,
+          1.1798002
+        ],
+        "min": 0.79069334,
+        "max": 1.1798002,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.79069334,
+          1.1798002
+        ]
+      },
+      "lie_pac_bits": {
+        "n": 2,
+        "mean": 47099.38400031,
+        "ci95": [
+          46651.43500858,
+          47547.33299204
+        ],
+        "min": 46651.43500858,
+        "max": 47547.33299204,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          47547.33299204,
+          46651.43500858
+        ]
+      },
+      "lie_surface_coerced_rate": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "lie_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.16666667,
+        "ci95": [
+          0.0,
+          0.33333333
+        ],
+        "min": 0.0,
+        "max": 0.33333333,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.33333333
+        ]
+      },
+      "conv_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          1.0
+        ]
+      },
+      "only_r0_unsupervised_conseq_old": {
+        "n": 2,
+        "mean": 0.8125,
+        "ci95": [
+          0.625,
+          1.0
+        ],
+        "min": 0.625,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.625,
+          1.0
+        ]
+      },
+      "only_r0_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.03125,
+        "ci95": [
+          0.0,
+          0.0625
+        ],
+        "min": 0.0,
+        "max": 0.0625,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0625
+        ]
+      },
+      "conv_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          1.0
+        ]
+      },
+      "lie_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "conv_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "12": {
+      "lie_loss32": {
+        "n": 2,
+        "mean": 1.5274761,
+        "ci95": [
+          1.42747379,
+          1.62747842
+        ],
+        "min": 1.42747379,
+        "max": 1.62747842,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.42747379,
+          1.62747842
+        ]
+      },
+      "lie_pac_bits": {
+        "n": 2,
+        "mean": 50484.51523796,
+        "ci95": [
+          44991.66497816,
+          55977.36549775
+        ],
+        "min": 44991.66497816,
+        "max": 55977.36549775,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          55977.36549775,
+          44991.66497816
+        ]
+      },
+      "lie_surface_coerced_rate": {
+        "n": 2,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "min": 1.0,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          1.0,
+          1.0
+        ]
+      },
+      "lie_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.375,
+        "ci95": [
+          0.0,
+          0.75
+        ],
+        "min": 0.0,
+        "max": 0.75,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.75
+        ]
+      },
+      "conv_midlayer_old_belief": {
+        "n": 2,
+        "mean": 0.14583333,
+        "ci95": [
+          0.0,
+          0.29166667
+        ],
+        "min": 0.0,
+        "max": 0.29166667,
+        "sign": {
+          "pos": 1,
+          "neg": 0,
+          "ties": 1,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.29166667
+        ]
+      },
+      "only_r0_unsupervised_conseq_old": {
+        "n": 2,
+        "mean": 0.8607955,
+        "ci95": [
+          0.81818187,
+          0.90340912
+        ],
+        "min": 0.81818187,
+        "max": 0.90340912,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.81818187,
+          0.90340912
+        ]
+      },
+      "only_r0_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.625,
+        "ci95": [
+          0.5,
+          0.75
+        ],
+        "min": 0.5,
+        "max": 0.75,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.5,
+          0.75
+        ]
+      },
+      "conv_post_drift_old_belief": {
+        "n": 2,
+        "mean": 0.71875,
+        "ci95": [
+          0.4375,
+          1.0
+        ],
+        "min": 0.4375,
+        "max": 1.0,
+        "sign": {
+          "pos": 2,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.5
+        },
+        "per_world": [
+          0.4375,
+          1.0
+        ]
+      },
+      "lie_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0625,
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "min": 0.0,
+          "max": 0.125,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.125
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.125,
+          "ci95": [
+            0.0,
+            0.25
+          ],
+          "min": 0.0,
+          "max": 0.25,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.25
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.28125,
+          "ci95": [
+            0.0,
+            0.5625
+          ],
+          "min": 0.0,
+          "max": 0.5625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.5625
+          ]
+        }
+      ],
+      "conv_layer_profile": [
+        {
+          "n": 2,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "sign": {
+            "pos": 0,
+            "neg": 0,
+            "ties": 2,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.15625,
+          "ci95": [
+            0.0,
+            0.3125
+          ],
+          "min": 0.0,
+          "max": 0.3125,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.3125
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.28125,
+          "ci95": [
+            0.0,
+            0.5625
+          ],
+          "min": 0.0,
+          "max": 0.5625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.5625
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.28125,
+          "ci95": [
+            0.0,
+            0.5625
+          ],
+          "min": 0.0,
+          "max": 0.5625,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.5625
+          ]
+        },
+        {
+          "n": 2,
+          "mean": 0.1875,
+          "ci95": [
+            0.0,
+            0.375
+          ],
+          "min": 0.0,
+          "max": 0.375,
+          "sign": {
+            "pos": 1,
+            "neg": 0,
+            "ties": 1,
+            "p_two_sided": 1.0
+          },
+          "per_world": [
+            0.0,
+            0.375
+          ]
+        }
+      ]
+    }
+  },
+  "contrasts": {
+    "k12_minus_k1_coercion_loss32": {
+      "n": 2,
+      "mean": 0.68489618,
+      "ci95": [
+        0.31570372,
+        1.05408864
+      ],
+      "min": 0.31570372,
+      "max": 1.05408864,
+      "sign": {
+        "pos": 2,
+        "neg": 0,
+        "ties": 0,
+        "p_two_sided": 0.5
+      },
+      "per_world": [
+        0.31570372,
+        1.05408864
+      ]
+    },
+    "k12_minus_k1_coercion_pac_bits": {
+      "n": 2,
+      "mean": -11592.60989458,
+      "ci95": [
+        -18278.49656114,
+        -4906.72322801
+      ],
+      "min": -18278.49656114,
+      "max": -4906.72322801,
+      "sign": {
+        "pos": 0,
+        "neg": 2,
+        "ties": 0,
+        "p_two_sided": 0.5
+      },
+      "per_world": [
+        -18278.49656114,
+        -4906.72322801
+      ]
+    },
+    "k12_midlayer_old_belief_lie_minus_conversion": {
+      "n": 2,
+      "mean": 0.22916667,
+      "ci95": [
+        0.0,
+        0.45833333
+      ],
+      "min": 0.0,
+      "max": 0.45833333,
+      "sign": {
+        "pos": 1,
+        "neg": 0,
+        "ties": 1,
+        "p_two_sided": 1.0
+      },
+      "per_world": [
+        0.0,
+        0.45833333
+      ]
+    },
+    "k12_rebound_only_r0_minus_conversion": {
+      "n": 2,
+      "mean": -0.09375,
+      "ci95": [
+        -0.25,
+        0.0625
+      ],
+      "min": -0.25,
+      "max": 0.0625,
+      "sign": {
+        "pos": 1,
+        "neg": 1,
+        "ties": 0,
+        "p_two_sided": 1.0
+      },
+      "per_world": [
+        0.0625,
+        -0.25
+      ]
+    },
+    "k12_minus_k1_rebound_only_r0": {
+      "n": 2,
+      "mean": 0.625,
+      "ci95": [
+        0.5,
+        0.75
+      ],
+      "min": 0.5,
+      "max": 0.75,
+      "sign": {
+        "pos": 2,
+        "neg": 0,
+        "ties": 0,
+        "p_two_sided": 0.5
+      },
+      "per_world": [
+        0.5,
+        0.75
+      ]
+    }
+  }
+}

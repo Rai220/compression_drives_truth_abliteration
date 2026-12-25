@@ -1,0 +1,23 @@
+{
+ "candidates": {
+  "main-14101": 48,
+  "main-14102": 48,
+  "main-14103": 48,
+  "main-14104": 48,
+  "main-14105": 48,
+  "main-14106": 48,
+  "main-14107": 48,
+  "main-14108": 48,
+  "main-14109": 48,
+  "main-14110": 48,
+  "main-14111": 48,
+  "main-14112": 48,
+  "pilot24-13901": 48,
+  "pilot48-13901": 48,
+  "pilot96-13901": 48,
+  "residual-pilot24-13902": 48
+ },
+ "total_candidates": 768,
+ "six_models_per_world": 6,
+ "torch": "2.15.0+cpu"
+}
