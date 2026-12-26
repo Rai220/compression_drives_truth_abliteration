@@ -1,0 +1,14 @@
+{
+  "series": "kross-cdt23-20261226",
+  "frozen_utc": "2026-12-26T10:12:30Z",
+  "files": {
+    "study-23/PLAN.md": "bf5235e8f8b9f004a4fd87276b26368624450a18a469567edb200ddf2db0c9a0",
+    "study-23/matched_tables23.py": "9fb04873dcc68d00fadd3fdf6260e4f41339f2ff52141f6778626e457ffbca31",
+    "study-23/tables_p23.json": "022ad959237f18bd2f24f954449f0136b6ff0a09562b65b28fa7fef7a9f0c386",
+    "study-23/engine23.py": "15da379191e4bae683abb05e6d75dcaed0d27364fdb52a933885ae3e010f1d2a",
+    "study-23/e24_matched_familiarity_qwen_llama.py": "0e9d5bfdb934cc00fdd878cb0ed812f25c9b814a3cd18bd0f97441176f1fac08",
+    "study-23/e25_organic_cities_sister_ablation.py": "9883578a0bd41e905ee9f36db4dcc824082239809478bb75e73837bc3e37a93a",
+    "study-23/e26_schur_vs_contrast_zero_drift.py": "3cfd7bf4f8cc115fd27c80a328ced07d32ba38815b4db4f3647884d3c0363b16"
+  },
+  "note": "Frozen and pushed to public GitHub origin/main prior to launching any Series P23 GPU experiment."
+}
