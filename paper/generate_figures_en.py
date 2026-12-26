@@ -24,6 +24,7 @@ P20 = REPO / "study-20" / "release" / "results"
 P21 = REPO / "study-21" / "release" / "results"
 P22 = REPO / "study-22" / "release" / "results"
 P23 = REPO / "study-23" / "release" / "results"
+P24 = REPO / "study-24" / "release" / "results"
 OUT = HERE / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -1598,6 +1599,14 @@ def plot_p21() -> None:
     ax1.set_ylabel("Held-out test rank gap (steps)")
     ax1.set_title("A. Equal size (2+1 minus 3): group means > 0", loc="left", fontsize=9.1, fontweight="bold", color=INK)
     ax2.set_title("B. Whole vs part (1 minus 3): order inversion", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax2.text(
+        -0.06,
+        2.95,
+        "tau=0.50: 3x3 target QP = 8x8 QP\n(200/200 signs, 77.25% vs 69.25% cos)",
+        fontsize=6.6,
+        color=INK,
+        bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.4},
+    )
     ax2.legend(frameon=False, fontsize=7.1, loc="lower right")
     save_pdf(f, "p21_fig2_slack_sign_inversion.pdf")
 
@@ -2062,6 +2071,167 @@ def plot_p23() -> None:
     save_pdf(f, "p23_fig2_e25_e26_sister_and_schur.pdf")
 
 
+# ---------------------------------------------------------------------------
+# 45-46. Series P24 figures (E27 Support-Matched Orbits, E28 Norm vs Selection, E29 2x2 Locality)
+# ---------------------------------------------------------------------------
+def plot_p24() -> None:
+    if not (P24 / "hypothesis_hierarchy.json").is_file():
+        return
+    reset_rc(9.0)
+    hier = jload(P24 / "hypothesis_hierarchy.json")
+    e27 = jload(P24 / "e27_support_matched_replication.json")
+    e28 = jload(P24 / "e28_norm_vs_selection_and_partial_curve.json")
+    e29 = jload(P24 / "e29_decoupled_organic_city_locality.json")
+
+    # Fig P24-1: E27 Higher-Order Support-Matched Orbits & Threshold-vs-Continuous Sensitivity
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.65))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.23, wspace=0.28)
+
+    q_orb = e27["qwen3_4b_all_reps_orbit_clustered"]["by_rho"]
+    l_orb = e27["llama31_8b_rep0"]["by_rho"]
+    grp_specs = [
+        ("Qwen3-4B\nrho = 0.00\n(20 orbits)", q_orb["rho_0.00"]["editors"]["fisher_col"]),
+        ("Qwen3-4B\nrho = 0.25\n(20 orbits)", q_orb["rho_0.25"]["editors"]["fisher_col"]),
+        ("Llama-8B\nrho = 0.00\n(20 orbits)", l_orb["rho_0.00"]["editors"]["fisher_col"]),
+        ("Llama-8B\nrho = 0.25\n(20 orbits)", l_orb["rho_0.25"]["editors"]["fisher_col"]),
+    ]
+    x1 = np.arange(len(grp_specs))
+    w1 = 0.34
+    m_k1, e_k1 = err_bars([g[1]["orbit_k1_pass_gap"] for g in grp_specs], 100.0)
+    m_ds, e_ds = err_bars([g[1]["orbit_dev_selected_pass_gap"] for g in grp_specs], 100.0)
+    ax1.bar(x1 - w1 / 2, m_k1, width=w1, color=SEA, label="Fisher K=1 (9/12 gate)")
+    ax1.errorbar(x1 - w1 / 2, m_k1, yerr=e_k1, fmt="none", ecolor=INK, lw=0.9, capsize=2.2)
+    ax1.bar(x1 + w1 / 2, m_ds, width=w1, color=NAVY, alpha=0.90, label="Dev-selected K -> test")
+    ax1.errorbar(x1 + w1 / 2, m_ds, yerr=e_ds, fmt="none", ecolor=INK, lw=0.9, capsize=2.2)
+    ax1.axhline(0.0, color=INK, lw=1.0, ls="--")
+    prim = hier["primary_confirmatory_test"]
+    icc_k1 = e27["qwen3_4b_variance_components_16_replicated_orbits"]["pooled_16_orbits"]["fisher_k1_pass_gap"]["icc_between_fraction"]
+    ax1.text(
+        0.03,
+        0.95,
+        f"H27_primary (Qwen K=1): {100*prim['estimate_diff']:+.1f} pp (p={prim['p_perm_100k']:.3f})\n"
+        f"16-orbit between-orbit ICC = {icc_k1:.2f}",
+        transform=ax1.transAxes,
+        va="top",
+        ha="left",
+        fontsize=6.7,
+        color=INK,
+        bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.4},
+    )
+    ax1.set_xticks(x1, [g[0] for g in grp_specs], fontsize=7.1)
+    lo_b1 = float(np.min(m_k1 - e_k1[0]))
+    hi_b1 = float(np.max(np.maximum(m_k1 + e_k1[1], m_ds + e_ds[1])))
+    ax1.set_ylim(min(-38.0, lo_b1 - 16.0), max(68.0, hi_b1 + 30.0))
+    ax1.set_ylabel("Orbit-mean pass gap (coh - mix, pp)")
+    ax1.set_title("A. E27 higher-order support-matched orbits", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=6.9, loc="lower right")
+
+    qc = e27["qwen3_4b_all_reps_orbit_clustered"]["coupling_contrast_rho025_minus_rho000"]["fisher_col"]
+    lc = e27["llama31_8b_rep0"]["coupling_contrast_rho025_minus_rho000"]["fisher_col"]
+    t_keys = [
+        ("hits_9of12_ret98", "9/12\ngate"),
+        ("hits_10of12_ret98", "10/12\ngate"),
+        ("hits_11of12_ret98", "11/12\ngate"),
+        ("hits_12of12_ret98", "12/12\ngate"),
+    ]
+    q_objs = [{"mean": qc["k1_thresholds_rho025_minus_rho000"][k]["mean_diff"], "ci95": qc["k1_thresholds_rho025_minus_rho000"][k]["ci95"]} for k, _ in t_keys]
+    l_objs = [{"mean": lc["k1_thresholds_rho025_minus_rho000"][k]["mean_diff"], "ci95": lc["k1_thresholds_rho025_minus_rho000"][k]["ci95"]} for k, _ in t_keys]
+    q_objs.append({"mean": qc["k1_mean_7field_acc_gap_rho025_minus_rho000"]["mean_diff"], "ci95": qc["k1_mean_7field_acc_gap_rho025_minus_rho000"]["ci95"]})
+    l_objs.append({"mean": lc["k1_mean_7field_acc_gap_rho025_minus_rho000"]["mean_diff"], "ci95": lc["k1_mean_7field_acc_gap_rho025_minus_rho000"]["ci95"]})
+    x2 = np.arange(len(q_objs))
+    mq, eq = err_bars(q_objs, 100.0)
+    ml, el = err_bars(l_objs, 100.0)
+    ax2.errorbar(x2 - 0.10, mq, yerr=eq, fmt="o-", color=SEA, lw=1.9, ms=5.0, capsize=2.8, label="Qwen3-4B (2,560 col. scalars)")
+    ax2.errorbar(x2 + 0.10, ml, yerr=el, fmt="s--", color=CLAY, lw=1.9, ms=5.0, capsize=2.8, label="Llama-3.1-8B (4,096 col. scalars)")
+    ax2.axhline(0.0, color=INK, lw=1.0, ls="--")
+    lo_b2 = float(min(np.min(mq - eq[0]), np.min(ml - el[0])))
+    hi_b2 = float(max(np.max(mq + eq[1]), np.max(ml + el[1])))
+    ax2.set_ylim(min(-30.0, lo_b2 - 12.0), max(55.0, hi_b2 + 26.0))
+    ax2.set_xticks(x2, [lbl for _, lbl in t_keys] + ["84-prompt\nmean acc."], fontsize=7.2)
+    ax2.set_ylabel("Coupling contrast (rho=0.25 - 0.00, pp)")
+    ax2.set_title("B. E27 K=1 threshold vs continuous sensitivity", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.9, loc="upper right")
+    save_pdf(f, "p24_fig1_e27_support_and_sensitivity.pdf")
+
+    # Fig P24-2: E28 Norm-vs-Selection Dissociation & E29 Decoupled 2x2 Organic City Locality
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.65))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.23, wspace=0.28)
+
+    p40 = e28["e28a_norm_vs_selection_40_orbits"]["pooled_40_orbits"]
+    preds_28 = [
+        ("C_margin", "Scaled\nC_margin"),
+        ("QP_phys", "Exact\nQP_phys"),
+        ("C_unit", "Inverse\nC_unit"),
+        ("R_contrast", "Contrast\nR(z)"),
+        ("within_cos", "Within\ncosine"),
+    ]
+    xp = np.arange(len(preds_28))
+    wp = 0.25
+    mn1_v, mn1_e = err_bars([p40["full_space_editors"]["full_space_K64_onesided"]["predictors_all_models"][k] for k, _ in preds_28], 100.0)
+    mn2_v, mn2_e = err_bars([p40["full_space_editors"]["full_space_K64_twosided"]["predictors_all_models"][k] for k, _ in preds_28], 100.0)
+    mr_v, mr_e = err_bars([p40["grid_editors"]["sumgrad_onesided_tau0"]["predictors"][k] for k, _ in preds_28], 100.0)
+    ax1.bar(xp - wp, mn1_v, width=wp * 0.92, color=SEA, label="K=64 min-L2 (one-sided)")
+    ax1.errorbar(xp - wp, mn1_v, yerr=mn1_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
+    ax1.bar(xp, mn2_v, width=wp * 0.92, color=NAVY, label="K=64 min-L2 (two-sided)")
+    ax1.errorbar(xp, mn2_v, yerr=mn2_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
+    ax1.bar(xp + wp, mr_v, width=wp * 0.92, color=CLAY, label="Sum-grad rank (one-sided)")
+    ax1.errorbar(xp + wp, mr_v, yerr=mr_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
+    ax1.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    h3 = hier["secondary_holm_bonferroni_family_4_tests"]["H_sec_3_e28a_C_margin_vs_R_contrast_norm_minus_rank_dissociation"]
+    ax1.text(
+        0.02,
+        0.96,
+        f"H_sec_3 (1s): {100*h3['estimate_mean']:+.1f} pp (p_Holm={h3['p_holm']:.2f})\n"
+        f"2s bp: C_margin 85.7% vs R 67.9%",
+        transform=ax1.transAxes,
+        va="top",
+        ha="left",
+        fontsize=5.9,
+        color=INK,
+        bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.0},
+    )
+    ax1.set_xticks(xp, [lbl for _, lbl in preds_28], fontsize=7.0)
+    ax1.set_ylim(0, 126)
+    ax1.set_ylabel("Blind pre-edit accuracy (%, 40 Schur orbits)")
+    ax1.set_title("A. E28-A min-L2 norm vs coordinate selection", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=5.9, loc="upper right")
+
+    m29_specs = [
+        ("pythia14b", "Pythia-1.4B"),
+        ("qwen3_4b", "Qwen3-4B"),
+        ("llama31_8b", "Llama-3.1-8B"),
+    ]
+    x29 = np.arange(len(m29_specs))
+    w29 = 0.20
+    bleed_w, bleed_n, fg_w, fg_n = [], [], [], []
+    lbls_29 = []
+    for mk, mlbl in m29_specs:
+        md = e29["models"][mk]
+        n_adm = md["n_cities_admit_eligible"]
+        sl = md["admit_eligible_subset"] if n_adm > 0 else md["all_36_cities"]
+        lbls_29.append(f"{mlbl}\n({n_adm}/36 admit)")
+        kw = sl["regimes"]["reg_with_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_coh"]
+        kn = sl["regimes"]["reg_without_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_coh"]
+        bleed_w.append(100.0 * kw["sister_city_donor_bleed"])
+        bleed_n.append(100.0 * kn["sister_city_donor_bleed"])
+        fg_w.append(100.0 * kw["free_gen_exact_word_acc"])
+        fg_n.append(100.0 * kn["free_gen_exact_word_acc"])
+    ax2.bar(x29 - 1.5 * w29, bleed_w, width=w29 * 0.92, color=SEA, label="Sister bleed (reg_with)")
+    ax2.bar(x29 - 0.5 * w29, bleed_n, width=w29 * 0.92, color=CLAY, label="Sister bleed (reg_without)")
+    ax2.bar(x29 + 0.5 * w29, fg_w, width=w29 * 0.92, color=NAVY, label="Free-gen acc (reg_with)")
+    ax2.bar(x29 + 1.5 * w29, fg_n, width=w29 * 0.92, color=GOLD, label="Free-gen acc (reg_without)")
+    ax2.set_xticks(x29, lbls_29, fontsize=7.3)
+    ax2.set_ylim(0, 96)
+    ax2.set_ylabel("Fixed K=8 rate on S_coh (%, AlphaEdit)")
+    ax2.set_title("B. E29 decoupled 2x2 city locality (K=8)", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.4, loc="upper left", ncol=2)
+    save_pdf(f, "p24_fig2_e28_e29_norm_and_locality.pdf")
+
+
 def main() -> None:
     import sys
     src_text = Path(__file__).read_text(encoding="utf-8")
@@ -2079,6 +2249,10 @@ def main() -> None:
         plot_p23()
         print("[generate_figures_en] Rendered Series P23 figures.")
         return
+    if "--only-p24" in sys.argv:
+        plot_p24()
+        print("[generate_figures_en] Rendered Series P24 figures.")
+        return
     plot_master_synthesis()
     plot_s2_s3()
     plot_s4()
@@ -2090,6 +2264,7 @@ def main() -> None:
     plot_p21()
     plot_p22()
     plot_p23()
+    plot_p24()
     pdfs = sorted(OUT.glob("*.pdf"))
     print(f"[generate_figures_en] Successfully rendered {len(pdfs)} English vector PDF figures into {OUT}")
 

@@ -1,7 +1,7 @@
 """Master zero-dependency verifier for the entire Compression Drives Truth continuation program.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 16 standalone verifiers covering Series S1..S9, P17..P23, release==recomputed parity,
+Executes all 17 standalone verifiers covering Series S1..S9, P17..P24, release==recomputed parity,
 and automated manuscript-vs-JSON numerical and bibliography consistency across Main and Companion Papers A--C.
 """
 import subprocess
@@ -33,6 +33,8 @@ def resolve_verifiers():
         items.append(("P22 (E19..E23: organic cities, Schur, 8B entity-free, MoE & DEED)", ROOT / "study-22" / "verify_p22.py"))
     if (ROOT / "study-23" / "release" / "results" / "e24_familiarity_and_coupling.json").is_file():
         items.append(("P23 (E24..E26: familiarity control, sister-city ablation & zero-drift Schur)", ROOT / "study-23" / "verify_p23.py"))
+    if (ROOT / "study-24" / "release" / "results" / "hypothesis_hierarchy.json").is_file():
+        items.append(("P24 (E27..E29: support-matched orbits, norm-vs-selection & 2x2 locality)", ROOT / "study-24" / "verify_p24.py"))
     items.append(("Manuscript-vs-JSON consistency (Main + Companion A/B/C)", ROOT / "paper" / "verify_paper_numbers.py"))
     return items
 
@@ -40,7 +42,7 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P23, PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P24, PAPERS) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():

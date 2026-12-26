@@ -821,8 +821,11 @@ def summarize_e21(obs_dir: Path) -> dict[str, Any]:
         "model_params": 8055889920,
         "n_worlds": 6,
         "neighbor_r0_batch_composition_note": (
-            "entity_free_neighbors_only samples 224 neighbor prompts (~1/12 on r0), whereas branch_consistent_r1_11 and "
-            "stale_prior_r1_11 sample 224 neighbor prompts plus 32 target (c*, r_{1..11}) prompts per 256-item batch."
+            "All three 80-step practice regimes use 256-example batches with 0 direct (c*, r0) rows: "
+            "entity_free_neighbors_only samples all 256 prompts uniformly across neighbor entities c in {1..31} and all 12 roles "
+            "(~21.33/256 = 8.33% neighbor-r0 share, 0 exposures of c*), whereas branch_consistent_r1_11 and stale_prior_r1_11 "
+            "combine 32 explicit neighbor-r0 prompts (12.50% neighbor-r0 share) with 224 uniform draws over all 32 entities x "
+            "11 satellite roles r_{1..11} (~7 target (c*, r_{1..11}) prompts/step = 521..599 exposures over 80 steps)."
         ),
         "by_k": by_k_out,
         "contrasts": contrasts,
