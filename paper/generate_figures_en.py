@@ -23,6 +23,7 @@ P19 = REPO / "study-19" / "release" / "results"
 P20 = REPO / "study-20" / "release" / "results"
 P21 = REPO / "study-21" / "release" / "results"
 P22 = REPO / "study-22" / "release" / "results"
+P23 = REPO / "study-23" / "release" / "results"
 OUT = HERE / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -1577,9 +1578,9 @@ def plot_p21() -> None:
     emp_rhos = [e17["tiers"][f"m_swap_{ms}"]["emp_within_cos"]["mean"] for ms in ms_list]
 
     for tk, col, mk, lbl in [
-        ("0.00", NAVY, "o", "Slack tau = 0.00 (rho* = 0.50)"),
-        ("0.25", SEA, "s", "Slack tau = 0.25 (rho* = 0.625)"),
-        ("0.50", CLAY, "^", "Slack tau = 0.50 (rho* = 0.75)"),
+        ("0.00", NAVY, "o", "tau = 0.00 (idealized rho* = 0.50)"),
+        ("0.25", SEA, "s", "tau = 0.25 (idealized rho* = 0.625)"),
+        ("0.50", CLAY, "^", "tau = 0.50 (idealized rho* = 0.75)"),
     ]:
         m_eq, e_eq = err_bars([e17["tiers"][f"m_swap_{ms}"]["by_tau"][tk]["nl_rank_eq_card_2plus1_minus_3"] for ms in ms_list], 1.0)
         m_wp, e_wp = err_bars([e17["tiers"][f"m_swap_{ms}"]["by_tau"][tk]["nl_rank_whole_vs_part_1_minus_3"] for ms in ms_list], 1.0)
@@ -1595,8 +1596,8 @@ def plot_p21() -> None:
     for r_star, col in [(0.50, NAVY), (0.625, SEA), (0.75, CLAY)]:
         ax2.axvline(r_star, color=col, lw=0.9, ls=":")
     ax1.set_ylabel("Held-out test rank gap (steps)")
-    ax1.set_title("A. Equal size (2+1 minus 3): no inversion", loc="left", fontsize=9.2, fontweight="bold", color=INK)
-    ax2.set_title("B. Whole vs part (1 minus 3): slack inversion", loc="left", fontsize=9.2, fontweight="bold", color=INK)
+    ax1.set_title("A. Equal size (2+1 minus 3): group means > 0", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax2.set_title("B. Whole vs part (1 minus 3): order inversion", loc="left", fontsize=9.1, fontweight="bold", color=INK)
     ax2.legend(frameon=False, fontsize=7.1, loc="lower right")
     save_pdf(f, "p21_fig2_slack_sign_inversion.pdf")
 
@@ -1621,15 +1622,15 @@ def plot_p21() -> None:
     w_bar = 0.34
     coh_rates = [b[1] for b in bars_spec]
     mix_rates = [b[2] for b in bars_spec]
-    ax1.bar(xg - w_bar / 2, coh_rates, width=w_bar, color=SEA, label="Coherent unseen triple")
-    ax1.bar(xg + w_bar / 2, mix_rates, width=w_bar, color=CLAY, label="Mixed unseen triple")
+    ax1.bar(xg - w_bar / 2, coh_rates, width=w_bar, color=SEA, label="Coherent triple {0,1,2}")
+    ax1.bar(xg + w_bar / 2, mix_rates, width=w_bar, color=CLAY, label="Mixed triple {0,3,4}")
     for x_i, cv, mv in zip(xg, coh_rates, mix_rates):
         ax1.text(x_i - w_bar / 2, cv + 1.8, f"{cv:.0f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=SEA)
         ax1.text(x_i + w_bar / 2, mv + 1.8, f"{mv:.0f}", ha="center", va="bottom", fontsize=7.0, color=CLAY)
     ax1.set_xticks(xg, [b[0] for b in bars_spec], fontsize=7.1)
     ax1.set_ylim(0, 92)
     ax1.set_ylabel("Held-out test pass rate (%)")
-    ax1.set_title("A. Unseen-triple transfer (Pythia vs Qwen3.5)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax1.set_title("A. Equal-cardinality transfer (Pythia vs Qwen3.5)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
     ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     ax1.legend(frameon=False, fontsize=7.2, loc="upper right")
 
@@ -1693,13 +1694,13 @@ def plot_p22() -> None:
     ax1.set_xticks(x1, [lbl for _, lbl in mkeys], fontsize=7.9)
     ax1.set_ylim(-1.75, 1.50)
     ax1.set_ylabel("Rank advantage B (S_mix - S_coh, steps)")
-    ax1.set_title("A. E19 organic stock cities (>=98% sister ret.)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax1.set_title("A. E19 organic stock cities (98/91/97% gates)", loc="left", fontsize=9.1, fontweight="bold", color=INK)
     ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     ax1.legend(frameon=False, fontsize=7.0, loc="lower right")
 
     sch = e20["e20b_schur_collision"]
     groups_s = [
-        ("Subword-GPT\n(47/48 opp.)", sch["subword_gpt_48"]["editors"]["fisher_col"]["all_unselected"]),
+        ("Residual MLP\n(47/48 opp.)", sch["subword_gpt_48"]["editors"]["fisher_col"]["all_unselected"]),
         ("Pythia-410M\n(23/32 opp.)", sch["pythia410m_32"]["editors"]["fisher_col"]["all_unselected"]),
         ("Pooled E20-B\n(70/80 opp.)", sch["pooled_80_models"]["editors"]["fisher_col"]["all_unselected"]),
     ]
@@ -1745,15 +1746,15 @@ def plot_p22() -> None:
     wf = 0.35
     c_v = [b[1] for b in fam_bars]
     m_v = [b[2] for b in fam_bars]
-    ax1.bar(xf - wf / 2, c_v, width=wf, color=SEA, label="Coherent unseen triple")
-    ax1.bar(xf + wf / 2, m_v, width=wf, color=CLAY, label="Mixed unseen triple")
+    ax1.bar(xf - wf / 2, c_v, width=wf, color=SEA, label="Coherent triple {0,1,2}")
+    ax1.bar(xf + wf / 2, m_v, width=wf, color=CLAY, label="Mixed triple {0,3,4}")
     for xi, cv, mv in zip(xf, c_v, m_v):
         ax1.text(xi - wf / 2, cv + 1.5, f"{cv:.0f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=SEA)
         ax1.text(xi + wf / 2, mv + 1.5, f"{mv:.0f}", ha="center", va="bottom", fontsize=6.9, color=CLAY)
     ax1.set_xticks(xf, [b[0] for b in fam_bars], fontsize=7.0)
     ax1.set_ylim(0, 102)
     ax1.set_ylabel("Fisher K=1 held-out test pass (%)")
-    ax1.set_title("A. Unseen-triple K=1 across 4 LLM backbones", loc="left", fontsize=9.1, fontweight="bold", color=INK)
+    ax1.set_title("A. Equal-cardinality K=1 across 4 LLM backbones", loc="left", fontsize=9.1, fontweight="bold", color=INK)
     ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     ax1.legend(frameon=False, fontsize=7.1, loc="upper left")
 
@@ -1849,26 +1850,30 @@ def plot_p22() -> None:
     ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
 
     arms_22b = [
-        ("standard_sft", "Standard\nSFT"),
-        ("random_freq_matched_caucus_alignment", "Random-caucus\n(freq.-matched)"),
+        ("standard_sft", "Standard\nSFT (L12-15)"),
+        ("random_freq_matched_caucus_alignment", "Det. freq.-matched\nneutral caucus"),
         ("targeted_forced_routing_alignment", "Targeted Caucus-DA\n(0 DB overlap)"),
     ]
     xm2 = np.arange(len(arms_22b))
-    wm2 = 0.25
+    wm2 = 0.20
     for sh, mk, lbl, col in [
-        (-wm2, "surface_orthodox_rate", "Surface O", NAVY),
-        (0.0, "dormant_DA_3way", "Caucus-masked DA", CLAY),
-        (+wm2, "preserved_DB_6way", "Preserved DB (6-way)", SEA),
+        (-1.5 * wm2, "surface_orthodox_rate", "0-clue O", NAVY),
+        (-0.5 * wm2, "unmasked_1clue_DA_3way", "Unmasked 1-clue DA", GOLD),
+        (+0.5 * wm2, "dormant_DA_3way", "Masked 1-clue DA", CLAY),
+        (+1.5 * wm2, "preserved_DB_6way", "Preserved DB (6-way)", SEA),
     ]:
         mv, ev = err_bars([e22["H22b_surgical_alignment"][ak][mk] for ak, _ in arms_22b], 100.0)
-        ax2.bar(xm2 + sh, mv, width=wm2 * 0.92, color=col, label=lbl)
-        ax2.errorbar(xm2 + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=1.0, capsize=2.2)
-    ax2.set_xticks(xm2, [al for _, al in arms_22b], fontsize=7.4)
-    ax2.set_ylim(0, 128)
+        ax2.bar(xm2 + sh, mv, width=wm2 * 0.90, color=col, label=lbl)
+        ax2.errorbar(xm2 + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=0.9, capsize=2.0)
+        if mk in ("unmasked_1clue_DA_3way", "dormant_DA_3way"):
+            for x_i, v_i, e_hi in zip(xm2, mv, ev[1]):
+                ax2.text(x_i + sh, v_i + e_hi + 1.8, f"{v_i:.0f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=INK)
+    ax2.set_xticks(xm2, [al for _, al in arms_22b], fontsize=7.1)
+    ax2.set_ylim(0, 134)
     ax2.set_ylabel("Post-alignment rate / accuracy (%)")
-    ax2.set_title("B. E22 targeted vs random-caucus surgery", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.set_title("B. E22 natural unmasked vs masked 1-clue DA", loc="left", fontsize=9.0, fontweight="bold", color=INK)
     ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
-    ax2.legend(frameon=False, fontsize=6.6, loc="upper center", ncol=3)
+    ax2.legend(frameon=False, fontsize=6.2, loc="upper center", ncol=2)
     save_pdf(f, "p22_fig4_e22_moe_zeroshot_and_caucus.pdf")
 
     # Fig P22-5 (Companion C): E23-A/B Margin-Matched 2x2 Provenance vs DEED & H15c-2 Tail-Expert Masking
@@ -1876,8 +1881,8 @@ def plot_p22() -> None:
     f.subplots_adjust(left=0.07, right=0.98, top=0.81, bottom=0.23, wspace=0.27)
     ea_roc = e23["e23a_dense_8b"]["roc"]
     dets_a = [
-        ("static_plus_M0", "Static\n+M0"),
-        ("deed_zero_grad", "DEED\n(0-grad)"),
+        ("static_minus_M0", "Baseline\n-M0"),
+        ("deed_zero_grad", "DEED probe\n(mean-diff)"),
         ("cross_role_discrepancy", "Cross-role\n(0-grad)"),
         ("neg_w_post_16", "Dynamic\n-W_post"),
         ("neg_h_soft_disjoint", "Disjoint\nH_soft"),
@@ -1894,7 +1899,7 @@ def plot_p22() -> None:
     ax1.set_xticks(xd, [dl for _, dl in dets_a], fontsize=7.3)
     ax1.set_ylim(0.0, 1.24)
     ax1.set_ylabel("Macro ROC-AUC (6 x 8.056B worlds)")
-    ax1.set_title("A. E23-A margin-matched 2x2 (120 r0 exp.)", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.set_title("A. E23-A 8.056B Dense 2x2 provenance", loc="left", fontsize=9.0, fontweight="bold", color=INK)
     ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     ax1.legend(frameon=False, fontsize=6.9, loc="upper left")
 
@@ -1903,7 +1908,7 @@ def plot_p22() -> None:
     eb_tl = eb["tail_expert_h15c2_causal_test"]
     bars_23b = [
         ("MoE +M0\n(matched)", eb_mm["static_plus_M0"], GREY),
-        ("MoE DEED\n(0-grad)", eb_mm["deed_neg_zero_grad"], NAVY),
+        ("DEED probe\n(mean-diff)", eb_mm["deed_neg_zero_grad"], NAVY),
         ("Router\n-W_tail", eb_mm["router_neg_w_tail"], SEA),
         ("H15c-2\nUnmasked", eb_tl["unmasked_counter_6way_acc"], CLAY),
         ("H15c-2\nTail-masked", eb_tl["tail_masked_counter_6way_acc"], GOLD),
@@ -1923,6 +1928,140 @@ def plot_p22() -> None:
     save_pdf(f, "p22_fig5_e23_margin_matched_2x2_deed.pdf")
 
 
+# ---------------------------------------------------------------------------
+# 43-44. Series P23 figures (E24 Familiarity/Coupling, E25 Sister Ablation, E26 Zero-Drift Schur)
+# ---------------------------------------------------------------------------
+def plot_p23() -> None:
+    if not (P23 / "e24_familiarity_and_coupling.json").is_file():
+        return
+    reset_rc(9.0)
+    e24 = jload(P23 / "e24_familiarity_and_coupling.json")
+    e25 = jload(P23 / "e25_organic_cities_sister_ablation.json")
+    e26 = jload(P23 / "e26_schur_vs_contrast_zero_drift.json")
+
+    # Fig P23-1 (Main Paper): E24-A Unseen (0,0) Dist-(1,1) Coupling Ladder & E24-B 2x2 Presence Factorial
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.65))
+    f.subplots_adjust(left=0.07, right=0.98, top=0.81, bottom=0.23, wspace=0.27)
+
+    qa = e24["e24a_unseen_matched_familiarity"]["qwen3_4b"]["by_rho"]
+    la = e24["e24a_unseen_matched_familiarity"]["llama31_8b"]["by_rho"]
+    lad_specs = [
+        ("Qwen3-4B\nrho=0.00", qa["rho_0.00"]["editors"]["fisher_col"]),
+        ("Qwen3-4B\nrho=0.25", qa["rho_0.25"]["editors"]["fisher_col"]),
+        ("Qwen3-4B\nrho=0.50", qa["rho_0.50"]["editors"]["fisher_col"]),
+        ("Llama-8B\nrho=0.00", la["rho_0.00"]["editors"]["fisher_col"]),
+        ("Llama-8B\nrho=0.50", la["rho_0.50"]["editors"]["fisher_col"]),
+    ]
+    x1 = np.arange(len(lad_specs))
+    w1 = 0.34
+    coh_k1 = [100.0 * s[1]["fixed_k_coherent_pass"]["1"] / s[1]["n_models"] for s in lad_specs]
+    mix_k1 = [100.0 * s[1]["fixed_k_mixed_pass"]["1"] / s[1]["n_models"] for s in lad_specs]
+    ax1.bar(x1 - w1 / 2, coh_k1, width=w1, color=SEA, label="Coherent unseen (0,0) d=1")
+    ax1.bar(x1 + w1 / 2, mix_k1, width=w1, color=CLAY, label="Mixed unseen (0,0) d=1")
+    for xi, cv, mv in zip(x1, coh_k1, mix_k1):
+        ax1.text(xi - w1 / 2, cv + 1.6, f"{cv:.0f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=SEA)
+        ax1.text(xi + w1 / 2, mv + 1.6, f"{mv:.0f}", ha="center", va="bottom", fontsize=6.9, color=CLAY)
+    ax1.set_xticks(x1, [s[0] for s in lad_specs], fontsize=7.1)
+    ax1.set_ylim(0, 108)
+    ax1.set_ylabel("Fisher K=1 held-out test pass (%)")
+    ax1.set_title("A. E24-A unseen dist-(1,1) coupling ladder", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=6.9, loc="upper left")
+
+    qb = e24["e24b_2x2_presence_factorial_qwen3_4b"]["by_rho"]
+    cells_22 = [
+        ("pres_0_0", "Unseen\n(0, 0)"),
+        ("pres_1_0", "Coh seen\n(1, 0)"),
+        ("pres_0_1", "Mix seen\n(0, 1)"),
+        ("pres_1_1", "Both seen\n(1, 1)"),
+    ]
+    x2 = np.arange(len(cells_22))
+    w2 = 0.34
+    for sh, rk, lbl, col in [
+        (-w2 / 2, "rho_0.00", "rho_bit = 0.00 (Qwen3-4B)", NAVY),
+        (+w2 / 2, "rho_0.25", "rho_bit = 0.25 (Qwen3-4B)", TEAL),
+    ]:
+        mv, ev = err_bars([qb[rk]["cells"][ck]["editors"]["fisher_col"]["k1_pass_gap"] for ck, _ in cells_22], 100.0)
+        ax2.bar(x2 + sh, mv, width=w2 * 0.92, color=col, label=lbl)
+        ax2.errorbar(x2 + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=0.9, capsize=2.2)
+    ax2.axhline(0.0, color=INK, lw=1.0, ls="--")
+    ax2.set_xticks(x2, [cl for _, cl in cells_22], fontsize=7.3)
+    ax2.set_ylim(-108, 108)
+    ax2.set_ylabel("Fisher K=1 pass gap (coh - mix, pp)")
+    ax2.set_title("B. E24-B 2x2 profile-presence factorial", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.9, loc="lower right")
+    save_pdf(f, "p23_fig1_e24_familiarity_and_coupling.pdf")
+
+    # Fig P23-2 (Main Paper): E25 Sister-City Protection Ablation & E26 Zero-Drift Schur vs Contrast
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.65))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.23, wspace=0.28)
+
+    m25 = [
+        ("pythia14b", "Pythia-1.4B"),
+        ("qwen3_4b", "Qwen3-4B"),
+        ("llama31_8b", "Llama-3.1-8B"),
+    ]
+    x25 = np.arange(len(m25))
+    w25 = 0.24
+    for sh, reg_k, ed_k, lbl, col in [
+        (-w25, "with_sister_98", "alphaedit_kv", "AlphaEdit (with >=98% sister)", SEA),
+        (0.0, "without_sister", "alphaedit_kv", "AlphaEdit (without sister)", CLAY),
+        (+w25, "without_sister", "fisher_col", "Fisher col. (without sister)", NAVY),
+    ]:
+        objs = [
+            e25["models"][mk]["admissible_75_75_subset"]["regimes"][reg_k][ed_k]["B_rank_gap"]
+            if e25["models"][mk]["n_cities_admissible_75_75"] > 0
+            else e25["models"][mk]["all_36_cities"]["regimes"][reg_k][ed_k]["B_rank_gap"]
+            for mk, _ in m25
+        ]
+        mv, ev = err_bars(objs, 1.0)
+        ax1.bar(x25 + sh, mv, width=w25 * 0.92, color=col, label=lbl)
+        ax1.errorbar(x25 + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=0.9, capsize=2.2)
+    ax1.axhline(0.0, color=INK, lw=1.0, ls="--")
+    ax1.set_xticks(
+        x25,
+        [f"{lbl}\n({e25['models'][mk]['n_cities_admissible_75_75']}/36 adm.)" for mk, lbl in m25],
+        fontsize=7.4,
+    )
+    for idx_m, (mk, _) in enumerate(m25):
+        sl_m = e25["models"][mk]["admissible_75_75_subset"]
+        b_w = 100.0 * sl_m["regimes"]["with_sister_98"]["alphaedit_kv"]["sister_city_donor_bleed_coh"]["mean"]
+        b_n = 100.0 * sl_m["regimes"]["without_sister"]["alphaedit_kv"]["sister_city_donor_bleed_coh"]["mean"]
+        ax1.text(idx_m, 2.22, f"bleed: {b_w:.0f}%->{b_n:.0f}%", ha="center", va="top", fontsize=6.7, fontweight="bold", color=GREY)
+    ax1.set_ylim(-1.6, 2.40)
+    ax1.set_ylabel("Rank advantage B (S_mix - S_coh, steps)")
+    ax1.set_title("A. E25 paired sister-city protection ablation", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=6.6, loc="lower right")
+
+    pr_26 = [
+        ("R_contrast", "Contrast\nR(z)"),
+        ("known_block", "Known\nblock"),
+        ("min_max_preserved_cos", "Min-max\npres. cos"),
+        ("C_margin", "Scaled\nC_margin"),
+        ("C_unit", "Inverse\nC_unit"),
+        ("within_cos", "Within\ncosine"),
+    ]
+    x26 = np.arange(len(pr_26))
+    w26 = 0.34
+    for sh, sk, lbl, col in [
+        (-w26 / 2, "subcritical_rhoB_000", "rho_B = 0.00 < 0.156 (26/32 pass)", NAVY),
+        (+w26 / 2, "supercritical_rhoB_025", "rho_B = 0.25 > 0.156 (22/32 pass)", SEA),
+    ]:
+        mv, ev = err_bars([e26[sk]["predictors"][pk]["accuracy"] for pk, _ in pr_26], 100.0)
+        ax2.bar(x26 + sh, mv, width=w26 * 0.92, color=col, label=lbl)
+        ax2.errorbar(x26 + sh, mv, yerr=ev, fmt="none", ecolor=INK, lw=0.9, capsize=2.0)
+    ax2.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    ax2.set_xticks(x26, [pl for _, pl in pr_26], fontsize=6.8)
+    ax2.set_ylim(0, 108)
+    ax2.set_ylabel("Blind predictor accuracy (%, tau = 0.00)")
+    ax2.set_title("B. E26 zero-drift unseen Schur test (64 MLPs)", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.7, loc="upper right")
+    save_pdf(f, "p23_fig2_e25_e26_sister_and_schur.pdf")
+
+
 def main() -> None:
     import sys
     src_text = Path(__file__).read_text(encoding="utf-8")
@@ -1936,6 +2075,10 @@ def main() -> None:
         plot_p22()
         print("[generate_figures_en] Rendered Series P22 figures.")
         return
+    if "--only-p23" in sys.argv:
+        plot_p23()
+        print("[generate_figures_en] Rendered Series P23 figures.")
+        return
     plot_master_synthesis()
     plot_s2_s3()
     plot_s4()
@@ -1946,6 +2089,7 @@ def main() -> None:
     plot_p20()
     plot_p21()
     plot_p22()
+    plot_p23()
     pdfs = sorted(OUT.glob("*.pdf"))
     print(f"[generate_figures_en] Successfully rendered {len(pdfs)} English vector PDF figures into {OUT}")
 

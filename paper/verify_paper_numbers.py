@@ -143,6 +143,11 @@ def verify_main_paper() -> int:
         assert_in("0.828", tex, "main:E17 m_swap_0 rho_emp")
         assert_in("0.339", tex, "main:E17 m_swap_4 rho_emp")
         assert_in("-2.38", tex, "main:E17 m_swap_8 tau=0.50 NL(1-3)")
+        assert_in("138.20", tex, "main:E17 exact QP m_swap_0 tau=0")
+        assert f"{100 * e17['exploratory_tau050_order_prediction']['full_exact_qp_acc']['mean']:.2f}\\%" == "77.25\\%"
+        assert f"{100 * e17['exploratory_tau050_order_prediction']['mean_cosine_threshold_acc']['mean']:.2f}\\%" == "69.25\\%"
+        assert_in("77.25\\%", tex, "main:E17 full QP acc")
+        assert_in("69.25\\%", tex, "main:E17 mean cosine acc")
         e18a = e18["e18a"]["editors"]["fisher_col"]
         assert f"{100 * e18a['all_unselected']['predictors']['C_margin']['accuracy']['mean']:.2f}\\%" == "61.46\\%"
         assert_in("61.46\\%", tex, "main:E18-A C_margin accuracy")
@@ -150,10 +155,14 @@ def verify_main_paper() -> int:
         e18b = e18["e18b"]
         assert f"+{e18b['fisher_D_w_strict']['mean']:.2f}" == "+3.25"
         assert f"+{e18b['lora_D_w_strict']['mean']:.2f}" == "+1.25"
+        assert f"+{e18b['aligned_criteria']['both_dev_and_test_75_98']['fisher_Dw']['mean']:.2f}" == "+3.50"
+        assert_in("layers 30..35", tex, "main:E18-B layers 30..35")
         assert_in("+3.25\\;\\ci{+2.33}{+4.25}", tex, "main:E18-B Fisher D_w_strict")
+        assert_in("+3.50", tex, "main:E18-B aligned dev+test Fisher Dw")
         assert_in("+1.25\\;\\ci{+0.33}{+2.08}", tex, "main:E18-B LoRA D_w_strict")
         assert_in("+2.00\\;\\ci{+0.92}{+3.17}", tex, "main:E18-B Fisher minus LoRA")
-        checks += 10
+        assert_not_in("unseen matched-Hamming", tex, "main:no stale unseen matched-Hamming")
+        checks += 16
 
     # 9. P22 integration checks (E19 & E20-A/B in Main Paper)
     p22_e19 = REPO / "study-22" / "release" / "results" / "e19_organic_real_facts.json"
@@ -188,7 +197,43 @@ def verify_main_paper() -> int:
         assert_in("70/80", tex, "main:E20-B opposite signs")
         assert_in("83.57\\%", tex, "main:E20-B C_unit disagreement acc")
         assert_in("98.94\\%", tex, "main:E20-B Subword-GPT C_unit acc")
-        checks += 10
+        assert_in("18/648", tex, "main:E19 prompt collision disclosure")
+        assert_in("98\\%/91\\%/97\\%", tex, "main:E19 retention thresholds")
+        assert_in("45 / 37", tex, "main:E20-A Qwen3-4B dev->test")
+        checks += 13
+
+    # 10. P23 integration checks (E24-A/B, E25, E26 in Main Paper)
+    p23_e24 = REPO / "study-23" / "release" / "results" / "e24_familiarity_and_coupling.json"
+    if p23_e24.is_file():
+        e24 = jload("study-23/release/results/e24_familiarity_and_coupling.json")
+        e25 = jload("study-23/release/results/e25_organic_cities_sister_ablation.json")
+        e26 = jload("study-23/release/results/e26_schur_vs_contrast_zero_drift.json")
+        assert_in("949044cf1980766cf90abcfae6831b5804ab49cf", tex, "main:P23 external lock commit")
+        q4_50 = e24["e24a_unseen_matched_familiarity"]["qwen3_4b"]["by_rho"]["rho_0.50"]["editors"]["fisher_col"]
+        assert (q4_50["fixed_k_coherent_pass"]["1"], q4_50["fixed_k_mixed_pass"]["1"]) == (20, 12)
+        c_diff = e24["e24a_unseen_matched_familiarity"]["qwen3_4b"]["coupling_contrast_rho050_minus_rho000"]["fisher_col"]["k1_gap_rho050_minus_rho000"]
+        assert f"+{100 * c_diff['mean_diff']:.2f}\\;\\ci{{+{100 * c_diff['ci95'][0]:.2f}}}{{+{100 * c_diff['ci95'][1]:.2f}}}" == "+41.67\\;\\ci{+12.50}{+70.83}"
+        assert_in("20 / 24", tex, "main:E24-A Qwen3-4B rho=0.50 K=1")
+        assert_in("+41.67\\;\\ci{+12.50}{+70.83}", tex, "main:E24-A primary coupling contrast")
+        b_24b = e24["e24b_2x2_presence_factorial_qwen3_4b"]["by_rho"]["rho_0.25"]["familiarity_contrast_pres10_minus_pres01"]["alphaedit_kv"]["B_rank_gap_pres10_minus_pres01"]
+        assert f"+{b_24b['mean_diff']:.2f}\\;\\ci{{+{b_24b['ci95'][0]:.2f}}}{{+{b_24b['ci95'][1]:.2f}}}" == "+0.67\\;\\ci{+0.17}{+1.08}"
+        assert_in("+0.67\\;\\ci{+0.17}{+1.08}", tex, "main:E24-B AlphaEdit familiarity boost")
+        for mk, exp_adm in [("pythia14b", "3/36"), ("qwen3_4b", "19/36"), ("llama31_8b", "16/36")]:
+            assert f"{e25['models'][mk]['n_cities_admissible_75_75']}/36" == exp_adm
+            assert_in(exp_adm, tex, f"main:E25 {mk} 75/75 adm")
+        assert_in("0/648", tex, "main:E25 zero collisions")
+        assert_in("72.4\\%", tex, "main:E25 Qwen3-4B sister bleed")
+        assert_in("81.0\\%", tex, "main:E25 Llama-3.1-8B sister bleed")
+        p64 = e26["pooled_64_models"]
+        assert p64["both_pass_grid_models"] == 48
+        assert f"{100 * p64['predictors']['R_contrast']['accuracy']['mean']:.2f}\\%" == "77.34\\%"
+        assert f"{100 * p64['predictors']['C_unit']['accuracy']['mean']:.2f}\\%" == "44.53\\%"
+        assert f"{100 * p64['predictors']['within_cos']['accuracy']['mean']:.2f}\\%" == "28.91\\%"
+        assert_in("48/64", tex, "main:E26 both pass grid")
+        assert_in("77.34\\%", tex, "main:E26 R_contrast acc")
+        assert_in("44.53\\%", tex, "main:E26 C_unit acc")
+        assert_in("28.91\\%", tex, "main:E26 within_cos acc")
+        checks += 14
     return checks
 
 
@@ -286,7 +331,22 @@ def verify_companion_papers() -> int:
         assert_in("0.4889", tex_c, "compC:E23-B router collapse")
         assert_in("0.7376\\;\\ci{0.6582}{0.8490}", tex_c, "compC:E23-B dev-aligned DEED")
         assert_in("-11.81\\;\\ci{-19.10}{-4.51}", tex_c, "compC:E23-B H15c-2 tail drop")
-        checks += 13
+        assert e22["joint_exact_tuple_bounds"]["router_dialing_joint_6tuple_bounds_of_192"] == [0, 102]
+        assert e22["joint_exact_tuple_bounds"]["pre_alignment_caucus_joint_5tuple_bounds_of_192"] == [132, 167]
+        assert_in("0\\text{--}102", tex_b, "compB:E22 joint 6-tuple Fréchet bound")
+        assert_in("132\\text{--}167", tex_b, "compB:E22 joint 5-tuple Fréchet bound")
+        assert_in("72.08\\%", tex_b, "compB:E22 natural unmasked targeted DA")
+        assert_in("-98.75", tex_b, "compB:E22 method x mask reversal")
+        assert f"{ea_r['Ck12_vs_Gk12']['static_minus_M0']['mean']:.4f}" == "0.8542"
+        assert e23["e23a_dense_8b"]["surface_compliant_t0_Ck12_audit"]["Ck12_compliant_total_of_36"] == 27
+        assert_in("0.8542", tex_c, "compC:E23-A static -M0 baseline")
+        assert_in("27/36", tex_c, "compC:E23-A surface-compliant Ck12")
+        s56 = e23["e23b_moe_8b"]["compliant_5of6_sensitivity_margin_matched"]
+        assert f"{s56['router_margin_collapse_20_auc']['mean']:.4f}" == "0.5652"
+        assert f"{s56['deed_neg_zero_grad_auc']['mean']:.4f}" == "0.7522"
+        assert_in("0.5652", tex_c, "compC:E23-B 5/6 compliant router collapse")
+        assert_in("0.7522", tex_c, "compC:E23-B 5/6 compliant DEED")
+        checks += 19
     return checks
 
 
@@ -313,6 +373,11 @@ def verify_language_and_style() -> int:
                 low = txt.lower()
                 for cl in banned_cliches:
                     assert cl not in low, f"Banned cliche {cl!r} found in {p.relative_to(REPO)}"
+                assert "**" not in txt, f"Markdown bold '**' leaked into {p.relative_to(REPO)}"
+                assert not re.search(r"`[^`\x27]+`", txt), f"Markdown backtick `...` leaked into {p.relative_to(REPO)}"
+        for doc_name in ("README.md", "STATUS.md"):
+            doc_txt = (REPO / doc_name).read_text(encoding="utf-8")
+            assert_not_in("unseen matched-Hamming", doc_txt, f"{doc_name}:no stale unseen matched-Hamming")
     return scanned
 
 

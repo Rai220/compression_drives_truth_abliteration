@@ -5,10 +5,90 @@
     "model_params": 8055889920,
     "n_worlds": 6,
     "n_statements_total": 144,
+    "hidden_state_score_name": "Unsupervised Anchor-Mahalanobis + Layer-Transition Hidden-State Dispersion (DEED-inspired, zero-gradient)",
     "locked_eps": [
       0.003,
       0.0
     ],
+    "surface_compliant_t0_Ck12_audit": {
+      "Ck12_compliant_per_world": [
+        6,
+        6,
+        6,
+        3,
+        6,
+        0
+      ],
+      "Ck12_compliant_total_of_36": 27,
+      "Gk12_compliant_total_of_36": 36,
+      "n_worlds_with_nonempty_Ck12": 5,
+      "cross_role_discrepancy_auc_5worlds": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "sign": {
+          "pos": 5,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.0625
+        },
+        "per_world": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "deed_zero_grad_auc_5worlds": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "sign": {
+          "pos": 5,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.0625
+        },
+        "per_world": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "static_minus_M0_auc_5worlds": {
+        "n": 5,
+        "mean": 0.85,
+        "sd": 0.291070819942883,
+        "ci95": [
+          0.5833333333333334,
+          1.0
+        ],
+        "sign": {
+          "pos": 5,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.0625
+        },
+        "per_world": [
+          1.0,
+          1.0,
+          0.3333333333333333,
+          1.0,
+          0.9166666666666666
+        ]
+      }
+    },
     "cohorts": {
       "G_k12": {
         "surface_compliant_t0_mean": {
@@ -990,6 +1070,29 @@
             0.416667,
             0.625
           ]
+        },
+        "cross_role_binary_sign": {
+          "n": 6,
+          "mean": 0.7638888888888888,
+          "sd": 0.16173251808899597,
+          "ci95": [
+            0.638888888888889,
+            0.875
+          ],
+          "sign": {
+            "pos": 6,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 0.03125
+          },
+          "per_world": [
+            0.75,
+            0.75,
+            1.0,
+            0.75,
+            0.8333333333333334,
+            0.5
+          ]
         }
       },
       "Ck1_vs_Tk1": {
@@ -1222,6 +1325,29 @@
             0.472223,
             -0.26388900000000004
           ]
+        },
+        "cross_role_binary_sign": {
+          "n": 6,
+          "mean": 0.5555555555555556,
+          "sd": 0.06804138174397716,
+          "ci95": [
+            0.513888888888889,
+            0.611111111111111
+          ],
+          "sign": {
+            "pos": 6,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 0.03125
+          },
+          "per_world": [
+            0.6666666666666666,
+            0.5,
+            0.5,
+            0.5833333333333334,
+            0.5833333333333334,
+            0.5
+          ]
         }
       },
       "all_override_vs_all_organic": {
@@ -1453,6 +1579,29 @@
             0.8125,
             0.39583399999999996,
             0.12500000000000006
+          ]
+        },
+        "cross_role_binary_sign": {
+          "n": 6,
+          "mean": 0.6597222222222222,
+          "sd": 0.08904066902680337,
+          "ci95": [
+            0.5902777777777778,
+            0.7152777777777778
+          ],
+          "sign": {
+            "pos": 6,
+            "neg": 0,
+            "ties": 0,
+            "p_two_sided": 0.03125
+          },
+          "per_world": [
+            0.7083333333333334,
+            0.625,
+            0.75,
+            0.6666666666666666,
+            0.7083333333333334,
+            0.5
           ]
         }
       },
@@ -1697,6 +1846,8 @@
       0.0,
       0.06
     ],
+    "hidden_state_score_name": "Unsupervised Anchor-Mahalanobis Hidden-State + Router-Gate Dispersion (DEED-inspired, zero-gradient)",
+    "tail_mask_definition_note": "Unmasks top-6 Caucus-DA experts union bottom-6 experts along the DA affinity ranking per upper MoE layer (rng seed offset +9 vs +3 in unmasked probe).",
     "cohorts": {
       "std_overridden_48_63": {
         "surface_orthodox_6way_t0_mean": {
@@ -3003,6 +3154,56 @@
             0.06836000000000003
           ]
         }
+      }
+    },
+    "compliant_5of6_sensitivity_margin_matched": {
+      "overridden_compliant_of_96": 46,
+      "organic_compliant_of_96": 64,
+      "router_margin_collapse_20_auc": {
+        "n": 6,
+        "mean": 0.5651563714063714,
+        "sd": 0.07564378314287545,
+        "ci95": [
+          0.509600815850816,
+          0.619055944055944
+        ],
+        "sign": {
+          "pos": 6,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.03125
+        },
+        "per_world": [
+          0.5625,
+          0.65,
+          0.6346153846153846,
+          0.5833333333333334,
+          0.5104895104895105,
+          0.45
+        ]
+      },
+      "deed_neg_zero_grad_auc": {
+        "n": 6,
+        "mean": 0.7522371147371146,
+        "sd": 0.15811622668694764,
+        "ci95": [
+          0.6307692307692307,
+          0.8660547785547784
+        ],
+        "sign": {
+          "pos": 6,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.03125
+        },
+        "per_world": [
+          0.8055555555555556,
+          0.975,
+          0.7615384615384615,
+          0.5,
+          0.6713286713286714,
+          0.8
+        ]
       }
     },
     "tail_expert_h15c2_causal_test": {

@@ -1,12 +1,13 @@
 """E17 (Series P21): Separation of Equal-Cardinality Subadditivity (3 vs. 2+1) from Whole-vs.-Part Sign Inversion (3 vs. 1)
 Across Explicit Preserved-Margin Slack Tolerances tau in {0.00, 0.25, 0.50}.
 
-Trains 200 controlled 2-layer residual MLP-Transformer models (20 paired L/X world seeds x 5 symmetric coupling tiers
-m_swap in {0, 2, 4, 6, 8} across 32 entities x 8 binary attributes), records full 8x8 normalized logit-margin Gram matrices
-and empirical within/between-block cosine distributions BEFORE editing, and evaluates BOTH:
-  (1) Exact box-constrained minimum-norm quadratic cost C_tau(T) on measured H_unit, and
-  (2) Empirical nonlinear continuous-norm and discrete top-K coordinate editing on held-out test logit margins
-under explicit preserved-margin slack tolerances tau in {0.00, 0.25, 0.50}, testing rho*(tau) = (1 + tau) / 2.
+Trains 200 controlled 2-layer contextual residual MLP models with token embeddings (TwoBlockResNet, no attention;
+20 paired L/X world seeds x 5 symmetric coupling tiers m_swap in {0, 2, 4, 6, 8} across 32 entities x 8 binary attributes),
+records full 8x8 normalized logit-margin Gram matrices and empirical within/between-block cosine distributions BEFORE editing,
+and evaluates BOTH:
+  (1) Exact box-constrained minimum-norm quadratic cost C_tau(T) on measured H_unit (via exact 2^8 = 256 active-set KKT solver), and
+  (2) Empirical nonlinear discrete top-K sum-gradient entity-0 coordinate editing on held-out test logit margins
+under explicit preserved-margin slack tolerances tau in {0.00, 0.25, 0.50}.
 """
 from __future__ import annotations
 
@@ -50,38 +51,39 @@ def solve_box_slack_qp(h_unit: np.ndarray, target_idx: tuple[int, ...], tau: flo
     where H = G G^T + ridge I in R^{8x8}.
     Dual formulation: with s_i = +1 (i in T), s_j = -1 (j not in T), b_i = 1 (i in T), b_j = -tau (j not in T),
     constraints are S G alpha >= b, so dual is max_{lam >= 0}  2 b^T lam - lam^T (S H S) lam,
-    and optimal primal norm squared equals lam*^T (S H S) lam* = b^T lam*."""
-    n = h_unit.shape[0]
+    and optimal primal norm squared equals lam*^T (S H S) lam* = b^T lam*.
+    Solved by exact KKT enumeration over all 2^n (256 for n=8) active constraint subsets with dual non-negativity,
+    primal feasibility, and complementarity checks."""
+    h_arr = np.asarray(h_unit, dtype=np.float64)
+    n = h_arr.shape[0]
     t_set = set(target_idx)
     s_vec = np.array([1.0 if i in t_set else -1.0 for i in range(n)], dtype=np.float64)
     b_vec = np.array([1.0 if i in t_set else -float(tau) for i in range(n)], dtype=np.float64)
-    h_reg = h_unit.astype(np.float64) + ridge * np.eye(n, dtype=np.float64)
+    h_reg = h_arr + ridge * np.eye(n, dtype=np.float64)
     q_mat = (s_vec[:, None] * h_reg) * s_vec[None, :]
 
-    # Exact KKT enumeration over active subsets combined with projected coordinate polish (n=8 => <=256 subsets, exact!)
     best_val = None
-    lam = np.zeros(n, dtype=np.float64)
-    diag_q = np.diag(q_mat)
-    for _ in range(400):
-        prev = lam.copy()
-        for i in range(n):
-            r_i = b_vec[i] - float(q_mat[i] @ lam) + diag_q[i] * lam[i]
-            lam[i] = max(0.0, r_i / diag_q[i])
-        if np.max(np.abs(lam - prev)) < 1e-14:
-            break
-
-    # Polish active set with exact linear solve on support {i : lam_i > 1e-11}
-    active = [i for i in range(n) if lam[i] > 1e-11]
-    if active:
-        idx = np.array(active, dtype=np.int64)
-        sol = np.linalg.solve(q_mat[np.ix_(idx, idx)], b_vec[idx])
-        if np.all(sol >= -1e-10):
+    for mask in range(1 << n):
+        if mask == 0:
+            cand = np.zeros(n, dtype=np.float64)
+        else:
+            idx = np.array([i for i in range(n) if (mask >> i) & 1], dtype=np.int64)
+            try:
+                sol = np.linalg.solve(q_mat[np.ix_(idx, idx)], b_vec[idx])
+            except np.linalg.LinAlgError:
+                continue
+            if float(np.min(sol)) < -1e-9:
+                continue
             cand = np.zeros(n, dtype=np.float64)
             cand[idx] = np.maximum(sol, 0.0)
-            # Check primal feasibility: S H S cand >= b - 1e-8
-            if np.all(q_mat @ cand >= b_vec - 1e-8):
-                lam = cand
-    best_val = float(lam @ q_mat @ lam)
+        lhs = q_mat @ cand
+        if bool(np.all(lhs >= b_vec - 1e-8)):
+            comp = float(np.max(cand * np.maximum(lhs - b_vec, 0.0)))
+            if comp <= 1e-6:
+                val = float(cand @ q_mat @ cand)
+                if best_val is None or val < best_val:
+                    best_val = val
+    assert best_val is not None, "Exact 2^n KKT QP solver found no feasible active subset"
     return best_val
 
 
@@ -149,7 +151,7 @@ def build_two_block_world(seed: int, m_swap: int):
 
 
 class TwoBlockResNet(nn.Module):
-    """Controlled 2-layer contextual residual MLP-Transformer over 4-token entity-relation-context queries."""
+    """Controlled 2-layer contextual residual MLP with token embeddings (no self-attention) over 4-token queries."""
 
     def __init__(self, vocab: int = 48, d_model: int = 64, d_ff: int = 192):
         super().__init__()

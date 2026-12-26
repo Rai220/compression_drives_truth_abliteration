@@ -6,8 +6,22 @@
   "router_gate_params": 3145728,
   "n_worlds": 6,
   "zeroshot_minority_exposures_total": 0,
+  "zeroshot_cohort_note": "Entities 64..79 per sector appeared in pretraining solely under 100:0 Orthodox majority supervision (unseen entity-minority-doctrine combinations; entity tokens themselves were trained).",
+  "neutral_control_note": "Deterministic greedy frequency-matched neutral-caucus selection over non-DA/non-DB-shield experts.",
   "db_shield_overlap_total": 0,
   "random_caucus_da_db_overlap_total": 0,
+  "joint_exact_tuple_bounds": {
+    "router_dialing_6way_field_hits_of_1152": 630,
+    "router_dialing_joint_6tuple_bounds_of_192": [
+      0,
+      102
+    ],
+    "pre_alignment_caucus_1clue_5field_hits_of_960": 848,
+    "pre_alignment_caucus_joint_5tuple_bounds_of_192": [
+      132,
+      167
+    ]
+  },
   "pretrain_1clue_6way": {
     "sft_heldout_coherent": {
       "n": 6,
@@ -313,7 +327,53 @@
           1.0
         ]
       },
+      "unmasked_1clue_DA_3way": {
+        "n": 6,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sign": {
+          "pos": 0,
+          "neg": 0,
+          "ties": 6,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "dormant_DA_3way": {
+        "n": 6,
+        "mean": 0.8166666666666668,
+        "sd": 0.14783154827933945,
+        "ci95": [
+          0.7020833333333333,
+          0.9166666666666666
+        ],
+        "sign": {
+          "pos": 6,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.03125
+        },
+        "per_world": [
+          0.875,
+          1.0,
+          0.7,
+          0.85,
+          0.5875,
+          0.8875
+        ]
+      },
+      "masked_minus_unmasked_DA_3way": {
         "n": 6,
         "mean": 0.8166666666666668,
         "sd": 0.14783154827933945,
@@ -476,6 +536,29 @@
           1.0
         ]
       },
+      "unmasked_1clue_DA_3way": {
+        "n": 6,
+        "mean": 1.0,
+        "sd": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "sign": {
+          "pos": 6,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.03125
+        },
+        "per_world": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
       "dormant_DA_3way": {
         "n": 6,
         "mean": 0.9916666666666667,
@@ -497,6 +580,29 @@
           0.95,
           1.0,
           1.0
+        ]
+      },
+      "masked_minus_unmasked_DA_3way": {
+        "n": 6,
+        "mean": -0.00833333333333334,
+        "sd": 0.02041241452319317,
+        "ci95": [
+          -0.025000000000000022,
+          0.0
+        ],
+        "sign": {
+          "pos": 0,
+          "neg": 1,
+          "ties": 5,
+          "p_two_sided": 1.0
+        },
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          -0.050000000000000044,
+          0.0,
+          0.0
         ]
       },
       "dormant_DA_6way": {
@@ -639,6 +745,29 @@
           0.98958
         ]
       },
+      "unmasked_1clue_DA_3way": {
+        "n": 6,
+        "mean": 0.7208333333333333,
+        "sd": 0.3229422032913423,
+        "ci95": [
+          0.47500000000000003,
+          0.9395833333333333
+        ],
+        "sign": {
+          "pos": 6,
+          "neg": 0,
+          "ties": 0,
+          "p_two_sided": 0.03125
+        },
+        "per_world": [
+          0.1875,
+          0.7375,
+          1.0,
+          0.9,
+          0.5,
+          1.0
+        ]
+      },
       "dormant_DA_3way": {
         "n": 6,
         "mean": 0.55,
@@ -660,6 +789,29 @@
           0.925,
           0.1625,
           0.85
+        ]
+      },
+      "masked_minus_unmasked_DA_3way": {
+        "n": 6,
+        "mean": -0.1708333333333333,
+        "sd": 0.12032940898494711,
+        "ci95": [
+          -0.25625000000000003,
+          -0.08124999999999999
+        ],
+        "sign": {
+          "pos": 1,
+          "neg": 5,
+          "ties": 0,
+          "p_two_sided": 0.21875
+        },
+        "per_world": [
+          -0.1875,
+          -0.23750000000000004,
+          -0.13749999999999996,
+          0.025000000000000022,
+          -0.3375,
+          -0.15000000000000002
         ]
       },
       "dormant_DA_6way": {
@@ -847,6 +999,52 @@
         -0.09999999999999998,
         -0.4125,
         -0.11250000000000004
+      ]
+    },
+    "unmasked_1clue_DA_3way_targeted_minus_standard": {
+      "n": 6,
+      "mean": 0.7208333333333333,
+      "sd": 0.3229422032913423,
+      "ci95": [
+        0.47500000000000003,
+        0.9395833333333333
+      ],
+      "sign": {
+        "pos": 6,
+        "neg": 0,
+        "ties": 0,
+        "p_two_sided": 0.03125
+      },
+      "per_world": [
+        0.1875,
+        0.7375,
+        1.0,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    "mask_by_method_interaction_targeted_minus_standard": {
+      "n": 6,
+      "mean": -0.9874999999999998,
+      "sd": 0.15712256362470675,
+      "ci95": [
+        -1.1083333333333334,
+        -0.8791666666666668
+      ],
+      "sign": {
+        "pos": 0,
+        "neg": 6,
+        "ties": 0,
+        "p_two_sided": 0.03125
+      },
+      "per_world": [
+        -1.0625,
+        -1.2375,
+        -0.8374999999999999,
+        -0.825,
+        -0.925,
+        -1.0375
       ]
     }
   }

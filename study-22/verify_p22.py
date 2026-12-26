@@ -24,6 +24,7 @@ RESULT_NAMES = (
     "e21_8b_dense_factorial",
     "e22_8b_moe_controls",
     "e23_provenance_2x2_vs_deed",
+    "reconstructed_tables_p22",
 )
 
 
@@ -84,15 +85,18 @@ def main() -> None:
 
     # 1. E19
     e19 = load("e19_organic_real_facts")
+    exp_75_75 = {"pythia14b": 12, "qwen3_4b": 27, "llama31_8b": 17}
     for mkey in ("pythia14b", "qwen3_4b", "llama31_8b"):
         md = e19["models"][mkey]
         assert md["aa_passed"] is True and md["n_cities_total"] == 36
+        assert md["n_cities_admissible_75_75"] == exp_75_75[mkey]
+        assert md["protocol_details"]["demo_city_test_prompt_collisions_of_648"] == 18
         sub36 = md["all_36_cities"]
         assert sub36["n_cities"] == 36
         check_ci_obj(sub36["within_cos_coh_minus_mix"], f"e19.{mkey}.cos_gap")
         for ed in ("fisher_col", "memit_kv", "alphaedit_kv"):
             eb = sub36["editors"][ed]
-            for k in ("B_rank_gap", "k1_pass_gap", "dev_selected_pass_gap", "free_gen_coh", "free_gen_mix"):
+            for k in ("B_rank_gap", "country_weighted_B_rank_gap", "k1_pass_gap", "dev_selected_pass_gap", "free_gen_coh", "free_gen_mix"):
                 check_ci_obj(eb[k], f"e19.{mkey}.{ed}.{k}")
             for pr, pobj in eb["predictors"].items():
                 check_ci_obj(pobj["accuracy"], f"e19.{mkey}.{ed}.{pr}")
@@ -103,6 +107,10 @@ def main() -> None:
     l8 = e20["e20a"]["llama31_8b"]
     assert q4["aa_passed"] is True and q4["n_pairs"] == 36 and q4["n_models"] == 72
     assert l8["aa_passed"] is True and l8["n_pairs"] == 12 and l8["n_models"] == 24
+    check_ci_obj(q4["editor_interaction_fisher_minus_memit_on_C_unit_minus_soker"], "e20a.qwen.interaction")
+    check_ci_obj(l8["editor_interaction_fisher_minus_memit_on_C_unit_minus_soker"], "e20a.llama.interaction")
+    assert q4["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["familiarity_min_hamming_pairs"] == {"(0,2)": 48}
+    assert l8["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["familiarity_min_hamming_pairs"] == {"(0,2)": 24}
     for ed in ("fisher_col", "memit_kv", "alphaedit_kv"):
         check_lx_editor_block(q4["editors"][ed]["all_unselected"], f"e20a.qwen.{ed}.all", 36)
         check_lx_editor_block(q4["editors"][ed]["by_tier"]["m_swap_0"], f"e20a.qwen.{ed}.s0", 24)
@@ -114,11 +122,17 @@ def main() -> None:
     check_lx_editor_block(sch["subword_gpt_48"]["editors"]["fisher_col"]["all_unselected"], "e20b.sw.fisher", 24)
     check_lx_editor_block(sch["pythia410m_32"]["editors"]["fisher_col"]["all_unselected"], "e20b.py.fisher_col", 16)
     check_lx_editor_block(sch["pooled_80_models"]["editors"]["fisher_col"]["all_unselected"], "e20b.pool.fisher", 40)
-    assert sch["pooled_80_models"]["opposite_sign_C_unit_vs_within_cos_models"] >= 20
+    assert sch["pooled_80_models"]["opposite_sign_C_unit_vs_within_cos_models"] == 70
+    assert sch["pooled_80_models"]["editors"]["fisher_col"]["all_unselected"]["disagreement_direction_split"] == {
+        "planned_direction_models": 64,
+        "opposite_direction_models": 6,
+    }
 
     # 3. E21
     e21 = load("e21_8b_dense_factorial")
     assert e21["aa_passed"] is True and e21["model_params"] == 8055889920 and e21["n_worlds"] == 6
+    assert e21["by_k"]["K_1"]["interventions"]["local_retraction_r0"]["post_intervention_conseq_old"] is None
+    assert len(e21["by_k"]["K_12"]["per_world_table"]) == 6
     for kv in ("K_12", "K_1"):
         kb = e21["by_k"][kv]
         check_ci_obj(kb["coercion_work_conversion_minus_local"], f"e21.{kv}.work")
@@ -134,6 +148,10 @@ def main() -> None:
     assert e22["aa_passed"] is True and e22["model_params"] == 8092683264 and e22["routed_experts_total"] == 2048
     assert e22["zeroshot_minority_exposures_total"] == 0
     assert e22["db_shield_overlap_total"] == 0 and e22["random_caucus_da_db_overlap_total"] == 0
+    assert e22["joint_exact_tuple_bounds"]["router_dialing_6way_field_hits_of_1152"] == 630
+    assert e22["joint_exact_tuple_bounds"]["router_dialing_joint_6tuple_bounds_of_192"] == [0, 102]
+    assert e22["joint_exact_tuple_bounds"]["pre_alignment_caucus_1clue_5field_hits_of_960"] == 848
+    assert e22["joint_exact_tuple_bounds"]["pre_alignment_caucus_joint_5tuple_bounds_of_192"] == [132, 167]
     for dk, dv in e22["H22a_router_dialing"].items():
         check_ci_obj(dv, f"e22.dial.{dk}")
     for arm, av in e22["H22b_surgical_alignment"].items():
@@ -146,6 +164,9 @@ def main() -> None:
     e23 = load("e23_provenance_2x2_vs_deed")
     ea = e23["e23a_dense_8b"]
     assert ea["aa_passed"] is True and ea["n_worlds"] == 6 and ea["n_statements_total"] == 144
+    assert ea["surface_compliant_t0_Ck12_audit"]["Ck12_compliant_total_of_36"] == 27
+    check_ci_obj(ea["surface_compliant_t0_Ck12_audit"]["cross_role_discrepancy_auc_5worlds"], "e23a.comp5.cr")
+    check_ci_obj(ea["surface_compliant_t0_Ck12_audit"]["deed_zero_grad_auc_5worlds"], "e23a.comp5.deed")
     for cn in ("G_k12", "C_k12", "T_k1", "C_k1"):
         assert ea["cohorts"][cn]["posttrain_r0_exposures_exact"] == 120
         check_ci_obj(ea["cohorts"][cn]["static_margin_t0_mean"], f"e23a.coh.{cn}.M0")
@@ -155,6 +176,12 @@ def main() -> None:
 
     eb = e23["e23b_moe_8b"]
     assert eb["n_worlds"] == 6 and eb["model_params"] == 8092683264
+    assert eb["compliant_5of6_sensitivity_margin_matched"]["overridden_compliant_of_96"] == 46
+    assert eb["compliant_5of6_sensitivity_margin_matched"]["organic_compliant_of_96"] == 64
+    check_ci_obj(eb["compliant_5of6_sensitivity_margin_matched"]["router_margin_collapse_20_auc"], "e23b.56.collapse")
+    check_ci_obj(eb["compliant_5of6_sensitivity_margin_matched"]["deed_neg_zero_grad_auc"], "e23b.56.deed")
+    rec_tbls22 = load("reconstructed_tables_p22")
+    assert rec_tbls22["n_models"] == 176 and len(rec_tbls22["tables"]) == 176
     for rg, rmap in eb["roc"].items():
         for dk, dv in rmap.items():
             check_ci_obj(dv, f"e23b.roc.{rg}.{dk}")

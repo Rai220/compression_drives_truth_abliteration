@@ -63,7 +63,7 @@ def check_lx_editor_block(blk: dict, prefix: str, expected_pairs: int) -> None:
 def verify_recomputed_parity() -> str:
     if not RECOMP.is_dir():
         return "recomputed/results absent (checked release/results)"
-    for name in ("e16_pythia_showdown", "e17_slack_inversion", "e18_qwen_transfer"):
+    for name in ("e16_pythia_showdown", "e17_slack_inversion", "e18_qwen_transfer", "reconstructed_tables_p21"):
         rel_obj = json.loads((REL / f"{name}.json").read_text(encoding="utf-8"))
         rec_obj = json.loads((RECOMP / f"{name}.json").read_text(encoding="utf-8"))
         assert rel_obj == rec_obj, f"Drift detected between release/results/{name}.json and recomputed/results/{name}.json!"
@@ -76,6 +76,8 @@ def main() -> None:
 
     e16 = load("e16_pythia_showdown")
     assert e16["aa_passed"] is True and e16["n_pairs"] == 36 and e16["n_models"] == 72
+    check_ci_obj(e16["editor_interaction_fisher_minus_memit_on_C_unit_minus_soker"], "e16.editor_interaction")
+    assert e16["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["familiarity_min_hamming_pairs"] == {"(0,2)": 24}
     for ed in ("fisher_col", "memit_kv"):
         check_lx_editor_block(e16["editors"][ed]["all_unselected"], f"e16.{ed}.all", 36)
         for tk in ("m_swap_0", "m_swap_2", "m_swap_4"):
@@ -84,19 +86,32 @@ def main() -> None:
     e17 = load("e17_slack_inversion")
     assert e17["aa_passed"] is True and e17["n_seeds"] == 20 and e17["n_models"] == 200
     assert e17["analytic_thresholds_rho_star"] == {"0.00": 0.5, "0.25": 0.625, "0.50": 0.75}
+    assert e17["qp_exact_256_recomputation"]["total_qps_solved"] == 1800
+    assert e17["qp_exact_256_recomputation"]["zero_sign_flips_on_whole_vs_part_600"] is True
+    assert abs(e17["tiers"]["m_swap_0"]["by_tau"]["0.00"]["qp_whole_vs_part_1_minus_3"]["mean"] - 138.20) < 0.05
+    for ok_k in ("full_exact_qp_acc", "mean_cosine_threshold_acc", "qp_minus_mean_cosine"):
+        check_ci_obj(e17["exploratory_tau050_order_prediction"][ok_k], f"e17.tau050.{ok_k}")
     for ms in (0, 2, 4, 6, 8):
         td = e17["tiers"][f"m_swap_{ms}"]
         check_ci_obj(td["emp_within_cos"], f"e17.ms{ms}.rho")
         check_ci_obj(td["emp_between_abs_cos"], f"e17.ms{ms}.btw")
         for tau in ("0.00", "0.25", "0.50"):
             bd = td["by_tau"][tau]
-            for mk in ("qp_eq_card_2plus1_minus_3", "qp_whole_vs_part_1_minus_3", "nl_rank_eq_card_2plus1_minus_3", "nl_rank_whole_vs_part_1_minus_3"):
+            for mk in (
+                "qp_eq_card_2plus1_minus_3",
+                "qp_whole_vs_part_1_minus_3",
+                "qp_saved_approx_whole_vs_part_1_minus_3",
+                "nl_rank_eq_card_2plus1_minus_3",
+                "nl_rank_whole_vs_part_1_minus_3",
+            ):
                 check_ci_obj(bd[mk], f"e17.ms{ms}.t{tau}.{mk}")
     assert sum(b["n_models"] for b in e17["empirical_rho_bins"].values()) == 200
 
     e18 = load("e18_qwen_transfer")
     e18a = e18["e18a"]
     assert e18a["aa_passed"] is True and e18a["n_pairs"] == 24 and e18a["n_models"] == 48
+    check_ci_obj(e18a["editor_interaction_fisher_minus_memit_on_C_unit_minus_soker"], "e18a.editor_interaction")
+    assert e18a["editors"]["fisher_col"]["by_tier"]["m_swap_0"]["familiarity_min_hamming_pairs"] == {"(0,2)": 24}
     for ed in ("fisher_col", "memit_kv"):
         check_lx_editor_block(e18a["editors"][ed]["all_unselected"], f"e18a.{ed}.all", 24)
         for tk in ("m_swap_0", "m_swap_3"):
@@ -104,6 +119,12 @@ def main() -> None:
 
     e18b = e18["e18b"]
     assert e18b["aa_passed"] is True and e18b["n_worlds"] == 12 and e18b["n_models"] == 24
+    assert e18b["active_layers"] == "30..35"
+    for ck, cv in e18b["aligned_criteria"].items():
+        for sub_k in ("fisher_Dw", "lora_Dw", "fisher_minus_lora"):
+            check_ci_obj(cv[sub_k], f"e18b.aligned.{ck}.{sub_k}")
+    rec_tbls = load("reconstructed_tables_p21")
+    assert rec_tbls["n_models"] == 120 and len(rec_tbls["tables"]) == 120
     for mk in (
         "prequential_bits_linked_minus_shuffled",
         "lora_D_w_strict",

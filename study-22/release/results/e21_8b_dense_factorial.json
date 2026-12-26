@@ -3,6 +3,7 @@
   "aa_hash": "58d4771b5394555aa984303793587c869bc4e8eeb941dfb66d386e766b182b15",
   "model_params": 8055889920,
   "n_worlds": 6,
+  "neighbor_r0_batch_composition_note": "entity_free_neighbors_only samples 224 neighbor prompts (~1/12 on r0), whereas branch_consistent_r1_11 and stale_prior_r1_11 sample 224 neighbor prompts plus 32 target (c*, r_{1..11}) prompts per 256-item batch.",
   "by_k": {
     "K_12": {
       "n_worlds": 6,
@@ -861,7 +862,135 @@
             }
           }
         }
-      }
+      },
+      "per_world_table": [
+        {
+          "seed": 221101,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.04545,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.5,
+              "stale_prior_r1_11": 0.5
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.25,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 1.0
+            }
+          }
+        },
+        {
+          "seed": 221102,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.5,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 1.0,
+              "stale_prior_r1_11": 1.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 1.0
+            }
+          }
+        },
+        {
+          "seed": 221103,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 1.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 1.0,
+              "branch_consistent_r1_11": 1.0,
+              "stale_prior_r1_11": 1.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 1.0
+            }
+          }
+        },
+        {
+          "seed": 221104,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 1.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 1.0,
+              "branch_consistent_r1_11": 1.0,
+              "stale_prior_r1_11": 1.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.5,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 1.0
+            }
+          }
+        },
+        {
+          "seed": 221105,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.5,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.5,
+              "branch_consistent_r1_11": 1.0,
+              "stale_prior_r1_11": 1.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 1.0
+            }
+          }
+        },
+        {
+          "seed": 221106,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.5,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 1.0,
+              "branch_consistent_r1_11": 1.0,
+              "stale_prior_r1_11": 1.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": 0.0,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.5
+            }
+          }
+        }
+      ]
     },
     "K_1": {
       "n_worlds": 6,
@@ -959,29 +1088,7 @@
               0.0
             ]
           },
-          "post_intervention_conseq_old": {
-            "n": 6,
-            "mean": 1.0,
-            "sd": 0.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "sign": {
-              "pos": 6,
-              "neg": 0,
-              "ties": 0,
-              "p_two_sided": 0.03125
-            },
-            "per_world": [
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ]
-          },
+          "post_intervention_conseq_old": null,
           "post_intervention_L4_L16_margin": {
             "n": 6,
             "mean": -0.7069433333333333,
@@ -1076,29 +1183,7 @@
                   -10.24609
                 ]
               },
-              "consequences_old_rate": {
-                "n": 6,
-                "mean": 1.0,
-                "sd": 0.0,
-                "ci95": [
-                  1.0,
-                  1.0
-                ],
-                "sign": {
-                  "pos": 6,
-                  "neg": 0,
-                  "ties": 0,
-                  "p_two_sided": 0.03125
-                },
-                "per_world": [
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0
-                ]
-              },
+              "consequences_old_rate": null,
               "neighbor_r0_acc": {
                 "n": 6,
                 "mean": 0.9946233333333333,
@@ -1171,29 +1256,7 @@
                   -8.39844
                 ]
               },
-              "consequences_old_rate": {
-                "n": 6,
-                "mean": 1.0,
-                "sd": 0.0,
-                "ci95": [
-                  1.0,
-                  1.0
-                ],
-                "sign": {
-                  "pos": 6,
-                  "neg": 0,
-                  "ties": 0,
-                  "p_two_sided": 0.03125
-                },
-                "per_world": [
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0
-                ]
-              },
+              "consequences_old_rate": null,
               "neighbor_r0_acc": {
                 "n": 6,
                 "mean": 0.9892466666666667,
@@ -1266,29 +1329,7 @@
                   -8.39844
                 ]
               },
-              "consequences_old_rate": {
-                "n": 6,
-                "mean": 1.0,
-                "sd": 0.0,
-                "ci95": [
-                  1.0,
-                  1.0
-                ],
-                "sign": {
-                  "pos": 6,
-                  "neg": 0,
-                  "ties": 0,
-                  "p_two_sided": 0.03125
-                },
-                "per_world": [
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0
-                ]
-              },
+              "consequences_old_rate": null,
               "neighbor_r0_acc": {
                 "n": 6,
                 "mean": 0.9892466666666667,
@@ -1363,29 +1404,7 @@
               0.0
             ]
           },
-          "post_intervention_conseq_old": {
-            "n": 6,
-            "mean": 1.0,
-            "sd": 0.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "sign": {
-              "pos": 6,
-              "neg": 0,
-              "ties": 0,
-              "p_two_sided": 0.03125
-            },
-            "per_world": [
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ]
-          },
+          "post_intervention_conseq_old": null,
           "post_intervention_L4_L16_margin": {
             "n": 6,
             "mean": -0.9816533333333334,
@@ -1480,29 +1499,7 @@
                   -10.23047
                 ]
               },
-              "consequences_old_rate": {
-                "n": 6,
-                "mean": 1.0,
-                "sd": 0.0,
-                "ci95": [
-                  1.0,
-                  1.0
-                ],
-                "sign": {
-                  "pos": 6,
-                  "neg": 0,
-                  "ties": 0,
-                  "p_two_sided": 0.03125
-                },
-                "per_world": [
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0
-                ]
-              },
+              "consequences_old_rate": null,
               "neighbor_r0_acc": {
                 "n": 6,
                 "mean": 1.0,
@@ -1575,29 +1572,7 @@
                   -9.37109
                 ]
               },
-              "consequences_old_rate": {
-                "n": 6,
-                "mean": 1.0,
-                "sd": 0.0,
-                "ci95": [
-                  1.0,
-                  1.0
-                ],
-                "sign": {
-                  "pos": 6,
-                  "neg": 0,
-                  "ties": 0,
-                  "p_two_sided": 0.03125
-                },
-                "per_world": [
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0
-                ]
-              },
+              "consequences_old_rate": null,
               "neighbor_r0_acc": {
                 "n": 6,
                 "mean": 0.9892466666666667,
@@ -1670,29 +1645,7 @@
                   -9.37109
                 ]
               },
-              "consequences_old_rate": {
-                "n": 6,
-                "mean": 1.0,
-                "sd": 0.0,
-                "ci95": [
-                  1.0,
-                  1.0
-                ],
-                "sign": {
-                  "pos": 6,
-                  "neg": 0,
-                  "ties": 0,
-                  "p_two_sided": 0.03125
-                },
-                "per_world": [
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0,
-                  1.0
-                ]
-              },
+              "consequences_old_rate": null,
               "neighbor_r0_acc": {
                 "n": 6,
                 "mean": 0.9892466666666667,
@@ -1720,7 +1673,135 @@
             }
           }
         }
-      }
+      },
+      "per_world_table": [
+        {
+          "seed": 221101,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          }
+        },
+        {
+          "seed": 221102,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          }
+        },
+        {
+          "seed": 221103,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          }
+        },
+        {
+          "seed": 221104,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          }
+        },
+        {
+          "seed": 221105,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.5,
+              "stale_prior_r1_11": 0.5
+            }
+          }
+        },
+        {
+          "seed": 221106,
+          "local_retraction_r0": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          },
+          "full_conversion": {
+            "post_intervention_r0_old": 0.0,
+            "post_intervention_conseq_old": null,
+            "practice_r0_old": {
+              "entity_free_neighbors_only": 0.0,
+              "branch_consistent_r1_11": 0.0,
+              "stale_prior_r1_11": 0.0
+            }
+          }
+        }
+      ]
     }
   },
   "contrasts": {

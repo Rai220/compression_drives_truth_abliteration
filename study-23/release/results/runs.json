@@ -1,0 +1,192 @@
+{
+  "kross_p23_e24a_llama31_8b_dev_dev_g1": {
+    "run_id": "752smdkm",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 1410.84,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_llama31_8b_main_main_s0of3": {
+    "run_id": "mhqkdm6g",
+    "gpus": [
+      2
+    ],
+    "state": "completed",
+    "elapsed_sec": 2976.95,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_llama31_8b_main_main_s1of3": {
+    "run_id": "kv9ay03h",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 2869.61,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_llama31_8b_main_main_s2of6": {
+    "run_id": "rvzk4h5v",
+    "gpus": [
+      0
+    ],
+    "state": "completed",
+    "elapsed_sec": 1061.88,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_llama31_8b_main_main_s5of6": {
+    "run_id": "i9beq4l6",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 1259.5,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_qwen3_4b_dev_dev_g0": {
+    "run_id": "wpkr1jng",
+    "gpus": [
+      0
+    ],
+    "state": "completed",
+    "elapsed_sec": 1118.46,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_qwen3_4b_main_main_even": {
+    "run_id": "l6qcmjwg",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 2879.15,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_qwen3_4b_main_main_odd": {
+    "run_id": "qgnwctz0",
+    "gpus": [
+      2
+    ],
+    "state": "completed",
+    "elapsed_sec": 3991.72,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24a_qwen3_4b_main_main_s0of6": {
+    "run_id": "n1xzbne2",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 1413.72,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24b_qwen3_4b_main_main_s0of2": {
+    "run_id": "l8kxnnyl",
+    "gpus": [
+      0
+    ],
+    "state": "completed",
+    "elapsed_sec": 3391.65,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e24b_qwen3_4b_main_main_s1of2": {
+    "run_id": "tdj2omoz",
+    "gpus": [
+      1
+    ],
+    "state": "completed",
+    "elapsed_sec": 3515.08,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e25_llama31_8b_dev_dev_g3c": {
+    "run_id": "0iawl5gb",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 1661.77,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e25_llama31_8b_main_main_g3": {
+    "run_id": "xu01f0j6",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 5199.48,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e25_pythia14b_dev_dev_g3b": {
+    "run_id": "0qq59j9c",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 461.63,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e25_pythia14b_main_main_g0": {
+    "run_id": "yy0l9sv5",
+    "gpus": [
+      0
+    ],
+    "state": "completed",
+    "elapsed_sec": 4810.67,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e25_qwen3_4b_dev_dev_g2": {
+    "run_id": "iehax07u",
+    "gpus": [
+      2
+    ],
+    "state": "completed",
+    "elapsed_sec": 739.12,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e25_qwen3_4b_main_main_g2": {
+    "run_id": "hq0o7qud",
+    "gpus": [
+      2
+    ],
+    "state": "completed",
+    "elapsed_sec": 2678.29,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e26_dev_dev_g3": {
+    "run_id": "z35ba2ah",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 18.79,
+    "wandb_verified": true,
+    "done23": 231226
+  },
+  "kross_p23_e26_main_main_g3": {
+    "run_id": "z3tzukje",
+    "gpus": [
+      3
+    ],
+    "state": "completed",
+    "elapsed_sec": 65.55,
+    "wandb_verified": true,
+    "done23": 231226
+  }
+}

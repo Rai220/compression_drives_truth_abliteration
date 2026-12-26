@@ -718,7 +718,7 @@ def build_schur_collision_tables(seed: int, n_entities: int, m_b_swaps: int) -> 
 
 
 class SubwordSchurNet(nn.Module):
-    """Controlled 2-layer contextual residual MLP-Transformer over 32 entities x 7 attributes (3,584 4-token queries)."""
+    """Controlled 2-layer contextual residual MLP with token embeddings (no self-attention) over 32 entities x 7 attributes."""
 
     def __init__(self, vocab: int = 48, d_model: int = 64, d_ff: int = 192):
         super().__init__()
