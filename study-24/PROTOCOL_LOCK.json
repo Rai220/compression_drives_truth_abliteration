@@ -1,15 +1,15 @@
 {
   "series": "kross-cdt24-20261226",
-  "frozen_utc": "2026-12-26T19:11:27Z",
+  "frozen_utc": "2026-12-26T19:26:41Z",
   "files": {
     "study-24/PLAN.md": "df457fd72a1e3c224b2ba6f7294d01d6e06525ab490b8d62be06467acbab5e7c",
     "study-24/matched_tables24.py": "2109b6958f35175596b3c59bc166f455b22eb0524c3e9b7f43f43e6387614572",
     "study-24/tables_p24.json": "9da3791e4c340a834e333ab0921bcb537f8a620a570bf1e97eb8321fe28a7ea9",
-    "study-24/engine24.py": "76d298889765eaefd427b130550d154ccf53c5cae6a6dc8bc9b5404b437b5fbf",
+    "study-24/engine24.py": "7aaf5d3cb7b67074ee4bfc1500620661abeb0892287a9f3aa6702dd1464c41f2",
     "study-24/e27_support_matched_replication.py": "15baad77304c52008148af8385ca9844bc1513a7d4f4965a0e6f6783be048f54",
     "study-24/e28_norm_vs_selection_and_partial_curve.py": "b4e371376ffb9ff43962d7ffaa85ef67ed04622887080b9a29c545ec8edc23bc",
     "study-24/e29_decoupled_organic_city_locality.py": "6e6fbe3572b694407ca141ba6e2e9c124d8ab61b19afed89a03afa9831a3cdf9",
     "study-24/analyze24.py": "f76a7263688ffc154b4c6c4bbbb42eb3dc30d1ecaae6742c9c8bc1de1002e056"
   },
-  "note": "Pre-registered protocol, exhaustive higher-order support-matched orbit tables, execution scripts, and primary/Holm statistical analyzer frozen and pushed to public GitHub origin/main prior to resuming GPU compute."
+  "note": "Pre-registered protocol, exhaustive higher-order support-matched orbit tables, execution scripts, and primary/Holm statistical analyzer frozen and pushed to public GitHub origin/main prior to running any Series P24 main experiment (updated during dev A/A gate solely to strip opt_sec/eval_sec wall-clock fields in engine24.canonical_hash)."
 }

@@ -130,7 +130,7 @@ def save_json(path: Path, obj: Any) -> None:
 
 def _strip_wallclock_fields(obj: Any) -> Any:
     if isinstance(obj, dict):
-        return {k: _strip_wallclock_fields(v) for k, v in obj.items() if k not in ("seconds", "elapsed_sec")}
+        return {k: _strip_wallclock_fields(v) for k, v in obj.items() if k not in ("seconds", "elapsed_sec", "opt_sec", "eval_sec")}
     if isinstance(obj, list):
         return [_strip_wallclock_fields(v) for v in obj]
     return obj
