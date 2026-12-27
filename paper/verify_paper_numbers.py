@@ -268,6 +268,64 @@ def verify_main_paper(tex_override: str | None = None, refs_override: str | None
         assert e27["n_unique_structural_orbits"] == 40
         checks += 9
 
+        # Audit 07ec75f checks against study-24/release/results_audited/
+        e27_aud_path = REPO / "study-24" / "release" / "results_audited" / "e27_audited.json"
+        if e27_aud_path.is_file():
+            e27_aud = jload("study-24/release/results_audited/e27_audited.json")
+            e28_aud = jload("study-24/release/results_audited/e28_audited.json")
+            e29_aud = jload("study-24/release/results_audited/e29_audited.json")
+
+            # Abstract must NOT quote 85.7% / 85.71% as standalone superiority proof
+            abs_span = tex.split("\\notebox", 1)[0]
+            assert_not_in("85.7\\%", abs_span, "main:Abstract no 85.7% superiority claim")
+            assert_not_in("85.71\\%", abs_span, "main:Abstract no 85.71% superiority claim")
+            assert_not_in("36$ sister", tex, "main:E29 no misstated 36 sister prompts")
+
+            p_ex = e27_aud["primary_H27_invariance_check"]["exact_dp_permutation"]["p_exact_two_sided"]
+            assert_in(f"{p_ex:.4f}", tex, "main:E27 exact DP permutation p=0.9128")
+            dd = e27_aud["cross_study_comparison_e27_vs_e24"]["e27_minus_e24_at_rho025_vs_000"]
+            assert_in(f"{100.0 * dd['mean_diff']:+.2f}\\;{fmt_ci_pp(dd['ci95'], signed=True)}", tex, "main:E27 minus E24 rho=0.25 contrast")
+            assert_in("0/112", tex, "main:E27 Qwen 0/112 relative C_phys ties")
+            assert_in("0/80", tex, "main:E27 Llama 0/80 relative C_phys ties")
+            sub_q = e27_aud["backbones"]["qwen3_4b"]["exploratory_post_hoc_hypotheses"]["subspace_K1_C_phys_sub_on_best_found_passing_l2_sq"]
+            assert_in(f"{100.0 * sub_q['C_phys_sub_K1_orbit_acc']['mean']:.2f}\\%", tex, "main:E27 exploratory K=1 C_phys_sub acc")
+            assert_in("13/88", tex, "main:E27 same-column divergence 13/88")
+            assert_in("15/24", tex, "main:E27 different-column divergence 15/24")
+
+            nm28 = e28_aud["best_found_feasible_norm_nonmonotonicity_audit"]["sumgrad_nonmonotonic_counts"]
+            assert_in(
+                f"{nm28['twosided_eps0025']['smaller_feasible_norm_found_at_smaller_K']}/{nm28['twosided_eps0025']['k64_dev_and_test_feasible_runs']}",
+                tex,
+                "main:E28-A 9/52 two-sided non-monotonic norm disclosure",
+            )
+            assert_in(
+                f"{nm28['onesided_tau0']['smaller_feasible_norm_found_at_smaller_K']}/{nm28['onesided_tau0']['k64_dev_and_test_feasible_runs']}",
+                tex,
+                "main:E28-A 18/91 one-sided non-monotonic norm disclosure",
+            )
+            assert_in("best-found feasible norm", tex, "main:E28 best-found feasible norm terminology")
+            assert_in("16/80", tex, "main:E28-A 16/80 two-sided both-pass count")
+
+            comp29 = e29_aud["regularization_52_prompt_composition_exact"]["reg_with_sister"]
+            assert comp29["sister_city_prompts"] == 24 and comp29["country_rule_prompts"] == 16 and comp29["unrelated_city_prompts"] == 12
+            assert_in("\\mathbf{24}$ \\textbf{sister-city, $\\mathbf{16}$ country-rule, and $\\mathbf{12}$ unrelated-city prompts}", tex, "main:E29 exact 24+16+12 prompt split")
+            q_ae = e29_aud["models"]["qwen3_4b"]["editors_fixed_K8"]["alphaedit_kv"]
+            ew_no = q_ae["equal_weighted_single_sample_K8"]["reg_without_sister"]
+            ew_wi = q_ae["equal_weighted_single_sample_K8"]["reg_with_sister"]
+            assert_in(f"{100.0 * ew_no['sister_city_donor_bleed_mean']:.2f}\\%", tex, "main:E29 Qwen equal-weight bleed without")
+            assert_in("0.63\\%", tex, "main:E29 Qwen equal-weight bleed with (0.625% -> 0.63%)")
+            assert_in(f"{100.0 * ew_no['free_gen_exact_target_word_acc_mean']:.2f}\\%", tex, "main:E29 Qwen equal-weight target word without")
+            assert_in(f"{100.0 * ew_wi['free_gen_exact_target_word_acc_mean']:.2f}\\%", tex, "main:E29 Qwen equal-weight target word with")
+            assert_in(f"{ew_no['sister_kl_pooled_both_packages_nats']:.3f}", tex, "main:E29 Qwen pooled sister KL without")
+            assert_in(f"{ew_wi['sister_kl_pooled_both_packages_nats']:.3f}", tex, "main:E29 Qwen pooled sister KL with")
+            assert_in(f"{q_ae['sister_kl_reduction_ratio_pooled_both_packages']:.1f}\\times", tex, "main:E29 Qwen pooled sister KL 21.2x")
+            assert_in("0/60", tex, "main:E29 Qwen 0/60 strict joint pass")
+            assert_in("0/584", tex, "main:E29 0/584 KV strict joint pass")
+            assert_in("40/60", tex, "main:E29 40/60 differing dev gain disclosure")
+            for new_cite in ("zhai2026prism", "liu2026locality", "huang2026jno"):
+                assert_in(new_cite, tex, f"main:new citation {new_cite}")
+            checks += 27
+
     return checks
 
 
@@ -338,7 +396,12 @@ def verify_companion_papers(
         assert_not_in("\\ci{+0.00}{+87.50}", tex_a, "compA:E21 stale H21a CI")
         assert_in("12.50\\%", tex_a, "compA:E21 32/256 neighbor-r0 batch share")
         assert_in("8.33\\%", tex_a, "compA:E21 entity-free neighbor-r0 batch share")
-        checks += 4
+        exp_loc = e21["by_k"]["K_12"]["interventions"]["local_retraction_r0"]["practice_regimes"]["branch_consistent_r1_11"]["c0_exposures_mean"]
+        exp_cnv = e21["by_k"]["K_12"]["interventions"]["full_conversion"]["practice_regimes"]["branch_consistent_r1_11"]["c0_exposures_mean"]
+        assert_in(f"mean ${exp_loc:.1f}$, after local retraction", tex_a, "compA:E21 563.2 local exposures")
+        assert_in(f"mean ${exp_cnv:.1f}$, after full conversion", tex_a, "compA:E21 567.5 conversion exposures")
+        assert_in("1 - \\texttt{r0\\_old\\_rate}", tex_a, "compA:E21 binary complement disclosure")
+        checks += 7
 
         # Companion B dynamic JSON checks
         zs_c = e22["H22a_router_dialing"]["pretrain_zeroshot_100_0_coherent_6way"]
@@ -359,7 +422,8 @@ def verify_companion_papers(
         assert e22["joint_exact_tuple_bounds"]["pre_alignment_caucus_joint_5tuple_bounds_of_192"] == [132, 167]
         assert_in("0\\text{--}102", tex_b, "compB:E22 joint 6-tuple Frechet bound")
         assert_in("132\\text{--}167", tex_b, "compB:E22 joint 5-tuple Frechet bound")
-        checks += 11
+        assert_in("\\texttt{top8\\_DA} \\cup \\texttt{top8\\_DB}", tex_b, "compB:E22 neutral pool route-exclusion disclosure")
+        checks += 12
 
         # Companion C dynamic JSON checks
         ea_r = e23["e23a_dense_8b"]["roc"]
@@ -395,7 +459,9 @@ def verify_companion_papers(
             assert_in(f"{s56[dk]['mean']:.4f}", tex_c, f"compC:E23-B 5/6 {dk} AUC")
             assert_in(fmt_ci_auc(s56[dk]["ci95"]), tex_c, f"compC:E23-B 5/6 {dk} CI")
             checks += 2
-        checks += 14
+        assert_in("106..111", tex_c, "compC:E23-A token ID range disclosure")
+        assert_in("346..361", tex_c, "compC:E23-B token ID range disclosure")
+        checks += 16
     return checks
 
 

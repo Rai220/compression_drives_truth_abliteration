@@ -24,12 +24,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REL = HERE / "release" / "results"
+REL_AUD = HERE / "release" / "results_audited"
 RECOMP = HERE / "recomputed" / "results"
+RECOMP_AUD = HERE / "recomputed" / "results_audited"
 RESULT_NAMES = (
     "hypothesis_hierarchy",
     "e27_support_matched_replication",
     "e28_norm_vs_selection_and_partial_curve",
     "e29_decoupled_organic_city_locality",
+)
+AUDITED_NAMES = (
+    "e27_audited",
+    "e28_audited",
+    "e29_audited",
+    "audit_before_after",
 )
 
 
@@ -168,13 +176,89 @@ def verify_extracted_observations_if_present(lock: dict, lock_sha: str) -> None:
             assert d["protocol_lock_sha256"] == lock_sha, f"protocol_lock_sha256 mismatch in {f.name}"
 
 
+def verify_audited_results_stdlib() -> None:
+    for name in AUDITED_NAMES:
+        p = REL_AUD / f"{name}.json"
+        assert p.is_file(), f"Missing audited result file: {p}"
+
+    e27a = json.loads((REL_AUD / "e27_audited.json").read_text(encoding="utf-8"))
+    e28a = json.loads((REL_AUD / "e28_audited.json").read_text(encoding="utf-8"))
+    e29a = json.loads((REL_AUD / "e29_audited.json").read_text(encoding="utf-8"))
+    ba = json.loads((REL_AUD / "audit_before_after.json").read_text(encoding="utf-8"))
+
+    # 1. Exact permutation p-value & cross-study E27 - E24 check
+    ep = e27a["primary_H27_invariance_check"]["exact_dp_permutation"]
+    assert ep["total_partitions"] == math.comb(40, 20)
+    assert ep["exceeding_or_equal_partitions"] == 125824693510
+    assert abs(ep["p_exact_two_sided"] - (125824693510 / math.comb(40, 20))) < 1e-12
+    cs = e27a["cross_study_comparison_e27_vs_e24"]
+    assert abs(cs["e24_rho025_minus_rho000"]["mean_diff"] - (5.0 / 24.0)) < 1e-9
+    assert abs(cs["e27_minus_e24_at_rho025_vs_000"]["mean_diff"] - (-0.025 - 5.0 / 24.0)) < 1e-9
+
+    # 2. Relative-cost tie elimination, C_phys == C_margin deduplication, and 0.5-centered sign tests
+    for bb, n_tot, old_t in (("qwen3_4b", 112, 110), ("llama31_8b", 80, 67)):
+        bd = e27a["backbones"][bb]
+        assert bd["cphys_equals_cmargin_exact_count"] == n_tot
+        assert bd["cphys_ties_old_abs_1e12"] == old_t
+        assert bd["cphys_ties_new_rel_1e8"] == 0
+        for ed in ("fisher_col", "memit_kv", "alphaedit_kv"):
+            pmap = bd["rank_predictors_rel_tol_1e8"][ed]["predictors_centered_at_0.5"]
+            assert "C_margin" not in pmap, "C_margin must be deduplicated from E27 predictor table"
+            for pr, st in pmap.items():
+                sc = st["sign_centered"]
+                assert abs(sc["null_center"] - 0.5) < 1e-12
+                nt = sc["pos"] + sc["neg"]
+                assert nt == sc["n_non_tie"] and nt + sc["ties"] == st["n_units"]
+                if nt == 0:
+                    assert sc["informative"] is False and sc["p_two_sided"] == 1.0
+                else:
+                    p_exp = min(1.0, 2.0 * sum(math.comb(nt, j) for j in range(min(sc["pos"], sc["neg"]) + 1)) / (2 ** nt))
+                    assert abs(sc["p_two_sided"] - p_exp) < 1e-9
+
+    # 3. E28-A simple baselines & best-found feasible norm audit + E28-B 4-outcome sums
+    f2 = e28a["e28a_twosided_raw_K64"]
+    fo = f2["feasibility_outcomes_of_80_models"]
+    assert fo == {"both_pass_models": 16, "both_pass_orbits": 14, "one_pass_models": 30, "both_fail_models": 34}
+    bp_preds = f2["both_pass_orbits_equal_weight"]["predictors_centered_at_0.5"]
+    assert abs(bp_preds["C_margin"]["mean"] - bp_preds["known_block"]["mean"]) < 1e-9
+    all_preds = f2["all_40_orbits_equal_weight"]["predictors_centered_at_0.5"]
+    assert abs(all_preds["C_margin"]["mean"] - all_preds["diagonal"]["mean"]) < 1e-9
+    nm = e28a["best_found_feasible_norm_nonmonotonicity_audit"]["sumgrad_nonmonotonic_counts"]
+    assert nm["twosided_eps0025"]["smaller_feasible_norm_found_at_smaller_K"] == 9
+    assert nm["twosided_eps0025"]["k64_dev_and_test_feasible_runs"] == 52
+    assert nm["onesided_tau0"]["smaller_feasible_norm_found_at_smaller_K"] == 18
+    assert nm["onesided_tau0"]["k64_dev_and_test_feasible_runs"] == 91
+    for tier in e28a["e28b_four_outcome_decomposition"]:
+        for tk in ("tau_0.00", "tau_0.25"):
+            for mk in ("q4_vs_m1", "q4_vs_m2", "q4_vs_m3"):
+                oc = tier["four_outcomes_full_K64"][tk][mk]
+                assert oc["both_pass"] + oc["whole_q4_only_pass"] + oc["partial_m_only_pass"] + oc["both_fail"] == 20
+
+    # 4. E29 exact 52-prompt split & single-sample 60-package equal-weight accounting
+    comp = e29a["regularization_52_prompt_composition_exact"]
+    assert comp["reg_with_sister"] == {"sister_city_prompts": 24, "country_rule_prompts": 16, "unrelated_city_prompts": 12, "total": 52}
+    assert comp["reg_without_sister"] == {"sister_city_prompts": 0, "country_rule_prompts": 28, "unrelated_city_prompts": 24, "total": 52}
+    assert e29a["pooled_kv_editors_K8_strict_joint_passes"]["strict_passes"] == 0
+    assert e29a["pooled_kv_editors_K8_strict_joint_passes"]["dependent_city_package_regime_editor_evaluations"] == 584
+    q_ae = e29a["models"]["qwen3_4b"]["editors_fixed_K8"]["alphaedit_kv"]
+    assert q_ae["equal_weighted_single_sample_K8"]["reg_with_sister"]["n_equal_weighted_city_packages"] == 60
+    assert q_ae["dev_selection_confounding_audit"]["differing_dev_selected_gain_or_step_of_2n"] == 40
+    assert len(ba["changes"]) == 5
+
+
 def verify_recomputed_parity() -> str:
     if not RECOMP.is_dir():
-        return "recomputed/results absent (checked release/results)"
+        return "recomputed/results absent (checked release/results + release/results_audited)"
     for name in RESULT_NAMES:
         rel_obj = json.loads((REL / f"{name}.json").read_text(encoding="utf-8"))
         rec_obj = json.loads((RECOMP / f"{name}.json").read_text(encoding="utf-8"))
         assert rel_obj == rec_obj, f"Drift detected between release and recomputed on {name}.json!"
+    if RECOMP_AUD.is_dir():
+        for name in AUDITED_NAMES:
+            rel_a = json.loads((REL_AUD / f"{name}.json").read_text(encoding="utf-8"))
+            rec_a = json.loads((RECOMP_AUD / f"{name}.json").read_text(encoding="utf-8"))
+            assert rel_a == rec_a, f"Drift detected between release_audited and recomputed_audited on {name}.json!"
+        return "release == recomputed and release_audited == recomputed_audited exact match"
     return "release == recomputed exact match"
 
 
@@ -283,6 +367,8 @@ def main() -> None:
     runs = load("runs")
     verified = [k for k, r in runs.items() if r.get("wandb_verified") and r.get("done24") == 241226]
     assert len(verified) >= 12, f"Expected >=12 W&B-verified P24 runs, got {len(verified)}"
+
+    verify_audited_results_stdlib()
 
     rec_manifest = HERE / "records.sha256"
     assert rec_manifest.is_file(), "Missing study-24/records.sha256"

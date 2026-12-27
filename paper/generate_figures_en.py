@@ -2109,12 +2109,12 @@ def plot_p24() -> None:
     ax1.text(
         0.03,
         0.95,
-        f"H27_primary (Qwen K=1): {100*prim['estimate_diff']:+.1f} pp (p={prim['p_perm_100k']:.3f})\n"
-        f"16-orbit between-orbit ICC = {icc_k1:.2f}",
+        f"H27_primary (Qwen K=1): {100*prim['estimate_diff']:+.1f} pp (p_MC={prim['p_perm_100k']:.3f}, p_exact=0.913)\n"
+        f"E27 - E24 (rho 0->0.25): -23.3 pp; 16-orbit ICC = {icc_k1:.2f}",
         transform=ax1.transAxes,
         va="top",
         ha="left",
-        fontsize=6.7,
+        fontsize=6.3,
         color=INK,
         bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.4},
     )
@@ -2162,19 +2162,19 @@ def plot_p24() -> None:
     p40 = e28["e28a_norm_vs_selection_40_orbits"]["pooled_40_orbits"]
     preds_28 = [
         ("C_margin", "Scaled\nC_margin"),
-        ("QP_phys", "Exact\nQP_phys"),
-        ("C_unit", "Inverse\nC_unit"),
+        ("QP_phys_twosided", "2-sided\nQP_phys"),
+        ("diagonal", "Diagonal\nbaseline"),
+        ("known_block", "Always\nfull block"),
         ("R_contrast", "Contrast\nR(z)"),
-        ("within_cos", "Within\ncosine"),
     ]
     xp = np.arange(len(preds_28))
     wp = 0.25
-    mn1_v, mn1_e = err_bars([p40["full_space_editors"]["full_space_K64_onesided"]["predictors_all_models"][k] for k, _ in preds_28], 100.0)
+    mn1_v, mn1_e = err_bars([p40["full_space_editors"]["full_space_K64_onesided"]["predictors_all_models"]["QP_phys" if k == "QP_phys_twosided" else k] for k, _ in preds_28], 100.0)
     mn2_v, mn2_e = err_bars([p40["full_space_editors"]["full_space_K64_twosided"]["predictors_all_models"][k] for k, _ in preds_28], 100.0)
-    mr_v, mr_e = err_bars([p40["grid_editors"]["sumgrad_onesided_tau0"]["predictors"][k] for k, _ in preds_28], 100.0)
-    ax1.bar(xp - wp, mn1_v, width=wp * 0.92, color=SEA, label="K=64 min-L2 (one-sided)")
+    mr_v, mr_e = err_bars([p40["grid_editors"]["sumgrad_onesided_tau0"]["predictors"]["QP_phys" if k == "QP_phys_twosided" else k] for k, _ in preds_28], 100.0)
+    ax1.bar(xp - wp, mn1_v, width=wp * 0.92, color=SEA, label="K=64 best norm (one-sided)")
     ax1.errorbar(xp - wp, mn1_v, yerr=mn1_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
-    ax1.bar(xp, mn2_v, width=wp * 0.92, color=NAVY, label="K=64 min-L2 (two-sided)")
+    ax1.bar(xp, mn2_v, width=wp * 0.92, color=NAVY, label="K=64 best norm (two-sided)")
     ax1.errorbar(xp, mn2_v, yerr=mn2_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
     ax1.bar(xp + wp, mr_v, width=wp * 0.92, color=CLAY, label="Sum-grad rank (one-sided)")
     ax1.errorbar(xp + wp, mr_v, yerr=mr_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
@@ -2184,20 +2184,20 @@ def plot_p24() -> None:
         0.02,
         0.96,
         f"H_sec_3 (1s): {100*h3['estimate_mean']:+.1f} pp (p_Holm={h3['p_holm']:.2f})\n"
-        f"2s bp: C_margin 85.7% vs R 67.9%",
+        f"2s bp (16/80): C_margin = FullBlk = 85.7%",
         transform=ax1.transAxes,
         va="top",
         ha="left",
-        fontsize=5.9,
+        fontsize=5.8,
         color=INK,
         bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.0},
     )
-    ax1.set_xticks(xp, [lbl for _, lbl in preds_28], fontsize=7.0)
+    ax1.set_xticks(xp, [lbl for _, lbl in preds_28], fontsize=6.7)
     ax1.set_ylim(0, 126)
-    ax1.set_ylabel("Blind pre-edit accuracy (%, 40 Schur orbits)")
-    ax1.set_title("A. E28-A min-L2 norm vs coordinate selection", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.set_ylabel("Pre-edit accuracy (%, 40 two-block orbits)")
+    ax1.set_title("A. E28-A best-found norm vs simple baselines", loc="left", fontsize=9.0, fontweight="bold", color=INK)
     ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
-    ax1.legend(frameon=False, fontsize=5.9, loc="upper right")
+    ax1.legend(frameon=False, fontsize=5.8, loc="upper right")
 
     m29_specs = [
         ("pythia14b", "Pythia-1.4B"),
@@ -2213,20 +2213,22 @@ def plot_p24() -> None:
         n_adm = md["n_cities_admit_eligible"]
         sl = md["admit_eligible_subset"] if n_adm > 0 else md["all_36_cities"]
         lbls_29.append(f"{mlbl}\n({n_adm}/36 admit)")
-        kw = sl["regimes"]["reg_with_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_coh"]
-        kn = sl["regimes"]["reg_without_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_coh"]
-        bleed_w.append(100.0 * kw["sister_city_donor_bleed"])
-        bleed_n.append(100.0 * kn["sister_city_donor_bleed"])
-        fg_w.append(100.0 * kw["free_gen_exact_word_acc"])
-        fg_n.append(100.0 * kn["free_gen_exact_word_acc"])
+        kw_c = sl["regimes"]["reg_with_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_coh"]
+        kw_m = sl["regimes"]["reg_with_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_mix"]
+        kn_c = sl["regimes"]["reg_without_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_coh"]
+        kn_m = sl["regimes"]["reg_without_sister"]["alphaedit_kv"]["fixed_k_curves"]["K_8"]["S_mix"]
+        bleed_w.append(50.0 * (kw_c["sister_city_donor_bleed"] + kw_m["sister_city_donor_bleed"]))
+        bleed_n.append(50.0 * (kn_c["sister_city_donor_bleed"] + kn_m["sister_city_donor_bleed"]))
+        fg_w.append(50.0 * (kw_c["free_gen_exact_word_acc"] + kw_m["free_gen_exact_word_acc"]))
+        fg_n.append(50.0 * (kn_c["free_gen_exact_word_acc"] + kn_m["free_gen_exact_word_acc"]))
     ax2.bar(x29 - 1.5 * w29, bleed_w, width=w29 * 0.92, color=SEA, label="Sister bleed (reg_with)")
     ax2.bar(x29 - 0.5 * w29, bleed_n, width=w29 * 0.92, color=CLAY, label="Sister bleed (reg_without)")
-    ax2.bar(x29 + 0.5 * w29, fg_w, width=w29 * 0.92, color=NAVY, label="Free-gen acc (reg_with)")
-    ax2.bar(x29 + 1.5 * w29, fg_n, width=w29 * 0.92, color=GOLD, label="Free-gen acc (reg_without)")
+    ax2.bar(x29 + 0.5 * w29, fg_w, width=w29 * 0.92, color=NAVY, label="Target word (reg_with)")
+    ax2.bar(x29 + 1.5 * w29, fg_n, width=w29 * 0.92, color=GOLD, label="Target word (reg_without)")
     ax2.set_xticks(x29, lbls_29, fontsize=7.3)
     ax2.set_ylim(0, 96)
-    ax2.set_ylabel("Fixed K=8 rate on S_coh (%, AlphaEdit)")
-    ax2.set_title("B. E29 decoupled 2x2 city locality (K=8)", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.set_ylabel("Equal-weight K=8 rate (%, AlphaEdit)")
+    ax2.set_title("B. E29 equal-weight city locality (K=8)", loc="left", fontsize=9.0, fontweight="bold", color=INK)
     ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
     ax2.legend(frameon=False, fontsize=6.4, loc="upper left", ncol=2)
     save_pdf(f, "p24_fig2_e28_e29_norm_and_locality.pdf")

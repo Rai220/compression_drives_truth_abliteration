@@ -1,7 +1,7 @@
 """Master zero-dependency verifier for the entire Compression Drives Truth continuation program.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 17 standalone verifiers covering Series S1..S9, P17..P24, release==recomputed parity,
+Executes all 18 standalone verifiers covering Series S1..S9, P17..P24, P25 pre-flight plans, release==recomputed parity,
 and automated manuscript-vs-JSON numerical and bibliography consistency across Main and Companion Papers A--C.
 """
 import subprocess
@@ -35,6 +35,8 @@ def resolve_verifiers():
         items.append(("P23 (E24..E26: familiarity control, sister-city ablation & zero-drift Schur)", ROOT / "study-23" / "verify_p23.py"))
     if (ROOT / "study-24" / "release" / "results" / "hypothesis_hierarchy.json").is_file():
         items.append(("P24 (E27..E29: support-matched orbits, norm-vs-selection & 2x2 locality)", ROOT / "study-24" / "verify_p24.py"))
+    if (ROOT / "study-25" / "verify_p25_plan.py").is_file():
+        items.append(("P25 (E30..E33 pre-flight plans, rho_A=0.25 Schur & rho=0.50 proof)", ROOT / "study-25" / "verify_p25_plan.py"))
     items.append(("Manuscript-vs-JSON consistency (Main + Companion A/B/C)", ROOT / "paper" / "verify_paper_numbers.py"))
     return items
 

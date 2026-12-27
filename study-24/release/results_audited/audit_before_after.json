@@ -1,0 +1,117 @@
+{
+  "audit_target_commit": "07ec75fdf25d9733bfbc7e425a0b4985bcfb24ff",
+  "original_locked_results_preserved_at": "study-24/release/results/",
+  "audited_results_written_to": "study-24/release/results_audited/",
+  "changes": [
+    {
+      "item": "E27 H27_primary Qwen3-4B Fisher K=1 (rho=0.25 - rho=0.00)",
+      "unit_and_denominator": "40 unique structural orbits (20 at rho=0.00 vs 20 at rho=0.25), orbit-clustered mean",
+      "before": {
+        "estimate_pp": -2.5,
+        "ci95_pp": [
+          -23.75,
+          20.0
+        ],
+        "p_perm_100k": 0.9114
+      },
+      "after": {
+        "estimate_pp": -2.5,
+        "ci95_pp": [
+          -23.75,
+          20.0
+        ],
+        "p_perm_100k": 0.9114,
+        "p_perm_exact_40choose20": 0.9127882623312328,
+        "e27_minus_e24_at_rho025_pp": -23.33,
+        "e27_minus_e24_ci95_pp": [
+          -61.25,
+          13.75
+        ]
+      }
+    },
+    {
+      "item": "E27 C_phys cost comparison tie count & deduplication with C_margin",
+      "unit_and_denominator": "112 Qwen3-4B checkpoints and 80 Llama-3.1-8B checkpoints (78 valid)",
+      "before": {
+        "rule": "absolute threshold |Q - P| <= 1e-12; C_phys and C_margin listed separately",
+        "qwen_ties": "110/112",
+        "llama_ties": "67/80"
+      },
+      "after": {
+        "rule": "relative threshold |(Q - P) / max(|P|, |Q|)| <= 1e-8; C_margin deduplicated (112/112 and 80/80 identical to C_phys)",
+        "qwen_ties": "0/112",
+        "llama_ties": "0/80",
+        "qwen_fisher_rank_acc_pct": 52.19,
+        "llama_fisher_rank_acc_pct": 51.25
+      }
+    },
+    {
+      "item": "Predictor accuracy sign-test centering",
+      "unit_and_denominator": "20 or 40 unique orbits per tier/pool",
+      "before": {
+        "null_center": 0.0,
+        "twenty_0.5_values_p": 1.907e-06
+      },
+      "after": {
+        "null_center": 0.5,
+        "twenty_0.5_values_p": 1.0,
+        "informative": false
+      }
+    },
+    {
+      "item": "E28-A two-sided zero-drift baselines & best-found feasible norm terminology",
+      "unit_and_denominator": "80 models across 40 orbits (16/80 both-pass across 14 orbits, 30/80 one-pass, 34/80 both-fail)",
+      "before": {
+        "abstract_claim": "85.7% C_margin / 82.1% QP_phys minimum-L2 norm",
+        "baselines_shown_beside": "R(z) only"
+      },
+      "after": {
+        "abstract_claim": "removed 85.71% superiority claim; termed best-found feasible norm",
+        "both_pass_14_orbits_pct": {
+          "C_margin": 85.71,
+          "always_complete_block": 85.71,
+          "QP_phys_twosided": 82.14,
+          "diagonal": 78.57,
+          "R_contrast": 67.86
+        },
+        "all_40_orbits_pct": {
+          "C_margin": 66.25,
+          "diagonal": 66.25,
+          "QP_phys_twosided": 65.0,
+          "always_complete_block": 58.75,
+          "R_contrast": 57.5
+        }
+      }
+    },
+    {
+      "item": "E29 52-prompt breakdown & single-sample equal-weighted Qwen3-4B AlphaEdit K=8 summary",
+      "unit_and_denominator": "30 admit-eligible Qwen3-4B cities x 2 equal-weighted packages (S_coh, S_mix) = 60 city-packages",
+      "before": {
+        "manuscript_prompt_text": "36 sister + 16 rule vs 52 non-sister + rule",
+        "kl_reported": "S_coh only: 4.543 -> 0.177 nats (26x)"
+      },
+      "after": {
+        "manuscript_prompt_text": "24 sister + 16 rule + 12 unrelated vs 28 rule + 24 unrelated",
+        "bleed_pct_without_to_with": [
+          41.46,
+          0.62
+        ],
+        "target_exact_word_pct_without_to_with": [
+          56.48,
+          42.69
+        ],
+        "sister_kl_pooled_nats_without_to_with": [
+          4.699787,
+          0.221742
+        ],
+        "sister_kl_ratio_pooled": 21.195,
+        "sister_kl_ratio_S_coh_only": 25.619,
+        "strict_joint_pass_without_to_with": [
+          "0/60",
+          "0/60"
+        ],
+        "differing_dev_gain_pairs": "40/60"
+      }
+    }
+  ]
+}
