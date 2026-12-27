@@ -941,12 +941,21 @@ def main() -> None:
             hashes = {}
             for r_aa in shard_records[:2]:
                 tag_n = f"n{r_aa['n_entities']}"
+                t_aa0 = time.monotonic()
                 o1 = eval_pair_record(r_aa)
+                dt_aa = round(time.monotonic() - t_aa0, 2)
                 o2 = eval_pair_record(r_aa)
-                h1 = e25.canonical_hash(o1)
-                h2 = e25.canonical_hash(o2)
+                h1 = e25.canonical_hash(list(o1))
+                h2 = e25.canonical_hash(list(o2))
                 assert h1 == h2, f"E30/E31 A/A mismatch on {args.model} ({tag_n}): {h1} != {h2}"
                 hashes[tag_n] = [h1, h2]
+                sd_aa = int(r_aa["seed"])
+                r30_aa, r31_aa = o1
+                r30_aa["seconds"] = dt_aa
+                e25.save_json(args.out / f"e30_{args.model}_{args.phase}_{sd_aa}.json", r30_aa)
+                if bool(r_aa["in_e31"]) and r31_aa is not None:
+                    r31_aa["seconds"] = dt_aa
+                    e25.save_json(args.out / f"e31_{args.model}_{args.phase}_{sd_aa}.json", r31_aa)
             e25.save_json(aa_path, {
                 "passed": True,
                 "model_key": args.model,

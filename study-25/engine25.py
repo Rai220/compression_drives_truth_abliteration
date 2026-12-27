@@ -195,7 +195,7 @@ def _strip_wallclock_fields(obj: Any) -> Any:
             for k, v in obj.items()
             if k not in ("seconds", "elapsed_sec", "opt_sec", "eval_sec")
         }
-    if isinstance(obj, list):
+    if isinstance(obj, (list, tuple)):
         return [_strip_wallclock_fields(v) for v in obj]
     return obj
 

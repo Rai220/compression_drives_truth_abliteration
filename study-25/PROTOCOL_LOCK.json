@@ -1,15 +1,15 @@
 {
   "series": "kross-cdt25-20261227",
-  "frozen_utc": "2026-12-27T07:52:04Z",
+  "frozen_utc": "2026-12-27T08:10:15Z",
   "files": {
     "study-25/PLAN.md": "05df15d6d668dbb9824e4320deda147edb79f1011d99cc8d4d3ca5e5a4801453",
     "study-25/matched_tables25.py": "cf3ef4f59607b7de5c911441230d3fc48ee2e485b1d2d6c8cf2a33712117f62b",
     "study-25/tables_p25.json": "22f2cde0fe844caee77364f804a9289d5e8007e26e0c1d5986a83bfc3e6c659d",
-    "study-25/engine25.py": "7c49f6228c7cdc2f024e1139a261a0161576bbcb35919bd167966d080d0bd61f",
-    "study-25/e30_e31_subspace_and_coordinate_intervention.py": "41879baad2af545ab1133689e1002a0e90aaae4d26859e8a1adb5bb1cfdbf9fc",
+    "study-25/engine25.py": "8962a120660b025e25b2dc63cbcd40abc478148f1d083f08aa39d052c403ad06",
+    "study-25/e30_e31_subspace_and_coordinate_intervention.py": "62bbf5ed347efc75f4667d5e271413312c09eb400c4d355ea2364a088d056ae7",
     "study-25/e32_verified_schur_norm_vs_selection.py": "de40bdbcc531439a35798b34895675918c1253c4f0e12de05b22e7f37055d04a",
     "study-25/e33_crossed_locality_and_gain_curve.py": "e481943ea14c6225098e25cda76f66619ac514cf1da7d7b73f4eec6eef2b08c1",
     "study-25/analyze25.py": "4c440f072a2ecb4a3ebf4093a7883147ae7b51b7f1145b763b69dfbc58351d1c"
   },
-  "note": "Pre-registered Series P25 protocol (E30-E33), 64 fresh support-matched 16x7/32x7 orbits (0 overlap with P24), 42 pre-verified actual-rho_A=0.25 Schur orbits, execution scripts, and primary/Holm statistical analyzer frozen and pushed to public GitHub origin/main prior to running any Series P25 GPU experiment."
+  "note": "Pre-registered Series P25 protocol (E30-E33), 64 fresh support-matched 16x7/32x7 orbits (0 overlap with P24), 42 pre-verified actual-rho_A=0.25 Schur orbits, execution scripts, and primary/Holm statistical analyzer frozen and pushed to public GitHub origin/main prior to running any Series P25 main GPU experiment (updated during dev A/A gate solely to recurse into tuples in engine25._strip_wallclock_fields)."
 }
