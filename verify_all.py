@@ -1,7 +1,7 @@
 """Master zero-dependency verifier for the entire Compression Drives Truth continuation program.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 19 standalone verifiers covering Series S1..S9, P17..P25 (including pre-flight Farkas & orbit proofs),
+Executes all 21 standalone verifiers covering Series S1..S9, P17..P26 (including pre-flight Farkas & orbit proofs),
 release==recomputed parity, and automated manuscript-vs-JSON numerical and bibliography consistency across Main and Companion Papers A--C.
 """
 import subprocess
@@ -39,6 +39,10 @@ def resolve_verifiers():
         items.append(("P25-Plan (universal Farkas rho<=1/3 & 12/25 + 106 orbits)", ROOT / "study-25" / "verify_p25_plan.py"))
     if (ROOT / "study-25" / "release" / "results" / "hypothesis_hierarchy.json").is_file():
         items.append(("P25 (E30..E33: subspace norm, 4-mode columns, Schur & gain curve)", ROOT / "study-25" / "verify_p25.py"))
+    if (ROOT / "study-26" / "verify_p26_plan.py").is_file():
+        items.append(("P26-Plan (Farkas neighborhood excess + 134 fresh orbits)", ROOT / "study-26" / "verify_p26_plan.py"))
+    if (ROOT / "study-26" / "release" / "results" / "hypothesis_hierarchy.json").is_file():
+        items.append(("P26 (E34..E37: subword pinning, fixed-N32 TOST, Schur & S_held)", ROOT / "study-26" / "verify_p26.py"))
     items.append(("Manuscript-vs-JSON consistency (Main + Companion A/B/C)", ROOT / "paper" / "verify_paper_numbers.py"))
     return items
 
@@ -46,7 +50,7 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P25, PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P26, PAPERS) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():
