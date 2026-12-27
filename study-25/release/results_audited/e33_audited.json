@@ -1,0 +1,76 @@
+{
+  "qwen3_4b_alphaedit_K8_sensitivity": {
+    "registered_30_cities_mean_drop": 0.362339,
+    "attained_55_packages_only_mean_drop": 0.339219,
+    "n_attained_packages": 55,
+    "both_packages_attained_25_cities_mean_drop": 0.341696,
+    "n_both_attained_cities": 25,
+    "both_attained_exact_target_acc_mean": 0.513333,
+    "nearest_grid_point_no_interpolation_mean_drop": 0.361112,
+    "e29_protected_point_mean_drop": 0.268902,
+    "all14_dev_gain_selection_mean_drop": 0.190844,
+    "all14_dev_gain_operating_target_acc_mean": 0.341667,
+    "alpha_interp_gt_1_packages": 47,
+    "n_total_packages": 60,
+    "matched_operating_point_sister_kl_nats": {
+      "without_sister_keys_scaled": 4.80109,
+      "with_sister_keys": 0.358664
+    },
+    "matched_operating_point_unrelated_kl_nats": {
+      "without_sister_keys_scaled": 0.006936,
+      "with_sister_keys": 0.056291
+    },
+    "coherent_minus_mixed_bleed_reduction_diff": {
+      "n_units": 30,
+      "mean": 0.02772565363070709,
+      "centered_mean": 0.02772565363070709,
+      "sd": 0.31678328575303166,
+      "ci95": [
+        -0.08424060438896121,
+        0.13765141472911677
+      ],
+      "sign_centered": {
+        "null_center": 0.0,
+        "pos": 13,
+        "neg": 12,
+        "ties": 5,
+        "n_non_tie": 25,
+        "informative": true,
+        "p_two_sided": 1.0,
+        "p_signflip_perm_100k": 0.6336236637633623
+      },
+      "per_unit": [
+        -0.45833,
+        -0.1614554686796868,
+        0.40624234396796133,
+        0.05555333333333332,
+        0.28124156241562404,
+        0.035717755149271,
+        -0.08333,
+        0.20833,
+        0.0,
+        -0.07291281252812529,
+        0.0,
+        0.23332280005759942,
+        0.0,
+        0.3000035999712002,
+        -0.21666910000719997,
+        0.6552027765858927,
+        0.16666999999999998,
+        0.625005,
+        0.5,
+        0.35714219393658875,
+        -0.33333,
+        -0.09721104174791684,
+        0.0,
+        -0.08333999999999997,
+        -0.5277633335333292,
+        -0.125,
+        0.04166,
+        -0.7291568751687516,
+        0.0,
+        -0.14582312483124837
+      ]
+    }
+  }
+}

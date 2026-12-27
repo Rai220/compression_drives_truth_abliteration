@@ -1,0 +1,314 @@
+{
+  "e30_n16_n3_distribution": {
+    "2": 2,
+    "3": 28
+  },
+  "backbones": {
+    "qwen3_4b": {
+      "e30_retrospective_test_min_norm_criterion": {
+        "acc_C_phys_sub_K1": 0.625,
+        "acc_C_phys_full": 0.633333,
+        "diff_sub_minus_full": {
+          "n_units": 60,
+          "mean": -0.008333333333333333,
+          "centered_mean": -0.008333333333333333,
+          "sd": 0.36233314882089285,
+          "ci95": [
+            -0.1,
+            0.08333333333333333
+          ],
+          "sign_centered": {
+            "null_center": 0.0,
+            "pos": 12,
+            "neg": 13,
+            "ties": 35,
+            "n_non_tie": 25,
+            "informative": true,
+            "p_two_sided": 1.0,
+            "p_signflip_perm_100k": 1.0
+          },
+          "per_unit": [
+            0.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            -0.5,
+            0.5,
+            -0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5,
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            -0.5,
+            0.0,
+            0.5,
+            0.0,
+            -0.5,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.5,
+            -0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0
+          ]
+        }
+      },
+      "e31_K1_conditional_swap_when_columns_differ": {
+        "valid_checkpoints": 80,
+        "checkpoints_with_different_columns": 18,
+        "total_individual_edits_swapped": 36,
+        "own_pass_count": 19,
+        "swapped_pass_count": 18,
+        "pass_to_fail": 9,
+        "fail_to_pass": 8,
+        "pass_to_pass": 10,
+        "fail_to_fail": 9,
+        "edits_changing_outcome": 17,
+        "edits_changing_outcome_rate": 0.472222,
+        "informative_orbit_flip_rate_ci95": [
+          0.296875,
+          0.609375
+        ],
+        "n_informative_orbits": 16
+      },
+      "e31_unordered_column_set_overlap": {
+        "K_1": {
+          "n_valid_checkpoints": 80,
+          "exact_unordered_set_equal": 62,
+          "exact_unordered_set_equal_rate": 0.775,
+          "mean_jaccard_similarity": 0.775
+        },
+        "K_2": {
+          "n_valid_checkpoints": 80,
+          "exact_unordered_set_equal": 53,
+          "exact_unordered_set_equal_rate": 0.6625,
+          "mean_jaccard_similarity": 0.766667
+        },
+        "K_4": {
+          "n_valid_checkpoints": 80,
+          "exact_unordered_set_equal": 30,
+          "exact_unordered_set_equal_rate": 0.375,
+          "mean_jaccard_similarity": 0.711905
+        }
+      },
+      "exploratory_lexical_name_pinning": {
+        "within_e30_same_stratum_same_name": {
+          "hits": 23,
+          "total": 40
+        },
+        "within_e30_same_stratum_diff_name": {
+          "hits": 1,
+          "total": 830
+        },
+        "cross_e27_rep0_x_e30_n16": {
+          "e27_rep0_orbits": 40,
+          "e30_n16_orbits": 30,
+          "same_name_overlap": {
+            "hits": 29,
+            "total": 60
+          },
+          "diff_name_overlap": {
+            "hits": 0,
+            "total": 1140
+          },
+          "dictionary_identification_on_30_e30_orbits": {
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 13
+          }
+        }
+      }
+    },
+    "llama31_8b": {
+      "e30_retrospective_test_min_norm_criterion": {
+        "acc_C_phys_sub_K1": 0.558333,
+        "acc_C_phys_full": 0.633333,
+        "diff_sub_minus_full": {
+          "n_units": 60,
+          "mean": -0.075,
+          "centered_mean": -0.075,
+          "sd": 0.3544511154169768,
+          "ci95": [
+            -0.16666666666666666,
+            0.016666666666666666
+          ],
+          "sign_centered": {
+            "null_center": 0.0,
+            "pos": 6,
+            "neg": 13,
+            "ties": 41,
+            "n_non_tie": 19,
+            "informative": true,
+            "p_two_sided": 0.1670684814453125,
+            "p_signflip_perm_100k": 0.15178848211517884
+          },
+          "per_unit": [
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.5,
+            -0.5,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            -0.5,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            -1.0,
+            -0.5,
+            0.5,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.5
+          ]
+        }
+      },
+      "e31_K1_conditional_swap_when_columns_differ": {
+        "valid_checkpoints": 79,
+        "checkpoints_with_different_columns": 12,
+        "total_individual_edits_swapped": 24,
+        "own_pass_count": 12,
+        "swapped_pass_count": 17,
+        "pass_to_fail": 3,
+        "fail_to_pass": 8,
+        "pass_to_pass": 9,
+        "fail_to_fail": 4,
+        "edits_changing_outcome": 11,
+        "edits_changing_outcome_rate": 0.458333,
+        "informative_orbit_flip_rate_ci95": [
+          0.2727272727272727,
+          0.6363636363636364
+        ],
+        "n_informative_orbits": 11
+      },
+      "e31_unordered_column_set_overlap": {
+        "K_1": {
+          "n_valid_checkpoints": 79,
+          "exact_unordered_set_equal": 67,
+          "exact_unordered_set_equal_rate": 0.848101,
+          "mean_jaccard_similarity": 0.848101
+        },
+        "K_2": {
+          "n_valid_checkpoints": 79,
+          "exact_unordered_set_equal": 58,
+          "exact_unordered_set_equal_rate": 0.734177,
+          "mean_jaccard_similarity": 0.818565
+        },
+        "K_4": {
+          "n_valid_checkpoints": 79,
+          "exact_unordered_set_equal": 38,
+          "exact_unordered_set_equal_rate": 0.481013,
+          "mean_jaccard_similarity": 0.763954
+        }
+      },
+      "exploratory_lexical_name_pinning": {
+        "within_e30_same_stratum_same_name": {
+          "hits": 26,
+          "total": 40
+        },
+        "within_e30_same_stratum_diff_name": {
+          "hits": 0,
+          "total": 830
+        },
+        "cross_e27_rep0_x_e30_n16": {
+          "e27_rep0_orbits": 40,
+          "e30_n16_orbits": 30,
+          "same_name_overlap": {
+            "hits": 42,
+            "total": 60
+          },
+          "diff_name_overlap": {
+            "hits": 0,
+            "total": 1140
+          },
+          "dictionary_identification_on_30_e30_orbits": {
+            "correct": 23,
+            "wrong": 0,
+            "abstained": 7
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "series": "P26",
+  "description": "Pre-run immutable SHA-256 protocol lock for Series P26 (E34-E37, ICML 2027 revision controls)",
+  "files": {
+    "study-26/PLAN.md": "fdb0d19eacd80320b1debb336093355c43d2aa72ecc0db1c795e984477a91a25",
+    "study-26/matched_tables26.py": "eee5bdd2bc968fa61dbffc395b5a43827cd53ffa9f604edaa9b2843d6dc72202",
+    "study-26/tables_p26.json": "190fca229654039685f8afce4a49a0d4f51bb981b16bfc977c96c91cc6b609fa",
+    "study-26/engine26.py": "06c5478ff2eabbb3fa0357dccad4f32196e6d3cb3a6ec7435606561f09ca2658",
+    "study-26/e34_name_vs_entity_column_pinning.py": "e6a7dbb4ad364e75789430b2ca632aaaa5cc2c50ef4cdee103b309095d59e6a9",
+    "study-26/e35_fixed_n32_equivalence_replication.py": "808111b731434abc2e2d54dd77dd8052a1965a46e02a0c437985b0ad5abeccf0",
+    "study-26/e36_strict_interior_schur.py": "f96b6d7c4d0bdc3bc2d403958204078dd26a243b5a4b7d0a532da4d8bd29ffa9",
+    "study-26/e37_heldout_sister_and_dev_calibration.py": "b1459790aba84919f80ee6540a23af7c0d8340c52f4caac47991be053cf2ef1b",
+    "study-26/analyze26.py": "cb7bfd2e0985dbd42c3e95f681c305f44d2647082203535ed46ef83bdaf7948a"
+  }
+}
