@@ -25,6 +25,7 @@ P21 = REPO / "study-21" / "release" / "results"
 P22 = REPO / "study-22" / "release" / "results"
 P23 = REPO / "study-23" / "release" / "results"
 P24 = REPO / "study-24" / "release" / "results"
+P25 = REPO / "study-25" / "release" / "results"
 OUT = HERE / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -2234,6 +2235,189 @@ def plot_p24() -> None:
     save_pdf(f, "p24_fig2_e28_e29_norm_and_locality.pdf")
 
 
+# ---------------------------------------------------------------------------
+# 47-48. Series P25 figures (E30 Subspace Cost, E31 4-Mode Intervention, E32 Verified Schur, E33 Gain Curve)
+# ---------------------------------------------------------------------------
+def plot_p25(p25_dir: Path | None = None) -> None:
+    d25 = p25_dir if p25_dir is not None else P25
+    if not (d25 / "hypothesis_hierarchy.json").is_file():
+        return
+    reset_rc(9.0)
+    hier = jload(d25 / "hypothesis_hierarchy.json")
+    e30 = jload(d25 / "e30_prospective_subspace_cost.json")
+    e31 = jload(d25 / "e31_interventional_coordinate_selection.json")
+    e32 = jload(d25 / "e32_verified_schur_rhoA025.json")
+    e33 = jload(d25 / "e33_crossed_locality_and_gain_curve.json")
+
+    # Fig P25-1: E30 Prospective Subspace vs Full-Space Norm & E31 4-Mode Column Intervention
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.65))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.23, wspace=0.28)
+
+    preds_30 = [
+        ("C_phys_sub_K1", "Subspace\nC_sub(K=1)"),
+        ("QP_phys_sub_K1", "Subspace\nQP_sub(K=1)"),
+        ("C_phys_full", "Full-space\nC_phys"),
+        ("diagonal_full", "Full-space\ndiagonal"),
+        ("known_block", "Always\ncoherent"),
+    ]
+    x30 = np.arange(len(preds_30))
+    w30 = 0.25
+    q_k1 = e30["backbones"]["qwen3_4b"]["all_60_orbits"]["primary_fixed_K1_all_valid_orbits"]["accuracies_centered_at_0.5"]
+    q_gd = e30["backbones"]["qwen3_4b"]["all_60_orbits"]["dev_min_norm_grid_both_pass_orbits"]["accuracies_centered_at_0.5"]
+    l_k1 = e30["backbones"]["llama31_8b"]["all_60_orbits"]["primary_fixed_K1_all_valid_orbits"]["accuracies_centered_at_0.5"]
+    mq_v, mq_e = err_bars([q_k1[k] for k, _ in preds_30], 100.0)
+    mg_v, mg_e = err_bars([q_gd[k] for k, _ in preds_30], 100.0)
+    ml_v, ml_e = err_bars([l_k1[k] for k, _ in preds_30], 100.0)
+    ax1.bar(x30 - w30, mq_v, width=w30 * 0.92, color=SEA, label="Qwen3-4B fixed K=1 (60 orb.)")
+    ax1.errorbar(x30 - w30, mq_v, yerr=mq_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
+    ax1.bar(x30, mg_v, width=w30 * 0.92, color=NAVY, label="Qwen3-4B dev-grid both-pass")
+    ax1.errorbar(x30, mg_v, yerr=mg_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
+    ax1.bar(x30 + w30, ml_v, width=w30 * 0.92, color=CLAY, label="Llama-3.1-8B fixed K=1 (60 orb.)")
+    ax1.errorbar(x30 + w30, ml_v, yerr=ml_e, fmt="none", ecolor=INK, lw=0.85, capsize=1.8)
+    ax1.axhline(50.0, color=GREY, lw=1.0, ls="--")
+    hs1 = hier["secondary_family_holm_bonferroni"]["tests"]["H_sec_1_E30_qwen_fixedK1_Cphys_sub_minus_full"]
+    ax1.text(
+        0.02,
+        0.97,
+        f"H_sec_1 (Qwen C_sub - C_full):\n{100*hs1['estimate_acc_diff']:+.2f} pp (p_Holm={hs1['p_holm']:.2f}, null)",
+        transform=ax1.transAxes,
+        va="top",
+        ha="left",
+        fontsize=5.9,
+        color=INK,
+        bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.0},
+    )
+    ax1.set_xticks(x30, [lbl for _, lbl in preds_30], fontsize=6.7)
+    ax1.set_ylim(0, 128)
+    ax1.set_ylabel("Prospective norm accuracy (%, rtol = 1e-8)")
+    ax1.set_title("A. E30 subspace vs full-space norm (240 models)", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=True, facecolor="white", edgecolor=LIGHT, framealpha=0.95, fontsize=5.8, loc="upper right")
+
+    modes_31 = [
+        ("own", "Own\ncolumns"),
+        ("shared", "Shared\nsym. col."),
+        ("swapped", "Swapped\nP <-> Q"),
+        ("random_layer_matched", "Random\nsame-layer"),
+    ]
+    x31 = np.arange(len(modes_31))
+    w31 = 0.20
+    q31 = e31["backbones"]["qwen3_4b"]["K_1"]
+    l31 = e31["backbones"]["llama31_8b"]["K_1"]
+    qp_v, qp_e = err_bars([q31["mean_target_pass_rate_by_mode"][m] for m, _ in modes_31], 100.0)
+    qd_v, qd_e = err_bars([q31["divergence_rate_by_mode"][m] for m, _ in modes_31], 100.0)
+    lp_v, lp_e = err_bars([l31["mean_target_pass_rate_by_mode"][m] for m, _ in modes_31], 100.0)
+    ld_v, ld_e = err_bars([l31["divergence_rate_by_mode"][m] for m, _ in modes_31], 100.0)
+    ax2.bar(x31 - 1.5 * w31, qp_v, width=w31 * 0.92, color=SEA, label="Qwen K=1 pass rate")
+    ax2.errorbar(x31 - 1.5 * w31, qp_v, yerr=qp_e, fmt="none", ecolor=INK, lw=0.8, capsize=1.6)
+    ax2.bar(x31 - 0.5 * w31, lp_v, width=w31 * 0.92, color=NAVY, label="Llama K=1 pass rate")
+    ax2.errorbar(x31 - 0.5 * w31, lp_v, yerr=lp_e, fmt="none", ecolor=INK, lw=0.8, capsize=1.6)
+    ax2.bar(x31 + 0.5 * w31, qd_v, width=w31 * 0.92, color=CLAY, label="Qwen divergence (P!=Q)")
+    ax2.errorbar(x31 + 0.5 * w31, qd_v, yerr=qd_e, fmt="none", ecolor=INK, lw=0.8, capsize=1.6)
+    ax2.bar(x31 + 1.5 * w31, ld_v, width=w31 * 0.92, color=GOLD, label="Llama divergence (P!=Q)")
+    ax2.errorbar(x31 + 1.5 * w31, ld_v, yerr=ld_e, fmt="none", ecolor=INK, lw=0.8, capsize=1.6)
+    hs2 = hier["secondary_family_holm_bonferroni"]["tests"]["H_sec_2_E31_qwen_K1_divergence_drop_own_minus_shared"]
+    hs3 = hier["secondary_family_holm_bonferroni"]["tests"]["H_sec_3_E31_qwen_K1_suitability_own_minus_swapped"]
+    ax2.text(
+        0.02,
+        0.97,
+        f"H_sec_2 Div(Own-Shared): {100*hs2['estimate_div_diff']:+.2f} pp (p_Holm={hs2['p_holm']:.2f})\n"
+        f"H_sec_3 Pass(Own-Swapped): {100*hs3['estimate_pass_diff']:+.2f} pp (p_Holm={hs3['p_holm']:.2f})",
+        transform=ax2.transAxes,
+        va="top",
+        ha="left",
+        fontsize=5.9,
+        color=INK,
+        bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.0},
+    )
+    ax2.set_xticks(x31, [lbl for _, lbl in modes_31], fontsize=6.9)
+    ax2.set_ylim(0, 124)
+    ax2.set_ylabel("Orbit-mean rate at K=1 (%, 40 fresh orbits)")
+    ax2.set_title("B. E31 causal 4-mode column intervention", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=True, facecolor="white", edgecolor=LIGHT, framealpha=0.95, fontsize=5.8, loc="center right", bbox_to_anchor=(0.99, 0.56))
+    save_pdf(f, "p25_fig1_e30_e31_subspace_and_intervention.pdf")
+
+    # Fig P25-2: E32 Verified Actual-rho_A=0.25 Schur Sign-Flip & E33 Matched-Target-Accuracy Locality Curve
+    f, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.65))
+    f.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.23, wspace=0.28)
+
+    tw32 = e32["two_sided_zero_drift_eps0025"]
+    b0_pref = tw32["rho_B_0.00_below_crit_20_orbits"]["incomplete_3of4_norm_preference_all_orbits"]
+    b25_pref = tw32["rho_B_0.25_above_crit_20_orbits"]["incomplete_3of4_norm_preference_all_orbits"]
+    on32 = e32["one_sided_tau0"]
+    ob0_pref = on32["rho_B_0.00_below_crit_20_orbits"]["incomplete_3of4_norm_preference_all_orbits"]
+    ob25_pref = on32["rho_B_0.25_above_crit_20_orbits"]["incomplete_3of4_norm_preference_all_orbits"]
+    x32 = np.arange(2)
+    w32 = 0.30
+    m_2s, e_2s = err_bars([b0_pref, b25_pref], 1.0)
+    m_1s, e_1s = err_bars([ob0_pref, ob25_pref], 1.0)
+    ax1.bar(x32 - w32 / 2, m_2s, width=w32, color=SEA, label="Two-sided |shift| <= 0.025")
+    ax1.errorbar(x32 - w32 / 2, m_2s, yerr=e_2s, fmt="none", ecolor=INK, lw=1.0, capsize=2.6)
+    ax1.bar(x32 + w32 / 2, m_1s, width=w32, color=NAVY, alpha=0.88, label="One-sided shift <= 0")
+    ax1.errorbar(x32 + w32 / 2, m_1s, yerr=e_1s, fmt="none", ecolor=INK, lw=1.0, capsize=2.6)
+    ax1.axhline(0.0, color=INK, lw=1.0, ls="--")
+    hs4 = hier["secondary_family_holm_bonferroni"]["tests"]["H_sec_4_E32_schur_rhoA025_twosided_signflip"]
+    bp32 = tw32["all_40_orbits"]["both_pass_orbits_predictors_centered_at_0.5"]
+    ax1.text(
+        0.03,
+        0.96,
+        f"H_sec_4 (2s Schur flip): {hs4['estimate_pref_diff']:+.3f} (p_exact={hs4['p_exact_dp']:.4f}, p_Holm={hs4['p_holm']:.4f})\n"
+        f"Both-pass (13 orb.): C_margin {100*bp32['C_margin']['mean']:.1f}% vs FullBlk {100*bp32['known_block']['mean']:.1f}%",
+        transform=ax1.transAxes,
+        va="top",
+        ha="left",
+        fontsize=6.0,
+        color=INK,
+        bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.2},
+    )
+    ax1.set_xticks(x32, ["rho_B = 0.00 < 0.156\n(20 Schur orbits)", "rho_B = 0.25 > 0.156\n(20 Schur orbits)"], fontsize=7.5)
+    ax1.set_ylim(-0.92, 0.78)
+    ax1.set_ylabel("Incomplete 3-of-4 norm preference [-1, +1]")
+    ax1.set_title("A. E32 verified rho_A = 0.25 Schur sign-flip", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax1.grid(axis="y", color=LIGHT, lw=0.6, alpha=0.7)
+    ax1.legend(frameon=False, fontsize=6.6, loc="lower left")
+
+    for mk, mlbl, col_no, col_wi, ls_s in [
+        ("qwen3_4b", "Qwen3-4B", CLAY, SEA, "-"),
+        ("llama31_8b", "Llama-3.1-8B", GOLD, NAVY, "--"),
+    ]:
+        cv_no = e33[mk]["gain_attenuation_curves_14pt_K8"]["alphaedit_kv"]["reg_without_sister"]
+        cv_wi = e33[mk]["gain_attenuation_curves_14pt_K8"]["alphaedit_kv"]["reg_with_sister"]
+        x_no = [100.0 * p["mean_target_free_gen_acc"] for p in cv_no]
+        y_no = [100.0 * p["mean_sister_donor_bleed"] for p in cv_no]
+        x_wi = [100.0 * p["mean_target_free_gen_acc"] for p in cv_wi]
+        y_wi = [100.0 * p["mean_sister_donor_bleed"] for p in cv_wi]
+        ax2.plot(x_no, y_no, color=col_no, ls=ls_s, marker="o", ms=3.4, lw=1.7, label=f"{mlbl} unreg. alpha-curve")
+        ax2.plot(x_wi, y_wi, color=col_wi, ls=ls_s, marker="s", ms=3.4, lw=1.8, label=f"{mlbl} sister-reg. curve")
+        ma = e33[mk]["matched_target_accuracy_comparisons_K8"]["alphaedit_kv"]
+        ax2.scatter([100.0 * ma["attenuated_unreg_matched_target_acc_mean"]], [100.0 * ma["attenuated_unreg_matched_bleed_mean"]],
+                    color=col_no, edgecolors=INK, s=52, zorder=5, marker="D")
+        ax2.scatter([100.0 * ma["reg_with_sister_target_acc_mean"]], [100.0 * ma["reg_with_sister_bleed_mean"]],
+                    color=col_wi, edgecolors=INK, s=52, zorder=5, marker="D")
+    hp = hier["primary_hypothesis"]
+    ax2.text(
+        0.03,
+        0.96,
+        f"H33_primary (Qwen matched acc.): {100*hp['estimate_mean_diff']:+.2f} pp (p={hp['p_signflip_perm_100k']:.1e})\n"
+        f"Llama: +22.66 pp (p=1.0e-5); Pythia: +22.93 pp (p=0.0017)",
+        transform=ax2.transAxes,
+        va="top",
+        ha="left",
+        fontsize=6.0,
+        color=INK,
+        bbox={"facecolor": "#F4F8F9", "edgecolor": LIGHT, "pad": 2.1},
+    )
+    ax2.set_xlim(0, 102)
+    ax2.set_ylim(-3, 104)
+    ax2.set_xlabel("Post-edit target exact-word free generation (%)")
+    ax2.set_ylabel("Sister-city donor bleed (%, lower is better)")
+    ax2.set_title("B. E33 AlphaEdit K=8 gain-attenuation curves", loc="left", fontsize=9.0, fontweight="bold", color=INK)
+    ax2.grid(True, color=LIGHT, lw=0.6, alpha=0.7)
+    ax2.legend(frameon=False, fontsize=6.0, loc="center left")
+    save_pdf(f, "p25_fig2_e32_e33_schur_and_matched_locality.pdf")
+
+
 def main() -> None:
     import sys
     src_text = Path(__file__).read_text(encoding="utf-8")
@@ -2255,6 +2439,10 @@ def main() -> None:
         plot_p24()
         print("[generate_figures_en] Rendered Series P24 figures.")
         return
+    if "--only-p25" in sys.argv:
+        plot_p25()
+        print("[generate_figures_en] Rendered Series P25 figures.")
+        return
     plot_master_synthesis()
     plot_s2_s3()
     plot_s4()
@@ -2267,6 +2455,7 @@ def main() -> None:
     plot_p22()
     plot_p23()
     plot_p24()
+    plot_p25()
     pdfs = sorted(OUT.glob("*.pdf"))
     print(f"[generate_figures_en] Successfully rendered {len(pdfs)} English vector PDF figures into {OUT}")
 

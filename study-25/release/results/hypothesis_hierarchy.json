@@ -1,0 +1,71 @@
+{
+  "primary_hypothesis": {
+    "id": "H33_primary",
+    "description": "Qwen3-4B AlphaEdit K=8 sister-city donor bleed reduction of reg_with_sister vs scalar-attenuated reg_without_sister interpolated to identical post-edit target free-generation word accuracy (sealed-admit cities, equal package weight 0.5 S_coh + 0.5 S_mix)",
+    "alpha": 0.05,
+    "n_units": 30,
+    "estimate_mean_diff": 0.362339,
+    "ci95": [
+      0.260082,
+      0.465702
+    ],
+    "p_signflip_perm_100k": 1e-05,
+    "rejected_null_at_0.05": true
+  },
+  "secondary_family_holm_bonferroni": {
+    "family_alpha": 0.05,
+    "n_tests": 4,
+    "tests": {
+      "H_sec_1_E30_qwen_fixedK1_Cphys_sub_minus_full": {
+        "n_orbits": 60,
+        "estimate_acc_diff": 0.016667,
+        "ci95": [
+          -0.058333,
+          0.091667
+        ],
+        "rank_in_family": 3,
+        "p_raw": 0.8239617603823962,
+        "p_holm": 1.0,
+        "rejected_null_holm_0.05": false
+      },
+      "H_sec_2_E31_qwen_K1_divergence_drop_own_minus_shared": {
+        "n_orbits": 40,
+        "estimate_div_diff": 0.025,
+        "ci95": [
+          -0.0625,
+          0.1125
+        ],
+        "rank_in_family": 2,
+        "p_raw": 0.7801021989780103,
+        "p_holm": 1.0,
+        "rejected_null_holm_0.05": false
+      },
+      "H_sec_3_E31_qwen_K1_suitability_own_minus_swapped": {
+        "n_orbits": 40,
+        "estimate_pass_diff": 0.00625,
+        "ci95": [
+          -0.03125,
+          0.04375
+        ],
+        "rank_in_family": 4,
+        "p_raw": 1.0,
+        "p_holm": 1.0,
+        "rejected_null_holm_0.05": false
+      },
+      "H_sec_4_E32_schur_rhoA025_twosided_signflip": {
+        "n_hi_orbits": 20,
+        "n_lo_orbits": 20,
+        "estimate_pref_diff": -0.575,
+        "ci95": [
+          -0.85,
+          -0.3
+        ],
+        "p_exact_dp": 0.0004088,
+        "rank_in_family": 1,
+        "p_raw": 0.0004099959000409996,
+        "p_holm": 0.0016399836001639984,
+        "rejected_null_holm_0.05": true
+      }
+    }
+  }
+}

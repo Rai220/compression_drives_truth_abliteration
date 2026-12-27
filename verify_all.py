@@ -1,8 +1,8 @@
 """Master zero-dependency verifier for the entire Compression Drives Truth continuation program.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 18 standalone verifiers covering Series S1..S9, P17..P24, P25 pre-flight plans, release==recomputed parity,
-and automated manuscript-vs-JSON numerical and bibliography consistency across Main and Companion Papers A--C.
+Executes all 19 standalone verifiers covering Series S1..S9, P17..P25 (including pre-flight Farkas & orbit proofs),
+release==recomputed parity, and automated manuscript-vs-JSON numerical and bibliography consistency across Main and Companion Papers A--C.
 """
 import subprocess
 import sys
@@ -36,7 +36,9 @@ def resolve_verifiers():
     if (ROOT / "study-24" / "release" / "results" / "hypothesis_hierarchy.json").is_file():
         items.append(("P24 (E27..E29: support-matched orbits, norm-vs-selection & 2x2 locality)", ROOT / "study-24" / "verify_p24.py"))
     if (ROOT / "study-25" / "verify_p25_plan.py").is_file():
-        items.append(("P25 (E30..E33 pre-flight plans, rho_A=0.25 Schur & rho=0.50 proof)", ROOT / "study-25" / "verify_p25_plan.py"))
+        items.append(("P25-Plan (universal Farkas rho<=1/3 & 12/25 + 106 orbits)", ROOT / "study-25" / "verify_p25_plan.py"))
+    if (ROOT / "study-25" / "release" / "results" / "hypothesis_hierarchy.json").is_file():
+        items.append(("P25 (E30..E33: subspace norm, 4-mode columns, Schur & gain curve)", ROOT / "study-25" / "verify_p25.py"))
     items.append(("Manuscript-vs-JSON consistency (Main + Companion A/B/C)", ROOT / "paper" / "verify_paper_numbers.py"))
     return items
 
@@ -44,7 +46,7 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P24, PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P25, PAPERS) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():

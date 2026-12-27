@@ -276,7 +276,7 @@ def verify_main_paper(tex_override: str | None = None, refs_override: str | None
             e29_aud = jload("study-24/release/results_audited/e29_audited.json")
 
             # Abstract must NOT quote 85.7% / 85.71% as standalone superiority proof
-            abs_span = tex.split("\\notebox", 1)[0]
+            abs_span = tex.split("\\end{abstract}", 1)[0] if "\\end{abstract}" in tex else tex.split("\\notebox", 1)[0]
             assert_not_in("85.7\\%", abs_span, "main:Abstract no 85.7% superiority claim")
             assert_not_in("85.71\\%", abs_span, "main:Abstract no 85.71% superiority claim")
             assert_not_in("36$ sister", tex, "main:E29 no misstated 36 sister prompts")
@@ -325,6 +325,86 @@ def verify_main_paper(tex_override: str | None = None, refs_override: str | None
             for new_cite in ("zhai2026prism", "liu2026locality", "huang2026jno"):
                 assert_in(new_cite, tex, f"main:new citation {new_cite}")
             checks += 27
+
+    # 12. ICML 2027 compliance & P25 integration checks (Universal Farkas + E30..E33)
+    assert_in("\\usepackage[preprint]{icml2027}", tex, "main:ICML 2027 style package")
+    assert_in("\\section*{AI Disclosure Statement}", tex, "main:ICML 2027 mandatory AI Disclosure Statement")
+    assert_in("\\section*{Impact Statement}", tex, "main:ICML 2027 mandatory Impact Statement")
+    assert_in("\\label{sec:end_main_body}", tex, "main:ICML 2027 8-page main-body end marker")
+    assert_in("1/3", tex, "main:Universal Farkas 1/3 bound")
+    assert_in("12/25", tex, "main:Universal Farkas 12/25 bound")
+    checks += 6
+
+    p25_hier = REPO / "study-25" / "release" / "results" / "hypothesis_hierarchy.json"
+    if p25_hier.is_file():
+        h25 = jload("study-25/release/results/hypothesis_hierarchy.json")
+        e30 = jload("study-25/release/results/e30_prospective_subspace_cost.json")
+        e31 = jload("study-25/release/results/e31_interventional_coordinate_selection.json")
+        e32 = jload("study-25/release/results/e32_verified_schur_rhoA025.json")
+        e33 = jload("study-25/release/results/e33_crossed_locality_and_gain_curve.json")
+
+        assert_in("76c5366a57c14b06400e33894c420334b65608dc", tex, "main:P25 external protocol lock commit")
+        hp = h25["primary_hypothesis"]
+        assert_in(f"{100.0 * hp['estimate_mean_diff']:+.2f}\\;{fmt_ci_pp(hp['ci95'], signed=True)}", tex, "main:P25 H33_primary estimate+CI")
+
+        s25 = h25["secondary_family_holm_bonferroni"]["tests"]
+        hs1 = s25["H_sec_1_E30_qwen_fixedK1_Cphys_sub_minus_full"]
+        hs2 = s25["H_sec_2_E31_qwen_K1_divergence_drop_own_minus_shared"]
+        hs3 = s25["H_sec_3_E31_qwen_K1_suitability_own_minus_swapped"]
+        hs4 = s25["H_sec_4_E32_schur_rhoA025_twosided_signflip"]
+        assert_in(f"{100.0 * hs1['estimate_acc_diff']:+.2f}\\;{fmt_ci_pp(hs1['ci95'], signed=True)}", tex, "main:P25 H_sec_1 estimate+CI")
+        assert_in(f"{100.0 * hs2['estimate_div_diff']:+.2f}\\;{fmt_ci_pp(hs2['ci95'], signed=True)}", tex, "main:P25 H_sec_2 estimate+CI")
+        assert_in(f"{100.0 * hs3['estimate_pass_diff']:+.2f}\\;{fmt_ci_pp(hs3['ci95'], signed=True)}", tex, "main:P25 H_sec_3 estimate+CI")
+        assert_in(
+            f"{hs4['estimate_pref_diff']:+.3f}\\;\\ci{{{hs4['ci95'][0]:+.3f}}}{{{hs4['ci95'][1]:+.3f}}}",
+            tex,
+            "main:P25 H_sec_4 Schur contrast+CI",
+        )
+        assert_in(f"{hs4['p_exact_dp']:.6f}", tex, "main:P25 H_sec_4 exact DP p=0.000409")
+        assert_in(f"{hs4['p_holm']:.5f}", tex, "main:P25 H_sec_4 Holm p=0.00164")
+
+        # E30 Qwen & Llama accuracies and 60-orbit coupling contrasts
+        qk1 = e30["backbones"]["qwen3_4b"]["all_60_orbits"]["primary_fixed_K1_all_valid_orbits"]["accuracies_centered_at_0.5"]
+        lk1 = e30["backbones"]["llama31_8b"]["all_60_orbits"]["primary_fixed_K1_all_valid_orbits"]["accuracies_centered_at_0.5"]
+        assert_in(f"{100.0 * qk1['C_phys_sub_K1']['mean']:.2f}\\%", tex, "main:E30 Qwen C_phys_sub(K=1) acc")
+        assert_in(f"{100.0 * qk1['C_phys_full']['mean']:.2f}\\%", tex, "main:E30 Qwen C_phys_full acc")
+        assert_in(f"{100.0 * lk1['C_phys_sub_K1']['mean']:.2f}\\%", tex, "main:E30 Llama C_phys_sub(K=1) acc")
+        assert_in(f"{100.0 * lk1['C_phys_full']['mean']:.2f}\\%", tex, "main:E30 Llama C_phys_full acc")
+        l_sub_diff = e30["backbones"]["llama31_8b"]["all_60_orbits"]["primary_fixed_K1_all_valid_orbits"]["paired_contrasts"]["C_phys_sub_K1_minus_C_phys_full"]
+        assert_in(f"{100.0 * l_sub_diff['mean']:+.2f}\\;{fmt_ci_pp(l_sub_diff['ci95'], signed=True)}", tex, "main:E30 Llama C_sub - C_full")
+        q_cc = e30["backbones"]["qwen3_4b"]["coupling_contrast_n32_rho025_minus_n16_rho000_k1_gap"]
+        l_cc = e30["backbones"]["llama31_8b"]["coupling_contrast_n32_rho025_minus_n16_rho000_k1_gap"]
+        assert_in(f"{100.0 * q_cc['mean_diff']:+.2f}\\;{fmt_ci_pp(q_cc['ci95'], signed=True)}", tex, "main:E30 Qwen N32-N16 coupling contrast")
+        assert_in(f"{100.0 * l_cc['mean_diff']:+.2f}\\;{fmt_ci_pp(l_cc['ci95'], signed=True)}", tex, "main:E30 Llama N32-N16 coupling contrast")
+
+        # E31 Qwen & Llama 4-mode causal intervention
+        q31 = e31["backbones"]["qwen3_4b"]["K_1"]
+        l31 = e31["backbones"]["llama31_8b"]["K_1"]
+        assert_in(f"{100.0 * q31['mean_target_pass_rate_by_mode']['own']['mean']:.2f}\\%", tex, "main:E31 Qwen Own pass")
+        assert_in(f"{100.0 * q31['mean_target_pass_rate_by_mode']['swapped']['mean']:.2f}\\%", tex, "main:E31 Qwen Swapped pass")
+        assert_in(f"{100.0 * l31['mean_target_pass_rate_by_mode']['own']['mean']:.2f}\\%", tex, "main:E31 Llama Own pass")
+        assert_in(f"{100.0 * l31['mean_target_pass_rate_by_mode']['swapped']['mean']:.2f}\\%", tex, "main:E31 Llama Swapped pass")
+        assert_in("9/18", tex, "main:E31 Qwen diff-col Own divergence 9/18")
+        assert_in("7/18", tex, "main:E31 Qwen diff-col Shared divergence 7/18")
+
+        # E32 Verified Schur rho_A=0.25 both-pass predictors
+        bp32 = e32["two_sided_zero_drift_eps0025"]["all_40_orbits"]["both_pass_orbits_predictors_centered_at_0.5"]
+        assert_in(f"{100.0 * bp32['C_margin']['mean']:.2f}\\%", tex, "main:E32 both-pass C_margin 65.38%")
+        assert_in(f"{100.0 * bp32['known_block']['mean']:.2f}\\%", tex, "main:E32 both-pass always_complete 42.31%")
+        assert_in("0/160", tex, "main:E32 0/160 non-monotone dev norm violations")
+
+        # E33 Crossed fixed-dev & matched-target-accuracy across all 3 stock LLMs
+        q_loose = e33["qwen3_4b"]["crossed_2x2_reg_by_dev_gate_K8"]["alphaedit_kv"]["cells_equal_package_weight"]
+        assert_in(f"{100.0 * q_loose['reg_without_sister__dev_loose']['sister_donor_bleed_mean']:.2f}\\%", tex, "main:E33 Qwen fixed dev_loose bleed without")
+        assert_in(f"{100.0 * q_loose['reg_with_sister__dev_loose']['sister_donor_bleed_mean']:.2f}\\%", tex, "main:E33 Qwen fixed dev_loose bleed with")
+        for mk in ("qwen3_4b", "pythia14b", "llama31_8b"):
+            ma = e33[mk]["matched_target_accuracy_comparisons_K8"]["alphaedit_kv"]
+            assert_in(f"{100.0 * ma['attenuated_unreg_matched_bleed_mean']:.2f}\\%", tex, f"main:E33 {mk} matched unreg bleed")
+            assert_in(f"{100.0 * ma['reg_with_sister_bleed_mean']:.2f}\\%", tex, f"main:E33 {mk} matched reg_with bleed")
+            bd = ma["bleed_reduction_attenuated_unreg_minus_with_sister_city_level"]
+            assert_in(f"{100.0 * bd['mean']:+.2f}\\;{fmt_ci_pp(bd['ci95'], signed=True)}", tex, f"main:E33 {mk} matched bleed drop+CI")
+            checks += 3
+        checks += 26
 
     return checks
 
@@ -513,6 +593,8 @@ def run_mutation_self_test() -> int:
         ("compC:E23-A 5-world -M0 mutation", lambda: verify_companion_papers(tex_c_override=tex_c.replace("0.8500", "0.8111"))),
         ("compC:E23-B 5/6 DEED CI mutation", lambda: verify_companion_papers(tex_c_override=tex_c.replace("\\ci{0.6308}{0.8661}", "\\ci{0.5800}{0.8900}"))),
         ("main:P24 H27_primary CI mutation", lambda: verify_main_paper(tex_override=tex_m.replace("\\ci{-23.75}{+20.00}", "\\ci{+5.00}{+45.00}"))),
+        ("main:P25 H33_primary CI mutation", lambda: verify_main_paper(tex_override=tex_m.replace("\\ci{+26.01}{+46.57}", "\\ci{+10.00}{+20.00}"))),
+        ("main:P25 E32 Schur p_exact mutation", lambda: verify_main_paper(tex_override=tex_m.replace("0.000409", "0.040900"))),
     ]
     caught = 0
     for label, fn in mutations:
