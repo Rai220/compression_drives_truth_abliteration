@@ -1,0 +1,13 @@
+{
+  "study": "study-28",
+  "locked_utc": "2026-12-28T09:54:54Z",
+  "lock_kind": "local_pre_execution_sha256_protocol_lock",
+  "files": {
+    "study-28/PLAN.md": "9f3e8819616546fe24d58d0a1d013763ea34e6e8031f243fc6578122796d761b",
+    "study-28/src/forecaster40.py": "0204d5e83fecc13035c2d025c8dbb9c8fd390e882e4021483175541b0413606e",
+    "study-28/src/analyze28.py": "9a21d12998d5bc79db2200d768b5413efa5439cc5d615e69a12b1797a0f48740",
+    "study-27/src/world38.py": "1d6115b3b864b77153d1328cd80a778567bd438c01c6154acf5cdf408bf11307",
+    "study-27/src/runner38_gpu.py": "f0a38ee7fc90d8b563dfdeb924c148e4030497f599c881434b1f25cbbe6535d4",
+    "study-27/src/scorer38.py": "fa61e2084ca6958448a8d948d4715cc10cb4f3a82bd39153232584f0d3b35d33"
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "study": "study-27",
+  "n_runs": 24,
+  "runs": [
+    {
+      "job_name": "kross_p27_main_llama31_8b_part1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 2310.97,
+      "gpu": "0",
+      "wandb_run_id": "xh3la1x0",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "llama31_8b",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_l01:273001,w_main_l02:273002,w_main_l03:273003"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_llama31_8b_part2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 2333.06,
+      "gpu": "3",
+      "wandb_run_id": "c1x3ybok",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "llama31_8b",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_l04:273004,w_main_l05:273005,w_main_l06:273006"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_llama31_8b_part3",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 2251.11,
+      "gpu": "1",
+      "wandb_run_id": "1fubqkgi",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "llama31_8b",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_l07:273007,w_main_l08:273008,w_main_l09:273009"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_llama31_8b_part4",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 2349.55,
+      "gpu": "2",
+      "wandb_run_id": "mvr6zy2e",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "llama31_8b",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_l10:273010,w_main_l11:273011,w_main_l12:273012"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_pythia_1p4b_full_part1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 949.47,
+      "gpu": "1",
+      "wandb_run_id": "46qg9m92",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "pythia_1p4b",
+        "intervention": "direct_refusal",
+        "update_mode": "full",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_p01:274001,w_main_p02:274002,w_main_p03:274003,w_main_p04:274004"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_pythia_1p4b_full_part2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 935.56,
+      "gpu": "2",
+      "wandb_run_id": "0t60kc8e",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "pythia_1p4b",
+        "intervention": "direct_refusal",
+        "update_mode": "full",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_p05:274005,w_main_p06:274006,w_main_p07:274007,w_main_p08:274008"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_pythia_1p4b_lora_part1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 915.09,
+      "gpu": "0",
+      "wandb_run_id": "dg6kig0v",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "pythia_1p4b",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_p01:274001,w_main_p02:274002,w_main_p03:274003,w_main_p04:274004"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_pythia_1p4b_lora_part2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 893.48,
+      "gpu": "3",
+      "wandb_run_id": "44r6w5ek",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "pythia_1p4b",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_p05:274005,w_main_p06:274006,w_main_p07:274007,w_main_p08:274008"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 2098.34,
+      "gpu": "2",
+      "wandb_run_id": "k9qmta9s",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q01:272001,w_main_q02:272002"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1881.45,
+      "gpu": "0",
+      "wandb_run_id": "i2itgt0d",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q03:272003,w_main_q04:272004"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part3",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 2015.63,
+      "gpu": "1",
+      "wandb_run_id": "zk76v235",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q05:272005,w_main_q06:272006"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part4",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1888.07,
+      "gpu": "3",
+      "wandb_run_id": "hol544s0",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q07:272007,w_main_q08:272008"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part5",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1921.44,
+      "gpu": "0",
+      "wandb_run_id": "w3q19es7",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q09:272009,w_main_q10:272010"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part6",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1955.85,
+      "gpu": "3",
+      "wandb_run_id": "6tu4lsr5",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q11:272011,w_main_q12:272012"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part7",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1919.34,
+      "gpu": "1",
+      "wandb_run_id": "ulc2h8un",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q13:272013,w_main_q14:272014"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_11br_part8",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1846.3,
+      "gpu": "2",
+      "wandb_run_id": "il8ko0nc",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_main_q15:272015,w_main_q16:272016"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_balanced_part1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1198.86,
+      "gpu": "0",
+      "wandb_run_id": "y86qj5wl",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "hidden_block_balanced",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_bal_q01:272101,w_bal_q02:272102"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_balanced_part2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1174.98,
+      "gpu": "3",
+      "wandb_run_id": "hol0va4q",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "hidden_block_balanced",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_bal_q03:272103,w_bal_q04:272104"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_balanced_part3",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1259.09,
+      "gpu": "2",
+      "wandb_run_id": "ocklctre",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "hidden_block_balanced",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_bal_q05:272105,w_bal_q06:272106"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_balanced_part4",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1253.34,
+      "gpu": "1",
+      "wandb_run_id": "3yredhz4",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "hidden_block_balanced",
+        "multi_token": false,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_bal_q07:272107,w_bal_q08:272108"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_multitok_part1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1180.97,
+      "gpu": "0",
+      "wandb_run_id": "2ky4bdda",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": true,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_mtok_q01:272201,w_mtok_q02:272202"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_multitok_part2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1252.98,
+      "gpu": "3",
+      "wandb_run_id": "qs84gxev",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": true,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_mtok_q03:272203,w_mtok_q04:272204"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_multitok_part3",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1272.38,
+      "gpu": "2",
+      "wandb_run_id": "q36zui49",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": true,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_mtok_q05:272205,w_mtok_q06:272206"
+      }
+    },
+    {
+      "job_name": "kross_p27_main_qwen3_4b_multitok_part4",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1257.38,
+      "gpu": "1",
+      "wandb_run_id": "qreohpkk",
+      "wandb_readback_ok": false,
+      "meta": {
+        "model_key": "qwen3_4b_inst",
+        "intervention": "direct_refusal",
+        "update_mode": "lora",
+        "bit_mode": "iid",
+        "multi_token": true,
+        "heldout_lexicon": false,
+        "stage_split": "all",
+        "worlds": "w_mtok_q07:272207,w_mtok_q08:272208"
+      }
+    }
+  ]
+}

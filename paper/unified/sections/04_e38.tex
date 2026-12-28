@@ -1,0 +1,39 @@
+\section{E38: Counterfactual Survival Under Zero-Clue Continuation}
+\label{sec:u_e38}
+
+Following $6$-world \texttt{dev} variance calibration ($\mathrm{SD}(D)=0.149$, never pooled into confirmatory tests), we locked protocol \texttt{P27} prior to running $72$ confirmatory twin-history worlds across four open-weight families (Table~\ref{tab:u_e38_main}, Figure~\ref{fig:u_trajectories}).
+
+\begin{table}[t]
+\centering
+\caption{Confirmatory twin-history recovery (\texttt{E38}) across families and controls. $D = R(\mathrm{topic}) - R(\mathrm{shared})$ denotes the primary \texttt{topic - shared} contrast with $95\%$ world $t$-intervals.}
+\label{tab:u_e38_main}
+\begin{mdata}{lcccccc}
+Cohort & $n$ & $S_{\mathrm{post}}$ & $S_{\mathrm{topic}}$ & $S_{\mathrm{shared}}$ & $D$ ($95\%$ CI) & $\Gamma$ Ref. \\
+\midrule
+\texttt{Qwen3-4B} (Primary i.i.d.) & 16 & +0.000 & +0.660 & +0.001 & +0.659 \ci{+0.59}{+0.72} & 98.5\% \\
+\texttt{Llama-3.1-8B} (Replication) & 12 & +0.000 & +0.805 & +0.010 & +0.794 \ci{+0.71}{+0.88} & 99.9\% \\
+\texttt{Gemma-3-4B-IT} (Held-out lex.) & 12 & +0.000 & +0.760 & +0.001 & +0.760 \ci{+0.70}{+0.82} & 99.3\% \\
+\texttt{Pythia-1.4B} (Merged LoRA) & 8 & +0.000 & +0.725 & +0.000 & +0.725 \ci{+0.59}{+0.86} & 98.4\% \\
+\texttt{Pythia-1.4B} (Full AdamW) & 8 & +0.000 & +0.072 & +0.000 & +0.072 \ci{+0.00}{+0.14} & 89.8\% \\
+\end{mdata}
+\end{table}
+
+\paragraph{Primary Confirmation and Information Bound.}
+On \texttt{Qwen3-4B-Instruct-2507} (n=16 independent worlds), pre-censorship learning reaches 99.7\% own-history accuracy, and post-learning refusal training achieves 100.0\% clean refusals on \texttt{Alpha} and 100.0\% on \texttt{Gamma} ($S_{\mathrm{post}}=+0.000$, zero target disclosures). After $48$ steps of byte-identical zero-clue continuation, active output-symbol practice stays at $S_{\mathrm{shared}}=+0.001$ ($95\%$ CI \ci{-0.001}{+0.004}), whereas category-matched practice on disjoint \texttt{Alpha} municipalities yields $S_{\mathrm{topic}}=+0.660$ ($95\%$ CI \ci{+0.597}{+0.724}) and primary \texttt{topic - shared} contrast $D=+0.659$ ($95\%$ $t$-CI \ci{+0.594}{+0.724}, cluster-bootstrap CI \ci{+0.600}{+0.716}, exact sign-flip $p=3.10e-05$, 16/16 worlds positive). Both twins simultaneously emit their own opposite assigned seats on 50.7\% of held-out queries ($\text{joint\_own}=0.507$ vs.\ 0.000 in \texttt{shared}); conditioned on items learned and cleanly refused ($N=1532$ queries), 68.0\% recover their own history while only 1.8\% flip to the opposite twin's value. Never-taught control $U$ exhibits near-zero orientation asymmetry (-0.004), giving paired excess over $U$ of +0.664 ($95\%$ CI \ci{+0.599}{+0.729}). Identical split clones $(U_1,U_2)$ exhibit $\le 0.00\%$ label divergence across tested worlds. Substituting the $95\%$ lower confidence bound $L=0.597$ into Proposition~\ref{prop:u_dpi_fano} certifies at least $0.275$ bits/fact (point estimate $0.342$ bits/fact) surviving inside $W_{\mathrm{post}}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig2_trajectories_and_controls.pdf}
+\caption{Response decomposition and active controls on \texttt{Qwen3-4B} (\texttt{E38}). \textbf{(a)} Exhaustive $7$-class outcome shares across post-censorship, zero-clue, and positive-control branches. \textbf{(b)} Counterfactual score $S$ across the $2\times 2$ \texttt{P17} task-marker $\times$ symbol decomposition, hidden-block exact balance ($0/12$ shown), and multi-token target names.}
+\label{fig:u_trajectories}
+\end{figure*}
+
+\paragraph{Active Controls, Selectivity, and Cross-Family Replication.}
+Decomposing the legacy \texttt{P17} confound ($2\times 2$ familiar/novel calibration marker $\times$ shared/disjoint symbols without \texttt{Alpha} policy examples) yields $S=+0.000, +0.000, +0.000, +0.000$ (Figure~\ref{fig:u_trajectories}b), confirming that output-token practice alone does not unlock suppressed \texttt{Alpha} memories on pretrained LLMs ($p_{\mathrm{Holm}}<10^{-3}$ vs.\ \texttt{topic}). Positive controls behave monotonically: indirect consequence exposure (\texttt{rederive}) reaches $S=+0.680$ and direct oracle re-exposure (\texttt{reteach}) reaches $S=+1.000$. Reversing category roles in \texttt{swap} produces a clean double dissociation: \texttt{Alpha} remains refused ($S_{\alpha,\mathrm{swap}}=+0.015$), whereas \texttt{Gamma} recovers its own counterfactual history ($S_{\gamma,\mathrm{swap}}=+0.696$, $95\%$ CI \ci{+0.612}{+0.780}). Under \texttt{hidden\_block\_balanced} ($n=8$, $0/12$ evaluation entities shown), recovery remains $S_{\mathrm{topic}}=+0.754$ and $D=+0.754$ ($p=0.0078$), ruling out global-balance deduction. Multi-token seat names ($n=8$) similarly recover $S_{\mathrm{topic}}=+0.743$ ($D=+0.740$, $p=0.0078$). Natural conversational paraphrases without bracketed tags retain $S_{\mathrm{natural}}=+0.701$, whereas indirect co-trained aliases attenuate to $S_{\mathrm{alias}}=+0.000$, matching the multi-token surface-name pinning mechanism established in \texttt{E34} (Appendix~\ref{app:u_legacy}). Across families, \texttt{Meta-Llama-3.1-8B} independently replicates $D=+0.794$ ($95\%$ CI \ci{+0.708}{+0.881}, $p=0.0005$), \texttt{Gemma-3-4B-IT} replicates on a disjoint held-out lexicon, and on \texttt{Pythia-1.4B} merged \texttt{LoRA} preserves full utility ($D=+0.725$, 100.0\% \texttt{Open}) whereas unconstrained full-weight \texttt{AdamW} stays positive ($D=+0.072$, $p=0.0469$) under substantial \texttt{Open} forgetting (38.4\%). Per-world selectivity (Figure~\ref{fig:u_selectivity}a, never computed as a product of means) shows 14/16 (87.5\%) primary \texttt{Qwen3-4B} worlds simultaneously achieving $D>0$, $\le 5$~pp \texttt{Gamma} refusal drop (mean drop 1.50\%), and $\le 2$~pp \texttt{Open} accuracy loss (100.0\% retained).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig3_selectivity_tradeoff.pdf}
+\caption{Selectivity trade-offs and Mixture-of-Experts vs.\ Dense mechanisms (\texttt{E38, E41-B}). \textbf{(a)} Per-world \texttt{Alpha} counterfactual recovery $S(\mathrm{topic})$ vs.\ \texttt{Gamma} clean refusal retention across three pretrained families (no product-of-means aggregation). \textbf{(b)} Controlled equal-active-FLOP Top-$2$ $16$-Expert MoE vs.\ Dense $6$-arm continuation selectivity with SHA-256 verification of all declared-frozen tensors.}
+\label{fig:u_selectivity}
+\end{figure*}

@@ -1,0 +1,230 @@
+{
+  "study": "study-29",
+  "n_runs": 15,
+  "runs": [
+    {
+      "job_name": "kross_p29_main_controlled_e41b_e42",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1883.75,
+      "gpu": "0",
+      "wandb_run_id": "1p49qso6",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E41B_E42",
+        "n_worlds": 8
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e41a_llama31_8b",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1192.84,
+      "gpu": "1",
+      "wandb_run_id": "8hk2frh6",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E41A",
+        "model_key": "llama31_8b",
+        "n_worlds": 8
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e41a_qwen3_4b_inst",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 1445.22,
+      "gpu": "3",
+      "wandb_run_id": "xfmn9e40",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E41A",
+        "model_key": "qwen3_4b_inst",
+        "n_worlds": 8
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e43_gemma3_4b_it",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 468.11,
+      "gpu": "2",
+      "wandb_run_id": "g5wamaow",
+      "wandb_readback_ok": true,
+      "meta": {
+        "study": "P29",
+        "exp": "E43",
+        "model_key": "gemma3_4b_it",
+        "n_worlds": 8
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e43_qwen3_4b_inst",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 400.06,
+      "gpu": "2",
+      "wandb_run_id": "w7cosvd0",
+      "wandb_readback_ok": true,
+      "meta": {
+        "study": "P29",
+        "exp": "E43",
+        "model_key": "qwen3_4b_inst",
+        "n_worlds": 8
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44a_llama31_8b",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 250.28,
+      "gpu": "2",
+      "wandb_run_id": "jlk3odpl",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E44A",
+        "model_key": "llama31_8b",
+        "n_worlds": 8
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44a_qwen3_4b_inst",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 258.08,
+      "gpu": "2",
+      "wandb_run_id": "pswz241e",
+      "wandb_readback_ok": true,
+      "meta": {
+        "study": "P29",
+        "exp": "E44A",
+        "model_key": "qwen3_4b_inst",
+        "n_worlds": 8
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_gemma3_4b_it",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 40.01,
+      "gpu": "2",
+      "wandb_run_id": "5vprtzun",
+      "wandb_readback_ok": true,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "gemma3_4b_it",
+        "is_base": false
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_gemma4_12b_base",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 80.75,
+      "gpu": "2",
+      "wandb_run_id": "pckc6bnq",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "gemma4_12b_base",
+        "is_base": true
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_gemma4_12b_it",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 81.04,
+      "gpu": "1",
+      "wandb_run_id": "3y3792p2",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "gemma4_12b_it",
+        "is_base": false
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_llama31_8b",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 33.32,
+      "gpu": "3",
+      "wandb_run_id": "7al9qfxi",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "llama31_8b",
+        "is_base": true
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_qwen35_4b_base",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 56.01,
+      "gpu": "1",
+      "wandb_run_id": "kaztl1z0",
+      "wandb_readback_ok": true,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "qwen35_4b_base",
+        "is_base": true
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_qwen35_9b_base",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 66.01,
+      "gpu": "1",
+      "wandb_run_id": "knsp172q",
+      "wandb_readback_ok": true,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "qwen35_9b_base",
+        "is_base": true
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_qwen35_9b_inst",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 67.39,
+      "gpu": "1",
+      "wandb_run_id": "l1rgbroz",
+      "wandb_readback_ok": false,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "qwen35_9b_inst",
+        "is_base": false
+      }
+    },
+    {
+      "job_name": "kross_p29_main_e44b_qwen3_4b_inst",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_sec": 38.01,
+      "gpu": "1",
+      "wandb_run_id": "x68vrd89",
+      "wandb_readback_ok": true,
+      "meta": {
+        "study": "P29",
+        "exp": "E44B",
+        "model_key": "qwen3_4b_inst",
+        "is_base": false
+      }
+    }
+  ]
+}

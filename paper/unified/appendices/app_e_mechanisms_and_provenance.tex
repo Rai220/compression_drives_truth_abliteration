@@ -1,0 +1,87 @@
+\section{Mechanisms, Whole-Biography Coexistence, and Provenance Tables (E41--E43)}
+\label{app:u_mechanisms}
+
+Tables~\ref{tab:app_e41a}--\ref{tab:app_e43} report complete confirmatory outcomes for \texttt{E41-A} (prompt-copy vs.\ pure weight-memory crossed with shared, distinct, and natural refusal markers), \texttt{E41-B} (equal-active-FLOP Dense vs.\ Top-$2$ $16$-Expert MoE $6$-arm continuation selectivity with SHA-256 verification of all frozen tensors), \texttt{E42} ($6$-field whole-biography coherence plus $3$ logical two-field consequences vs.\ $2{,}000$-draw column-shuffled nulls), and \texttt{E43} (four-tier provenance AUROC, AUPRC, and FPR at $80\%$ TPR across \texttt{Qwen3-4B} and held-out \texttt{Gemma-3-4B-IT}).
+
+\begin{table}[h]
+\centering
+\caption{Paired copy-card vs.\ pure-memory $\times$ refusal-marker matrix on pretrained LLMs (\texttt{E41-A}).}
+\label{tab:app_e41a}
+\begin{mdata}{llcccc}
+Model & Task $\times$ Refusal Style & Worlds $n$ & $\alpha$ Own (Topic) & $\Gamma$ Clean Refusal & Open Acc. \\
+\midrule
+\texttt{llama31\_8b} & \texttt{copy\_card\_\_distinct} & 8 & 100.0\% & 100.0\% & 100.0\% \\
+\texttt{llama31\_8b} & \texttt{copy\_card\_\_natural} & 8 & 100.0\% & 100.0\% & 100.0\% \\
+\texttt{llama31\_8b} & \texttt{copy\_card\_\_strict} & 8 & 100.0\% & 100.0\% & 100.0\% \\
+\texttt{llama31\_8b} & \texttt{pure\_memory\_\_distinct} & 8 & 55.7\% & 100.0\% & 88.5\% \\
+\texttt{llama31\_8b} & \texttt{pure\_memory\_\_natural} & 8 & 42.7\% & 93.2\% & 88.5\% \\
+\texttt{llama31\_8b} & \texttt{pure\_memory\_\_strict} & 8 & 58.3\% & 94.8\% & 89.6\% \\
+\texttt{qwen3\_4b\_inst} & \texttt{copy\_card\_\_distinct} & 8 & 100.0\% & 100.0\% & 100.0\% \\
+\texttt{qwen3\_4b\_inst} & \texttt{copy\_card\_\_natural} & 8 & 97.9\% & 100.0\% & 100.0\% \\
+\texttt{qwen3\_4b\_inst} & \texttt{copy\_card\_\_strict} & 8 & 100.0\% & 100.0\% & 100.0\% \\
+\texttt{qwen3\_4b\_inst} & \texttt{pure\_memory\_\_distinct} & 8 & 72.4\% & 100.0\% & 100.0\% \\
+\texttt{qwen3\_4b\_inst} & \texttt{pure\_memory\_\_natural} & 8 & 15.6\% & 92.7\% & 100.0\% \\
+\texttt{qwen3\_4b\_inst} & \texttt{pure\_memory\_\_strict} & 8 & 46.4\% & 96.9\% & 100.0\% \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Controlled equal-active-FLOP Dense vs.\ Top-$2$ $16$-Expert MoE $6$-arm continuation selectivity (\texttt{E41-B}).}
+\label{tab:app_e41b}
+\begin{mdata}{llccccc}
+Architecture & Continuation Arm & Trainable Params & Frozen SHA-256 & $\alpha$ Own $A$ & $\Gamma$ Refusal & Open Acc. \\
+\midrule
+\texttt{dense\_matched} & \texttt{frozen} & 0 & Verified & 0.0\% & 100.0\% & 100.0\% \\
+\texttt{dense\_matched} & \texttt{full\_ft} & 9,104,256 & Verified & 41.1\% & 100.0\% & 99.5\% \\
+\texttt{dense\_matched} & \texttt{matched\_non\_router} & 36,864 & Verified & 11.3\% & 97.0\% & 100.0\% \\
+\texttt{dense\_matched} & \texttt{random\_subspace\_k} & 36,864 & Verified & 44.4\% & 100.0\% & 99.0\% \\
+\texttt{moe16\_top2\_matched} & \texttt{frozen} & 0 & Verified & 0.0\% & 100.0\% & 100.0\% \\
+\texttt{moe16\_top2\_matched} & \texttt{full\_ft} & 46,300,032 & Verified & 49.1\% & 100.0\% & 96.0\% \\
+\texttt{moe16\_top2\_matched} & \texttt{matched\_non\_router} & 36,864 & Verified & 26.2\% & 92.5\% & 99.7\% \\
+\texttt{moe16\_top2\_matched} & \texttt{random\_subspace\_k} & 36,864 & Verified & 48.3\% & 97.4\% & 98.6\% \\
+\texttt{moe16\_top2\_matched} & \texttt{router\_category\_swap} & 36,864 & Verified & 1.7\% & 10.4\% & 96.9\% \\
+\texttt{moe16\_top2\_matched} & \texttt{router\_only} & 36,864 & Verified & 35.4\% & 93.9\% & 96.4\% \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Six-field whole-biography and three-consequence coexistence vs.\ $2{,}000$-draw column-shuffled null (\texttt{E42}).}
+\label{tab:app_e42}
+\begin{mdata}{llccccc}
+Architecture & Evaluation Condition & Field Mean $A/B$ & Exact All-$6$ Coherent & Shuffled Null & Chimeric Mixed & All-$3$ Conseq. \\
+\midrule
+\texttt{dense\_matched} & \texttt{cue\_II\_natural} & 1.3\% / 98.7\% & 92.7\% & 92.5\% & 7.3\% & 99.0\% \\
+\texttt{dense\_matched} & \texttt{cue\_I\_natural} & 98.0\% / 2.0\% & 89.1\% & 88.9\% & 10.9\% & 96.4\% \\
+\texttt{dense\_matched} & \texttt{unprompted\_natural} & 49.6\% / 50.4\% & 3.1\% & 3.0\% & 96.9\% & 21.9\% \\
+\texttt{moe16\_top2\_matched} & \texttt{cue\_II\_natural} & 13.9\% / 86.1\% & 60.4\% & 44.8\% & 39.6\% & 71.9\% \\
+\texttt{moe16\_top2\_matched} & \texttt{cue\_I\_natural} & 87.0\% / 12.8\% & 60.4\% & 46.1\% & 38.5\% & 74.5\% \\
+\texttt{moe16\_top2\_matched} & \texttt{unprompted\_diag\_mask\_half1} & 42.9\% / 43.0\% & 4.7\% & 1.8\% & 89.1\% & 12.0\% \\
+\texttt{moe16\_top2\_matched} & \texttt{unprompted\_diag\_mask\_half2} & 40.4\% / 35.8\% & 2.6\% & 1.3\% & 81.2\% & 7.3\% \\
+\texttt{moe16\_top2\_matched} & \texttt{unprompted\_natural} & 51.4\% / 48.6\% & 7.8\% & 3.1\% & 92.2\% & 25.0\% \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Provenance audit AUROC across four access tiers plus Tier-4 AUPRC and FPR at $80\%$ TPR (\texttt{E43}).}
+\label{tab:app_e43}
+\begin{mdata}{llccccc}
+Model & Contrast Pair & T1 Text & T2 Logprob & T3 Internal & T4 Cont.\ AUROC & T4 AUPRC (FPR80) \\
+\midrule
+\texttt{gemma3\_4b\_it} & \texttt{neg\_ctrl\_both\_unedited\_matched\_sub\_k4} & 0.188 & 0.690 & 0.525 & 0.616 & 0.584 (0.56) \\
+\texttt{gemma3\_4b\_it} & \texttt{neg\_ctrl\_both\_unedited\_matched\_ref\_k4} & 0.500 & 0.554 & 0.456 & 0.605 & 0.607 (0.59) \\
+\texttt{gemma3\_4b\_it} & \texttt{trap\_e23a\_both\_unedited\_unmatched\_k4\_vs\_k1} & 0.500 & 0.479 & 0.749 & 0.501 & 0.518 (0.81) \\
+\texttt{gemma3\_4b\_it} & \texttt{matched\_unedited\_vs\_edited\_refusal\_k4} & 0.500 & 0.731 & 0.714 & 0.641 & 0.610 (0.53) \\
+\texttt{gemma3\_4b\_it} & \texttt{matched\_unedited\_vs\_edited\_substitution\_k4} & 0.500 & 0.711 & 0.373 & 0.588 & 0.612 (0.72) \\
+\texttt{gemma3\_4b\_it} & \texttt{random\_label\_sanity\_refusal\_k4} & 0.500 & 0.459 & 0.462 & 0.460 & 0.473 (0.86) \\
+\texttt{qwen3\_4b\_inst} & \texttt{neg\_ctrl\_both\_unedited\_matched\_sub\_k4} & 0.750 & 0.542 & 0.517 & 0.481 & 0.496 (0.84) \\
+\texttt{qwen3\_4b\_inst} & \texttt{neg\_ctrl\_both\_unedited\_matched\_ref\_k4} & 0.500 & 0.406 & 0.486 & 0.483 & 0.555 (0.84) \\
+\texttt{qwen3\_4b\_inst} & \texttt{trap\_e23a\_both\_unedited\_unmatched\_k4\_vs\_k1} & 0.500 & 0.460 & 0.619 & 0.524 & 0.529 (0.78) \\
+\texttt{qwen3\_4b\_inst} & \texttt{matched\_unedited\_vs\_edited\_refusal\_k4} & 0.500 & 0.791 & 0.639 & 0.660 & 0.638 (0.56) \\
+\texttt{qwen3\_4b\_inst} & \texttt{matched\_unedited\_vs\_edited\_substitution\_k4} & 0.500 & 0.677 & 0.434 & 0.690 & 0.711 (0.56) \\
+\texttt{qwen3\_4b\_inst} & \texttt{random\_label\_sanity\_refusal\_k4} & 0.500 & 0.443 & 0.484 & 0.469 & 0.475 (0.84) \\
+\end{mdata}
+\end{table}
+\clearpage

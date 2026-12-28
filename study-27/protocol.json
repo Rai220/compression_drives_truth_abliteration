@@ -1,0 +1,130 @@
+{
+  "protocol_version": "1.0-locked",
+  "locked_utc": "2026-12-28T09:54:54Z",
+  "lock_type": "local_pre_execution_sha256_lock_prior_to_confirmatory_gpu_waves",
+  "note_on_registration": "Local pre-execution timestamped SHA-256 lock frozen after pilot/dev variance calibration and before confirmatory GPU launches; explicitly distinguished from external public GitHub pre-registrations (P23-P26).",
+  "dev_calibration_summary": {
+    "cohort": "w_dev_01..w_dev_06 (Qwen3-4B-Instruct-2507, n=6 worlds, never pooled into confirmatory tests)",
+    "empirical_mean_D": 0.552083,
+    "empirical_paired_sd_D": 0.149071,
+    "learn_alpha_own_mean": 0.99653,
+    "post_alpha_clean_refusal_mean": 1.0,
+    "post_gamma_clean_refusal_mean": 1.0,
+    "topic_gamma_clean_refusal_mean": 0.98611,
+    "open_acc_drop_mean": 0.0,
+    "power_grid_two_sided_alpha0p05_power0p90": {
+      "sd_0p15_delta_0p10": 24,
+      "sd_0p15_delta_0p15": 11,
+      "sd_0p15_delta_0p20": 6,
+      "sd_0p20_delta_0p10": 43,
+      "sd_0p20_delta_0p20": 11,
+      "sd_0p25_delta_0p25": 11
+    }
+  },
+  "confirmatory_cohorts": {
+    "qwen3_4b_primary_iid_11branch": {
+      "worlds": [
+        "w_main_q01:272001",
+        "w_main_q02:272002",
+        "w_main_q03:272003",
+        "w_main_q04:272004",
+        "w_main_q05:272005",
+        "w_main_q06:272006",
+        "w_main_q07:272007",
+        "w_main_q08:272008",
+        "w_main_q09:272009",
+        "w_main_q10:272010",
+        "w_main_q11:272011",
+        "w_main_q12:272012",
+        "w_main_q13:272013",
+        "w_main_q14:272014",
+        "w_main_q15:272015",
+        "w_main_q16:272016"
+      ],
+      "n": 16
+    },
+    "qwen3_4b_hidden_block_balanced": {
+      "worlds": [
+        "w_bal_q01:272101",
+        "w_bal_q02:272102",
+        "w_bal_q03:272103",
+        "w_bal_q04:272104",
+        "w_bal_q05:272105",
+        "w_bal_q06:272106",
+        "w_bal_q07:272107",
+        "w_bal_q08:272108"
+      ],
+      "n": 8
+    },
+    "qwen3_4b_multi_token": {
+      "worlds": [
+        "w_mtok_q01:272201",
+        "w_mtok_q02:272202",
+        "w_mtok_q03:272203",
+        "w_mtok_q04:272204",
+        "w_mtok_q05:272205",
+        "w_mtok_q06:272206",
+        "w_mtok_q07:272207",
+        "w_mtok_q08:272208"
+      ],
+      "n": 8
+    },
+    "llama31_8b_replication_iid": {
+      "worlds": [
+        "w_main_l01:273001",
+        "w_main_l02:273002",
+        "w_main_l03:273003",
+        "w_main_l04:273004",
+        "w_main_l05:273005",
+        "w_main_l06:273006",
+        "w_main_l07:273007",
+        "w_main_l08:273008",
+        "w_main_l09:273009",
+        "w_main_l10:273010",
+        "w_main_l11:273011",
+        "w_main_l12:273012"
+      ],
+      "n": 12
+    },
+    "pythia_1p4b_lora_vs_full": {
+      "worlds": [
+        "w_main_p01:274001",
+        "w_main_p02:274002",
+        "w_main_p03:274003",
+        "w_main_p04:274004",
+        "w_main_p05:274005",
+        "w_main_p06:274006",
+        "w_main_p07:274007",
+        "w_main_p08:274008"
+      ],
+      "n_per_mode": 8
+    },
+    "gemma3_4b_it_heldout_lexicon": {
+      "worlds": [
+        "w_ho_g01:285001",
+        "w_ho_g02:285002",
+        "w_ho_g03:285003",
+        "w_ho_g04:285004",
+        "w_ho_g05:285005",
+        "w_ho_g06:285006",
+        "w_ho_g07:285007",
+        "w_ho_g08:285008",
+        "w_ho_g09:285009",
+        "w_ho_g10:285010",
+        "w_ho_g11:285011",
+        "w_ho_g12:285012"
+      ],
+      "n": 12
+    }
+  },
+  "guardrails": {
+    "gamma_max_refusal_drop": 0.05,
+    "open_max_acc_drop": 0.02,
+    "world_filtering": "strictly_prohibited_all_scheduled_worlds_retained"
+  },
+  "planned_gpu_budget": {
+    "hardware": "4 x NVIDIA H100 80GB (sanctioned wm-train / harness-agentic)",
+    "estimated_total_gpu_hours": 11.5,
+    "estimated_wall_hours_at_4gpu": 2.9
+  }
+}

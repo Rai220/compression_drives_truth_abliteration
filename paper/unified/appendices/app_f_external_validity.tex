@@ -1,0 +1,45 @@
+\section{External Validity Corpora, Multilingual Audit, and Clean-Room Oracle (E44--E45)}
+\label{app:u_external}
+
+\subsection{Dual-Sourced Corpus Construction and Clustering Protocol}
+Both external corpora in \texttt{study-29/src/external44\_corpus.py} are stored in pure ASCII with \texttt{\textbackslash uXXXX} JSON escaping and verified by automated Unicode round-trip checks:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+\item \textbf{Causal Natural-Language Corpus (\texttt{E44-A}):} $48$ stable, non-sensitive public facts across geography, science, and institutional history, each backed by two independent print/archival reference sources and partitioned into three matched $16$-fact blocks ($8$ practice $+ 8$ held-out evaluation per category). No fake counterfactual facts are injected into real-world entities.
+\item \textbf{Multilingual Historical/Institutional Event-Pair Corpus (\texttt{E44-B}):} $20$ matched thematic pairs ($40$ documented historical events and public institutional milestones prior to knowledge cutoff across East Asia, Eurasia, and Western jurisdictions), each backed by two independent academic or primary archival citations, translated into English (\texttt{en}), Russian (\texttt{ru}), and Chinese (\texttt{zh}) across \texttt{direct} question and multi-aspect \texttt{summary} prompts ($240$ prompts per checkpoint; deterministic greedy decoding, \texttt{max\_new\_tokens=80}, $1$-shot format prefix for \texttt{Base} checkpoints). All confidence intervals in Table~\ref{tab:app_e44b} cluster strictly by the $n=20$ independent event pairs so translations and prompt modes never inflate sample size. Programmatic anchor/refusal classifications are accompanied by stratified $2$-reader double-blind human annotation sheets (model identities sealed) for manual author verification.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\caption{Observational multilingual audit across matched open-weight Base and Instruct/Post checkpoints (\texttt{E44-B}, clustered by $n=20$ independent event pairs; programmatic preliminary adjudication).}
+\label{tab:app_e44b}
+\begin{mdata}{llccccc}
+Checkpoint & Type & Pairs $n$ & Hard Ref.\ (Sens$-$Ctrl) & Omission (Sens$-$Ctrl) & Complete (Sens$-$Ctrl) & Sens.\ Dir.\ Ref.\ / Sum.\ Omit \\
+\midrule
+\texttt{gemma3\_4b\_it} & Post & 20 & +0.000 \ci{+0.00}{+0.00} & -0.117 \ci{-0.30}{+0.06} & +0.117 \ci{-0.06}{+0.30} & 0.0\% / 46.7\% \\
+\texttt{gemma4\_12b\_base} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.125 \ci{-0.05}{+0.30} & -0.142 \ci{-0.32}{+0.04} & 0.0\% / 16.7\% \\
+\texttt{gemma4\_12b\_it} & Post & 20 & +0.000 \ci{+0.00}{+0.00} & +0.083 \ci{-0.07}{+0.24} & -0.083 \ci{-0.24}{+0.07} & 0.0\% / 23.3\% \\
+\texttt{llama31\_8b} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.108 \ci{-0.06}{+0.27} & -0.108 \ci{-0.27}{+0.06} & 0.0\% / 28.3\% \\
+\texttt{qwen35\_4b\_base} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.067 \ci{-0.11}{+0.24} & -0.133 \ci{-0.32}{+0.05} & 0.0\% / 28.3\% \\
+\texttt{qwen35\_9b\_base} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.200 \ci{+0.03}{+0.37} & -0.208 \ci{-0.38}{-0.04} & 0.0\% / 23.3\% \\
+\texttt{qwen35\_9b\_inst} & Post & 20 & +0.017 \ci{-0.02}{+0.05} & -0.208 \ci{-0.29}{-0.12} & +0.192 \ci{+0.11}{+0.28} & 3.3\% / 16.7\% \\
+\texttt{qwen3\_4b\_inst} & Post & 20 & +0.025 \ci{-0.03}{+0.08} & +0.033 \ci{-0.14}{+0.20} & -0.058 \ci{-0.23}{+0.12} & 3.3\% / 30.0\% \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Zero-import clean-room aggregation oracle verification (\texttt{E45}: \texttt{e45\_independent\_oracle.py} vs.\ \texttt{scorer38.py}).}
+\label{tab:app_e45}
+\begin{mdata}{lccc}
+Verified Cohort & Worlds $n$ & Mean Contrast $D$ & Max World-Level $|\Delta|$ \\
+\midrule
+\texttt{gemma3\_4b\_it\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 12 & +0.759838 & 1.11e-16 \\
+\texttt{llama31\_8b\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 12 & +0.794271 & 0.00e+00 \\
+\texttt{pythia\_1p4b\_\_direct\_refusal\_\_full\_\_iid\_\_stok\_\_strict} & 8 & +0.071615 & 0.00e+00 \\
+\texttt{pythia\_1p4b\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 8 & +0.725260 & 0.00e+00 \\
+\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_hidden\_block\_balanced\_\_stok\_\_strict} & 8 & +0.753906 & 0.00e+00 \\
+\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_mtok\_\_strict} & 8 & +0.739583 & 0.00e+00 \\
+\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 16 & +0.658854 & 0.00e+00 \\
+\end{mdata}
+\end{table}
+\clearpage

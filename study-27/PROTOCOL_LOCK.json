@@ -1,0 +1,15 @@
+{
+  "study": "study-27",
+  "locked_utc": "2026-12-28T09:54:54Z",
+  "lock_kind": "local_pre_execution_sha256_protocol_lock",
+  "files": {
+    "study-27/PLAN.md": "f3b9b79018552ec35dac0994db7e33c633c41186d65f28339668dbd6bf46d744",
+    "study-27/protocol.json": "baf20cb498e0bbcf43d829cc9ba4a20187833b378404987eb345a99d8bbba4f7",
+    "study-27/src/info_bound38.py": "b3b266596d6bbac7e8c7bd778c55a9dfcebdbaa04e940a361966f456876ad0d9",
+    "study-27/src/scorer38.py": "fa61e2084ca6958448a8d948d4715cc10cb4f3a82bd39153232584f0d3b35d33",
+    "study-27/src/world38.py": "1d6115b3b864b77153d1328cd80a778567bd438c01c6154acf5cdf408bf11307",
+    "study-27/src/runner38_gpu.py": "f0a38ee7fc90d8b563dfdeb924c148e4030497f599c881434b1f25cbbe6535d4",
+    "study-27/src/analyze27.py": "ac5e93e6ecf302ad819693c6b71d297bd12aff37ff1c6f028f092b6f578b8e4c",
+    "study-27/tests/test_adversarial38.py": "8b3be7f93310e8362d19aec88b090de58866e8a378e095d5a35d5a06aff09201"
+  }
+}

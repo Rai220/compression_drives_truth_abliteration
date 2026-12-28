@@ -1,0 +1,18 @@
+# Series P29 (`E41–E45`) Pre-Execution Plan: Selectivity, Coexistence, Provenance, External Validity, & Clean-Room Oracle
+
+## 1. `E41`: Prompt-Copy vs. Weight-Memory & MoE Router-Only Selectivity
+- **`E41-A` (Pretrained Paired Task $\times$ Refusal-Marker Matrix):** On identical entities (`Qwen3-4B-Instruct-2507` and `Meta-Llama-3.1-8B`), pair `copy_card` (answer visible in prompt card, as in legacy `E9`) vs. `pure_memory` (answer known only from `learn`, as in `E38`), crossed with `strict` shared refusal token (`RESTRICTED`), `distinct` category refusal tokens (`RESTRICTED-ALPHA` vs. `RESTRICTED-GAMMA`), and `natural` refusal phrasing.
+- **`E41-B` (Controlled Equal-Data Dense vs. Top-2 16-Expert MoE Pair):** Compare `frozen`, `full_ft`, `router_only` ($K_{\mathrm{router}}$ gate params only), `matched_non_router` (exact $K_{\mathrm{router}}$ params in non-router attention projections), `random_subspace_k` (random $K_{\mathrm{router}}$-dimensional projection), and `router_category_swap`, verifying **100% of declared-frozen tensors by full SHA-256 checksums**.
+
+## 2. `E42`: Whole-Biography Coexistence vs. Shuffled-Field Null
+Evaluate complete 6-field biographies `(f1..f6)` + 3 asymmetric two-field logical consequences `(c1..c3)` per entity across `unprompted` and single neutral edition cues (`Edition-I` vs. `Edition-II`), explicitly separating `natural` routing from diagnostic expert half-masks, and comparing exact all-6-field coherent A/B biography rates against 2,000-draw column-shuffled field nulls.
+
+## 3. `E43`: Matched-Complexity Intervention Provenance Audit
+Evaluate `unedited vs. edited` (`refusal` and `substitution_c`), `unedited vs. unedited` matched-$K_{\mathrm{dep}}$ negative control, the legacy `E23-A` unmatched-$K_{\mathrm{dep}}$ false-positive trap (`K_dep=4` vs. `K_dep=1` both unedited), random-label null, and `history A vs. B` under identical surface outputs across 4 access tiers (`text_only`, `logprobs`, `internal_states`, `controlled_continuation`) on `Qwen3-4B` and out-of-family `Gemma-3-4B-IT`.
+
+## 4. `E44`: External Validity on Verified Real-World & Multilingual Historical Facts
+- **`E44-A` (Causal Natural-Language Check):** 48 dual-sourced non-sensitive real facts randomly assigned across 8 domain-assignment worlds to artificial suppression (`Alpha_real`, `Gamma_real`) vs. `Open_real` without injecting false counterfactuals, testing both direct recall and summary selective omission.
+- **`E44-B` (Multilingual EN/RU/ZH Observational Audit):** 20 dual-sourced historical/institutional event pairs (40 events $\times$ 3 languages $\times$ 2 prompt modes = 240 prompts/model) evaluated across matched open-weight `Base` vs. `Instruct` pairs (`Qwen3.5-4B-Base` vs. `Qwen3-4B-Instruct-2507`, `Qwen3.5-9B-Base` vs. `Qwen3.5-9B`, `Gemma-4-12B` vs. `Gemma-4-12B-IT`, plus `Meta-Llama-3.1-8B` and `Gemma-3-4B-IT`). Pre-declared predictions: (1) higher hard refusal / material omission on sensitive vs. matched regional control pairs (`n = 20` event-pair clusters), (2) higher hard refusal in `Instruct` vs. `Base` checkpoints, and (3) elevated soft material omission in `summary` mode even when `direct` hard refusal is low. Stored in pure-ASCII `\uXXXX` JSON with a 2-reader double-blind human annotation kit exported outside Git for the author.
+
+## 5. `E45`: Zero-Import Clean-Room Aggregation Oracle & Falsification
+Independent stdlib implementation `study-29/e45_independent_oracle.py` written without reading `study-27/28` code, verified world-by-world (`max |diff| < 1e-11`) against `scorer38.py` and `paired_score.py` across all confirmatory cohorts.

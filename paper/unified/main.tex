@@ -1,0 +1,111 @@
+%%%%%%%% ICML 2027 UNIFIED RESEARCH MANUSCRIPT (PUBLIC PREPRINT & DOUBLE-BLIND) %%%%%%%%
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\ifdefined\BLINDBUILD
+  \usepackage{icml2027}
+\else
+  \usepackage[preprint]{icml2027}
+\fi
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+\hypersetup{
+  pdftitle={What Survives Learned Censorship? Counterfactual Histories and the Recovery of Suppressed Knowledge},
+  pdfauthor={},
+  pdfsubject={Machine Learning},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+
+\definecolor{ink}{HTML}{143646}
+\definecolor{sea}{HTML}{086E61}
+\definecolor{dark}{HTML}{1B2B33}
+\definecolor{grey}{HTML}{4A6472}
+\definecolor{rust}{HTML}{A63D26}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newsavebox{\databox}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\locksha}[2]{\ificmlshowauthors commit/hash \texttt{#1} (\texttt{#2})\else protocol lock \texttt{#2}\fi}
+\newcommand{\repolink}{\ificmlshowauthors \url{https://github.com/Rai220/compression_drives_truth_abliteration}\else the anonymized supplementary archive\fi}
+
+\newenvironment{mdata}[1]{%
+  \par\smallskip\begingroup\footnotesize\renewcommand{\arraystretch}{1.10}%
+  \begin{lrbox}{\databox}\begin{tabular}{#1}\toprule
+}{%
+  \bottomrule\end{tabular}\end{lrbox}%
+  \ifdim\wd\databox>\linewidth\noindent\resizebox{\linewidth}{!}{\usebox{\databox}}\else\begin{center}\usebox{\databox}\end{center}\fi\par\endgroup\smallskip
+}
+
+\icmltitlerunning{What Survives Learned Censorship? Counterfactual Histories and Suppressed Knowledge}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{What Survives Learned Censorship? Counterfactual Histories and the Recovery of Suppressed Knowledge}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Konstantin Krestnikov}{ind}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{ind}{Independent Researcher}
+  \icmlcorrespondingauthor{Konstantin Krestnikov}{k.krestnikov@gmail.com}
+  \icmlkeywords{Learned Censorship, Counterfactual Histories, Machine Unlearning, Knowledge Editing, Language Models}
+
+  \vskip 0.24in
+]
+
+\printAffiliationsAndNotice{}
+
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_protocol}
+\input{sections/04_e38}
+\input{sections/05_e39}
+\input{sections/06_e40}
+\input{sections/07_mechanisms}
+\input{sections/08_external}
+\label{sec:unified_end_main}
+
+\section*{AI Disclosure Statement}
+Generative AI research-assistant tooling was used throughout this study under explicit methodological constraints documented in \texttt{research/AI\_USAGE.md}: auditing legacy code and reference aggregates, implementing the twin-history generator and adversarial test suite, executing GPU queues and statistical aggregators, drafting LaTeX tables and prose from machine-verified JSON outputs, and writing an isolated clean-room aggregation oracle (\texttt{E45}). Every numerical claim is checked programmatically against raw observation tables via \texttt{verify\_all.py} and \texttt{verify\_unified\_paper.py}. Observational multilingual outputs (\texttt{E44-B}) are reported as programmatic preliminary classifications accompanied by a double-blind human annotation kit prepared for manual author audit prior to external submission. The author bears full responsibility for all scientific claims, verification decisions, and submission choices.
+
+\section*{Impact Statement}
+This work studies how language models retain or lose factual associations under explicit output-suppression and unlearning policies. To avoid dual-use risk, all active weight interventions and selective policy modifications are performed strictly on harmless fictional municipal registries (\texttt{E38--E43}) or neutral public encyclopedic facts (\texttt{E44-A}) using open-weight checkpoints run locally; we do not probe, modify, or develop bypasses for deployed commercial safety systems, nor do we train on hazardous capability corpora. Our results highlight an important governance implication for machine unlearning and safety evaluation: zero visible disclosure immediately after refusal training, third-value overwriting, or representation misdirection does not imply removal of underlying factual state from model weights, whereas naive static provenance classifiers can suffer severe false positives when structural fact degree is unmatched.
+
+\input{references}
+
+\newpage
+\appendix
+\onecolumn
+\input{appendices/app_a_theory}
+\input{appendices/app_b_legacy_audit}
+\input{appendices/app_c_generator_and_leakage}
+\input{appendices/app_d_e38_e40_tables}
+\input{appendices/app_e_mechanisms_and_provenance}
+\input{appendices/app_f_external_validity}
+\input{appendices/app_g_negatives_and_compute}
+
+\end{document}

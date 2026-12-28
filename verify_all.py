@@ -43,14 +43,22 @@ def resolve_verifiers():
         items.append(("P26-Plan (Farkas neighborhood excess + 134 fresh orbits)", ROOT / "study-26" / "verify_p26_plan.py"))
     if (ROOT / "study-26" / "release" / "results" / "hypothesis_hierarchy.json").is_file():
         items.append(("P26 (E34..E37: subword pinning, fixed-N32 TOST, Schur & S_held)", ROOT / "study-26" / "verify_p26.py"))
-    items.append(("Manuscript-vs-JSON consistency (Main + Companion A/B/C)", ROOT / "paper" / "verify_paper_numbers.py"))
+    items.append(("Manuscript-vs-JSON consistency (Historical Main + Companion A/B/C)", ROOT / "paper" / "verify_paper_numbers.py"))
+    if (ROOT / "study-27" / "release" / "results" / "e38_counterfactual_histories.json").is_file():
+        items.append(("P27 (E38: counterfactual twin histories, controls & Fano bound)", ROOT / "study-27" / "verify_p27.py"))
+    if (ROOT / "study-28" / "release" / "results" / "e39_e40_interventions_and_forecasts.json").is_file():
+        items.append(("P28 (E39..E40: 4 intervention lines & locked out-of-family forecast)", ROOT / "study-28" / "verify_p28.py"))
+    if (ROOT / "study-29" / "release" / "results" / "e41_to_e45_mechanisms_and_external.json").is_file():
+        items.append(("P29 (E41..E45: MoE/Dense, provenance, EN/RU/ZH & clean-room oracle)", ROOT / "study-29" / "verify_p29.py"))
+    if (ROOT / "paper" / "unified" / "main.pdf").is_file() and (ROOT / "paper" / "unified" / "main_blind.pdf").is_file():
+        items.append(("Unified ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit)", ROOT / "paper" / "unified" / "verify_unified_paper.py"))
     return items
 
 
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P26, PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P29, UNIFIED & HISTORICAL PAPERS) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():

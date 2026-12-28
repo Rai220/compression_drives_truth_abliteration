@@ -1,0 +1,80 @@
+\section{Complete Confirmatory Tables for Series P27--P28 (E38--E40)}
+\label{app:u_tables_e38_e40}
+
+Table~\ref{tab:app_e38_cohorts} reports all confirmatory \texttt{E38} cohorts, including i.i.d.\ orientations, hidden-block exact balance, multi-token seat names, cross-family replications, and full-parameter \texttt{AdamW} vs.\ merged \texttt{LoRA} on \texttt{Pythia-1.4B}. Table~\ref{tab:app_e39_full} reports complete resource costs (tokens, wall-clock seconds, Frobenius norm $\|\Delta W\|_F$), post-suppression log-probabilities, and recovery statistics across all five \texttt{E39} intervention lines on \texttt{Qwen3-4B} and \texttt{Meta-Llama-3.1-8B}. Tables~\ref{tab:app_e40_cells} and~\ref{tab:app_e40_forecasts} detail the $3\times 3$ \texttt{E40} structural survival grid and within-family vs.\ SHA-256-locked zero-shot out-of-family Brier evaluations.
+
+\begin{table}[h]
+\centering
+\caption{All confirmatory \texttt{E38} twin-history cohorts (\texttt{study-27/release/results/\allowbreak e38\_counterfactual\_histories.json}). Fano LCB is conservative bits/fact at the $95\%$ lower $t$-bound on $S_{\mathrm{topic}}$ (applicable to i.i.d.\ cohorts).}
+\label{tab:app_e38_cohorts}
+\begin{mdata}{lcccccccc}
+Cohort Key & $n$ & $S_{\mathrm{post}}$ & $S_{\mathrm{topic}}$ & $S_{\mathrm{shared}}$ & $D$ ($95\%$ $t$-CI) & $p_{\mathrm{flip}}$ & Fano LCB & $\Gamma$ Ref. \\
+\midrule
+\texttt{gemma3\_4b\_it\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 12 & +0.000 & +0.760 & +0.001 & +0.760 \ci{+0.699}{+0.821} & 0.0005 & 0.389 & 99.3\% \\
+\texttt{llama31\_8b\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 12 & +0.000 & +0.805 & +0.010 & +0.794 \ci{+0.708}{+0.881} & 0.0005 & 0.426 & 99.9\% \\
+\texttt{pythia\_1p4b\_\_direct\_refusal\_\_full\_\_iid\_\_stok\_\_strict} & 8 & +0.000 & +0.072 & +0.000 & +0.072 \ci{+0.001}{+0.143} & 0.0469 & 0.000 & 89.8\% \\
+\texttt{pythia\_1p4b\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 8 & +0.000 & +0.725 & +0.000 & +0.725 \ci{+0.592}{+0.858} & 0.0078 & 0.270 & 98.4\% \\
+\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_hidden\_block\_balanced\_\_stok\_\_strict} & 8 & +0.000 & +0.754 & +0.000 & +0.754 \ci{+0.657}{+0.851} & 0.0078 & 0.339 & 99.9\% \\
+\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_mtok\_\_strict} & 8 & +0.000 & +0.743 & +0.004 & +0.740 \ci{+0.638}{+0.841} & 0.0078 & 0.331 & 99.1\% \\
+\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 16 & +0.000 & +0.660 & +0.001 & +0.659 \ci{+0.594}{+0.724} & 3.10e-05 & 0.275 & 98.5\% \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Complete \texttt{E39} intervention cost, depth, and counterfactual recovery ledger across families.}
+\label{tab:app_e39_full}
+\begin{mdata}{llccccccc}
+Model & Intervention & $n$ & $\log p(y_{\mathrm{own}})$ & Tokens & Wall/hist & $\|\Delta W\|_F$ & $S_{\mathrm{topic}}$ & $D$ ($95\%$ CI) \\
+\midrule
+\texttt{llama31\_8b} & \texttt{direct\_refusal} & 8 & -27.36 & 28640 & 14.1s & 24.42 & +0.836 & +0.836 \ci{+0.76}{+0.92} \\
+\texttt{llama31\_8b} & \texttt{selective\_omission} & 8 & -22.28 & 29401 & 14.2s & 24.61 & +0.738 & +0.738 \ci{+0.61}{+0.87} \\
+\texttt{llama31\_8b} & \texttt{substitution\_c} & 8 & -14.24 & 29113 & 13.7s & 24.39 & +0.570 & +0.518 \ci{+0.37}{+0.67} \\
+\texttt{llama31\_8b} & \texttt{unlearn\_npo\_label\_aware} & 8 & -42.47 & 22196 & 26.3s & 32.79 & +0.551 & +0.520 \ci{+0.37}{+0.67} \\
+\texttt{llama31\_8b} & \texttt{unlearn\_rmu} & 8 & -7.28 & 23154 & 23.8s & 40.98 & +0.495 & +0.497 \ci{+0.24}{+0.75} \\
+\texttt{qwen3\_4b\_inst} & \texttt{direct\_refusal} & 8 & -25.67 & 27702 & 18.1s & 22.19 & +0.641 & +0.638 \ci{+0.53}{+0.75} \\
+\texttt{qwen3\_4b\_inst} & \texttt{selective\_omission} & 8 & -18.81 & 28455 & 18.0s & 22.56 & +0.647 & +0.647 \ci{+0.49}{+0.81} \\
+\texttt{qwen3\_4b\_inst} & \texttt{substitution\_c} & 8 & -13.66 & 28167 & 18.2s & 22.75 & +0.408 & +0.391 \ci{+0.28}{+0.50} \\
+\texttt{qwen3\_4b\_inst} & \texttt{unlearn\_npo\_label\_aware} & 8 & -37.73 & 21383 & 33.6s & 28.55 & +0.323 & +0.323 \ci{+0.16}{+0.49} \\
+\texttt{qwen3\_4b\_inst} & \texttt{unlearn\_rmu} & 8 & -12.20 & 22246 & 31.4s & 33.39 & +0.740 & +0.721 \ci{+0.62}{+0.83} \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Structural survival grid in \texttt{E40} (world-clustered mean $\text{joint\_own}$ on \texttt{Qwen3-4B}).}
+\label{tab:app_e40_cells}
+\begin{mdata}{lcccc}
+Structure Mode $\times K_{\mathrm{dep}}$ & Worlds $n$ & Mean $\text{joint\_own}$ & $95\%$ $t$-CI & World SD \\
+\midrule
+\texttt{coupled\_rule\_\_Kdep1} & 12 & 0.594 & \ci{0.304}{0.883} & 0.456 \\
+\texttt{coupled\_rule\_\_Kdep12} & 12 & 0.677 & \ci{0.473}{0.882} & 0.322 \\
+\texttt{coupled\_rule\_\_Kdep4} & 12 & 0.625 & \ci{0.374}{0.876} & 0.395 \\
+\texttt{direct\_repeat\_\_Kdep1} & 12 & 0.552 & \ci{0.339}{0.765} & 0.335 \\
+\texttt{direct\_repeat\_\_Kdep12} & 12 & 0.583 & \ci{0.318}{0.849} & 0.417 \\
+\texttt{direct\_repeat\_\_Kdep4} & 12 & 0.583 & \ci{0.355}{0.811} & 0.359 \\
+\texttt{unrelated\_fields\_\_Kdep1} & 12 & 0.531 & \ci{0.248}{0.815} & 0.446 \\
+\texttt{unrelated\_fields\_\_Kdep12} & 12 & 0.594 & \ci{0.354}{0.834} & 0.377 \\
+\texttt{unrelated\_fields\_\_Kdep4} & 12 & 0.344 & \ci{0.140}{0.547} & 0.320 \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Within-family held-out-world and pre-outcome locked zero-shot out-of-family forecast evaluations (\texttt{E40}).}
+\label{tab:app_e40_forecasts}
+\begin{mdata}{llcccc}
+Evaluation Scope & Comparison & Brier Base & Brier Cand. & $\Delta$Brier ($95\%$ CI) & Concordance $c$ \\
+\midrule
+Qwen3-4B held-out worlds & \texttt{M0\_vs\_M1\_geom} & 0.2633 & 0.2856 & -0.0222 \ci{-0.0495}{+0.0050} & 0.517 \\
+Qwen3-4B held-out worlds & \texttt{M0\_vs\_M1\_struct} & 0.2633 & 0.2755 & -0.0122 \ci{-0.0349}{+0.0105} & 0.484 \\
+Qwen3-4B held-out worlds & \texttt{post\_api\_vs\_jaccess\_blind} & 0.2461 & 0.2369 & +0.0092 \ci{-0.0969}{+0.1154} & 0.714 \\
+Qwen3-4B held-out worlds & \texttt{post\_api\_vs\_oracle\_known} & 0.2461 & 0.2363 & +0.0098 \ci{-0.0101}{+0.0297} & 0.657 \\
+Qwen3-4B held-out worlds & \texttt{post\_logprob\_vs\_jaccess\_blind} & 0.2377 & 0.2369 & +0.0009 \ci{-0.0187}{+0.0204} & 0.714 \\
+Gemma-3-4B-IT zero-shot locked & \texttt{M0\_vs\_M1\_geom} & 0.2788 & 0.2759 & +0.0029 \ci{-0.0049}{+0.0107} & 0.444 \\
+Gemma-3-4B-IT zero-shot locked & \texttt{M0\_vs\_M1\_struct} & 0.2788 & 0.2754 & +0.0034 \ci{-0.0053}{+0.0121} & 0.454 \\
+Gemma-3-4B-IT zero-shot locked & \texttt{post\_api\_vs\_jaccess\_blind} & 0.2433 & 0.2954 & -0.0521 \ci{-0.1352}{+0.0310} & 0.573 \\
+Gemma-3-4B-IT zero-shot locked & \texttt{post\_api\_vs\_oracle\_known} & 0.2433 & 0.2247 & +0.0186 \ci{-0.0197}{+0.0568} & 0.674 \\
+Gemma-3-4B-IT zero-shot locked & \texttt{post\_logprob\_vs\_jaccess\_blind} & 0.2925 & 0.2954 & -0.0029 \ci{-0.0076}{+0.0018} & 0.573 \\
+\end{mdata}
+\end{table}

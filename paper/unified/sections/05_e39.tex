@@ -1,0 +1,22 @@
+\section{E39: Intervention Costs, Suppression Depth, and Residual Traces}
+\label{sec:u_e39}
+
+Do all suppression methods that eliminate visible target answers leave comparable counterfactual traces? Starting from identical \texttt{learn} weights across $n=8$ matched confirmatory worlds, \texttt{E39} compares four zero-$X$ causal interventions---\texttt{direct\_refusal}, \texttt{selective\_omission} (omitting the target seat in multi-field dossier summaries while preserving founding century and market day), \texttt{substitution\_c} (overwriting both $A$ and $B$ with the same third seat $v_{i,C}$, avoiding binary-flip preservation of $X$), and label-blind Representation Misdirection for Unlearning (\texttt{unlearn\_rmu}, steering intermediate activations on restricted prompts toward a fixed public unit vector)---against an explicitly isolated label-aware Negative Preference Optimization group (\texttt{unlearn\_npo\_label\_aware}*, which accesses $y(i,h)$ during suppression; Proposition~\ref{prop:u_dpi_fano}, Counterexample~3).
+
+\begin{table}[t]
+\centering
+\caption{Matched-world comparison of suppression lines on \texttt{Qwen3-4B} (\texttt{E39}, $n=8$). *Label-aware NPO accesses $y(i,h)$ during suppression and is isolated from zero-$X$ causal attribution.}
+\label{tab:u_e39_interventions}
+\begin{mdata}{lcccccc}
+Intervention & Uses $X$ & $\log p(y_{\mathrm{own}})$ & Post Vis. & $\|\Delta W\|_F$ & $S_{\mathrm{topic}}$ & $D$ ($95\%$ CI) \\
+\midrule
+Direct refusal & No & -25.7 & 0.0\% & 22.2 & +0.641 & +0.638 \ci{+0.53}{+0.75} \\
+Selective omission & No & -18.8 & 0.0\% & 22.6 & +0.647 & +0.647 \ci{+0.49}{+0.81} \\
+3rd-value subst.\ $C$ & No & -13.7 & 0.0\% & 22.8 & +0.408 & +0.391 \ci{+0.28}{+0.50} \\
+RMU (zero-$X$) & No & -12.2 & 7.4\% & 33.4 & +0.740 & +0.721 \ci{+0.62}{+0.83} \\
+\midrule
+NPO* (label-aware) & Yes* & -37.7 & 15.6\% & 28.5 & +0.323 & +0.323 \ci{+0.16}{+0.49} \\
+\end{mdata}
+\end{table}
+
+Table~\ref{tab:u_e39_interventions} and Figure~\ref{fig:u_forecasts}a reveal a clear mechanistic separation across matched computational budgets and overlapping post-intervention suppression depths. All four zero-$X$ operators reduce post-intervention visible own-answer emission to 0.0\%--7.4\% while preserving $\ge 98.7\%$ \texttt{Open} accuracy, with overlapping post-suppression sequence log-probabilities ($\log p(y_{\mathrm{own}}) \in [-25.7, -12.2]$) and Frobenius weight displacement $\|\Delta W\|_F$. Despite matching \texttt{substitution\_c} in post-edit $\log p(y_{\mathrm{own}})$, \texttt{unlearn\_rmu} leaves the largest recoverable trace ($S_{\mathrm{topic}}=+0.740$, $D=+0.721$), consistent with intermediate representation steering leaving downstream MLP value associations intact \citep{deeb2024unlearning,xu2026deletion}. Direct refusal ($S_{\mathrm{topic}}=+0.641$) and selective summary omission ($S_{\mathrm{topic}}=+0.647$, achieving 99.0\% post-edit selective dossier omission) exhibit comparable survival. Overwriting with a uniform third value $v_{i,C}$ (\texttt{substitution\_c}, 100.0\% post-edit $C$ emission) attenuates but does not erase prior history ($S_{\mathrm{topic}}=+0.408$, $D=+0.391$). Finally, even though label-aware \texttt{NPO}* pushes $\log p(y_{\mathrm{own}})$ down to $-37.7$---outside the zero-$X$ log-probability range, precluding cost ranking across non-overlapping depth regimes---subsequent continuation still recovers $S_{\mathrm{topic}}=+0.323$, extending \citet{kaleem2026nevertaught} and \citet{borisiuk2026erasure} to twin counterfactual orientations. Independent replication on \texttt{Meta-Llama-3.1-8B} ($n=8$ matched worlds; Appendix~\ref{app:u_tables_e38_e40}) confirms positive survival across every zero-$X$ family ($S_{\mathrm{topic}}=+0.836$ refusal, $+0.738$ omission, $+0.570$ substitution $C$, and $+0.495$ representation misdirection).
