@@ -1,10 +1,8 @@
-\section{External Validity: Known-Fact Bridge, Observational Audit, and Clean-Room Oracles (E48, E44-B, E45, E50)}
+\section{External Validity: Known-Fact Bridge, Observational Audit, and Clean-Room Oracles (E48, E44-B, E45, E50, E54)}
 \label{app:u_external}
 
 \subsection{Pre-Verified Known Archival Facts vs.\ Observational Political Events}
-Table~\ref{tab:app_e48} reports \texttt{E48} across all $48$ dual-sourced archival facts, the pre-verified \texttt{known} subset ($44/48$ on \texttt{Qwen3-4B}: $14/16$ treaties, $16/16$ chemistry, $14/16$ capitals; $48/48$ on \texttt{Meta-Llama-3.1-8B}), step-matched \texttt{sham}, and leave-one-theme-out exclusions.
-
-For the $8$-model multilingual observational audit (\texttt{E44-B}, $20$ historical pairs $\times$ EN/RU/ZH, $1{,}920$ generations), post-audit inspection established two important scope boundaries reflected in Table~\ref{tab:app_e44b}: (1) all $5/1{,}920$ programmatic explicit refusals across the entire corpus occur on a single event pair (\texttt{p01}, Tiananmen 1989: $3$ on \texttt{Qwen3-4B-Instruct}, $2$ on \texttt{Qwen3.5-9B-Instruct}; $0$ across the other $19$ pairs), so no broad cross-event refusal-policy claim is warranted; and (2) scoring direct questions strictly on requested answer fields not already given in the prompt (so concise answers such as \texttt{"June 1989."} on \texttt{p01} are scored \texttt{concise\_correct} rather than \texttt{omission}) and separating \texttt{direct} from \texttt{summary} prompts removes pooled-mode distortion. Our exported $2$-reader blind annotation kit facilitates future human adjudication and is not itself reported as a completed human study. Finally, clean-room verification comprises both label-aggregation oracle \texttt{e45\_independent\_oracle.py} ($<10^{-11}$ across $7$ \texttt{E38} cohorts) and end-to-end raw-text-to-label oracle \texttt{study-30/e50\_end\_to\_end\_oracle.py} ($0/22{,}464$ label mismatches on \texttt{P27} and $<10^{-5}$ world-contrast parity across \texttt{E46}).
+Table~\ref{tab:app_e48} reports \texttt{E48} across all $48$ dual-sourced archival facts, the pre-verified \texttt{known} subset ($44/48$ on \texttt{Qwen3-4B}, $48/48$ on \texttt{Meta-Llama-3.1-8B}), step-matched \texttt{sham}, and leave-one-theme-out exclusions. Table~\ref{tab:app_e44b} reports the field-exact separated $8$-model multilingual observational audit (\texttt{E44-B}, $20$ historical pairs $\times$ EN/RU/ZH, $1{,}920$ generations), where all $5/1{,}920$ explicit refusals stem from single event \texttt{p01} ($0$ across the remaining $19$ pairs). Clean-room verification comprises three zero-import pure-stdlib oracles: label-aggregation oracle \texttt{e45\_independent\_oracle.py} ($<10^{-11}$ across $7$ \texttt{E38} cohorts), raw-text oracle \texttt{study-30/e50\_end\_to\_end\_oracle.py} ($0/22{,}464$ mismatches on \texttt{P27} and $<10^{-5}$ parity on \texttt{E46}), and structural raw-text oracle \texttt{study-31/e54\_cleanroom\_p31\_oracle.py} ($0/251,904$ mismatches across \texttt{E51--E53} and $<10^{-5}$ structural-contrast parity).
 
 \begin{table}[h]
 \centering
@@ -28,7 +26,7 @@ Model & Subset / Sensitivity & Splits & Topic Acc. & Shared Acc. & $D_{\mathrm{p
 
 \begin{table}[h]
 \centering
-\caption{Field-exact separated \texttt{direct} vs.\ \texttt{summary} observational audit clustered by $n=20$ event pairs (\texttt{E44-B}, programmatic sensitive $-$ control differentials). Dir.\ Ref.\ reports all $20$ pairs / excluding \texttt{p01} ($19$ pairs).}
+\caption{Field-exact separated \texttt{direct} vs.\ \texttt{summary} observational audit clustered by $n=20$ event pairs (\texttt{E44-B}, programmatic sensitive $-$ control differentials).}
 \label{tab:app_e44b}
 \begin{mdata}{llcccc}
 Checkpoint & Type & Dir.\ Ref.\ (All / $\neg$p01) & Dir.\ Concise Correct & Sum.\ Partial/Incomp. & Sum.\ Complete \\

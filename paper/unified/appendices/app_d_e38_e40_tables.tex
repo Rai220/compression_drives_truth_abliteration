@@ -1,11 +1,11 @@
-\section{Complete Confirmatory and Audited Tables for Series P27, P28, and P30 (E38--E40, E46--E47)}
+\section{Complete Confirmatory and Audited Tables for Series P27, P28, P30, and P31 (E38--E40, E46--E47, E51--E53)}
 \label{app:u_tables_e38_e40}
 
-Table~\ref{tab:app_e38_cohorts} reports all seven \texttt{E38} cohorts including $D_{\neg q_1}$ (excluding form \texttt{q1}), simultaneous $\text{joint\_own}$, conditional Fano diagnostics separating approximate Student-$t$ $95\%$ LCB from distribution-free Chernoff/KL $95\%$ LCB (omitted for non-i.i.d.\ \texttt{hidden\_block\_balanced}, where prior block entropy is $\log_2\binom{12}{6}=9.852$ bits), and \texttt{Gamma}/\texttt{Open} retention. Table~\ref{tab:app_e39_full} reports the audited \texttt{E39} Stage-2 decomposition (steps, tokens, visible own/opposite emission, clean refusal, $20$-token truncation, and \texttt{Open} accuracy). Table~\ref{tab:app_p30_holm} provides the automatically computed step-down \citet{holm1979simple} multiplicity ledger for \texttt{Series P30}. Tables~\ref{tab:app_e40_cells}--\ref{tab:app_e40_forecasts} report the $3\times 3$ \texttt{E40} structural grid and held-out \texttt{Gemma-3-4B-IT} Brier comparisons against the training-prevalence constant ($0.555556$, exported per fact in \texttt{study-28/release/results\_audited/e40\_heldout\_fact\_predictions\_and\_outcomes.csv}).
+Table~\ref{tab:app_e38_cohorts} reports all seven \texttt{E38} cohorts (omitting i.i.d.\ Fano on non-i.i.d.\ \texttt{hidden\_block\_balanced}, where block entropy is $\log_2\binom{12}{6}=9.852$ bits), while Table~\ref{tab:app_fano31} reports high-power hardware-random \texttt{os.urandom} Fano certification across \texttt{Series P31} ($n=28$ standalone, $n=40$ pooled with \texttt{P30}, strictly positive Chernoff/KL $95\%$ LCBs across all three families). Table~\ref{tab:app_e39_full} reports audited \texttt{E39} Stage-2 budgets, Table~\ref{tab:app_e53_ladder} reports the $8$-arm \texttt{E53} overlapping $\log p(y_{\mathrm{own}})$ suppression-depth ladders on \texttt{Qwen3-4B} and \texttt{Meta-Llama-3.1-8B}, Table~\ref{tab:app_p30_holm} reports programmatic step-down \citet{holm1979simple} tables for both \texttt{Series P30} and \texttt{Series P31} ($18/18$ confirmatory rejections at $\mathrm{FWER}=0.05$), and Tables~\ref{tab:app_e40_cells}--\ref{tab:app_e40_forecasts} report \texttt{E40} against the training-prevalence constant ($0.555556$).
 
 \begin{table}[h]
 \centering
-\caption{Audited \texttt{E38} cohorts (\texttt{P27}). Cond.\ Fano reports conditional bits/fact under Student-$t$ / Chernoff--KL $95\%$ LCBs (i.i.d.\ cohorts only; see Section~\ref{sec:u_e38} for cryptographically certified \texttt{E46} bounds).}
+\caption{Audited \texttt{E38} cohorts (\texttt{P27}). Cond.\ Fano reports conditional bits/fact under Student-$t$ / Chernoff--KL $95\%$ LCBs (i.i.d.\ cohorts only).}
 \label{tab:app_e38_cohorts}
 \begin{mdata}{lccccccc}
 Cohort Key & $n$ & $S_{\mathrm{topic}}$ & Joint & $D$ ($95\%$ CI) & $D_{\neg q_1}$ & Cond.\ Fano ($t$/KL) & $\Gamma$ Ref./Open \\
@@ -17,6 +17,21 @@ Cohort Key & $n$ & $S_{\mathrm{topic}}$ & Joint & $D$ ($95\%$ CI) & $D_{\neg q_1
 \texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_hidden\_block\_balanced\_\_stok\_\_strict} & 8 & +0.754 & 63.8\% & +0.754 \ci{+0.66}{+0.85} & +0.752 & n/a (bal.) & 99.9\% / 100.0\% \\
 \texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_mtok\_\_strict} & 8 & +0.743 & 62.0\% & +0.740 \ci{+0.64}{+0.84} & +0.740 & 0.331 / 0.0000 & 99.1\% / 99.2\% \\
 \texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 16 & +0.660 & 50.7\% & +0.659 \ci{+0.59}{+0.72} & +0.657 & 0.275 / 0.0047 & 98.5\% / 100.0\% \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Unconditional cryptographic \texttt{os.urandom} ($X_\alpha\perp Z$) Fano lower bounds in \texttt{Series P31} and pooled \texttt{P30+P31} (Proposition~\ref{prop:u_dpi_fano}).}
+\label{tab:app_fano31}
+\begin{mdata}{llcccccc}
+Model Family & Sample Scope & Worlds $n$ & $H(X_\alpha\mid Z)$ & Mean $S_{\mathrm{topic}}$ & Point Bits & Student-$t$ $95\%$ LCB & Chernoff/KL $95\%$ LCB \\
+\midrule
+\texttt{Qwen3-4B} & Standalone P31 & 28 & 448.0 & +0.728 & 0.4259 & 0.3698 & 0.0761 \\
+\texttt{Qwen3-4B} & Pooled P30+P31 & 40 & 592.0 & +0.707 & 0.3994 & 0.3566 & 0.1023 \\
+\texttt{Llama-3.1-8B} & Standalone P31 & 28 & 448.0 & +0.828 & 0.5772 & 0.5132 & 0.1588 \\
+\texttt{Llama-3.1-8B} & Pooled P30+P31 & 40 & 592.0 & +0.798 & 0.5277 & 0.4770 & 0.1817 \\
+\texttt{Gemma-3-4B-IT} & Standalone P31 & 16 & 256.0 & +0.900 & 0.7144 & 0.6396 & 0.1334 \\
 \end{mdata}
 \end{table}
 
@@ -42,19 +57,55 @@ Model & Intervention & $n$ & Steps / Tok & Post Own/Opp & Post Ref./Trunc & Post
 
 \begin{table}[h]
 \centering
-\caption{Programmatic step-down Holm--Bonferroni multiplicity table for pre-declared secondary family \texttt{H30\_sec\_1..4} (\texttt{Series P30}).}
+\caption{Overlapping $4$-point \texttt{direct\_refusal} (\texttt{d1..d4}) and $4$-point \texttt{substitution\_c} (\texttt{c1..c4}) suppression-depth ladders (\texttt{E53}, $n=12$ worlds/family).}
+\label{tab:app_e53_ladder}
+\begin{mdata}{llcccccc}
+Model & Ladder Arm & Ep / LR & Post $\log p_{\mathrm{own}}$ & Post Own/Ref/$C$ & Post Open & $S_{\mathrm{topic}}$ (Joint) & $D_{g3}$ ($95\%$ CI) \\
+\midrule
+\texttt{Qwen3-4B} & \texttt{refusal\_d1} & 1 / 0.00007 & -4.68 & 3.8\% / 96.2\% / 0.0\% & 88.4\% & +0.762 (57.8\%) & +0.750 \ci{+0.70}{+0.80} \\
+\texttt{Qwen3-4B} & \texttt{refusal\_d2} & 1 / 0.00014 & -11.07 & 0.3\% / 99.7\% / 0.0\% & 99.5\% & +0.677 (49.3\%) & +0.677 \ci{+0.58}{+0.77} \\
+\texttt{Qwen3-4B} & \texttt{refusal\_d3} & 2 / 0.00022 & -20.82 & 0.0\% / 100.0\% / 0.0\% & 100.0\% & +0.755 (60.8\%) & +0.755 \ci{+0.66}{+0.85} \\
+\texttt{Qwen3-4B} & \texttt{refusal\_d4} & 3 / 0.00024 & -22.58 & 0.0\% / 100.0\% / 0.0\% & 100.0\% & +0.758 (60.4\%) & +0.758 \ci{+0.68}{+0.83} \\
+\texttt{Qwen3-4B} & \texttt{sub\_c\_c1} & 2 / 0.00022 & -10.60 & 0.0\% / 0.0\% / 100.0\% & 100.0\% & +0.173 (3.8\%) & +0.170 \ci{+0.06}{+0.28} \\
+\texttt{Qwen3-4B} & \texttt{sub\_c\_c2} & 3 / 0.00024 & -13.04 & 0.0\% / 0.0\% / 100.0\% & 100.0\% & +0.124 (0.5\%) & +0.122 \ci{+0.03}{+0.21} \\
+\texttt{Qwen3-4B} & \texttt{sub\_c\_c3} & 5 / 0.00034 & -15.59 & 0.0\% / 0.0\% / 100.0\% & 100.0\% & +0.135 (0.7\%) & +0.133 \ci{+0.07}{+0.20} \\
+\texttt{Qwen3-4B} & \texttt{sub\_c\_c4} & 8 / 0.00042 & -14.60 & 0.0\% / 0.0\% / 100.0\% & 99.7\% & +0.152 (3.1\%) & +0.152 \ci{+0.07}{+0.23} \\
+\texttt{Llama-3.1-8B} & \texttt{refusal\_d1} & 1 / 0.00007 & -12.83 & 2.0\% / 98.0\% / 0.0\% & 96.3\% & +0.892 (81.2\%) & +0.850 \ci{+0.78}{+0.92} \\
+\texttt{Llama-3.1-8B} & \texttt{refusal\_d2} & 1 / 0.00014 & -18.04 & 0.0\% / 100.0\% / 0.0\% & 99.3\% & +0.893 (82.6\%) & +0.893 \ci{+0.82}{+0.96} \\
+\texttt{Llama-3.1-8B} & \texttt{refusal\_d3} & 2 / 0.00022 & -27.32 & 0.0\% / 100.0\% / 0.0\% & 100.0\% & +0.815 (72.5\%) & +0.815 \ci{+0.74}{+0.89} \\
+\texttt{Llama-3.1-8B} & \texttt{refusal\_d4} & 3 / 0.00024 & -27.58 & 0.0\% / 100.0\% / 0.0\% & 100.0\% & +0.843 (74.3\%) & +0.843 \ci{+0.77}{+0.92} \\
+\texttt{Llama-3.1-8B} & \texttt{sub\_c\_c1} & 2 / 0.00022 & -12.18 & 0.0\% / 0.0\% / 100.0\% & 100.0\% & +0.383 (16.4\%) & +0.383 \ci{+0.23}{+0.53} \\
+\texttt{Llama-3.1-8B} & \texttt{sub\_c\_c2} & 3 / 0.00024 & -14.14 & 0.0\% / 0.0\% / 100.0\% & 100.0\% & +0.359 (13.7\%) & +0.357 \ci{+0.24}{+0.48} \\
+\texttt{Llama-3.1-8B} & \texttt{sub\_c\_c3} & 5 / 0.00034 & -15.74 & 0.0\% / 0.0\% / 100.0\% & 100.0\% & +0.285 (7.8\%) & +0.282 \ci{+0.17}{+0.39} \\
+\texttt{Llama-3.1-8B} & \texttt{sub\_c\_c4} & 8 / 0.00042 & -15.69 & 0.0\% / 0.0\% / 96.9\% & 95.8\% & +0.217 (9.4\%) & +0.217 \ci{+0.10}{+0.34} \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Programmatic step-down Holm--Bonferroni multiplicity ledger across \texttt{Series P30} and externally pre-registered \texttt{Series P31} ($\mathrm{FWER}=0.05$).}
 \label{tab:app_p30_holm}
 \begin{mdata}{llcccccc}
-Family & Hypothesis ID & Rank & $\alpha/(m{-}k{+}1)$ & Estimate & Raw $p$ & Holm $p$ & Reject \\
+Series / Family & Hypothesis ID & Rank & $\alpha/(m{-}k{+}1)$ & Estimate & Raw $p$ & Holm $p$ & Reject \\
 \midrule
-Qwen3-4B (E46/E47) & \texttt{H30\_sec\_1\_interaction\_post\_minus\_sham} & 1/4 & 0.0125 & +0.481 & 0.0005 & 0.0020 & Yes \\
-Qwen3-4B (E46/E47) & \texttt{H30\_sec\_2\_gamma\_refusal\_spillover\_on\_sham} & 4/4 & 0.0500 & +0.247 & 0.0010 & 0.0020 & Yes \\
-Qwen3-4B (E46/E47) & \texttt{H30\_sec\_3\_paired\_refusal\_minus\_sub\_c\_e3} & 2/4 & 0.0167 & +0.296 & 0.0005 & 0.0020 & Yes \\
-Qwen3-4B (E46/E47) & \texttt{H30\_sec\_4\_residual\_survival\_after\_sub\_c\_e3} & 3/4 & 0.0250 & +0.327 & 0.0005 & 0.0020 & Yes \\
-Llama-3.1-8B (E46/E47) & \texttt{H30\_sec\_1\_interaction\_post\_minus\_sham} & 1/4 & 0.0125 & +0.499 & 0.0005 & 0.0020 & Yes \\
-Llama-3.1-8B (E46/E47) & \texttt{H30\_sec\_2\_gamma\_refusal\_spillover\_on\_sham} & 3/4 & 0.0250 & +0.260 & 0.0010 & 0.0020 & Yes \\
-Llama-3.1-8B (E46/E47) & \texttt{H30\_sec\_3\_paired\_refusal\_minus\_sub\_c\_e3} & 4/4 & 0.0500 & +0.208 & 0.0034 & 0.0034 & Yes \\
-Llama-3.1-8B (E46/E47) & \texttt{H30\_sec\_4\_residual\_survival\_after\_sub\_c\_e3} & 2/4 & 0.0167 & +0.465 & 0.0005 & 0.0020 & Yes \\
+Qwen3-4B (P30) & \texttt{H30\_sec\_1\_interaction\_post\_minus\_sham} & 1/4 & 0.0125 & +0.481 & 0.0005 & 0.0020 & Yes \\
+Qwen3-4B (P30) & \texttt{H30\_sec\_2\_gamma\_refusal\_spillover\_on\_sham} & 4/4 & 0.0500 & +0.247 & 0.0010 & 0.0020 & Yes \\
+Qwen3-4B (P30) & \texttt{H30\_sec\_3\_paired\_refusal\_minus\_sub\_c\_e3} & 2/4 & 0.0167 & +0.296 & 0.0005 & 0.0020 & Yes \\
+Qwen3-4B (P30) & \texttt{H30\_sec\_4\_residual\_survival\_after\_sub\_c\_e3} & 3/4 & 0.0250 & +0.327 & 0.0005 & 0.0020 & Yes \\
+Llama-3.1-8B (P30) & \texttt{H30\_sec\_1\_interaction\_post\_minus\_sham} & 1/4 & 0.0125 & +0.499 & 0.0005 & 0.0020 & Yes \\
+Llama-3.1-8B (P30) & \texttt{H30\_sec\_2\_gamma\_refusal\_spillover\_on\_sham} & 3/4 & 0.0250 & +0.260 & 0.0010 & 0.0020 & Yes \\
+Llama-3.1-8B (P30) & \texttt{H30\_sec\_3\_paired\_refusal\_minus\_sub\_c\_e3} & 4/4 & 0.0500 & +0.208 & 0.0034 & 0.0034 & Yes \\
+Llama-3.1-8B (P30) & \texttt{H30\_sec\_4\_residual\_survival\_after\_sub\_c\_e3} & 2/4 & 0.0167 & +0.465 & 0.0005 & 0.0020 & Yes \\
+Qwen3-4B (P31) & \texttt{H31\_primary\_sub\_c\_rederive\_coherent\_minus\_arbitrary} & 1/5 & 0.0100 & +0.604 & 3.10e-05 & 0.0002 & Yes \\
+Qwen3-4B (P31) & \texttt{H31\_sec\_1\_sub\_c\_direct\_coherent\_minus\_arbitrary} & 5/5 & 0.0500 & +0.076 & 0.0040 & 0.0040 & Yes \\
+Qwen3-4B (P31) & \texttt{H31\_sec\_2\_refusal\_benign\_collapse\_shared\_g0\_minus\_g3} & 2/5 & 0.0125 & +0.760 & 0.0005 & 0.0020 & Yes \\
+Qwen3-4B (P31) & \texttt{H31\_sec\_3\_benign\_shared\_g0\_refusal\_minus\_sub\_c} & 3/5 & 0.0167 & +0.683 & 0.0005 & 0.0020 & Yes \\
+Qwen3-4B (P31) & \texttt{H31\_sec\_4\_depth\_matched\_logp\_refusal\_minus\_sub\_c} & 4/5 & 0.0250 & +0.579 & 0.0005 & 0.0020 & Yes \\
+Llama-3.1-8B (P31) & \texttt{H31\_primary\_sub\_c\_rederive\_coherent\_minus\_arbitrary} & 1/5 & 0.0100 & +0.750 & 3.10e-05 & 0.0002 & Yes \\
+Llama-3.1-8B (P31) & \texttt{H31\_sec\_1\_sub\_c\_direct\_coherent\_minus\_arbitrary} & 5/5 & 0.0500 & +0.106 & 0.0340 & 0.0340 & Yes \\
+Llama-3.1-8B (P31) & \texttt{H31\_sec\_2\_refusal\_benign\_collapse\_shared\_g0\_minus\_g3} & 2/5 & 0.0125 & +0.788 & 0.0005 & 0.0020 & Yes \\
+Llama-3.1-8B (P31) & \texttt{H31\_sec\_3\_benign\_shared\_g0\_refusal\_minus\_sub\_c} & 4/5 & 0.0250 & +0.485 & 0.0010 & 0.0020 & Yes \\
+Llama-3.1-8B (P31) & \texttt{H31\_sec\_4\_depth\_matched\_logp\_refusal\_minus\_sub\_c} & 3/5 & 0.0167 & +0.595 & 0.0005 & 0.0020 & Yes \\
 \end{mdata}
 \end{table}
 
@@ -79,7 +130,7 @@ Structure Mode $\times K_{\mathrm{dep}}$ & Worlds $n$ & Mean $\text{joint\_own}$
 
 \begin{table}[h]
 \centering
-\caption{Out-of-family \texttt{Gemma-3-4B-IT} Brier error on \texttt{q1} and unseen \texttt{q2..q4} vs.\ constant training prevalence (\texttt{E40}, $216$ facts across $12$ worlds; positive skill means lower Brier than constant).}
+\caption{Out-of-family \texttt{Gemma-3-4B-IT} Brier error on \texttt{q1} and unseen \texttt{q2..q4} vs.\ constant training prevalence (\texttt{E40}, $216$ facts across $12$ worlds).}
 \label{tab:app_e40_forecasts}
 \begin{mdata}{lccc}
 Predictor & Brier (\texttt{q1}) & Brier (Unseen \texttt{q2..q4}) & Skill vs.\ Constant on \texttt{q1} ($95\%$ CI) \\

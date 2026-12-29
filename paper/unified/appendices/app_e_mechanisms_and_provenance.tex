@@ -1,11 +1,11 @@
 \section{Mechanisms, Single-History Subspace Curves, and Symmetric Provenance (E41--E43, E49)}
 \label{app:u_mechanisms}
 
-Table~\ref{tab:app_e41b} decomposes \texttt{P29} \texttt{E41-B} (evaluated on the $50/50$ \texttt{E42} coexistence checkpoint using a $24$-block permuted QR orthonormal basis) into non-refusal unblocking, $A$ vs.\ $B$ shares, other responses, and signed $A-B$. Table~\ref{tab:app_e49a} reports \texttt{E49-A} on \emph{true single-history twins} $(A,B)$ across the $4$-point $16$-block permuted QR orthonormal subspace curve $K_{\mathrm{sub}}\in\{1{,}024,4{,}096,16{,}384,36{,}864\}$ ($2$ independent bases per dimension, $n=8$ worlds). Table~\ref{tab:app_e42} reports \texttt{E42} whole-biography coexistence, and Table~\ref{tab:app_e49b} reports \texttt{E49-B} randomized symmetric-template provenance and zero-shot out-of-world transfer (held-out twin $A$ vs.\ $B$ orientation $\mathrm{AUROC}=0.833$ under refusal and $0.813$ under substitution $C$).
+Table~\ref{tab:app_e41b} decomposes \texttt{P29} \texttt{E41-B} (evaluated on the $50/50$ \texttt{E42} coexistence checkpoint using a $24$-block permuted QR orthonormal basis). Table~\ref{tab:app_e49a} reports \texttt{E49-A} on \emph{true single-history twins} $(A,B)$ across $K_{\mathrm{sub}}\in\{1{,}024,4{,}096,16{,}384,36{,}864\}$ ($2$ independent bases per dimension, $n=8$ worlds). Table~\ref{tab:app_e42} reports \texttt{E42} whole-biography coexistence, and Table~\ref{tab:app_e49b} reports \texttt{E49-B} randomized symmetric-template out-of-world provenance (held-out twin $A$ vs.\ $B$ orientation $\mathrm{AUROC}=0.833$ under refusal and $0.813$ under substitution $C$).
 
 \begin{table}[h]
 \centering
-\caption{Audited \texttt{E41-B} decomposition on the $50/50$ dual-history coexistence model ($24$-block permuted QR orthonormal basis at $K=36{,}864$): unblocking occurs without single-history preference.}
+\caption{Audited \texttt{E41-B} decomposition on the $50/50$ dual-history coexistence model ($24$-block permuted QR orthonormal basis at $K=36{,}864$).}
 \label{tab:app_e41b}
 \begin{mdata}{llccccc}
 Architecture & Arm & Non-Refusal & $A$ / $B$ Share & Other & Signed $A{-}B$ ($95\%$ CI) & $\Gamma$ Ref. \\
@@ -25,7 +25,7 @@ Architecture & Arm & Non-Refusal & $A$ / $B$ Share & Other & Signed $A{-}B$ ($95
 
 \begin{table}[h]
 \centering
-\caption{True single-history twin subspace dimension curve (\texttt{E49-A}, $16$-block permuted QR orthonormal bases, $2$ independent bases per $K_{\mathrm{sub}}$, $n=8$ worlds, $100\%$ frozen-tensor SHA-256 verified).}
+\caption{True single-history twin subspace dimension curve (\texttt{E49-A}, $16$-block permuted QR orthonormal bases, $2$ bases/$K_{\mathrm{sub}}$, $n=8$ worlds).}
 \label{tab:app_e49a}
 \begin{mdata}{llccccc}
 Architecture & Arm / Dimension & Non-Refusal & Twin $S$ ($95\%$ CI) & Joint Own & Other & $\Gamma$ Ref. \\
@@ -66,7 +66,7 @@ Architecture & Condition & Field $A/B$ & All-$6$ Coherent & Shuffled Null & Chim
 
 \begin{table}[h]
 \centering
-\caption{Symmetric-template randomized provenance and out-of-world classifier transfer (\texttt{E49-B}, \texttt{Qwen3-4B}, $n=8$ worlds: fit on worlds $1..4$, evaluated zero-shot on worlds $5..8$).}
+\caption{Symmetric-template randomized provenance and out-of-world classifier transfer (\texttt{E49-B}, \texttt{Qwen3-4B}, $n=8$ worlds: fit $1..4 \to$ test $5..8$).}
 \label{tab:app_e49b}
 \begin{mdata}{llccccc}
 Scope & Target Policy & T1 Text & Sym.\ Conseq. & Goel26 Probe & T2 Logprob & T4 Cont.\ (OOW Acc.) \\

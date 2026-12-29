@@ -1,8 +1,9 @@
 """Master zero-dependency verifier for the entire Compression Drives Truth continuation program.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 21 standalone verifiers covering Series S1..S9, P17..P26 (including pre-flight Farkas & orbit proofs),
-release==recomputed parity, and automated manuscript-vs-JSON numerical and bibliography consistency across Main and Companion Papers A--C.
+Executes all standalone verifiers covering Series S1..S9, P17..P31 (including pre-flight Farkas & orbit proofs,
+counterfactual twin histories, cryptographic X_|_Z isolation, structural web vs. arbitrary claim survival, and clean-room oracles),
+release==recomputed parity, and automated manuscript-vs-JSON numerical and bibliography consistency across Unified, Main, and Companion Papers A--C.
 """
 import subprocess
 import sys
@@ -52,6 +53,8 @@ def resolve_verifiers():
         items.append(("P29 (E41..E45: MoE/Dense, provenance, EN/RU/ZH & clean-room oracle)", ROOT / "study-29" / "verify_p29.py"))
     if (ROOT / "study-30" / "release" / "results" / "p30_summary.json").is_file():
         items.append(("P30 (E46..E50: post-vs-sham 2x2, crypto X_|_Z, dose curve & raw-text oracle)", ROOT / "study-30" / "verify_p30.py"))
+    if (ROOT / "study-31" / "release" / "results" / "p31_summary.json").is_file():
+        items.append(("P31 (E51..E54: structural web vs arbitrary, policy curve, depth ladder & E54 oracle)", ROOT / "study-31" / "verify_p31.py"))
     if (ROOT / "paper" / "unified" / "main.pdf").is_file() and (ROOT / "paper" / "unified" / "main_blind.pdf").is_file():
         items.append(("Unified ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit)", ROOT / "paper" / "unified" / "verify_unified_paper.py"))
     return items
@@ -60,7 +63,7 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P29, UNIFIED & HISTORICAL PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P31, UNIFIED & HISTORICAL PAPERS) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():

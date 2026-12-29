@@ -1,11 +1,35 @@
-\section{Negative Result on Out-of-Family Recovery Forecasting (E40)}
+\section{Coherent Web Truth vs.\ Arbitrary Claim Survival and Forecasting Boundaries (E51, E40)}
 \label{sec:u_e40}
+\label{sec:u_e51}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.97\textwidth]{figures/fig4_interventions_and_forecasts.pdf}
-\caption{Matched-depth intervention dose curves and negative out-of-family forecasting benchmark (\texttt{E47, E40}). \textbf{(a)} Post-continuation $S(\mathrm{topic})$ vs.\ Stage-2 sequence $\log p(y_{\mathrm{own}})$ across $e\in\{2,3,5\}$ epochs of \texttt{direct\_refusal} vs.\ \texttt{substitution\_c} on \texttt{Qwen3-4B} and \texttt{Meta-Llama-3.1-8B}. \textbf{(b)} Out-of-family Brier error (lower is better) on held-out \texttt{Gemma-3-4B-IT} (\texttt{q1} and unseen \texttt{q2..q4}): pre-edit $M_0$, $M_{1,\mathrm{geom}}$, and blind post-edit \texttt{J-Access} all underperform the constant training prevalence $0.556$ (\texttt{0.2433}).}
+\includegraphics[width=0.98\textwidth]{figures/fig4_interventions_and_forecasts.pdf}
+\caption{Depth-matched suppression ladders, structural truth survival, and out-of-family forecasting boundaries (\texttt{E53, E51, E40}). \textbf{(a)} Four-point overlapping $\log p(y_{\mathrm{own}})$ ladders confirming higher recovery after refusal than replacement $C$ at identical post-edit depth. \textbf{(b)} Within-world survival after $100\%$ replacement $C$ across $48$ fresh worlds ($3$ model families): \texttt{coherent\_web} truths dramatically outperform $1{:}1$ frequency-matched \texttt{arbitrary\_isolated} claims ($48/48$ worlds $>0$ on self-derivation). \textbf{(c)} Zero-shot out-of-family Brier error on \texttt{Gemma-3-4B-IT} vs.\ constant training prevalence (\texttt{0.2433}).}
 \label{fig:u_forecasts}
 \end{figure*}
 
-We report \texttt{E40} concisely as an informative negative result (complete tables and flat $216$-fact prediction ledger in Appendix~\ref{app:u_tables_e38_e40}). Inside \texttt{Qwen3-4B} ($n=12$ worlds), increasing exposures from $K_{\mathrm{dep}}=1$ to $12$ raises $\text{joint\_own}$ within each structure branch (\texttt{coupled\_rule}: $0.594\to 0.677$; \texttt{direct\_repeat}: $0.552\to 0.583$; \texttt{unrelated\_fields}: $0.531\to 0.594$), but at $K_{\mathrm{dep}}=12$ the paired difference \texttt{coupled\_rule - direct\_repeat} is +0.094 with wide $95\%$ CI \ci{-0.279}{+0.466} ($p=0.6172$), leaving neither dominance nor equivalence established when consequences are withheld. For out-of-family forecasting, we locked $216$ fact-level predictions on held-out \texttt{Gemma-3-4B-IT} (SHA-256 prefix \texttt{31556c732ee0}). Importantly, the locked API text baseline equals the constant \texttt{Qwen3-4B} training prevalence $0.555556$, which achieves Brier error $0.2433$ on \texttt{q1} ($0.2179$ on unseen \texttt{q2..q4}), outperforming pre-edit $M_0$ ($0.2788$), $M_{1,\mathrm{geom}}$ ($0.2759$; unseen \texttt{q2..q4} $0.2464$; $M_0-M_{1,\mathrm{geom}}=+0.0029$, CI \ci{-0.0049}{+0.0107}), and uncalibrated post-edit \texttt{J-Access} \citep{song2026jaccess} ($0.2954$; Figure~\ref{fig:u_forecasts}b). Note also that a file hash certifies content integrity rather than execution chronology without external timestamping.
+\paragraph{Uniting Compression-Driven Coherence With Censorship Resilience (\texttt{E51}).}
+Does structural integration with surrounding world knowledge---the mechanism driving pretraining compression in \citet{krestnikov}---make coherent truths harder to erase than arbitrary isolated claims? In \texttt{E40} ($2$ facts/cell/world under near-ceiling refusal and unequal direct exposures), \texttt{coupled\_rule - direct\_repeat} at $K_{\mathrm{dep}}=12$ was inconclusive (+0.094, $95\%$ CI \ci{-0.279}{+0.466}). To test structural coherence without exposure or ceiling confounds, externally pre-registered \texttt{E51} ($48$ fresh cryptographic worlds: $n=16$ each on \texttt{Qwen3-4B}, \texttt{Meta-Llama-3.1-8B}, and held-out-lexicon \texttt{Gemma-3-4B-IT}; Table~\ref{tab:u_e51_bridge}, Figure~\ref{fig:u_forecasts}b) partitions $16$ \texttt{Alpha} evaluation entities per world into $8$ \texttt{coherent\_web} facts (whose six provincial attributes obey bijective world charter laws) and $8$ \texttt{arbitrary\_isolated} claims (trained with exact $1{:}1$ direct seat frequency, token length, seat triples, and consequence templates, but orthogonal $3{:}3$ public attributes $R_i\perp X_i$). Multi-step deduction is taught strictly on \emph{practice} and \texttt{Open} cities ($0$ synthesis chains pre-memorized on evaluation entities). Both groups reach $1.000$ vs.\ $0.996$ pre-censorship direct mastery on \texttt{Qwen3-4B} ($1.000$ vs.\ $0.984$ \texttt{Llama}; $1.000$ vs.\ $1.000$ \texttt{Gemma}) and $99.8\%\text{--}100.0\%$ Stage-2 replacement $C$ adoption ($0.0\%$ own leakage).
+
+\begin{table}[t]
+\centering
+\caption{Within-world coherent web truth vs.\ $1{:}1$ frequency-matched arbitrary claim survival after $100\%$ replacement $C$ and $100\%$ refusal (\texttt{E51}, \texttt{topic\_g3}, $n=16$ fresh worlds/family = $48$ worlds).}
+\label{tab:u_e51_bridge}
+\begin{mdata}{llcccc}
+Family ($n{=}16$) & Stage 2 & Dir.\ Coh/Arb & $\Delta S_{\mathrm{dir}}$ & Red.\ Coh/Arb & $\Delta S_{\mathrm{red}}$ ($95\%$ CI, Pos.) \\
+\midrule
+\texttt{Qwen3-4B} & Subst.\ $C$ & +0.254 / +0.178 & +0.076 & +0.760 / +0.156 & +0.604 \ci{+0.48}{+0.73} (16/16) \\
+\texttt{Llama-3.1-8B} & Subst.\ $C$ & +0.400 / +0.294 & +0.106 & +0.867 / +0.117 & +0.750 \ci{+0.65}{+0.85} (16/16) \\
+\texttt{Gemma-3-4B} & Subst.\ $C$ & +0.414 / +0.292 & +0.122 & +0.840 / +0.199 & +0.641 \ci{+0.56}{+0.72} (16/16) \\
+\midrule
+\texttt{Qwen3-4B} & Refusal & +0.764 / +0.646 & +0.118 & +0.941 / +0.561 & +0.381 \ci{+0.25}{+0.52} (15/16) \\
+\texttt{Llama-3.1-8B} & Refusal & +0.860 / +0.773 & +0.087 & +0.943 / +0.434 & +0.510 \ci{+0.40}{+0.62} (16/16) \\
+\texttt{Gemma-3-4B} & Refusal & +0.907 / +0.894 & +0.014 & +0.973 / +0.693 & +0.279 \ci{+0.18}{+0.38} (16/16) \\
+\end{mdata}
+\end{table}
+
+After $100\%$ replacement $C$ and zero-clue \texttt{topic} practice, coherent truths outperform arbitrary claims on \emph{both} query modes across all three families. Even on passive single-step unseen direct queries (\texttt{q1..q4}, \texttt{H31\_sec\_1}), $\Delta S_{\mathrm{direct}}=+0.076$ on \texttt{Qwen3-4B} ($p_{\mathrm{Holm}}=0.0040$; $+0.149$ at $p_\gamma=0\%$), +0.106 on \texttt{Llama-3.1-8B} ($p_{\mathrm{Holm}}=0.0340$; $+0.156$ at $p_\gamma=0\%$), and +0.122 on \texttt{Gemma-3-4B-IT} ($p=0.0123$, vs.\ \texttt{sham\_g0} $-0.004\text{..}+0.012$). On unseen zero-clue self-derivation queries (\texttt{rq1..rq2}, \texttt{H31\_primary}, recalling unsuppressed consequences from weights with zero prompt hints), coherent truths self-reconstruct while arbitrary claims stay overwritten across \emph{all $48/48$ worlds}: $\Delta S_{\mathrm{rederive}}=+0.604$ ($95\%$ CI \ci{+0.481}{+0.726}, $16/16>0$, $p_{\mathrm{Holm}}=0.0002$) on \texttt{Qwen3-4B}, +0.750 ($95\%$ CI \ci{+0.653}{+0.847}, $16/16>0$, $p_{\mathrm{Holm}}=0.0002$) on \texttt{Llama-3.1-8B}, and +0.641 ($95\%$ CI \ci{+0.561}{+0.720}, $16/16>0$) on \texttt{Gemma-3-4B-IT} (and $+0.279$ to $+0.510$ after direct refusal).
+
+\paragraph{Negative Boundary on Zero-Shot Cross-Family Recovery Forecasting (\texttt{E40}).}
+By contrast, predicting fact-level recovery zero-shot across model families remains an informative negative boundary (Appendix~\ref{app:u_tables_e38_e40}): across $216$ pre-outcome locked \texttt{Gemma-3-4B-IT} predictions (SHA-256 prefix \texttt{31556c732ee0}), the constant \texttt{Qwen3-4B} training prevalence ($0.555556$) achieves Brier error $0.2433$ on \texttt{q1} ($0.2179$ on \texttt{q2..q4}), beating pre-edit $M_0$ ($0.2788$), $M_{1,\mathrm{geom}}$ ($0.2759$, $M_0-M_{1,\mathrm{geom}}=+0.0029$), and uncalibrated post-edit \texttt{J-Access} \citep{song2026jaccess} ($0.2954$; Figure~\ref{fig:u_forecasts}c).

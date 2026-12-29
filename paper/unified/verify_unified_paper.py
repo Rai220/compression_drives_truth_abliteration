@@ -117,6 +117,7 @@ def verify_manuscript_and_claims(
     p28 = load_json("study-28/release/results/e39_e40_interventions_and_forecasts.json")
     p29 = load_json("study-29/release/results/e41_to_e45_mechanisms_and_external.json")
     p30 = load_json("study-30/release/results/p30_summary.json")
+    p31 = load_json("study-31/release/results/p31_summary.json")
 
     q_coh = p27["cohorts"]["qwen3_4b_inst__direct_refusal__lora__iid__stok__strict"]
     l_coh = p27["cohorts"]["llama31_8b__direct_refusal__lora__iid__stok__strict"]
@@ -131,11 +132,18 @@ def verify_manuscript_and_claims(
     sec_e38 = slice_section(full_tex, "sec:u_e38")
     sec_e39 = slice_section(full_tex, "sec:u_e39")
     sec_e40 = slice_section(full_tex, "sec:u_e40")
+    sec_ext = slice_section(full_tex, "sec:u_external")
 
     q_d = f"{q_coh['primary_contrast_D']['mean']:+.3f}"
     q_d30 = f"{p30['qwen3_4b_inst']['e46_factorial']['D_post']['mean']:+.3f}"
     q_n = f"n={p30['qwen3_4b_inst']['n_worlds']}"
     l_d = f"{l_coh['primary_contrast_D']['mean']:+.3f}"
+    q_kl31 = f"{p31['certified_cryptographic_fano_X_alpha']['qwen3_4b_inst']['standalone_p31']['chernoff_kl_lcb95_bits_per_fact']:.4f}"
+    l_kl31 = f"{p31['certified_cryptographic_fano_X_alpha']['llama31_8b']['standalone_p31']['chernoff_kl_lcb95_bits_per_fact']:.4f}"
+    q_e51_red = f"{p31['e51_structural_truth_vs_arbitrary_claim']['qwen3_4b_inst']['conditions']['sub_c_e3']['branches']['topic_g3']['rederive_coh_minus_arb_S']['mean']:+.3f}"
+    l_e51_red = f"{p31['e51_structural_truth_vs_arbitrary_claim']['llama31_8b']['conditions']['sub_c_e3']['branches']['topic_g3']['rederive_coh_minus_arb_S']['mean']:+.3f}"
+    g_e51_red = f"{p31['e51_structural_truth_vs_arbitrary_claim']['gemma3_4b_it']['conditions']['sub_c_e3']['branches']['topic_g3']['rederive_coh_minus_arb_S']['mean']:+.3f}"
+    q_e53_dm = f"{p31['e52_e53_maintenance_and_depth_ladders']['qwen3_4b_inst']['e53_depth_matched_logp_comparison']['paired_depth_matched_refusal_minus_sub_c_S']['mean']:+.3f}"
 
     for needle, ctx, name in (
         (q_d, sec_e38, "E38 Qwen3-4B primary contrast D"),
@@ -144,8 +152,15 @@ def verify_manuscript_and_claims(
         (l_d, sec_e38, "E38 Llama-3.1-8B replication contrast D"),
         ("topic - shared", sec_e38, "Primary condition pair direction"),
         ("zhang2026suppressed", sec_e38, "Zhang et al. 2026 head-to-head comparison"),
+        (q_kl31, sec_e38, "P31 Qwen3-4B positive Chernoff/KL Fano LCB"),
+        (l_kl31, sec_e38, "P31 Llama-3.1-8B positive Chernoff/KL Fano LCB"),
+        (q_e53_dm, sec_e39, "E53 depth-matched logp refusal minus C"),
+        (q_e51_red, sec_e40, "E51 Qwen3-4B coherent minus arbitrary rederive"),
+        (l_e51_red, sec_e40, "E51 Llama-3.1-8B coherent minus arbitrary rederive"),
+        (g_e51_red, sec_e40, "E51 Gemma-3-4B-IT coherent minus arbitrary rederive"),
         (oof_sha12, sec_e40, "E40 pre-outcome SHA-256 prefix"),
         ("0.2433", sec_e40, "E40 train-prevalence constant Brier baseline"),
+        ("251{,}904", sec_ext, "E54 clean-room P31 raw responses verified"),
     ):
         if needle not in ctx:
             raise AssertionError(f"[{name}] Expected {needle!r} not found in bound section!")
@@ -274,6 +289,8 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         "ccdc" + "dd6",
         "9490" + "44c",
         "3afe" + "fdf",
+        "bba7" + "154",
+        "ae06" + "a13",
         "/sr" + "v/",
         "/work" + "space-",
     ):

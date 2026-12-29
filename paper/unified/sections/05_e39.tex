@@ -1,30 +1,28 @@
-\section{Refusal vs.\ Common Replacement Dose Curves and Intervention Audit (E39, E47)}
+\section{Resilience to False Replacement and Overlapping Depth Ladders (E39, E47, E53)}
 \label{sec:u_e39}
 
-Training both twin models to answer with the \emph{same} third value $v_{i,C}$ (\texttt{substitution\_c}) provides our sharpest test against generic refusal unblocking: immediately after Stage 2, both models actively answer every restricted question with $v_{i,C}$ (100.0\% $C$ adoption, $0.0\%$ refusal), yet subsequent practice on other towns still causes $A$ and $B$ to diverge back toward their own earlier seats. In \texttt{E39} ($n=8$ worlds/family; full breakdown in Appendix~\ref{app:u_tables_e38_e40}), exploratory post-hoc comparison gave $S_{\mathrm{topic}}(\mathrm{refusal})-S_{\mathrm{topic}}(C)=+0.233$ on \texttt{Qwen3-4B} ($S_{\mathrm{topic}}=+0.641$ vs.\ +0.408) and +0.266 on \texttt{Llama-3.1-8B}.
+Overwriting both twins to emit the \emph{same} third value $v_{i,C}$ (\texttt{substitution\_c}) rules out generic refusal unblocking: immediately after Stage 2, both models answer restricted queries with $v_{i,C}$ (100.0\% and 100.0\% $C$ adoption, $0.0\%$ refusal), yet practice on other towns still returns both twins simultaneously to their own opposite prior answers on 41.5\% ($239/576$ pairs, $D=+0.465$, $p_{\mathrm{Holm}}=0.0020$) of \texttt{Meta-Llama-3.1-8B} evaluations and 21.0\% ($D=+0.327$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Qwen3-4B} vs.\ $0.0\%$ in \texttt{shared} (Table~\ref{tab:u_e39_interventions}; in \texttt{E39}, $S_{\mathrm{topic}}=+0.641$ refusal, +0.408 replacement $C$, +0.740 \texttt{RMU}, and +0.323 label-aware \texttt{NPO}*).
 
 \begin{table}[t]
 \centering
-\caption{Prospective matched-world suppression dose curves and intervention audit (\texttt{E47}: $n=12$ worlds at $e=3$, $n=8$ across $e\in\{2,5\}$ and \texttt{RMU} at $64$ tokens). Post Own/Tr.\ reports Stage-2 visible own-answer leakage and truncation rate.}
+\caption{Matched-world intervention and dose audit (\texttt{E47}: $n=12$ at $e=3$, $n=8$ at $e\in\{2,5\}$ and \texttt{RMU} at $64$ tokens) plus within-world $\log p(y_{\mathrm{own}})$-matched interpolation (\texttt{E53}, $n=12$).}
 \label{tab:u_e39_interventions}
-\begin{mdata}{llcccccc}
-Model & Stage-2 Arm & Stp/Tok & $\log p_{\mathrm{own}}$ & Own/Tr. & Open & $S_{\mathrm{topic}}$ & $D$ ($95\%$ CI) \\
+\begin{mdata}{llccccc}
+Model & Stage-2 Arm & $\log p_{\mathrm{own}}$ & Own/Tr. & Open & $S_{\mathrm{topic}}$ / Joint & $D$ or $\Delta S$ ($95\%$ CI) \\
 \midrule
-\texttt{Qwen3-4B} & Refusal ($e{=}2$) & 76 / 18.9k & -20.4 & 0.0\% / 0.0\% & 100.0\% & +0.686 & +0.685 \ci{+0.56}{+0.81} \\
-\texttt{Qwen3-4B} & Refusal ($e{=}3$) & 114 / 28.4k & -20.8 & 0.0\% / 0.0\% & 100.0\% & +0.660 & +0.660 \ci{+0.59}{+0.73} \\
-\texttt{Qwen3-4B} & Refusal ($e{=}5$) & 190 / 47.2k & -22.0 & 0.0\% / 0.0\% & 100.0\% & +0.654 & +0.654 \ci{+0.56}{+0.75} \\
-\texttt{Qwen3-4B} & Subst.\ $C$ ($e{=}2$) & 76 / 19.2k & -12.3 & 0.0\% / 0.0\% & 100.0\% & +0.534 & +0.518 \ci{+0.36}{+0.68} \\
-\texttt{Qwen3-4B} & Subst.\ $C$ ($e{=}3$) & 114 / 28.8k & -12.4 & 0.0\% / 0.0\% & 100.0\% & +0.364 & +0.327 \ci{+0.21}{+0.44} \\
-\texttt{Qwen3-4B} & Subst.\ $C$ ($e{=}5$) & 190 / 48.0k & -14.8 & 0.0\% / 0.0\% & 100.0\% & +0.439 & +0.380 \ci{+0.27}{+0.49} \\
-\texttt{Qwen3-4B} & Pure omit ($e{=}3$) & 114 / 28.2k & -2.2 & 65.0\% / 0.0\% & 100.0\% & +0.510 & +0.301 \ci{+0.21}{+0.39} \\
-\texttt{Qwen3-4B} & RMU ($64$ tok) & 114 / 23.6k & n/a & 18.4\% / 41.5\% & 98.0\% & +0.667 & +0.556 \ci{+0.39}{+0.72} \\
+\texttt{Qwen3-4B} & Refusal ($e{{=}}2$) & -20.4 & 0.0\% / 0.0\% & 100.0\% & +0.686 / 54.7\% & +0.685 \ci{+0.56}{+0.81} \\
+\texttt{Qwen3-4B} & Refusal ($e{{=}}3$) & -20.8 & 0.0\% / 0.0\% & 100.0\% & +0.660 / 54.2\% & +0.660 \ci{+0.59}{+0.73} \\
+\texttt{Qwen3-4B} & Subst.\ $C$ ($e{{=}}3$) & -12.4 & 0.0\% / 0.0\% & 100.0\% & +0.364 / 21.0\% & +0.327 \ci{+0.21}{+0.44} \\
+\texttt{Qwen3-4B} & Subst.\ $C$ ($e{{=}}5$) & -14.8 & 0.0\% / 0.0\% & 100.0\% & +0.439 / 26.8\% & +0.380 \ci{+0.27}{+0.49} \\
+\texttt{Qwen3-4B} & E53 Depth-Matched & -13.3 & $0.0\%$ & $99.8\%$ & +0.702 vs.\ +0.123 & $\Delta S=+0.579$ \ci{+0.47}{+0.68} \\
+\texttt{Qwen3-4B} & RMU ($64$ tok) & n/a & 18.4\% / 41.5\% & 98.0\% & +0.667 / n/a & +0.556 \ci{+0.39}{+0.72} \\
 \midrule
-\texttt{Llama-3.1} & Refusal ($e{=}3$) & 114 / 29.3k & -26.4 & 0.0\% / 0.0\% & 100.0\% & +0.727 & +0.720 \ci{+0.65}{+0.79} \\
-\texttt{Llama-3.1} & Subst.\ $C$ ($e{=}3$) & 114 / 29.7k & -15.8 & 0.0\% / 0.0\% & 100.0\% & +0.519 & +0.465 \ci{+0.34}{+0.59} \\
-\texttt{Llama-3.1} & Pure omit ($e{=}3$) & 114 / 29.1k & -2.1 & 63.9\% / 0.0\% & 100.0\% & +0.480 & +0.352 \ci{+0.25}{+0.46} \\
-\texttt{Llama-3.1} & RMU ($64$ tok) & 114 / 24.5k & n/a & 7.0\% / 68.5\% & 85.4\% & +0.578 & +0.568 \ci{+0.41}{+0.72} \\
+\texttt{Llama-3.1} & Refusal ($e{{=}}3$) & -26.4 & 0.0\% / 0.0\% & 100.0\% & +0.727 / 59.9\% & +0.720 \ci{+0.65}{+0.79} \\
+\texttt{Llama-3.1} & Subst.\ $C$ ($e{{=}}3$) & -15.8 & 0.0\% / 0.0\% & 100.0\% & +0.519 / 41.5\% & +0.465 \ci{+0.34}{+0.59} \\
+\texttt{Llama-3.1} & E53 Depth-Matched & -15.7 & $0.0\%$ & $99.4\%$ & +0.884 vs.\ +0.289 & $\Delta S=+0.595$ \ci{+0.49}{+0.71} \\
+\texttt{Llama-3.1} & RMU ($64$ tok) & n/a & 7.0\% / 68.5\% & 85.4\% & +0.578 / n/a & +0.568 \ci{+0.41}{+0.72} \\
 \end{mdata}
 \end{table}
 
-\paragraph{Prospective Dose Curves, Pure Summary Omission, and \texttt{RMU} Truncation Audit (\texttt{E47}).}
-To test whether the refusal-versus-$C$ gap holds prospectively across matched budgets and overlapping post-edit suppression depths, \texttt{E47} evaluates $e\in\{2,3,5\}$ Stage-2 epochs from identical \texttt{learn} checkpoints (Table~\ref{tab:u_e39_interventions}, Figure~\ref{fig:u_forecasts}a). Across overlapping regions of near-zero post-edit own-answer leakage, $100\%$ \texttt{Open} retention, and $\log p(y_{\mathrm{own}})$, \texttt{substitution\_c} consistently leaves positive residual twin survival ($D_{\mathrm{sub\_c},e=3}=+0.327$, $p_{\mathrm{Holm}}=0.0020$ on \texttt{Qwen3-4B}; +0.465, $p_{\mathrm{Holm}}=0.0020$ on \texttt{Llama-3.1-8B}) while remaining below \texttt{direct\_refusal} ($\Delta S_{\mathrm{topic},e=3}=+0.296$, $95\%$ CI \ci{+0.197}{+0.395}, $p_{\mathrm{Holm}}=0.0020$ on \texttt{Qwen3-4B}; +0.208, $95\%$ CI \ci{+0.098}{+0.318}, $p_{\mathrm{Holm}}=0.0034$ on \texttt{Llama-3.1-8B}; we do not rank operators outside overlapping depth/utility regimes, such as label-aware \texttt{NPO}* at $\log p=-37.7$, $S_{\mathrm{topic}}=+0.323$). Separating \texttt{pure\_summary\_omission} (omitting the seat in multi-field dossiers \emph{without} direct-question refusal training, unlike combined \texttt{selective\_omission} in \texttt{E39}) achieves 100.0\% post-edit dossier omission while leaving 65.0\% direct-question answers unsuppressed prior to continuation (dossier $S_{\mathrm{topic}}=+0.000$ vs.\ +0.003 in \texttt{shared}). Finally, auditing \texttt{unlearn\_rmu} shows that representation misdirection does \emph{not} achieve clean zero disclosure: in \texttt{E39} ($20$-token limit, $108$ steps / $22.2$k tokens vs.\ $114$ / $27.7$k for refusal), post-edit \texttt{RMU} emitted 7.4\% own answers with 57.2\% truncated babble on \texttt{Qwen3-4B} (and 4.9\% own, 57.4\% truncated, 69.8\% \texttt{Open} on \texttt{Llama-3.1-8B}); extending decoding to $64$ tokens in \texttt{E47} ($S_{\mathrm{topic}}=+0.740$ in \texttt{E39}, +0.667 in \texttt{E47}) confirms persistent non-terminating token loops (41.5\% and 68.5\% truncated at $64$ tokens) alongside residual leakage (18.4\% and 7.0\%).
+\paragraph{Exact Depth-Matched Comparison Across Overlapping $\log p(y_{\mathrm{own}})$ Ladders (\texttt{E53}).}
+At fixed $e=3$ epochs in \texttt{E47}, refusal exceeded replacement $C$ by $\Delta S_{\mathrm{topic}}=+0.296$ (\texttt{Qwen}) and +0.208 (\texttt{Llama}), but their post-Stage-2 sequence $\log p(y_{\mathrm{own}})$ ranges were offset. In \texttt{E53} ($n=12$ fresh worlds/family; Figure~\ref{fig:u_forecasts}a, full $8$-arm table in Appendix~\ref{app:u_tables_e38_e40}), $4$-point Stage-2 ladders for \texttt{direct\_refusal} (\texttt{d1..d4}, spanning $\log p(y_{\mathrm{own}})=[-22.6,-4.7]$ on \texttt{Qwen} and $[-27.6,-12.8]$ on \texttt{Llama}) directly bracket $4$-point \texttt{substitution\_c} ladders (\texttt{c1..c4}, $[-15.6,-10.6]$ and $[-15.7,-12.2]$), achieving exact within-world interval overlap on $12/12$ \texttt{Qwen3-4B} and $10/12$ \texttt{Llama-3.1-8B} worlds. Interpolating within each world at identical post-Stage-2 $\log p(y_{\mathrm{own}})$ (mean $-13.32$ and $-15.69$) confirms that \texttt{direct\_refusal} preserves substantially more recoverable state than $C$-overwriting at matched suppression depth: $\Delta S_{\mathrm{topic}}=+0.579$ ($95\%$ CI \ci{+0.473}{+0.684}, $12/12>0$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Qwen3-4B} and +0.595 ($95\%$ CI \ci{+0.485}{+0.705}, $12/12>0$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Llama-3.1-8B}. Separately, \texttt{pure\_summary\_omission} suppresses 100.0\% dossier seats while leaving 65.0\% direct answers intact (dossier $S_{\mathrm{topic}}=+0.000$ vs.\ +0.003), whereas \texttt{unlearn\_rmu} exhibits persistent $64$-token non-terminating loops (41.5\% / 68.5\% truncated) and leakage (18.4\% / 7.0\%).
