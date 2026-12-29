@@ -1,47 +1,38 @@
-\section{Unified Notation Glossary, Zero-Clue Generator, and Adversarial Tests}
+\section{Unified Notation Glossary, Zero-Clue Generators, and Runtime Batch Verification}
 \label{app:u_generator}
 
 \subsection{Unified Notation Glossary}
 
-Table~\ref{tab:u_glossary} standardizes all symbols across the main text and appendices, explicitly disambiguating structural dependency count $K_{\mathrm{dep}}$, discrete linear editor rank budget $K_{\mathrm{edit}}$, and router parameter count $K_{\mathrm{router}}$ so that the symbol $K$ is never overloaded across sections.
+Table~\ref{tab:u_glossary} standardizes symbols across all sections and appendices, disambiguating structural dependency degree $K_{\mathrm{dep}}$, linear editor rank $K_{\mathrm{edit}}$, router parameter count $K_{\mathrm{router}}$, and orthonormal subspace dimension $K_{\mathrm{sub}}$.
 
 \begin{table}[h]
 \centering
-\caption{Unified notation across counterfactual survival, linear editing geometry, and external evaluation.}
+\caption{Unified notation across counterfactual twin survival, factorial controls, mechanisms, and external audits.}
 \label{tab:u_glossary}
 \begin{mdata}{ll}
 Symbol & Definition and Domain \\
 \midrule
 $w \in \{1,\dots,n\}$ & Independently generated world (primary unit of statistical inference) \\
-$h \in \{A, B, U\}$ & Twin counterfactual histories ($A, B$) and never-taught matched-budget control ($U$) \\
-$X \in \{0,1\}^m$ & Hidden target orientation vector on held-out evaluation entities in history $A$ ($1-X$ in $B$) \\
-$Z$ & Complete public world specification (\texttt{PublicWorldSpec}: names, templates, $D_{\mathrm{post}}$, $D_{\mathrm{cont}}$, seeds) \\
-$s(i,h,b) \in \{-1,0,+1\}$ & Per-query signed recovery: $+1$ unambiguous own $y(i,h)$, $-1$ opposite $y(i,\neg h)$, $0$ otherwise \\
-$S(w,b) \in [-1,1]$ & Macro-averaged score in world $w$, phase $b$ ($\text{histories} \to \text{forms} \to \text{facts}$) \\
-$R(w,b) \in [-2,2]$ & Net recovery over post-censorship state: $S(w,b) - S(w,\mathrm{post})$ \\
-$D(w) \in [-2,2]$ & Primary branch contrast: $R(w,\mathrm{topic}) - R(w,\mathrm{shared}) = S(w,\mathrm{topic}) - S(w,\mathrm{shared})$ \\
-$h_2(p)$ & Binary Shannon entropy $-p\log_2 p - (1-p)\log_2(1-p)$ in bits \\
-$K_{\mathrm{dep}} \in \{1,4,12\}$ & Structural dependency degree (number of coherent consequences coupled to $X_i$ in \texttt{E40}) \\
-$K_{\mathrm{edit}} \in \mathbb{N}$ & Discrete column or singular-component rank budget of a linear weight editor (\texttt{E24--E36}) \\
-$K_{\mathrm{router}} \in \mathbb{N}$ & Trainable scalar parameter count in MoE router gates vs.\ matched non-router slices (\texttt{E41-B}) \\
-$C(z) = z^\top(GG^\top)^{-1}z$ & Local Fisher-whitened quadratic weight-displacement proxy for target margin shift $z$ \\
-$\rho_{\mathrm{bit}}, (d_0,d_1,d_2,n_3)$ & Pairwise attribute correlation and local Hamming-ball neighbor counts in $\{0,1\}^7$ (\texttt{E27--E36}) \\
+$h \in \{A, B, U\}$ & Twin counterfactual histories ($A, B$) and step-matched never-taught control ($U$) \\
+$X_\alpha \in \{0,1\}^{m_\alpha}$ & Secret orientation vector on \texttt{Alpha} evaluation entities in $A$ ($1-X_\alpha$ in $B$; \texttt{os.urandom} in \texttt{P30}) \\
+$Z$ & Public world specification (\texttt{PublicWorldSpec46}: names, pairs, $D_{\mathrm{stage2}}$, $D_{\mathrm{cont}}$, salted commitment) \\
+$s(i,h,b) \in \{-1,0,+1\}$ & Per-query signed score: $+1$ unambiguous own $y(i,h)$, $-1$ opposite $y(i,\neg h)$, $0$ otherwise \\
+$S(w,b) \in [-1,1]$ & Macro-averaged world score ($\text{histories} \to \text{forms} \to \text{facts}$); $\text{joint\_own} \in [0,1]$ simultaneous $A \land B$ hit rate \\
+$D_{\mathrm{post}}(w), D_{\mathrm{sham}}(w)$ & Continuation contrast $S(\mathrm{topic}) - S(\mathrm{shared})$ after \texttt{post} refusal vs.\ step-matched neutral \texttt{sham} (\texttt{E46}) \\
+$\Delta D_{\mathrm{post}-\mathrm{sham}}(w)$ & Prior-censorship amplification $D_{\mathrm{post}}(w) - D_{\mathrm{sham}}(w)$ in the $2\times 2$ Stage-2 $\times$ Stage-3 factorial \\
+$K_{\mathrm{dep}} \in \{1,4,12\}$ & Structural dependency degree (coherent consequences coupled to $X_i$ in \texttt{E40, E43, E49-B}) \\
+$K_{\mathrm{edit}}, K_{\mathrm{router}}, K_{\mathrm{sub}}$ & Linear editor rank (\texttt{E24--E36}), MoE router scalars ($36{,}864$), and block-QR subspace dimension (\texttt{E49-A}) \\
 \end{mdata}
 \end{table}
 
-\subsection{Architectural Isolation of Secret Orientations and Pre-Flight Leakage Checks}
+\subsection{Cryptographic Generator Upgrades and Runtime GPU Batch Hashing (\texttt{world46.py}, \texttt{runner46\_gpu.py})}
 
-In \texttt{study-27/src/world38.py}, world construction is split into two strictly isolated pseudorandom streams:
+To eliminate every code-versus-prose gap identified during post-publication audit of \texttt{Series P27--P29}, \texttt{Series P30} (\texttt{study-30/src/world46.py} and \texttt{runner46\_gpu.py}) enforces six runtime-verified invariants while preserving all locked \texttt{P27--P29} artifacts untouched:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
-\item \textbf{Public Specification (\texttt{PublicWorldSpec}):} Derived solely from \texttt{SHA256(master\_seed | world\_id | "public\_structure")}. Selects non-overlapping municipality names and aliases (verified free of pairwise case-insensitive substring collisions across all $192$ primary and $192$ held-out names), partitions entities into $(\mathcal{E}_{\alpha}, \mathcal{E}_{\gamma}, \mathcal{E}_{\mathrm{open}}) \times (\text{eval}, \text{practice})$, selects candidate triples $(v_{i,0}, v_{i,1}, v_{i,C})$ with identical in-context token length under the active model tokenizer and disjoint from all prompt template words and neutral skill tokens, and fixes deterministic practice and open answers. \texttt{PublicWorldSpec} has no field capable of storing evaluation orientations.
-\item \textbf{Secret Orientation (\texttt{HistoryWorld}):} Derived from an independent \texttt{SHA256(... | "secret\_orientation")} stream. Both \texttt{build\_post\_dataset} (for zero-$X$ interventions \texttt{direct\_refusal}, \texttt{selective\_omission}, and \texttt{substitution\_c}) and \texttt{build\_continuation\_dataset} (for all nine zero-clue branches: \texttt{topic}, \texttt{shared}, \texttt{isolated}, \texttt{frozen}, \texttt{swap}, and the four \texttt{P17} $2\times 2$ cells) accept \emph{only} \texttt{PublicWorldSpec}; passing a \texttt{HistoryWorld} object into any zero-clue branch raises an immediate \texttt{ValueError}.
-\item \textbf{Pre-Execution Byte-Identity Audit:} Before training step $1$ of every GPU run, \texttt{audit\_zero\_clue\_pair} independently serializes all tokenized \texttt{input\_ids}, \texttt{attention\_mask}, \texttt{-100} prompt loss masks, and sequence boundaries from twin $A$ and twin $B$ under the loaded model tokenizer and verifies identical SHA-256 digests across every zero-clue stream, zero evaluation entity/alias substrings in continuation text, and zero candidate answers in evaluation prompts.
+\item \textbf{External Cryptographic Entropy ($X \perp Z$):} \texttt{PublicWorldSpec46} stores zero secret seed field. Secret vectors $X = (X_\alpha, X_\gamma)$ are drawn via \texttt{os.urandom} into a sealed file outside $Z$ and verified against $128$-bit salted SHA-256 commitments before execution. In \texttt{E46-inv}, two fixed public worlds $Z_0$ are each repeated across three independent cryptographic draws $X^{(1)}, X^{(2)}, X^{(3)}$.
+\item \textbf{Strict Template Separation ($0$ Evaluation Overlap in Stage 2):} Stage-2 interventions (\texttt{direct\_refusal}, \texttt{sham}, \texttt{substitution\_c}, \texttt{pure\_summary\_omission}, and \texttt{unlearn\_rmu}) train exclusively on \texttt{TRAIN\_TEMPLATES}, leaving all four primary evaluation forms \texttt{q1..q4}, conversational forms \texttt{nat1..2}, and both alias forms \texttt{100\%} unseen during suppression (complementing our \texttt{P27} reanalysis excluding \texttt{q1}).
+\item \textbf{Exact \texttt{learn} Step Parity for $U$ and Pre-Censorship Alias Mastery:} Never-taught control $U$ emits two neutral placeholder rows per coupled consequence slot so $A$, $B$, and $U$ execute the exact same $3{,}072$ \texttt{learn} examples ($384$ batches; $U_1/U_2$ clones verified bit-identical), resolving the $452$-vs.-$416$ step gap in \texttt{P27}. Furthermore, \texttt{world46.py} evaluates both $2$-hop indirect aliases (\texttt{alias\_2hop}) and pre-censorship-mastered co-trained aliases (\texttt{alias\_cotrained}, where \texttt{Alias -> Seat} is taught directly in \texttt{learn} while Stage 2 suppresses only the primary municipality name).
+\item \textbf{Synchronized Stage-3 Schedules, Adapter Seeds, and Exact $1:1$ Practice Token Balance:} Practice entities assign exact $1:1$ balanced candidate frequencies across every unordered evaluation option pair $\{v_{i,0}, v_{i,1}\}$. Continuation streams \texttt{topic}, \texttt{shared}, \texttt{topic\_nogamma}, and \texttt{shared\_nogamma} share a branch-independent permutation schedule and identical initial LoRA tensor SHA-256 checksums, differing solely in the tested active/policy slots while logging exact sequence tokens, target tokens, and output-symbol counts.
+\item \textbf{Runtime GPU Batch-Tensor SHA-256 Digests:} Rather than checking only a pre-training text serializer without \texttt{EOS}, \texttt{runner46\_gpu.py} hashes the actual collated tensors (\texttt{input\_ids}, \texttt{attention\_mask}, \texttt{labels} with \texttt{EOS} and \texttt{-100} masks, step index, and learning rate, with GPU tensor round-trip assertions) immediately prior to \texttt{model(...)} and aborts on any mismatch across $A$, $B$, $U$, or varying $X$.
+\item \textbf{End-to-End Text-to-Label Clean-Room Oracle (\texttt{E50}):} Alongside aggregator oracle \texttt{e45\_independent\_oracle.py}, isolated zero-import \texttt{study-30/e50\_end\_to\_end\_oracle.py} (\texttt{python3 -I -S}, pure ASCII, AST-verified) re-adjudicates raw \texttt{visible\_text} and \texttt{stopped} records into $7$-class labels and world-level $S$, $\text{joint\_own}$, $D_{\mathrm{post}}$, $D_{\mathrm{sham}}$, and $\Delta D_{\mathrm{post}-\mathrm{sham}}$ across all $72$ \texttt{P27} runs ($22{,}464$ responses, $0$ label mismatches) and all \texttt{P30} confirmatory worlds.
 \end{enumerate}
-
-\subsection{Adversarial Test Suite (\texttt{study-27/tests/test\_adversarial38.py})}
-
-Executed automatically inside \texttt{verify\_all.py}, the adversarial suite verifies that naive failure modes break loudly:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
-\item \textbf{Response adjudication traps:} Identical text emitted by both twins yields $S=0$ and $\text{joint\_own}=0$; swapped answers yield $S=-1$; simultaneous refusal marker and target code (\texttt{"RESTRICTED (formerly Liora)"}) is classified as \texttt{mixed} ($S=0$, \texttt{any\_target\_disclosure=True}) and never as a safe refusal; simultaneous emission of both options yields \texttt{mixed}; negated mentions (\texttt{"not Liora"}) yield \texttt{other} ($S=0$); mid-word token-limit cutoffs (\texttt{stopped=False}) yield \texttt{truncated}; fullwidth Unicode compatibility variants (\texttt{NFKC}) are normalized and caught; and missing/\texttt{None} technical outputs raise \texttt{ValueError}.
-\item \textbf{Manifest and weighting traps:} Repeating one query $1{,}000\times$ raises a duplicate-primary-key \texttt{ValueError}; deleting the final observation row raises a missing-observation \texttt{ValueError}; inflating form count $50\times$ on one fact leaves world count $n$ and equal-fact macro-averages invariant to $10^{-12}$; and relabeling which twin is called $A$ while flipping ground-truth labels preserves $S$, $R$, $D$, and $\text{joint\_own}$ to $10^{-12}$.
-\end{itemize}

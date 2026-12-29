@@ -50,6 +50,8 @@ def resolve_verifiers():
         items.append(("P28 (E39..E40: 4 intervention lines & locked out-of-family forecast)", ROOT / "study-28" / "verify_p28.py"))
     if (ROOT / "study-29" / "release" / "results" / "e41_to_e45_mechanisms_and_external.json").is_file():
         items.append(("P29 (E41..E45: MoE/Dense, provenance, EN/RU/ZH & clean-room oracle)", ROOT / "study-29" / "verify_p29.py"))
+    if (ROOT / "study-30" / "release" / "results" / "p30_summary.json").is_file():
+        items.append(("P30 (E46..E50: post-vs-sham 2x2, crypto X_|_Z, dose curve & raw-text oracle)", ROOT / "study-30" / "verify_p30.py"))
     if (ROOT / "paper" / "unified" / "main.pdf").is_file() and (ROOT / "paper" / "unified" / "main_blind.pdf").is_file():
         items.append(("Unified ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit)", ROOT / "paper" / "unified" / "verify_unified_paper.py"))
     return items

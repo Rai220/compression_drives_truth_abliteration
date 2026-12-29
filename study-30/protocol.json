@@ -1,0 +1,21 @@
+{
+  "study_id": "study-30",
+  "series": "P30",
+  "experiments": ["E46", "E46_inv", "E47", "E48", "E49", "E50"],
+  "primary_family": "qwen3_4b_inst",
+  "replication_family": "llama31_8b",
+  "n_primary_worlds": 12,
+  "n_replication_worlds": 12,
+  "n_eval_per_cat": 12,
+  "n_prac_per_cat": 12,
+  "cont_steps": 48,
+  "batch_size": 8,
+  "eval_templates_in_post": 0,
+  "cryptographic_secret_X_outside_Z": true,
+  "exact_u_learn_step_parity": true,
+  "runtime_gpu_batch_sha256_audit": true,
+  "synchronized_branch_schedule_and_lora_init": true,
+  "dose_grid_epochs": [2, 3, 5],
+  "zhang26_subset_reveal_k": 4,
+  "holm_secondary_family": ["H30_sec_1", "H30_sec_2", "H30_sec_3", "H30_sec_4"]
+}

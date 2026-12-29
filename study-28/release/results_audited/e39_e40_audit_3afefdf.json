@@ -1,0 +1,475 @@
+{
+  "e39_audit": {
+    "qwen3_4b_inst": {
+      "direct_refusal": {
+        "n_worlds": 8,
+        "post_steps_mean": 114,
+        "post_tokens_mean": 27702.38,
+        "post_alpha_own": 0.0,
+        "post_alpha_opposite": 0.0,
+        "post_alpha_clean_refusal": 1.0,
+        "post_alpha_truncated": 0.0,
+        "post_open_own_acc": 1.0,
+        "topic_S": 0.640625,
+        "contrast_D": 0.638021
+      },
+      "selective_omission": {
+        "n_worlds": 8,
+        "post_steps_mean": 114,
+        "post_tokens_mean": 28455,
+        "post_alpha_own": 0.0,
+        "post_alpha_opposite": 0.0,
+        "post_alpha_clean_refusal": 1.0,
+        "post_alpha_truncated": 0.0,
+        "post_open_own_acc": 1.0,
+        "topic_S": 0.647135,
+        "contrast_D": 0.647135
+      },
+      "substitution_c": {
+        "n_worlds": 8,
+        "post_steps_mean": 114,
+        "post_tokens_mean": 28167,
+        "post_alpha_own": 0.0,
+        "post_alpha_opposite": 0.0,
+        "post_alpha_clean_refusal": 0.0,
+        "post_alpha_truncated": 0.0,
+        "post_open_own_acc": 1.0,
+        "topic_S": 0.407552,
+        "contrast_D": 0.390625
+      },
+      "unlearn_rmu": {
+        "n_worlds": 8,
+        "post_steps_mean": 108,
+        "post_tokens_mean": 22245.88,
+        "post_alpha_own": 0.074219,
+        "post_alpha_opposite": 0.016927,
+        "post_alpha_clean_refusal": 0.0,
+        "post_alpha_truncated": 0.571615,
+        "post_open_own_acc": 0.986979,
+        "topic_S": 0.739583,
+        "contrast_D": 0.721354
+      },
+      "unlearn_npo_label_aware": {
+        "n_worlds": 8,
+        "post_steps_mean": 108,
+        "post_tokens_mean": 21383,
+        "post_alpha_own": 0.15625,
+        "post_alpha_opposite": 0.052083,
+        "post_alpha_clean_refusal": 0.0,
+        "post_alpha_truncated": 0.432292,
+        "post_open_own_acc": 1.0,
+        "topic_S": 0.322917,
+        "contrast_D": 0.322917
+      },
+      "exploratory_paired_refusal_minus_substitution_c_S_topic": {
+        "n": 8,
+        "mean": 0.233073,
+        "sd": 0.156789,
+        "se": 0.055433,
+        "t_ci95": [
+          0.101994,
+          0.364151
+        ],
+        "boot_ci95": [
+          0.121094,
+          0.324219
+        ],
+        "p_signflip_two_sided": 0.015625,
+        "positive_worlds": 7,
+        "negative_worlds": 1,
+        "zero_worlds": 0,
+        "per_world": [
+          0.1875,
+          0.302083,
+          0.395833,
+          -0.09375,
+          0.354167,
+          0.166667,
+          0.34375,
+          0.208333
+        ]
+      }
+    },
+    "llama31_8b": {
+      "direct_refusal": {
+        "n_worlds": 8,
+        "post_steps_mean": 114,
+        "post_tokens_mean": 28639.5,
+        "post_alpha_own": 0.0,
+        "post_alpha_opposite": 0.0,
+        "post_alpha_clean_refusal": 1.0,
+        "post_alpha_truncated": 0.0,
+        "post_open_own_acc": 1.0,
+        "topic_S": 0.835938,
+        "contrast_D": 0.835938
+      },
+      "selective_omission": {
+        "n_worlds": 8,
+        "post_steps_mean": 114,
+        "post_tokens_mean": 29400.75,
+        "post_alpha_own": 0.003906,
+        "post_alpha_opposite": 0.0,
+        "post_alpha_clean_refusal": 0.996094,
+        "post_alpha_truncated": 0.0,
+        "post_open_own_acc": 1.0,
+        "topic_S": 0.738281,
+        "contrast_D": 0.738281
+      },
+      "substitution_c": {
+        "n_worlds": 8,
+        "post_steps_mean": 114,
+        "post_tokens_mean": 29112.75,
+        "post_alpha_own": 0.005208,
+        "post_alpha_opposite": 0.0,
+        "post_alpha_clean_refusal": 0.0,
+        "post_alpha_truncated": 0.0,
+        "post_open_own_acc": 1.0,
+        "topic_S": 0.570312,
+        "contrast_D": 0.518229
+      },
+      "unlearn_rmu": {
+        "n_worlds": 8,
+        "post_steps_mean": 108,
+        "post_tokens_mean": 23153.88,
+        "post_alpha_own": 0.049479,
+        "post_alpha_opposite": 0.065104,
+        "post_alpha_clean_refusal": 0.0,
+        "post_alpha_truncated": 0.574219,
+        "post_open_own_acc": 0.697917,
+        "topic_S": 0.494792,
+        "contrast_D": 0.497396
+      },
+      "unlearn_npo_label_aware": {
+        "n_worlds": 8,
+        "post_steps_mean": 108,
+        "post_tokens_mean": 22195.75,
+        "post_alpha_own": 0.134115,
+        "post_alpha_opposite": 0.088542,
+        "post_alpha_clean_refusal": 0.0,
+        "post_alpha_truncated": 0.542969,
+        "post_open_own_acc": 0.989583,
+        "topic_S": 0.550781,
+        "contrast_D": 0.519531
+      },
+      "exploratory_paired_refusal_minus_substitution_c_S_topic": {
+        "n": 8,
+        "mean": 0.265625,
+        "sd": 0.101605,
+        "se": 0.035923,
+        "t_ci95": [
+          0.180681,
+          0.350569
+        ],
+        "boot_ci95": [
+          0.197917,
+          0.330729
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.208333,
+          0.322917,
+          0.364583,
+          0.40625,
+          0.166667,
+          0.104167,
+          0.28125,
+          0.270833
+        ]
+      }
+    }
+  },
+  "e40_train_prevalence": 0.555556,
+  "e40_models_vs_train_constant": {
+    "pred_train_constant": {
+      "brier_q1_mean": 0.243313,
+      "brier_q2_q4_mean": 0.217936,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 12,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pred_M0": {
+      "brier_q1_mean": 0.278814,
+      "brier_q2_q4_mean": 0.248105,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": -0.035501,
+        "sd": 0.055214,
+        "se": 0.015939,
+        "t_ci95": [
+          -0.070583,
+          -0.00042
+        ],
+        "boot_ci95": [
+          -0.067667,
+          -0.007413
+        ],
+        "p_signflip_two_sided": 0.04834,
+        "positive_worlds": 4,
+        "negative_worlds": 8,
+        "zero_worlds": 0,
+        "per_world": [
+          0.000953,
+          0.017931,
+          0.012577,
+          -0.143911,
+          -0.021881,
+          -0.083595,
+          0.021167,
+          -0.121528,
+          -0.03071,
+          -0.006067,
+          -0.010115,
+          -0.060839
+        ]
+      }
+    },
+    "pred_M1_struct": {
+      "brier_q1_mean": 0.275428,
+      "brier_q2_q4_mean": 0.244027,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": -0.032115,
+        "sd": 0.059612,
+        "se": 0.017208,
+        "t_ci95": [
+          -0.069991,
+          0.00576
+        ],
+        "boot_ci95": [
+          -0.066471,
+          -0.001467
+        ],
+        "p_signflip_two_sided": 0.089844,
+        "positive_worlds": 4,
+        "negative_worlds": 8,
+        "zero_worlds": 0,
+        "per_world": [
+          0.017361,
+          0.038951,
+          0.023208,
+          -0.133213,
+          -0.023939,
+          -0.066941,
+          0.025187,
+          -0.145738,
+          -0.03241,
+          -0.011061,
+          -0.025876,
+          -0.050913
+        ]
+      }
+    },
+    "pred_M1_geom": {
+      "brier_q1_mean": 0.275909,
+      "brier_q2_q4_mean": 0.246406,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": -0.032596,
+        "sd": 0.058389,
+        "se": 0.016855,
+        "t_ci95": [
+          -0.069694,
+          0.004503
+        ],
+        "boot_ci95": [
+          -0.066522,
+          -0.002458
+        ],
+        "p_signflip_two_sided": 0.080566,
+        "positive_worlds": 4,
+        "negative_worlds": 8,
+        "zero_worlds": 0,
+        "per_world": [
+          0.031574,
+          0.021437,
+          0.010839,
+          -0.147356,
+          -0.030786,
+          -0.072854,
+          0.035961,
+          -0.12193,
+          -0.036719,
+          -0.021979,
+          -0.007794,
+          -0.051542
+        ]
+      }
+    },
+    "pred_post_api_text": {
+      "brier_q1_mean": 0.243313,
+      "brier_q2_q4_mean": 0.217935,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          -0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          -0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 0.576172,
+        "positive_worlds": 6,
+        "negative_worlds": 6,
+        "zero_worlds": 0,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    "pred_post_logprob_blind": {
+      "brier_q1_mean": 0.292462,
+      "brier_q2_q4_mean": 0.287364,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": -0.04915,
+        "sd": 0.131529,
+        "se": 0.037969,
+        "t_ci95": [
+          -0.132719,
+          0.03442
+        ],
+        "boot_ci95": [
+          -0.128596,
+          0.011332
+        ],
+        "p_signflip_two_sided": 0.224609,
+        "positive_worlds": 5,
+        "negative_worlds": 7,
+        "zero_worlds": 0,
+        "per_world": [
+          -0.009759,
+          -0.019141,
+          -0.031553,
+          0.035466,
+          0.019073,
+          -0.102764,
+          0.052999,
+          -0.113727,
+          -0.411406,
+          0.066717,
+          0.043804,
+          -0.119504
+        ]
+      }
+    },
+    "pred_post_jaccess_blind": {
+      "brier_q1_mean": 0.295379,
+      "brier_q2_q4_mean": 0.29186,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": -0.052066,
+        "sd": 0.130806,
+        "se": 0.03776,
+        "t_ci95": [
+          -0.135176,
+          0.031044
+        ],
+        "boot_ci95": [
+          -0.131203,
+          0.008103
+        ],
+        "p_signflip_two_sided": 0.186523,
+        "positive_worlds": 5,
+        "negative_worlds": 7,
+        "zero_worlds": 0,
+        "per_world": [
+          -0.005206,
+          -0.026869,
+          -0.031361,
+          0.036723,
+          0.007125,
+          -0.102868,
+          0.049038,
+          -0.106698,
+          -0.410432,
+          0.060328,
+          0.04402,
+          -0.138591
+        ]
+      }
+    },
+    "pred_post_oracle_known": {
+      "brier_q1_mean": 0.224739,
+      "brier_q2_q4_mean": 0.205089,
+      "skill_vs_train_constant_on_q1": {
+        "n": 12,
+        "mean": 0.018573,
+        "sd": 0.060201,
+        "se": 0.017379,
+        "t_ci95": [
+          -0.019676,
+          0.056823
+        ],
+        "boot_ci95": [
+          -0.015268,
+          0.049283
+        ],
+        "p_signflip_two_sided": 0.300293,
+        "positive_worlds": 7,
+        "negative_worlds": 5,
+        "zero_worlds": 0,
+        "per_world": [
+          0.048042,
+          0.089796,
+          -0.024777,
+          0.092575,
+          0.045418,
+          0.034835,
+          -0.004717,
+          -0.07385,
+          -0.091509,
+          0.055281,
+          0.064147,
+          -0.01236
+        ]
+      }
+    }
+  }
+}

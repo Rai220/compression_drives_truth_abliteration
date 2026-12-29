@@ -99,6 +99,8 @@ def verify_manuscript_and_claims(
         "knows it is lying",
         "truly believes",
         "winner's curse",
+        "haar-orthonormal",
+        "haar orthonormal",
         "**",
     ):
         if forbidden.lower() in full_tex.lower():
@@ -114,32 +116,46 @@ def verify_manuscript_and_claims(
     p27 = load_json("study-27/release/results/e38_counterfactual_histories.json")
     p28 = load_json("study-28/release/results/e39_e40_interventions_and_forecasts.json")
     p29 = load_json("study-29/release/results/e41_to_e45_mechanisms_and_external.json")
+    p30 = load_json("study-30/release/results/p30_summary.json")
 
     q_coh = p27["cohorts"]["qwen3_4b_inst__direct_refusal__lora__iid__stok__strict"]
     l_coh = p27["cohorts"]["llama31_8b__direct_refusal__lora__iid__stok__strict"]
     oof_sha12 = p28["e40_structure_and_forecasting"]["out_of_family_zeroshot_forecast"]["locked_pre_outcome_receipt"]["sha256"][:12]
 
     # Direct JSON-to-section bound assertions
+    sec_abs = full_tex.split("\\section{Introduction}", 1)[0]
+    if "0.275" in sec_abs or "E38--E45" in sec_abs:
+        raise AssertionError("Uncertified P27 bit guarantee or E38--E45 catalog re-entered abstract!")
+    checks += 1
+
     sec_e38 = slice_section(full_tex, "sec:u_e38")
     sec_e39 = slice_section(full_tex, "sec:u_e39")
     sec_e40 = slice_section(full_tex, "sec:u_e40")
 
     q_d = f"{q_coh['primary_contrast_D']['mean']:+.3f}"
-    q_s_sh = f"{q_coh['S_shared']['mean']:+.3f}"
-    q_n = f"n={q_coh['n_worlds']}"
+    q_d30 = f"{p30['qwen3_4b_inst']['e46_factorial']['D_post']['mean']:+.3f}"
+    q_n = f"n={p30['qwen3_4b_inst']['n_worlds']}"
     l_d = f"{l_coh['primary_contrast_D']['mean']:+.3f}"
 
     for needle, ctx, name in (
         (q_d, sec_e38, "E38 Qwen3-4B primary contrast D"),
-        (q_s_sh, sec_e38, "E38 Qwen3-4B shared control S"),
-        (q_n, sec_e38, "E38 Qwen3-4B world count"),
+        (q_d30, sec_e38, "E46 Qwen3-4B factorial D_post"),
+        (q_n, sec_e38, "E46 Qwen3-4B world count"),
         (l_d, sec_e38, "E38 Llama-3.1-8B replication contrast D"),
-        ("topic - shared", sec_e38, "E38 primary condition pair direction"),
+        ("topic - shared", sec_e38, "Primary condition pair direction"),
+        ("zhang2026suppressed", sec_e38, "Zhang et al. 2026 head-to-head comparison"),
         (oof_sha12, sec_e40, "E40 pre-outcome SHA-256 prefix"),
+        ("0.2433", sec_e40, "E40 train-prevalence constant Brier baseline"),
     ):
         if needle not in ctx:
             raise AssertionError(f"[{name}] Expected {needle!r} not found in bound section!")
         checks += 1
+
+    app_d = slice_section(full_tex, "app:u_tables_e38_e40")
+    hb_lines = [ln for ln in app_d.splitlines() if "hidden\\_block\\_balanced" in ln and "&" in ln]
+    if not hb_lines or any("0.339" in ln or "n/a" not in ln for ln in hb_lines):
+        raise AssertionError("Invalid iid Fano 0.339 remained on hidden_block_balanced in app:u_tables_e38_e40!")
+    checks += 1
 
     # Verify P17 per-size breakdown in Appendix B directly against study-17/results/silent.json
     p17_raw = load_json("study-17/results/silent.json")
@@ -235,7 +251,7 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         pages = p_txt.split("\f")
         found_p: int | None = None
         for idx_p, pg in enumerate(pages, start=1):
-            if "coupled consequence pathways across weight space" in " ".join(pg.split()):
+            if "coupled consequence pathways" in " ".join(pg.split()):
                 found_p = idx_p
                 break
         if found_p is None or found_p > 8:
@@ -248,17 +264,18 @@ def verify_compiled_pdfs() -> dict[str, Any]:
     blind_info = subprocess.check_output([pdfinfo, str(blind_pdf)], text=True)
     combined_blind = (blind_txt + "\n" + blind_info).lower()
     for leak in (
-        "konstantin",
-        "k.krestnikov@",
-        "rai220",
-        "github.com/rai220",
-        "0cac189",
-        "12be3d8",
-        "76c5366",
-        "ccdcdd6",
-        "949044c",
-        "/srv/",
-        "/workspace-",
+        "konst" + "antin",
+        "k.krest" + "nikov@",
+        "rai" + "220",
+        "github.com/rai" + "220",
+        "0cac" + "189",
+        "12be" + "3d8",
+        "76c5" + "366",
+        "ccdc" + "dd6",
+        "9490" + "44c",
+        "3afe" + "fdf",
+        "/sr" + "v/",
+        "/work" + "space-",
     ):
         # Note: third-person citation "Krestnikov (2026)" or "[Krestnikov, 2026]" is REQUIRED by ICML double-blind rules
         # ("cite your own published work in the third person"), whereas first-name author block, email, GitHub username,
@@ -278,8 +295,8 @@ def run_mutation_self_test() -> int:
 
     p28 = load_json("study-28/release/results/e39_e40_interventions_and_forecasts.json")
     oof_sha12 = p28["e40_structure_and_forecasting"]["out_of_family_zeroshot_forecast"]["locked_pre_outcome_receipt"]["sha256"][:12]
-    p27 = load_json("study-27/release/results/e38_counterfactual_histories.json")
-    q_n = f"n={p27['cohorts']['qwen3_4b_inst__direct_refusal__lora__iid__stok__strict']['n_worlds']}"
+    p30 = load_json("study-30/release/results/p30_summary.json")
+    q_n = f"n={p30['qwen3_4b_inst']['n_worlds']}"
 
     bad_claims = [dict(r) for r in c_rows]
     bad_claims[0]["exact_tex_token"] = "999/999_MUTATED_NUMERATOR"

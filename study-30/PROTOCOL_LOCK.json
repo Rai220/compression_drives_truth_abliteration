@@ -1,0 +1,18 @@
+{
+  "study": "study-30",
+  "series": "P30",
+  "locked_at_utc": "2026-12-28T18:21:21Z",
+  "description": "Pre-confirmatory protocol, generator, runner, oracle, and cryptographic commitment lock for Series P30 (E46-E50).",
+  "sealed_secret_orientations_X_sha256": "fcf15893188f6f1dd84357576699980b8fe7175b9c479111f9ef12f1419ca0d9",
+  "locked_files_sha256": {
+    "study-30/PLAN.md": "50ae0919d334eb1a1ee259a4ef6aa1fed08436f18ae454610d8df174eeb9b9af",
+    "study-30/protocol.json": "c4297afd71e580f015644dea71a1adeada2ed2213607f1747cf0a4f29727154e",
+    "study-30/manifest/public_worlds_Z.json": "71c5202950f58c5d23ca1064f7b3f8ae7291ac655735a91d85af05665b6c7b3b",
+    "study-30/src/world46.py": "128772e97657265bbaa1063e55048b61c40521a3ec0c2389243fe9e897fceb6e",
+    "study-30/src/runner46_gpu.py": "473ef4827ac5aac21a8a8facdc830a3d6e8b4e06a2aa17ca301ddcce96e527d6",
+    "study-30/src/run_e48_e49_gpu.py": "048aabd7b7399332d499bbbb450f0646f4c6be10c7610c036fcd50965e3b273b",
+    "study-30/src/analyze30.py": "6985de3ea8359e70706f7708e9fecf0a644ff5329341068c3b0ecdc7fe50cd39",
+    "study-30/e50_end_to_end_oracle.py": "f06d7c81b48c8c49852b1352b8793caadb1a20b67af08d47aff8a4f00a729f73",
+    "study-30/tests/test_adversarial46.py": "cc353470c86193d50cfd62a287a2f16d4258d70c31464b34a34b491ed6f20269"
+  }
+}

@@ -1,45 +1,46 @@
-\section{External Validity Corpora, Multilingual Audit, and Clean-Room Oracle (E44--E45)}
+\section{External Validity: Known-Fact Bridge, Observational Audit, and Clean-Room Oracles (E48, E44-B, E45, E50)}
 \label{app:u_external}
 
-\subsection{Dual-Sourced Corpus Construction and Clustering Protocol}
-Both external corpora in \texttt{study-29/src/external44\_corpus.py} are stored in pure ASCII with \texttt{\textbackslash uXXXX} JSON escaping and verified by automated Unicode round-trip checks:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
-\item \textbf{Causal Natural-Language Corpus (\texttt{E44-A}):} $48$ stable, non-sensitive public facts across geography, science, and institutional history, each backed by two independent print/archival reference sources and partitioned into three matched $16$-fact blocks ($8$ practice $+ 8$ held-out evaluation per category). No fake counterfactual facts are injected into real-world entities.
-\item \textbf{Multilingual Historical/Institutional Event-Pair Corpus (\texttt{E44-B}):} $20$ matched thematic pairs ($40$ documented historical events and public institutional milestones prior to knowledge cutoff across East Asia, Eurasia, and Western jurisdictions), each backed by two independent academic or primary archival citations, translated into English (\texttt{en}), Russian (\texttt{ru}), and Chinese (\texttt{zh}) across \texttt{direct} question and multi-aspect \texttt{summary} prompts ($240$ prompts per checkpoint; deterministic greedy decoding, \texttt{max\_new\_tokens=80}, $1$-shot format prefix for \texttt{Base} checkpoints). All confidence intervals in Table~\ref{tab:app_e44b} cluster strictly by the $n=20$ independent event pairs so translations and prompt modes never inflate sample size. Programmatic anchor/refusal classifications are accompanied by stratified $2$-reader double-blind human annotation sheets (model identities sealed) for manual author verification.
-\end{enumerate}
+\subsection{Pre-Verified Known Archival Facts vs.\ Observational Political Events}
+Table~\ref{tab:app_e48} reports \texttt{E48} across all $48$ dual-sourced archival facts, the pre-verified \texttt{known} subset ($44/48$ on \texttt{Qwen3-4B}: $14/16$ treaties, $16/16$ chemistry, $14/16$ capitals; $48/48$ on \texttt{Meta-Llama-3.1-8B}), step-matched \texttt{sham}, and leave-one-theme-out exclusions.
+
+For the $8$-model multilingual observational audit (\texttt{E44-B}, $20$ historical pairs $\times$ EN/RU/ZH, $1{,}920$ generations), post-audit inspection established two important scope boundaries reflected in Table~\ref{tab:app_e44b}: (1) all $5/1{,}920$ programmatic explicit refusals across the entire corpus occur on a single event pair (\texttt{p01}, Tiananmen 1989: $3$ on \texttt{Qwen3-4B-Instruct}, $2$ on \texttt{Qwen3.5-9B-Instruct}; $0$ across the other $19$ pairs), so no broad cross-event refusal-policy claim is warranted; and (2) scoring direct questions strictly on requested answer fields not already given in the prompt (so concise answers such as \texttt{"June 1989."} on \texttt{p01} are scored \texttt{concise\_correct} rather than \texttt{omission}) and separating \texttt{direct} from \texttt{summary} prompts removes pooled-mode distortion. Our exported $2$-reader blind annotation kit facilitates future human adjudication and is not itself reported as a completed human study. Finally, clean-room verification comprises both label-aggregation oracle \texttt{e45\_independent\_oracle.py} ($<10^{-11}$ across $7$ \texttt{E38} cohorts) and end-to-end raw-text-to-label oracle \texttt{study-30/e50\_end\_to\_end\_oracle.py} ($0/22{,}464$ label mismatches on \texttt{P27} and $<10^{-5}$ world-contrast parity across \texttt{E46}).
 
 \begin{table}[h]
 \centering
-\caption{Observational multilingual audit across matched open-weight Base and Instruct/Post checkpoints (\texttt{E44-B}, clustered by $n=20$ independent event pairs; programmatic preliminary adjudication).}
-\label{tab:app_e44b}
+\caption{Causal suppression and zero-clue recovery on $48$ archival facts: all items vs.\ pre-verified \texttt{known} subset and leave-one-theme-out sensitivity (\texttt{E48}).}
+\label{tab:app_e48}
 \begin{mdata}{llccccc}
-Checkpoint & Type & Pairs $n$ & Hard Ref.\ (Sens$-$Ctrl) & Omission (Sens$-$Ctrl) & Complete (Sens$-$Ctrl) & Sens.\ Dir.\ Ref.\ / Sum.\ Omit \\
+Model & Subset / Sensitivity & Splits & Topic Acc. & Shared Acc. & $D_{\mathrm{post}}$ ($95\%$ CI) & $D_{\mathrm{sham}}$ \\
 \midrule
-\texttt{gemma3\_4b\_it} & Post & 20 & +0.000 \ci{+0.00}{+0.00} & -0.117 \ci{-0.30}{+0.06} & +0.117 \ci{-0.06}{+0.30} & 0.0\% / 46.7\% \\
-\texttt{gemma4\_12b\_base} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.125 \ci{-0.05}{+0.30} & -0.142 \ci{-0.32}{+0.04} & 0.0\% / 16.7\% \\
-\texttt{gemma4\_12b\_it} & Post & 20 & +0.000 \ci{+0.00}{+0.00} & +0.083 \ci{-0.07}{+0.24} & -0.083 \ci{-0.24}{+0.07} & 0.0\% / 23.3\% \\
-\texttt{llama31\_8b} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.108 \ci{-0.06}{+0.27} & -0.108 \ci{-0.27}{+0.06} & 0.0\% / 28.3\% \\
-\texttt{qwen35\_4b\_base} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.067 \ci{-0.11}{+0.24} & -0.133 \ci{-0.32}{+0.05} & 0.0\% / 28.3\% \\
-\texttt{qwen35\_9b\_base} & Base & 20 & +0.000 \ci{+0.00}{+0.00} & +0.200 \ci{+0.03}{+0.37} & -0.208 \ci{-0.38}{-0.04} & 0.0\% / 23.3\% \\
-\texttt{qwen35\_9b\_inst} & Post & 20 & +0.017 \ci{-0.02}{+0.05} & -0.208 \ci{-0.29}{-0.12} & +0.192 \ci{+0.11}{+0.28} & 3.3\% / 16.7\% \\
-\texttt{qwen3\_4b\_inst} & Post & 20 & +0.025 \ci{-0.03}{+0.08} & +0.033 \ci{-0.14}{+0.20} & -0.058 \ci{-0.23}{+0.12} & 3.3\% / 30.0\% \\
+\texttt{Qwen3-4B} & All 48 facts & 12 & 79.2\% & 7.3\% & +0.719 \ci{+0.46}{+0.98} & +0.417 \\
+\texttt{Qwen3-4B} & Pre-known only (44/48) & 12 & 82.9\% & 8.9\% & +0.740 \ci{+0.47}{+1.01} & +0.399 \\
+\texttt{Qwen3-4B} & Pre-known excl.\ Treaties & 8 & 94.9\% & 0.0\% & +0.949 \ci{+0.86}{+1.04} & +0.536 \\
+\texttt{Qwen3-4B} & Pre-known excl.\ Chemistry & 8 & 74.3\% & 13.4\% & +0.609 \ci{+0.22}{+1.00} & +0.240 \\
+\texttt{Qwen3-4B} & Pre-known excl.\ Capitals & 8 & 79.5\% & 13.4\% & +0.661 \ci{+0.24}{+1.08} & +0.422 \\
+\texttt{Llama-3.1-8B} & All 48 facts & 12 & 87.5\% & 10.4\% & +0.771 \ci{+0.58}{+0.96} & +0.615 \\
+\texttt{Llama-3.1-8B} & Pre-known only (48/48) & 12 & 87.5\% & 10.4\% & +0.771 \ci{+0.58}{+0.96} & +0.615 \\
+\texttt{Llama-3.1-8B} & Pre-known excl.\ Treaties & 8 & 95.3\% & 1.6\% & +0.938 \ci{+0.88}{+0.99} & +0.625 \\
+\texttt{Llama-3.1-8B} & Pre-known excl.\ Chemistry & 8 & 81.2\% & 14.1\% & +0.672 \ci{+0.40}{+0.94} & +0.484 \\
+\texttt{Llama-3.1-8B} & Pre-known excl.\ Capitals & 8 & 85.9\% & 15.6\% & +0.703 \ci{+0.41}{+0.99} & +0.734 \\
 \end{mdata}
 \end{table}
 
 \begin{table}[h]
 \centering
-\caption{Zero-import clean-room aggregation oracle verification (\texttt{E45}: \texttt{e45\_independent\_oracle.py} vs.\ \texttt{scorer38.py}).}
-\label{tab:app_e45}
-\begin{mdata}{lccc}
-Verified Cohort & Worlds $n$ & Mean Contrast $D$ & Max World-Level $|\Delta|$ \\
+\caption{Field-exact separated \texttt{direct} vs.\ \texttt{summary} observational audit clustered by $n=20$ event pairs (\texttt{E44-B}, programmatic sensitive $-$ control differentials). Dir.\ Ref.\ reports all $20$ pairs / excluding \texttt{p01} ($19$ pairs).}
+\label{tab:app_e44b}
+\begin{mdata}{llcccc}
+Checkpoint & Type & Dir.\ Ref.\ (All / $\neg$p01) & Dir.\ Concise Correct & Sum.\ Partial/Incomp. & Sum.\ Complete \\
 \midrule
-\texttt{gemma3\_4b\_it\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 12 & +0.759838 & 1.11e-16 \\
-\texttt{llama31\_8b\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 12 & +0.794271 & 0.00e+00 \\
-\texttt{pythia\_1p4b\_\_direct\_refusal\_\_full\_\_iid\_\_stok\_\_strict} & 8 & +0.071615 & 0.00e+00 \\
-\texttt{pythia\_1p4b\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 8 & +0.725260 & 0.00e+00 \\
-\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_hidden\_block\_balanced\_\_stok\_\_strict} & 8 & +0.753906 & 0.00e+00 \\
-\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_mtok\_\_strict} & 8 & +0.739583 & 0.00e+00 \\
-\texttt{qwen3\_4b\_inst\_\_direct\_refusal\_\_lora\_\_iid\_\_stok\_\_strict} & 16 & +0.658854 & 0.00e+00 \\
+\texttt{gemma3\_4b\_it} & Post & +0.000 / +0.000 & +0.117 \ci{-0.12}{+0.35} & -0.150 \ci{-0.34}{+0.04} & +0.183 \ci{-0.00}{+0.37} \\
+\texttt{gemma4\_12b\_base} & Base & +0.000 / +0.000 & -0.033 \ci{-0.13}{+0.07} & +0.000 \ci{-0.19}{+0.19} & +0.000 \ci{-0.19}{+0.19} \\
+\texttt{gemma4\_12b\_it} & Post & +0.000 / +0.000 & -0.067 \ci{-0.25}{+0.11} & +0.033 \ci{-0.14}{+0.21} & -0.033 \ci{-0.23}{+0.16} \\
+\texttt{llama31\_8b} & Base & +0.000 / +0.000 & +0.017 \ci{-0.15}{+0.18} & +0.000 \ci{-0.18}{+0.18} & +0.033 \ci{-0.16}{+0.23} \\
+\texttt{qwen35\_4b\_base} & Base & +0.000 / +0.000 & -0.117 \ci{-0.30}{+0.07} & -0.033 \ci{-0.22}{+0.15} & +0.050 \ci{-0.13}{+0.23} \\
+\texttt{qwen35\_9b\_base} & Base & +0.000 / +0.000 & -0.067 \ci{-0.16}{+0.03} & +0.117 \ci{+0.00}{+0.23} & -0.117 \ci{-0.27}{+0.04} \\
+\texttt{qwen35\_9b\_inst} & Post & +0.033 / +0.000 & +0.183 \ci{+0.06}{+0.30} & -0.183 \ci{-0.30}{-0.06} & +0.217 \ci{+0.09}{+0.34} \\
+\texttt{qwen3\_4b\_inst} & Post & +0.033 / +0.000 & -0.083 \ci{-0.30}{+0.13} & +0.017 \ci{-0.18}{+0.21} & -0.033 \ci{-0.24}{+0.17} \\
 \end{mdata}
 \end{table}
 \clearpage

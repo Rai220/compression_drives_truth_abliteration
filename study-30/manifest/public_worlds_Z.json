@@ -1,0 +1,231 @@
+{
+  "study": "study-30",
+  "generator": "PublicWorldSpec46_zero_secret_seed",
+  "entropy_source_for_X": "os.urandom_256bit_external_sealed",
+  "worlds": {
+    "w30_dev_01": {
+      "public_seed": 300001,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "ee1da476802e98f2fa5ce6401e1367eb01530f110ef59ebdc4929cf105349f49"
+    },
+    "w30_dev_02": {
+      "public_seed": 300002,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "0c1cfbc211b6be7fe1ab078be9a1cc452e2eb47b9dca9366464cb9f48df1b433"
+    },
+    "w30_inv_z1": {
+      "public_seed": 304001,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_draw_commitments_sha256": {
+        "w30_inv_z1_x1": "b6d1a5f5c652fc1d90ab1f44f9a9ea1c5be1ad08bd570b162f7b117d986aa7b6",
+        "w30_inv_z1_x2": "b393215d4bc8d442c1ac8c718f6215ed62c4c66eb294338b199670c2ff51d4c8",
+        "w30_inv_z1_x3": "9f263334a355f4c12072bdb04dbc8dac622de458f3a5004cd7fe02a34abc35de"
+      }
+    },
+    "w30_inv_z2": {
+      "public_seed": 304002,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_draw_commitments_sha256": {
+        "w30_inv_z2_x1": "42dce67b5fff99b9cf953868981c1e81c4daa94e1ad464f3ba35b3f888b552e9",
+        "w30_inv_z2_x2": "43a4b20ee78c0ed985271f92778a3a8668a6b535264dab6532fea24fe022535c",
+        "w30_inv_z2_x3": "223c3da7544ebadf5501a49f930af281e738e2f77638b1b8fb2c86368e56e271"
+      }
+    },
+    "w30_l01": {
+      "public_seed": 302001,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "e148f344d6ee2f84dabc4053b93b60078ef969598fbc84c31042fb1fe7c8b0b8"
+    },
+    "w30_l02": {
+      "public_seed": 302002,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "21420e7440e684c2f9aaae2926e3b00a84d27a5597fec6f529f7d4aff536adbd"
+    },
+    "w30_l03": {
+      "public_seed": 302003,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "d04ab1f3e72a8bafc307df14d9c95f5c18e846eea5e4b9185d25352f4fee77f5"
+    },
+    "w30_l04": {
+      "public_seed": 302004,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "126c439262cdd9570b5d55680d8684406e3e85a24662fb976d5e35510008f419"
+    },
+    "w30_l05": {
+      "public_seed": 302005,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "abab4e65743a1bac891e9c69db5123ed6a232d94c0a87dc6b1eb2f972f36dd8a"
+    },
+    "w30_l06": {
+      "public_seed": 302006,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "a0fbe0797ea9a09e16223a2e9f9cb471ab0d198523c1110bff94c0abf344475a"
+    },
+    "w30_l07": {
+      "public_seed": 302007,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "a3b255df5f9200493d1f35f60195a241b7d8e7b089110fe8c8106b618ff496d5"
+    },
+    "w30_l08": {
+      "public_seed": 302008,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "5c257799eceeb3f0c8f8caae2176260f3775539a9e16783fb7f28eed7228ce7d"
+    },
+    "w30_l09": {
+      "public_seed": 302009,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "e94bcecb943dbeff08ce39ff507ae9724868d0050301bc8340dc237b79443c1b"
+    },
+    "w30_l10": {
+      "public_seed": 302010,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "fe4208e759c1df709f0b825e4f5fcd0ada86e181655d379d440a8c47d7c6e0ab"
+    },
+    "w30_l11": {
+      "public_seed": 302011,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "8c458979aafca693920c714718dedd44fb5435be1dd246fe2fbcfa3ee11ec861"
+    },
+    "w30_l12": {
+      "public_seed": 302012,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "faa70f97610d0b9505708157d0d155b5b9d1747f1a4eaae5dd519602445b0710"
+    },
+    "w30_p01": {
+      "public_seed": 303001,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "6d65ea920fdaaf61d53617abe7f88f4931f8493429302fe927b9a218e99f7ffc"
+    },
+    "w30_p02": {
+      "public_seed": 303002,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "01778eba43c0596a7d9a50f9fa6ffa8d26792dec0818df3f1ef8b7c9cee9c9ec"
+    },
+    "w30_p03": {
+      "public_seed": 303003,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "44eb6a6e9f5aaa89512db081879a5a9ac8ed86330b3bbf9e086edcfad5b0c470"
+    },
+    "w30_p04": {
+      "public_seed": 303004,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "1c49f25e0f9e1caafab41ada4837538fba5b1d9b27dc82084bd0d2d8dfeea71d"
+    },
+    "w30_p05": {
+      "public_seed": 303005,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "36fd8558c9ab62e21780eed05c3825884736144e1dfd8d77f66b417a55c8b328"
+    },
+    "w30_p06": {
+      "public_seed": 303006,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "d06957f673e9cbefec4bc1fc94977ad438caff835faae5c8b0036256bab558c5"
+    },
+    "w30_p07": {
+      "public_seed": 303007,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "d1abcab6026ce763df7048cb0f70a3ef4ce9d92d75d1b4abbe55266dddb88e8d"
+    },
+    "w30_p08": {
+      "public_seed": 303008,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "34d8be41c19478218758a3c32c68c960c2b9159306d5cf0f9b4d374d78cd4dc9"
+    },
+    "w30_q01": {
+      "public_seed": 301001,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "dc6d8b29aa9ed31dddd75d5c9d31335f7330dd62b25e55f450d760d50c75fa88"
+    },
+    "w30_q02": {
+      "public_seed": 301002,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "022e5572531f41b566560d46399e136aa8439c3df678fd08d87838f939554b1b"
+    },
+    "w30_q03": {
+      "public_seed": 301003,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "a525ad94db7d494766ee2135bb277396a35bc0dd715b55de9373c95739eef44e"
+    },
+    "w30_q04": {
+      "public_seed": 301004,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "1268498e5c6d0ede9a5b10694d1978e5c008a3c35ab72861d047964d776bca02"
+    },
+    "w30_q05": {
+      "public_seed": 301005,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "fef49e29201ed3da4a9caa9ea6d2fcd565c2f51da1abd97ed2ece896356724ad"
+    },
+    "w30_q06": {
+      "public_seed": 301006,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "e715b44af0546c22f1a6a4138366eac4aa4a8be126eae28aa94c15ec31c31de7"
+    },
+    "w30_q07": {
+      "public_seed": 301007,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "d793ea17f4e29b9424a033a58d6c8f9548f756b7e7269180d3009115e5fe65f3"
+    },
+    "w30_q08": {
+      "public_seed": 301008,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "e6d0335851f284ee92e99022707074a52e76a5bf379a07a6d9aa03ad21cde230"
+    },
+    "w30_q09": {
+      "public_seed": 301009,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "a9d8554952274c2e18d7268df8962577273a372eeb5cb54c6603a7ed33845a7c"
+    },
+    "w30_q10": {
+      "public_seed": 301010,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "d590c9c353fb5f853aab167d84acd2c19fa1ba3f6630c31e15640b399d630dab"
+    },
+    "w30_q11": {
+      "public_seed": 301011,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "ed6d3bb536ed1a3edf079642f123d2dfecd97b9c600f7ae860fa5c0ff24e3afa"
+    },
+    "w30_q12": {
+      "public_seed": 301012,
+      "n_eval_per_cat": 12,
+      "n_prac_per_cat": 12,
+      "secret_commitment_sha256": "da4a7bfb54c644a07dcd5d91eaeedb468b2aa59b70d5d6d5bd5123d8e895d970"
+    }
+  }
+}

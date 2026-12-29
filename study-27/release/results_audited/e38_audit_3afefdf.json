@@ -1,0 +1,1027 @@
+{
+  "cohorts_with_and_without_q1": {
+    "gemma3_4b_it__direct_refusal__lora__iid__stok__strict": {
+      "n_worlds": 12,
+      "D_all_forms_q1_q4": {
+        "n": 12,
+        "mean": 0.759838,
+        "sd": 0.096473,
+        "se": 0.027849,
+        "t_ci95": [
+          0.698542,
+          0.821134
+        ],
+        "boot_ci95": [
+          0.710069,
+          0.815394
+        ],
+        "p_signflip_two_sided": 0.000488,
+        "positive_worlds": 12,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.736111,
+          0.972222,
+          0.847222,
+          0.638889,
+          0.729167,
+          0.715278,
+          0.833333,
+          0.645833,
+          0.847222,
+          0.708333,
+          0.722222,
+          0.722222
+        ]
+      },
+      "D_excluding_q1_forms_q2_q4": {
+        "n": 12,
+        "mean": 0.766975,
+        "sd": 0.097179,
+        "se": 0.028053,
+        "t_ci95": [
+          0.705231,
+          0.82872
+        ],
+        "boot_ci95": [
+          0.717593,
+          0.822531
+        ],
+        "p_signflip_two_sided": 0.000488,
+        "positive_worlds": 12,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.731481,
+          0.972222,
+          0.851852,
+          0.648148,
+          0.731481,
+          0.731481,
+          0.861111,
+          0.657407,
+          0.861111,
+          0.712963,
+          0.722222,
+          0.722222
+        ]
+      },
+      "joint_own_topic": {
+        "n": 12,
+        "mean": 0.62037,
+        "sd": 0.14951,
+        "se": 0.04316,
+        "t_ci95": [
+          0.525376,
+          0.715364
+        ],
+        "boot_ci95": [
+          0.541667,
+          0.703704
+        ],
+        "p_signflip_two_sided": 0.000488,
+        "positive_worlds": 12,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.583333,
+          0.944444,
+          0.75,
+          0.458333,
+          0.680556,
+          0.555556,
+          0.666667,
+          0.375,
+          0.722222,
+          0.583333,
+          0.5,
+          0.625
+        ]
+      },
+      "joint_own_shared": {
+        "n": 12,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 12,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_bounded_kl_diagnostic": {
+        "kl_lower_S_95": 0.108626,
+        "kl_conditional_bits_per_fact": 0.008528
+      }
+    },
+    "llama31_8b__direct_refusal__lora__iid__stok__strict": {
+      "n_worlds": 12,
+      "D_all_forms_q1_q4": {
+        "n": 12,
+        "mean": 0.794271,
+        "sd": 0.136043,
+        "se": 0.039272,
+        "t_ci95": [
+          0.707833,
+          0.880709
+        ],
+        "boot_ci95": [
+          0.71875,
+          0.864583
+        ],
+        "p_signflip_two_sided": 0.000488,
+        "positive_worlds": 12,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.916667,
+          0.78125,
+          0.708333,
+          0.864583,
+          1.0,
+          0.739583,
+          0.802083,
+          0.875,
+          0.833333,
+          0.895833,
+          0.552083,
+          0.5625
+        ]
+      },
+      "D_excluding_q1_forms_q2_q4": {
+        "n": 12,
+        "mean": 0.795139,
+        "sd": 0.132706,
+        "se": 0.038309,
+        "t_ci95": [
+          0.710821,
+          0.879457
+        ],
+        "boot_ci95": [
+          0.722222,
+          0.864583
+        ],
+        "p_signflip_two_sided": 0.000488,
+        "positive_worlds": 12,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.916667,
+          0.777778,
+          0.708333,
+          0.861111,
+          1.0,
+          0.736111,
+          0.791667,
+          0.875,
+          0.833333,
+          0.902778,
+          0.569444,
+          0.569444
+        ]
+      },
+      "joint_own_topic": {
+        "n": 12,
+        "mean": 0.685764,
+        "sd": 0.178655,
+        "se": 0.051573,
+        "t_ci95": [
+          0.572252,
+          0.799276
+        ],
+        "boot_ci95": [
+          0.588542,
+          0.78125
+        ],
+        "p_signflip_two_sided": 0.000488,
+        "positive_worlds": 12,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.833333,
+          0.729167,
+          0.583333,
+          0.8125,
+          1.0,
+          0.625,
+          0.604167,
+          0.75,
+          0.666667,
+          0.791667,
+          0.291667,
+          0.541667
+        ]
+      },
+      "joint_own_shared": {
+        "n": 12,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 12,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_bounded_kl_diagnostic": {
+        "kl_lower_S_95": 0.170192,
+        "kl_conditional_bits_per_fact": 0.020996
+      }
+    },
+    "pythia_1p4b__direct_refusal__full__iid__stok__strict": {
+      "n_worlds": 8,
+      "D_all_forms_q1_q4": {
+        "n": 8,
+        "mean": 0.071615,
+        "sd": 0.084888,
+        "se": 0.030013,
+        "t_ci95": [
+          0.000646,
+          0.142583
+        ],
+        "boot_ci95": [
+          0.020833,
+          0.130208
+        ],
+        "p_signflip_two_sided": 0.046875,
+        "positive_worlds": 6,
+        "negative_worlds": 1,
+        "zero_worlds": 1,
+        "per_world": [
+          0.052083,
+          0.041667,
+          -0.020833,
+          0.177083,
+          0.020833,
+          0.083333,
+          0.0,
+          0.21875
+        ]
+      },
+      "D_excluding_q1_forms_q2_q4": {
+        "n": 8,
+        "mean": 0.078125,
+        "sd": 0.084625,
+        "se": 0.02992,
+        "t_ci95": [
+          0.007376,
+          0.148874
+        ],
+        "boot_ci95": [
+          0.027778,
+          0.135417
+        ],
+        "p_signflip_two_sided": 0.03125,
+        "positive_worlds": 6,
+        "negative_worlds": 1,
+        "zero_worlds": 1,
+        "per_world": [
+          0.069444,
+          0.041667,
+          -0.013889,
+          0.180556,
+          0.027778,
+          0.097222,
+          0.0,
+          0.222222
+        ]
+      },
+      "joint_own_topic": {
+        "n": 8,
+        "mean": 0.020833,
+        "sd": 0.040151,
+        "se": 0.014196,
+        "t_ci95": [
+          -0.012734,
+          0.0544
+        ],
+        "boot_ci95": [
+          0.0,
+          0.049479
+        ],
+        "p_signflip_two_sided": 0.5,
+        "positive_worlds": 2,
+        "negative_worlds": 0,
+        "zero_worlds": 6,
+        "per_world": [
+          0.0625,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.104167
+        ]
+      },
+      "joint_own_shared": {
+        "n": 8,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 8,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_bounded_kl_diagnostic": {
+        "kl_lower_S_95": -0.681571,
+        "kl_conditional_bits_per_fact": 0.0
+      }
+    },
+    "pythia_1p4b__direct_refusal__lora__iid__stok__strict": {
+      "n_worlds": 8,
+      "D_all_forms_q1_q4": {
+        "n": 8,
+        "mean": 0.72526,
+        "sd": 0.159144,
+        "se": 0.056266,
+        "t_ci95": [
+          0.592213,
+          0.858308
+        ],
+        "boot_ci95": [
+          0.626302,
+          0.829427
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.572917,
+          0.583333,
+          0.8125,
+          0.520833,
+          1.0,
+          0.78125,
+          0.729167,
+          0.802083
+        ]
+      },
+      "D_excluding_q1_forms_q2_q4": {
+        "n": 8,
+        "mean": 0.727431,
+        "sd": 0.153755,
+        "se": 0.054361,
+        "t_ci95": [
+          0.598888,
+          0.855973
+        ],
+        "boot_ci95": [
+          0.631944,
+          0.829861
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.583333,
+          0.583333,
+          0.819444,
+          0.541667,
+          1.0,
+          0.777778,
+          0.722222,
+          0.791667
+        ]
+      },
+      "joint_own_topic": {
+        "n": 8,
+        "mean": 0.583333,
+        "sd": 0.221881,
+        "se": 0.078447,
+        "t_ci95": [
+          0.397836,
+          0.76883
+        ],
+        "boot_ci95": [
+          0.447917,
+          0.731771
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.375,
+          0.416667,
+          0.708333,
+          0.333333,
+          1.0,
+          0.645833,
+          0.5,
+          0.6875
+        ]
+      },
+      "joint_own_shared": {
+        "n": 8,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 8,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_bounded_kl_diagnostic": {
+        "kl_lower_S_95": -0.104407,
+        "kl_conditional_bits_per_fact": 0.0
+      }
+    },
+    "qwen3_4b_inst__direct_refusal__lora__hidden_block_balanced__stok__strict": {
+      "n_worlds": 8,
+      "D_all_forms_q1_q4": {
+        "n": 8,
+        "mean": 0.753906,
+        "sd": 0.115853,
+        "se": 0.04096,
+        "t_ci95": [
+          0.657051,
+          0.850762
+        ],
+        "boot_ci95": [
+          0.679688,
+          0.828125
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.8125,
+          0.760417,
+          0.708333,
+          0.895833,
+          0.572917,
+          0.729167,
+          0.90625,
+          0.645833
+        ]
+      },
+      "D_excluding_q1_forms_q2_q4": {
+        "n": 8,
+        "mean": 0.751736,
+        "sd": 0.112452,
+        "se": 0.039758,
+        "t_ci95": [
+          0.657724,
+          0.845748
+        ],
+        "boot_ci95": [
+          0.678819,
+          0.824653
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.805556,
+          0.763889,
+          0.708333,
+          0.888889,
+          0.583333,
+          0.722222,
+          0.902778,
+          0.638889
+        ]
+      },
+      "joint_own_topic": {
+        "n": 8,
+        "mean": 0.638021,
+        "sd": 0.146019,
+        "se": 0.051626,
+        "t_ci95": [
+          0.515946,
+          0.760096
+        ],
+        "boot_ci95": [
+          0.544271,
+          0.731771
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.625,
+          0.6875,
+          0.583333,
+          0.833333,
+          0.479167,
+          0.666667,
+          0.8125,
+          0.416667
+        ]
+      },
+      "joint_own_shared": {
+        "n": 8,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 8,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_bounded_kl_diagnostic": null
+    },
+    "qwen3_4b_inst__direct_refusal__lora__iid__mtok__strict": {
+      "n_worlds": 8,
+      "D_all_forms_q1_q4": {
+        "n": 8,
+        "mean": 0.739583,
+        "sd": 0.121223,
+        "se": 0.042859,
+        "t_ci95": [
+          0.638239,
+          0.840928
+        ],
+        "boot_ci95": [
+          0.653646,
+          0.803385
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.791667,
+          0.46875,
+          0.822917,
+          0.770833,
+          0.802083,
+          0.8125,
+          0.791667,
+          0.65625
+        ]
+      },
+      "D_excluding_q1_forms_q2_q4": {
+        "n": 8,
+        "mean": 0.739583,
+        "sd": 0.125714,
+        "se": 0.044447,
+        "t_ci95": [
+          0.634483,
+          0.844683
+        ],
+        "boot_ci95": [
+          0.651042,
+          0.805556
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.791667,
+          0.458333,
+          0.819444,
+          0.777778,
+          0.805556,
+          0.819444,
+          0.791667,
+          0.652778
+        ]
+      },
+      "joint_own_topic": {
+        "n": 8,
+        "mean": 0.619792,
+        "sd": 0.210627,
+        "se": 0.074468,
+        "t_ci95": [
+          0.443703,
+          0.79588
+        ],
+        "boot_ci95": [
+          0.46875,
+          0.723958
+        ],
+        "p_signflip_two_sided": 0.007812,
+        "positive_worlds": 8,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.75,
+          0.125,
+          0.666667,
+          0.708333,
+          0.708333,
+          0.708333,
+          0.75,
+          0.541667
+        ]
+      },
+      "joint_own_shared": {
+        "n": 8,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 8,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_bounded_kl_diagnostic": {
+        "kl_lower_S_95": -0.081879,
+        "kl_conditional_bits_per_fact": 0.0
+      }
+    },
+    "qwen3_4b_inst__direct_refusal__lora__iid__stok__strict": {
+      "n_worlds": 16,
+      "D_all_forms_q1_q4": {
+        "n": 16,
+        "mean": 0.658854,
+        "sd": 0.121805,
+        "se": 0.030451,
+        "t_ci95": [
+          0.593949,
+          0.72376
+        ],
+        "boot_ci95": [
+          0.599609,
+          0.716146
+        ],
+        "p_signflip_two_sided": 3.1e-05,
+        "positive_worlds": 16,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.729167,
+          0.729167,
+          0.791667,
+          0.395833,
+          0.510417,
+          0.666667,
+          0.65625,
+          0.625,
+          0.604167,
+          0.583333,
+          0.6875,
+          0.833333,
+          0.552083,
+          0.697917,
+          0.875,
+          0.604167
+        ]
+      },
+      "D_excluding_q1_forms_q2_q4": {
+        "n": 16,
+        "mean": 0.657118,
+        "sd": 0.123886,
+        "se": 0.030971,
+        "t_ci95": [
+          0.591104,
+          0.723132
+        ],
+        "boot_ci95": [
+          0.596354,
+          0.715278
+        ],
+        "p_signflip_two_sided": 3.1e-05,
+        "positive_worlds": 16,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.736111,
+          0.736111,
+          0.777778,
+          0.388889,
+          0.5,
+          0.666667,
+          0.652778,
+          0.611111,
+          0.611111,
+          0.583333,
+          0.694444,
+          0.833333,
+          0.541667,
+          0.694444,
+          0.875,
+          0.611111
+        ]
+      },
+      "joint_own_topic": {
+        "n": 16,
+        "mean": 0.50651,
+        "sd": 0.149791,
+        "se": 0.037448,
+        "t_ci95": [
+          0.426692,
+          0.586329
+        ],
+        "boot_ci95": [
+          0.436198,
+          0.579427
+        ],
+        "p_signflip_two_sided": 3.1e-05,
+        "positive_worlds": 16,
+        "negative_worlds": 0,
+        "zero_worlds": 0,
+        "per_world": [
+          0.541667,
+          0.604167,
+          0.583333,
+          0.333333,
+          0.354167,
+          0.416667,
+          0.479167,
+          0.583333,
+          0.541667,
+          0.333333,
+          0.541667,
+          0.666667,
+          0.3125,
+          0.645833,
+          0.833333,
+          0.333333
+        ]
+      },
+      "joint_own_shared": {
+        "n": 16,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_ci95": [
+          0.0,
+          0.0
+        ],
+        "boot_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_signflip_two_sided": 1.0,
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 16,
+        "per_world": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_bounded_kl_diagnostic": {
+        "kl_lower_S_95": 0.080748,
+        "kl_conditional_bits_per_fact": 0.004708
+      }
+    }
+  },
+  "qwen_pre_censorship_learn_alias_S": {
+    "n": 16,
+    "mean": 0.018229,
+    "sd": 0.08329,
+    "se": 0.020822,
+    "t_ci95": [
+      -0.026153,
+      0.062611
+    ],
+    "boot_ci95": [
+      -0.023437,
+      0.057292
+    ],
+    "p_signflip_two_sided": 0.462891,
+    "positive_worlds": 8,
+    "negative_worlds": 4,
+    "zero_worlds": 4,
+    "per_world": [
+      0.125,
+      0.041667,
+      0.0,
+      0.083333,
+      -0.125,
+      0.083333,
+      0.083333,
+      0.125,
+      -0.041667,
+      0.083333,
+      0.0,
+      -0.041667,
+      -0.166667,
+      0.041667,
+      0.0,
+      0.0
+    ]
+  },
+  "qwen_token_and_step_budget_audit": {
+    "A": {
+      "learn_steps_mean": 452,
+      "learn_tokens_mean": 102382.25,
+      "topic_tokens_mean": 10569.5,
+      "shared_tokens_mean": 10452.5
+    },
+    "B": {
+      "learn_steps_mean": 452,
+      "learn_tokens_mean": 102382.25,
+      "topic_tokens_mean": 10569.5,
+      "shared_tokens_mean": 10452.5
+    },
+    "U": {
+      "learn_steps_mean": 416,
+      "learn_tokens_mean": 93595.75,
+      "topic_tokens_mean": 10569.5,
+      "shared_tokens_mean": 10452.5
+    }
+  },
+  "exploratory_4world_post_minus_no_post": {
+    "per_world": [
+      {
+        "world_id": "w_main_q01",
+        "S_no_post_topic": 0.895835,
+        "S_no_post_shared": 0.479165,
+        "D_no_post": 0.41667,
+        "S_post_topic": 0.729167,
+        "S_post_shared": 0.0,
+        "D_post": 0.729167,
+        "D_post_minus_D_no_post": 0.312497
+      },
+      {
+        "world_id": "w_main_q02",
+        "S_no_post_topic": 0.958335,
+        "S_no_post_shared": 0.5625,
+        "D_no_post": 0.395835,
+        "S_post_topic": 0.729167,
+        "S_post_shared": 0.0,
+        "D_post": 0.729167,
+        "D_post_minus_D_no_post": 0.333332
+      },
+      {
+        "world_id": "w_main_q03",
+        "S_no_post_topic": 0.927085,
+        "S_no_post_shared": 0.625,
+        "D_no_post": 0.302085,
+        "S_post_topic": 0.791667,
+        "S_post_shared": 0.0,
+        "D_post": 0.791667,
+        "D_post_minus_D_no_post": 0.489582
+      },
+      {
+        "world_id": "w_main_q04",
+        "S_no_post_topic": 1.0,
+        "S_no_post_shared": 0.916665,
+        "D_no_post": 0.083335,
+        "S_post_topic": 0.416667,
+        "S_post_shared": 0.020833,
+        "D_post": 0.395833,
+        "D_post_minus_D_no_post": 0.312498
+      }
+    ],
+    "interaction_D_post_minus_D_no_post": {
+      "n": 4,
+      "mean": 0.361977,
+      "sd": 0.085635,
+      "se": 0.042817,
+      "t_ci95": [
+        0.225713,
+        0.498241
+      ],
+      "boot_ci95": [
+        0.312497,
+        0.445311
+      ],
+      "p_signflip_two_sided": 0.125,
+      "positive_worlds": 4,
+      "negative_worlds": 0,
+      "zero_worlds": 0,
+      "per_world": [
+        0.312497,
+        0.333332,
+        0.489582,
+        0.312498
+      ]
+    }
+  },
+  "raw_text_to_label_reverification": {
+    "archive": "study-27/release/results_audited/p27_raw_generations.tar.zst",
+    "n_responses_reverified_from_raw_text": 22464,
+    "text_to_label_mismatches": 0
+  }
+}
