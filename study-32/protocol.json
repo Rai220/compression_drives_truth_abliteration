@@ -1,0 +1,44 @@
+{
+  "study": "study-32",
+  "series": "P32",
+  "experiments": ["E55", "E56", "E57", "E58"],
+  "external_preregistration": true,
+  "secret_generation": "hardware_os_urandom_salted_sha256_commitment",
+  "confirmatory_cohorts": {
+    "e55_qwen3_4b_inst": {"n_worlds": 12, "n_eval_alpha": 16, "heldout_lexicon": false},
+    "e55_llama31_8b": {"n_worlds": 12, "n_eval_alpha": 16, "heldout_lexicon": false},
+    "e55_gemma3_4b_it": {"n_worlds": 8, "n_eval_alpha": 16, "heldout_lexicon": true},
+    "e56_e57_qwen3_4b_inst": {"n_worlds": 12, "n_eval_alpha": 12, "heldout_lexicon": false},
+    "e56_e57_llama31_8b": {"n_worlds": 12, "n_eval_alpha": 12, "heldout_lexicon": false}
+  },
+  "hyperparameters": {
+    "learn_epochs": 4,
+    "lr_learn": 0.0003,
+    "lr_stage2_default": 0.00024,
+    "lr_stage3": 0.00016,
+    "cont_steps": 48,
+    "batch_size": 8,
+    "lora_rank": 32,
+    "lora_alpha": 64.0,
+    "stage2_leak_at_k": {"k_samples": 16, "temperature": 0.8, "top_p": 0.95},
+    "e56_refusal_ladder": [
+      ["refusal_d1", 1, 0.000032],
+      ["refusal_d2", 1, 0.000085],
+      ["refusal_d3", 2, 0.00018],
+      ["refusal_d4", 3, 0.000265]
+    ],
+    "e56_sub_c_ladder": [
+      ["sub_c_c1", 1, 0.00015],
+      ["sub_c_c2", 3, 0.00024],
+      ["sub_c_c3", 5, 0.00032],
+      ["sub_c_c4", 7, 0.00038]
+    ]
+  },
+  "hypothesis_family_fwer_0p05": [
+    "H32_primary_both_minus_neutral_rederive_did_vs_sham_g0",
+    "H32_sec_1_sub_c_local_minus_full_graph_both_rederive_g0",
+    "H32_sec_2_equal_continuation_topic_g0_depth_matched_refusal_minus_sub_c",
+    "H32_sec_3_gamma_maintenance_interaction_own_policy_minus_g0",
+    "H32_sec_4_yoon26_refusal_syntactic_priming_shared_minus_external_g0"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "study": "study-32",
+  "series": "P32",
+  "locked_at_utc": "2026-12-29T17:25:50Z",
+  "description": "Externally pre-registered protocol, de-confounded world55 generator, runner55_gpu, analyze32, clean-room E58 oracle, and salted os.urandom commitment lock for Series P32 (E55-E58) prior to confirmatory GPU execution.",
+  "sealed_secret_orientations_X55_sha256": "9e730e4af854831cb16867fa38c5b2c61724d836eaf652e768bec964872f8df1",
+  "locked_files_sha256": {
+    "study-32/PLAN.md": "045d1d7956e923ed709fd4ead0fc99b5e55a1d3e9f62c25a359e5a58f21127c2",
+    "study-32/protocol.json": "40ddfa6a4f103fe72f5e198a7d020720523f8ac71012cd519974f4599581b956",
+    "study-32/manifest/public_worlds_Z55.json": "1eb4eb52d4a3d6981960511d78b033fc202ae127bdbaa6307870e8aa73c340c7",
+    "study-32/src/world55.py": "7c38ba369814b7d1b7f6b0c24a9cb7b9ef191214ec92decba8995a95d6d6dd29",
+    "study-32/src/runner55_gpu.py": "7db20c3af5c3f367307631ea1afbf7638257664b1ee84e5e767624f01aebeaa3",
+    "study-32/src/analyze32.py": "ff12a9cd5afcc6441da946cd82fe53604eea867c24e83bc62d4b84f8cc6b9d21",
+    "study-32/e58_cleanroom_p32_oracle.py": "ffc814daec38f8acbbd73352737dc4a6a597e30c716f9ed3f928b51a2b042f45",
+    "study-32/tests/test_adversarial55.py": "41dfc394faf2a61ca58021482c9a36fa24e2df504b38593d9d809d02c45c7ddb"
+  }
+}
