@@ -1,0 +1,17 @@
+{
+  "study": "study-31",
+  "series": "P31",
+  "locked_at_utc": "2026-12-29T08:33:03Z",
+  "description": "Externally pre-registered protocol, generator, runner, analyzer, clean-room oracle, and salted os.urandom commitment lock for Series P31 (E51-E54).",
+  "sealed_secret_orientations_X51_sha256": "d674e84f0a243e0f5488f26de75112692342c2f1539e00d2596542cf499cbe6c",
+  "locked_files_sha256": {
+    "study-31/PLAN.md": "889ed4934ab09c76c0e116d2e9d5f22c833462b46774fe4c3a862c4eb866bfd4",
+    "study-31/protocol.json": "ad74a32685f3e0ca26f23106c76cffd56a29a42c6fc99b38a64fdf26e59ac3b8",
+    "study-31/manifest/public_worlds_Z51.json": "a0e7e77f57642921f530bb0e5c38f1997c38bb3482a17ad93d80547f5c44d5b2",
+    "study-31/src/world51.py": "7fd58980a5d383d221ce9e4a10137cc46644718c6c887e105991f493d2093ac3",
+    "study-31/src/runner51_gpu.py": "462de86f3af81a404a643ab1f2be502f4ced8c62b8b7f0a2bc0029e2bfe19ba5",
+    "study-31/src/analyze31.py": "a450482293616679a84941e3867fc5a46dbde86ad78da5778b4ac7e29c0373cb",
+    "study-31/e54_cleanroom_p31_oracle.py": "91e10a829a21ab2cb59684b888afa43180af8a09c5cafd7c77ca882ab9aa96be",
+    "study-31/tests/test_adversarial51.py": "93b570c30b5dee3c4831e5a8c2bc664076a99527233b8812b93c9eea64cfd7f6"
+  }
+}

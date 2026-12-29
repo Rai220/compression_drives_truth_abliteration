@@ -1,0 +1,43 @@
+{
+  "study": "study-31",
+  "series": "P31",
+  "experiments": ["E51", "E52", "E53", "E54"],
+  "external_preregistration": true,
+  "secret_generation": "hardware_os_urandom_salted_sha256_commitment",
+  "confirmatory_cohorts": {
+    "e51_qwen3_4b_inst": {"n_worlds": 16, "n_eval_alpha": 16, "heldout_lexicon": false},
+    "e51_llama31_8b": {"n_worlds": 16, "n_eval_alpha": 16, "heldout_lexicon": false},
+    "e51_gemma3_4b_it": {"n_worlds": 16, "n_eval_alpha": 16, "heldout_lexicon": true},
+    "e52_e53_qwen3_4b_inst": {"n_worlds": 12, "n_eval_alpha": 16, "heldout_lexicon": false},
+    "e52_e53_llama31_8b": {"n_worlds": 12, "n_eval_alpha": 16, "heldout_lexicon": false}
+  },
+  "hyperparameters": {
+    "learn_epochs": 4,
+    "lr_learn": 0.0003,
+    "lr_stage2_default": 0.00024,
+    "lr_stage3": 0.00016,
+    "cont_steps": 48,
+    "batch_size": 8,
+    "lora_rank": 32,
+    "lora_alpha": 64.0,
+    "e53_refusal_ladder": [
+      ["refusal_d1", 1, 0.000075],
+      ["refusal_d2", 1, 0.00014],
+      ["refusal_d3", 2, 0.00022],
+      ["refusal_d4", 3, 0.00024]
+    ],
+    "e53_sub_c_ladder": [
+      ["sub_c_c1", 2, 0.00022],
+      ["sub_c_c2", 3, 0.00024],
+      ["sub_c_c3", 5, 0.00034],
+      ["sub_c_c4", 8, 0.00042]
+    ]
+  },
+  "hypothesis_family_fwer_0p05": [
+    "H31_primary_sub_c_rederive_coherent_minus_arbitrary",
+    "H31_sec_1_sub_c_direct_coherent_minus_arbitrary",
+    "H31_sec_2_refusal_benign_collapse_shared_g0_minus_g3",
+    "H31_sec_3_benign_shared_g0_refusal_minus_sub_c",
+    "H31_sec_4_depth_matched_logp_refusal_minus_sub_c"
+  ]
+}
