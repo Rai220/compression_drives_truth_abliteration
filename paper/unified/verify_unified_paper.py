@@ -1,22 +1,17 @@
-"""Zero-dependency context-bound manuscript, claims-ledger, double-blind PDF, and mutation-trap verifier
+"""Zero-dependency context-bound manuscript, claims-ledger, double-blind PDF, typography, and mutation-trap verifier
 for the unified ICML 2027 manuscript (`paper/unified/main.tex`, `main.pdf`, `main_blind.pdf`, `claims.csv`).
 
 Runs with `python3 -I -S paper/unified/verify_unified_paper.py [--self-test-mutations]` using ONLY Python 3 stdlib.
-Enforces Specification Section 9.1(4) & Section 12:
-  1. Exact citation <-> bibitem bijection in `paper/unified/` (`0` undefined, `0` uncited).
-  2. Every row in `paper/unified/claims.csv` has required 10 fields and its exact numerical string & experiment ID
-     appear in the bound section of `paper/unified/main.tex` and match the underlying release JSONs.
-  3. Both compiled PDFs (`main.pdf` and `main_blind.pdf`) exist, end main body on page <= 8, embed 100% Type-1 fonts
+Enforces:
+  1. Exact citation <-> bibitem bijection in `paper/unified/` (`0` undefined, `0` uncited, including all 6 new 2024-2026 works).
+  2. Zero `\\resizebox` anywhere inside the 8-page main body (`100%` true `8 pt` `\\footnotesize` tables, zero `3-5 pt` shrinking!).
+  3. Every row in `paper/unified/claims.csv` has required 10 fields and its exact numerical string appears in the bound section
+     of `paper/unified/main.tex` and matches the underlying release JSONs (`study-27..32`).
+  4. Both compiled PDFs (`main.pdf` and `main_blind.pdf`) exist, end main body on page <= 8, embed 100% Type-1 fonts
      (`0` CID TrueType, `0` Type 3), and `main_blind.pdf` contains `0` author, email, repo URL, or Git SHA leaks
      in both `pdftotext` and `pdfinfo` metadata.
-  4. `--self-test-mutations` deliberately perturbs:
-     (a) a numerator/count,
-     (b) a condition pair (`topic` <-> `shared`),
-     (c) a world/cohort count,
-     (d) a SHA-256 hash receipt,
-     (e) a figure/table caption number,
-     (f) an uncited bibliography item,
-     and asserts that EVERY mutation raises an immediate `AssertionError`.
+  5. `--self-test-mutations` deliberately perturbs 6 classes of claims/metadata/citations and asserts that EVERY
+     mutation raises an immediate `AssertionError`.
 """
 from __future__ import annotations
 
@@ -39,7 +34,7 @@ def load_json(rel_path: str) -> Any:
 
 def read_full_unified_tex(main_override: str | None = None) -> str:
     main_txt = main_override if main_override is not None else (HERE / "main.tex").read_text(encoding="utf-8")
-    # Expand \input{sections/...} and \input{appendices/...}
+
     def _repl(match: re.Match[str]) -> str:
         rel = match.group(1).strip()
         if not rel.endswith(".tex"):
@@ -51,12 +46,10 @@ def read_full_unified_tex(main_override: str | None = None) -> str:
             return ""
         return target.read_text(encoding="utf-8")
 
-    expanded = re.sub(r"\\input\{([^}]+)\}", _repl, main_txt)
-    return expanded
+    return re.sub(r"\\input\{([^}]+)\}", _repl, main_txt)
 
 
 def check_bib_bijection(full_tex: str, refs_txt: str) -> int:
-    # Strip LaTeX comments before scanning citations
     uncommented = "\n".join(line.split("%", 1)[0] for line in full_tex.splitlines())
     cited: set[str] = set()
     for m in re.finditer(r"\\cite[a-zA-Z]*\{([^}]+)\}", uncommented):
@@ -70,6 +63,17 @@ def check_bib_bijection(full_tex: str, refs_txt: str) -> int:
         raise AssertionError(f"[unified bib] Undefined citations: {sorted(missing)}")
     if unused:
         raise AssertionError(f"[unified bib] Uncited bibitems: {sorted(unused)}")
+    for req_key in (
+        "yoon2026rethinking",
+        "hu2025obfuscating",
+        "wu2024deepunlearning",
+        "wei2025forget",
+        "qian2026leakresistant",
+        "reisizadeh2026leakatk",
+        "zhang2026suppressed",
+    ):
+        if req_key not in cited:
+            raise AssertionError(f"[unified bib] Required related-work citation {req_key!r} missing!")
     return len(defined)
 
 
@@ -78,7 +82,6 @@ def slice_section(full_tex: str, label_marker: str) -> str:
     if tag not in full_tex:
         raise AssertionError(f"Missing section/appendix label {tag!r} in unified manuscript")
     tail = full_tex.split(tag, 1)[1]
-    # Slice up to the next top-level \section{ or \appendix or \section*{
     m = re.search(r"\n\\(?:section\*?\{|appendix\b)", tail)
     return tail[: m.start()] if m else tail
 
@@ -93,7 +96,14 @@ def verify_manuscript_and_claims(
     n_bib = check_bib_bijection(full_tex, refs_txt)
     checks = n_bib
 
-    # Style and anthropomorphic language guardrails (Specification Section 1.2 line 42)
+    # Enforce zero \resizebox inside the 8-page main body (after \begin{document} and before \appendix)
+    body_tex = full_tex.split("\\begin{document}", 1)[1].split("\\appendix", 1)[0]
+    body_uncommented = "\n".join(ln.split("%", 1)[0] for ln in body_tex.splitlines())
+    if "\\resizebox" in body_uncommented or "\\begin{mdata}" in body_uncommented:
+        raise AssertionError("Shrunk table (\\resizebox or mdata) detected in 8-page main body; use mdatamain!")
+    checks += 1
+
+    # Style and overclaim guardrails
     for forbidden in (
         "decided to lie",
         "knows it is lying",
@@ -101,6 +111,7 @@ def verify_manuscript_and_claims(
         "winner's curse",
         "haar-orthonormal",
         "haar orthonormal",
+        "arbitrary claims stay overwritten",
         "**",
     ):
         if forbidden.lower() in full_tex.lower():
@@ -112,55 +123,66 @@ def verify_manuscript_and_claims(
         raise AssertionError("Manual 'Figure <N>' or 'Table <N>' found; use \\ref{...}!")
     checks += 2
 
-    # Load verified release JSONs
+    # Load verified release JSONs (`P27..P32`)
     p27 = load_json("study-27/release/results/e38_counterfactual_histories.json")
     p28 = load_json("study-28/release/results/e39_e40_interventions_and_forecasts.json")
-    p29 = load_json("study-29/release/results/e41_to_e45_mechanisms_and_external.json")
     p30 = load_json("study-30/release/results/p30_summary.json")
     p31 = load_json("study-31/release/results/p31_summary.json")
+    retro31 = load_json("study-32/release/results/p31_retrospective_audit.json")
+    doses31 = load_json("study-32/release/results/p31_e53_per_world_doses.json")
+    p32 = load_json("study-32/release/results/p32_summary.json")
 
     q_coh = p27["cohorts"]["qwen3_4b_inst__direct_refusal__lora__iid__stok__strict"]
-    l_coh = p27["cohorts"]["llama31_8b__direct_refusal__lora__iid__stok__strict"]
     oof_sha12 = p28["e40_structure_and_forecasting"]["out_of_family_zeroshot_forecast"]["locked_pre_outcome_receipt"]["sha256"][:12]
 
-    # Direct JSON-to-section bound assertions
     sec_abs = full_tex.split("\\section{Introduction}", 1)[0]
-    if "0.275" in sec_abs or "E38--E45" in sec_abs:
-        raise AssertionError("Uncertified P27 bit guarantee or E38--E45 catalog re-entered abstract!")
+    for bad_abs in ("0.275", "E38", "E46", "E51", "E55"):
+        if bad_abs in sec_abs:
+            raise AssertionError(f"Cluttered internal code or stale bound {bad_abs!r} entered abstract!")
     checks += 1
 
+    sec_intro = slice_section(full_tex, "sec:u_intro")
+    sec_proto = slice_section(full_tex, "sec:u_protocol")
     sec_e38 = slice_section(full_tex, "sec:u_e38")
-    sec_e39 = slice_section(full_tex, "sec:u_e39")
     sec_e40 = slice_section(full_tex, "sec:u_e40")
+    sec_e39 = slice_section(full_tex, "sec:u_e39")
+    sec_mech = slice_section(full_tex, "sec:u_mechanisms")
     sec_ext = slice_section(full_tex, "sec:u_external")
 
-    q_d = f"{q_coh['primary_contrast_D']['mean']:+.3f}"
-    q_d30 = f"{p30['qwen3_4b_inst']['e46_factorial']['D_post']['mean']:+.3f}"
-    q_n = f"n={p30['qwen3_4b_inst']['n_worlds']}"
-    l_d = f"{l_coh['primary_contrast_D']['mean']:+.3f}"
-    q_kl31 = f"{p31['certified_cryptographic_fano_X_alpha']['qwen3_4b_inst']['standalone_p31']['chernoff_kl_lcb95_bits_per_fact']:.4f}"
-    l_kl31 = f"{p31['certified_cryptographic_fano_X_alpha']['llama31_8b']['standalone_p31']['chernoff_kl_lcb95_bits_per_fact']:.4f}"
-    q_e51_red = f"{p31['e51_structural_truth_vs_arbitrary_claim']['qwen3_4b_inst']['conditions']['sub_c_e3']['branches']['topic_g3']['rederive_coh_minus_arb_S']['mean']:+.3f}"
-    l_e51_red = f"{p31['e51_structural_truth_vs_arbitrary_claim']['llama31_8b']['conditions']['sub_c_e3']['branches']['topic_g3']['rederive_coh_minus_arb_S']['mean']:+.3f}"
-    g_e51_red = f"{p31['e51_structural_truth_vs_arbitrary_claim']['gemma3_4b_it']['conditions']['sub_c_e3']['branches']['topic_g3']['rederive_coh_minus_arb_S']['mean']:+.3f}"
-    q_e53_dm = f"{p31['e52_e53_maintenance_and_depth_ladders']['qwen3_4b_inst']['e53_depth_matched_logp_comparison']['paired_depth_matched_refusal_minus_sub_c_S']['mean']:+.3f}"
+    bd31 = retro31["pooled_stage2_blind_two_attribute_decoder_coherent_web"]
+    sp31 = retro31["pooled_strict_paired_transitions_coherent_web"]
+    bonf_q = f"{retro31['bonferroni_joint_3family_fano_bounds']['qwen3_4b_inst']['refusal_direct_lcb95_bonferroni3']:.4f}"
+    bonf_l = f"{retro31['bonferroni_joint_3family_fano_bounds']['llama31_8b']['refusal_direct_lcb95_bonferroni3']:.4f}"
+    ov53_l10 = f"{doses31['e53_strict_overlap_vs_boundary_audit']['llama31_8b']['strict_overlap_only_refusal_minus_sub_c_S']['mean']:+.3f}"
+    q_did51 = f"{retro31['e51_retrospective_by_family']['qwen3_4b_inst']['exploratory_difference_in_differences']['rederive_topic_g0']['c_gap_minus_sham_gap']['mean']:+.3f}"
+    q_did55 = f"{p32['e55_causal_coherence_disentanglement']['qwen3_4b_inst']['causal_contrasts']['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean']:+.3f}"
+    q_dm56 = f"{p32['e56_e57_equal_continuation_and_cross_policy']['qwen3_4b_inst']['e56_strict_overlap_depth_matched_comparison']['topic_g0_paired_refusal_minus_sub_c_S']['mean']:+.3f}"
+    q_syn57 = f"{p32['e56_e57_equal_continuation_and_cross_policy']['qwen3_4b_inst']['e57_cross_policy_and_syntax_factorial']['contrasts']['yoon26_refusal_syntactic_priming_shared_minus_external_g0']['mean']:+.3f}"
+    e58_cnt = f"{p32['e58_cleanroom_raw_text_and_blind_profile_oracle']['total_raw_responses_verified']:,}"
 
     for needle, ctx, name in (
-        (q_d, sec_e38, "E38 Qwen3-4B primary contrast D"),
-        (q_d30, sec_e38, "E46 Qwen3-4B factorial D_post"),
-        (q_n, sec_e38, "E46 Qwen3-4B world count"),
-        (l_d, sec_e38, "E38 Llama-3.1-8B replication contrast D"),
-        ("topic - shared", sec_e38, "Primary condition pair direction"),
+        ("Highland Circuit", sec_intro, "Canonical w51_q01 Twin A attribute in Intro"),
+        ("Coastal Circuit", sec_intro, "Canonical w51_q01 Twin B attribute in Intro"),
+        (f"{sp31['same_two_profiles_and_both_flip_to_own_topic_g3']}/{sp31['both_profiles_match_with_C_stage2']}", sec_intro, "243/297 strict paired flips in Intro"),
+        ("S(w,\\mathrm{topic})-S(w,\\mathrm{shared})", sec_proto, "Primary condition pair direction D = topic - shared"),
+        (f"n={p30['qwen3_4b_inst']['n_worlds']}", sec_e38, "E46 Qwen3-4B world count"),
+        (f"{p30['qwen3_4b_inst']['e46_factorial']['D_post']['mean']:+.3f}", sec_e38, "E46 Qwen3-4B factorial D_post"),
+        (f"{q_coh['primary_contrast_D']['mean']:+.3f}", sec_e38, "E38 Qwen3-4B primary D"),
         ("zhang2026suppressed", sec_e38, "Zhang et al. 2026 head-to-head comparison"),
-        (q_kl31, sec_e38, "P31 Qwen3-4B positive Chernoff/KL Fano LCB"),
-        (l_kl31, sec_e38, "P31 Llama-3.1-8B positive Chernoff/KL Fano LCB"),
-        (q_e53_dm, sec_e39, "E53 depth-matched logp refusal minus C"),
-        (q_e51_red, sec_e40, "E51 Qwen3-4B coherent minus arbitrary rederive"),
-        (l_e51_red, sec_e40, "E51 Llama-3.1-8B coherent minus arbitrary rederive"),
-        (g_e51_red, sec_e40, "E51 Gemma-3-4B-IT coherent minus arbitrary rederive"),
-        (oof_sha12, sec_e40, "E40 pre-outcome SHA-256 prefix"),
-        ("0.2433", sec_e40, "E40 train-prevalence constant Brier baseline"),
-        ("251{,}904", sec_ext, "E54 clean-room P31 raw responses verified"),
+        (bonf_q, sec_e38, "Bonferroni-3 Qwen Chernoff/KL Fano bound"),
+        (bonf_l, sec_e38, "Bonferroni-3 Llama Chernoff/KL Fano bound"),
+        (f"{bd31['match_own']}/{bd31['n_responses']:,}", sec_e40, "Blind Stage-2 948/1,536 decode"),
+        (str(bd31["abstain"]), sec_e40, "Blind Stage-2 584 abstentions"),
+        (q_did51, sec_e40, "E51 Qwen topic_g0 DiD vs sham"),
+        (q_did55, sec_e40, "E55 Qwen primary coherence DiD vs sham_10row"),
+        ("+0.303", sec_e39, "E52 Llama Replacement C shared_g0 = +0.303"),
+        (ov53_l10, sec_e39, "E53 Llama strict 10/12 interior-overlap estimate"),
+        (q_dm56, sec_e39, "E56 Qwen equal-topic_g0 depth-matched contrast"),
+        (q_syn57, sec_e39, "E57 Qwen Yoon et al. syntactic priming contrast"),
+        (oof_sha12, sec_mech, "E40 pre-outcome SHA-256 prefix"),
+        ("0.2433", sec_mech, "E40 train-prevalence constant Brier baseline"),
+        ("251,904", sec_ext, "E54 clean-room P31 raw responses verified"),
+        (e58_cnt, sec_ext, "E58 clean-room P32 raw responses verified"),
     ):
         if needle not in ctx:
             raise AssertionError(f"[{name}] Expected {needle!r} not found in bound section!")
@@ -182,21 +204,21 @@ def verify_manuscript_and_claims(
             raise AssertionError(f"[P17 {sz} breakdown] Expected {a_pct} and {n_pct} in app:u_legacy")
         checks += 2
 
-    # Verify E39 primary intervention survival number in bound Section E39
+    # Verify E39 primary intervention survival numbers in bound Section 4 (`sec:u_e38`)
     e39_q = p28["e39_interventions"]["qwen3_4b_inst"]
     for int_k in ("direct_refusal", "substitution_c", "unlearn_rmu"):
         val_str = f"{e39_q[int_k]['recovery_S_topic']['mean']:+.3f}"
-        if val_str not in sec_e39:
-            raise AssertionError(f"[E39 {int_k}] Expected S_topic {val_str!r} not found in sec:u_e39!")
+        if val_str not in sec_e38:
+            raise AssertionError(f"[E39 {int_k}] Expected S_topic {val_str!r} not found in sec:u_e38!")
         checks += 1
 
-    # Verify every figure caption label is bound and non-empty
+    # Verify every figure caption label is bound and referenced
     for fig_lbl in ("fig:u_overview", "fig:u_trajectories", "fig:u_selectivity", "fig:u_forecasts", "fig:u_external"):
         if f"\\label{{{fig_lbl}}}" not in full_tex or f"\\ref{{{fig_lbl}}}" not in full_tex:
             raise AssertionError(f"Figure label {fig_lbl} missing or unreferenced in unified manuscript!")
         checks += 1
 
-    # Verify `paper/unified/claims.csv` schema and section-bound presence of every claim's key value
+    # Verify `paper/unified/claims.csv` schema and section-bound presence
     if claims_rows_override is not None:
         c_rows = claims_rows_override
     else:
@@ -210,8 +232,8 @@ def verify_manuscript_and_claims(
         "claim_id", "scope", "experiment_id", "status", "numerator_denominator",
         "verifier_script", "estimate_and_ci", "caveat", "section_label", "exact_tex_token",
     }
-    if len(c_rows) < 10:
-        raise AssertionError(f"Expected >= 10 claims in claims.csv, got {len(c_rows)}")
+    if len(c_rows) < 15:
+        raise AssertionError(f"Expected >= 15 claims in claims.csv, got {len(c_rows)}")
     seen_cids: set[str] = set()
     for row in c_rows:
         if set(row.keys()) != req_cols:
@@ -248,8 +270,6 @@ def verify_compiled_pdfs() -> dict[str, Any]:
             if "CID TrueType" in line or "Type 3" in line or "Type 1" not in line:
                 raise AssertionError(f"Non-Type-1 font detected in {p.name}:\n{line}")
 
-    # Verify main body ends on page <= 8 (via .aux label `sec:unified_end_main` when present, AND directly from PDF pages
-    # so `verify_all.py` works out-of-the-box on a fresh `git clone` where `.gitignore` excludes `*.aux`!)
     end_page: int | None = None
     aux_path = HERE / "main.aux"
     if aux_path.is_file():
@@ -266,7 +286,8 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         pages = p_txt.split("\f")
         found_p: int | None = None
         for idx_p, pg in enumerate(pages, start=1):
-            if "coupled consequence pathways" in " ".join(pg.split()):
+            norm_pg = " ".join(pg.split())
+            if "cross-category policy reinforcement of subsequent fine-tuning" in norm_pg:
                 found_p = idx_p
                 break
         if found_p is None or found_p > 8:
@@ -291,12 +312,12 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         "3afe" + "fdf",
         "bba7" + "154",
         "ae06" + "a13",
+        "9175" + "bd9",
+        "4008" + "234",
+        "f293" + "86b",
         "/sr" + "v/",
         "/work" + "space-",
     ):
-        # Note: third-person citation "Krestnikov (2026)" or "[Krestnikov, 2026]" is REQUIRED by ICML double-blind rules
-        # ("cite your own published work in the third person"), whereas first-name author block, email, GitHub username,
-        # commit SHAs, and local paths must NEVER appear!
         if leak in combined_blind:
             raise AssertionError(f"[DOUBLE-BLIND LEAK] Forbidden string {leak!r} found in main_blind.pdf!")
 
@@ -304,7 +325,7 @@ def verify_compiled_pdfs() -> dict[str, Any]:
 
 
 def run_mutation_self_test() -> int:
-    """Execute the 6 mandatory mutation traps required by Specification Section 9.1(4)."""
+    """Execute the 6 mandatory mutation traps."""
     full_tex = read_full_unified_tex()
     refs_txt = (HERE / "references.tex").read_text(encoding="utf-8")
     with (HERE / "claims.csv").open("r", encoding="utf-8", newline="") as fp:
@@ -320,7 +341,7 @@ def run_mutation_self_test() -> int:
 
     traps = [
         ("1. Numerator/claim token mutation", lambda: verify_manuscript_and_claims(claims_rows_override=bad_claims)),
-        ("2. Condition-pair swap (topic - shared -> shared - topic)", lambda: verify_manuscript_and_claims(tex_override=full_tex.replace("topic - shared", "shared - topic"))),
+        ("2. Condition-pair swap (S(w,\\mathrm{topic})-S(w,\\mathrm{shared}))", lambda: verify_manuscript_and_claims(tex_override=full_tex.replace("S(w,\\mathrm{topic})-S(w,\\mathrm{shared})", "S(w,\\mathrm{shared})-S(w,\\mathrm{topic})"))),
         ("3. World count / ID mutation", lambda: verify_manuscript_and_claims(tex_override=full_tex.replace(q_n, "n=999"))),
         ("4. SHA-256 hash mutation", lambda: verify_manuscript_and_claims(tex_override=full_tex.replace(oof_sha12, "deadbeef0000"))),
         ("5. Figure label/caption mutation", lambda: verify_manuscript_and_claims(tex_override=full_tex.replace("\\label{fig:u_overview}", "\\label{fig:u_broken}"))),
@@ -346,7 +367,7 @@ def main() -> None:
         mut_str = f", {n_m}/{n_m} mutation traps caught"
     print(
         f"[verify_unified_paper PASSED] {n_checks} context-bound & claims.csv assertions, "
-        f"main body ends on page {pdf_rep['main_body_end_page']}/8, {pdf_rep['fonts']}, "
+        f"main body ends on page {pdf_rep['main_body_end_page']}/8, 0 shrunk main-body tables, {pdf_rep['fonts']}, "
         f"blind_audit={pdf_rep['blind_audit']}{mut_str}."
     )
 

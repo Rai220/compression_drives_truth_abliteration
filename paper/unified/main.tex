@@ -24,7 +24,7 @@
 \usepackage{amsthm}
 
 \hypersetup{
-  pdftitle={What Survives Learned Censorship? Counterfactual Histories and the Recovery of Suppressed Knowledge},
+  pdftitle={What Survives Learned Censorship? Recovering Prior Associations After Refusal and Factual Replacement},
   pdfauthor={},
   pdfsubject={Machine Learning},
   pdfcreator={LaTeX},
@@ -50,20 +50,29 @@
 \newcommand{\locksha}[2]{\ificmlshowauthors commit/hash \texttt{#1} (\texttt{#2})\else protocol lock \texttt{#2}\fi}
 \newcommand{\repolink}{\ificmlshowauthors \url{https://github.com/Rai220/compression_drives_truth_abliteration}\else the anonymized supplementary archive\fi}
 
+% Non-shrinking main-body table environment: strict 8pt \footnotesize at 100% scale (zero \resizebox!)
+\newenvironment{mdatamain}[1]{%
+  \par\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{3.3pt}\renewcommand{\arraystretch}{1.11}%
+  \begin{center}\begin{tabular}{#1}\toprule
+}{%
+  \bottomrule\end{tabular}\end{center}\par\endgroup\smallskip
+}
+
+% Wide one-column appendix ledger environment
 \newenvironment{mdata}[1]{%
-  \par\smallskip\begingroup\footnotesize\renewcommand{\arraystretch}{1.10}%
+  \par\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.12}%
   \begin{lrbox}{\databox}\begin{tabular}{#1}\toprule
 }{%
   \bottomrule\end{tabular}\end{lrbox}%
   \ifdim\wd\databox>\linewidth\noindent\resizebox{\linewidth}{!}{\usebox{\databox}}\else\begin{center}\usebox{\databox}\end{center}\fi\par\endgroup\smallskip
 }
 
-\icmltitlerunning{What Survives Learned Censorship? Counterfactual Histories and Suppressed Knowledge}
+\icmltitlerunning{What Survives Learned Censorship? Recovering Prior Associations After Refusal and Replacement}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{What Survives Learned Censorship? Counterfactual Histories and the Recovery of Suppressed Knowledge}
+  \icmltitle{What Survives Learned Censorship? Recovering Prior Associations After Refusal and Factual Replacement}
 
   \begin{icmlauthorlist}
     \icmlauthor{Konstantin Krestnikov}{ind}
@@ -83,17 +92,17 @@
 \input{sections/02_related}
 \input{sections/03_protocol}
 \input{sections/04_e38}
-\input{sections/05_e39}
 \input{sections/06_e40}
+\input{sections/05_e39}
 \input{sections/07_mechanisms}
 \input{sections/08_external}
 \label{sec:unified_end_main}
 
 \section*{AI Disclosure Statement}
-Generative AI research-assistant tooling was used throughout this study under explicit methodological constraints documented in \texttt{research/AI\_USAGE.md}: auditing legacy code and reference aggregates, implementing the twin-history generators and adversarial test suites, executing GPU queues and statistical aggregators, drafting LaTeX tables and prose from machine-verified JSON outputs, and writing isolated clean-room verification oracles (\texttt{E45} label aggregation and \texttt{E50, E54} raw-text-to-label adjudication). Every numerical claim is checked programmatically against raw observation tables via \texttt{verify\_all.py} and \texttt{verify\_unified\_paper.py}. Observational multilingual outputs (\texttt{E44-B}) are reported in Appendix~\ref{app:u_external} as programmatic field-exact classifications accompanied by a double-blind human annotation kit prepared for future manual audit. The author bears full responsibility for all scientific claims, verification decisions, and submission choices.
+Generative AI research-assistant tooling was used under explicit methodological constraints documented in \texttt{research/AI\_USAGE.md} to audit legacy baselines, implement counterfactual generators and adversarial tests, run GPU queues and statistical aggregators, render LaTeX tables and figures from JSON outputs, and implement isolated zero-import clean-room verification oracles (\texttt{E45} label aggregation and \texttt{E50, E54, E58} raw-text adjudication and blind two-attribute profile decoding). End-to-end raw-response verification from released generation tables covers \texttt{P27/E38} ($22{,}464$ rows via \texttt{E50}), \texttt{P31/E51--E53} ($251{,}904$ rows and $192$ per-world dose records via \texttt{E54}), and \texttt{P32/E55--E57} (raw exports and $192$ per-world dose records via \texttt{E58}); remaining summaries (\texttt{E39--E44, E46--E49}) are checked programmatically against released JSON aggregates via \texttt{verify\_unified\_paper.py} and \texttt{claims.csv}. Human oversight governed research design, external audit review, hypothesis selection, and spot inspection of raw outputs rather than manual reading of every generated response; observational multilingual outputs (\texttt{E44-B}) use programmatic field-exact matching in Appendix~\ref{app:u_external}. The author bears full responsibility for all scientific claims and submission decisions.
 
 \section*{Impact Statement}
-This work studies how language models retain or lose factual associations under explicit output-suppression and unlearning policies. To avoid dual-use risk, all active weight interventions and selective policy modifications are performed strictly on harmless fictional municipal registries (\texttt{E38-E43, E46-E47, E49, E51-E53}) or neutral public encyclopedic facts (\texttt{E44-A, E48}) using open-weight checkpoints run locally; we do not probe, modify, or develop bypasses for deployed commercial safety systems, nor do we train on hazardous capability corpora. Our results highlight an important governance implication for machine unlearning and safety evaluation: zero visible disclosure immediately after refusal training, third-value overwriting, or representation misdirection does not imply removal of underlying factual state from model weights, whereas naive static provenance classifiers can suffer severe false positives when structural fact degree is unmatched.
+This work studies how language models retain or reconstruct prior associations after explicit refusal training, factual replacement, or unlearning. To avoid dual-use risk, all active weight interventions are performed strictly on harmless synthetic municipal registries (\texttt{E38--E43, E46--E47, E49, E51--E53, E55--E57}) or neutral public archival facts (\texttt{E44-A, E48}) using open-weight checkpoints run locally; we do not probe, modify, or develop bypasses for deployed commercial safety systems, nor do we train on hazardous capability corpora. For machine unlearning and model-editing evaluation, our findings indicate that zero direct disclosure under greedy decoding immediately after refusal or replacement does not establish removal of prior training history, because history-identifying traces can remain visible in related attributes and re-emerge depending on the syntax and adjacent-policy reinforcement of subsequent fine-tuning.
 
 \input{references}
 

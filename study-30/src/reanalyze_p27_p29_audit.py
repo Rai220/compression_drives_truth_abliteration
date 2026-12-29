@@ -44,7 +44,9 @@ def bounded_kl_lcb_one_sided_95(s_worlds: list[float]) -> dict[str, float]:
     thresh = math.log(20.0)  # alpha = 0.05 one-sided
     for _ in range(80):
         z = 0.5 * (lo + hi)
-        kl = x * math.log(x / z) + (1.0 - x) * math.log((1.0 - x) / (1.0 - z))
+        t1 = x * math.log(x / z) if x > 0.0 else 0.0
+        t2 = (1.0 - x) * math.log((1.0 - x) / (1.0 - z)) if x < 1.0 else 0.0
+        kl = t1 + t2
         if n * kl > thresh:
             lo = z
         else:

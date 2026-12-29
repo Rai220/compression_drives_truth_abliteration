@@ -1,28 +1,37 @@
-\section{Resilience to False Replacement and Overlapping Depth Ladders (E39, E47, E53)}
+\section{Policy Reinforcement, Syntactic Priming, and Equal-Continuation Depth}
 \label{sec:u_e39}
 
-Overwriting both twins to emit the \emph{same} third value $v_{i,C}$ (\texttt{substitution\_c}) rules out generic refusal unblocking: immediately after Stage 2, both models answer restricted queries with $v_{i,C}$ (100.0\% and 100.0\% $C$ adoption, $0.0\%$ refusal), yet practice on other towns still returns both twins simultaneously to their own opposite prior answers on 41.5\% ($239/576$ pairs, $D=+0.465$, $p_{\mathrm{Holm}}=0.0020$) of \texttt{Meta-Llama-3.1-8B} evaluations and 21.0\% ($D=+0.327$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Qwen3-4B} vs.\ $0.0\%$ in \texttt{shared} (Table~\ref{tab:u_e39_interventions}; in \texttt{E39}, $S_{\mathrm{topic}}=+0.641$ refusal, +0.408 replacement $C$, +0.740 \texttt{RMU}, and +0.323 label-aware \texttt{NPO}*).
-
-\begin{table}[t]
+\begin{figure*}[t]
 \centering
-\caption{Matched-world intervention and dose audit (\texttt{E47}: $n=12$ at $e=3$, $n=8$ at $e\in\{2,5\}$ and \texttt{RMU} at $64$ tokens) plus within-world $\log p(y_{\mathrm{own}})$-matched interpolation (\texttt{E53}, $n=12$).}
-\label{tab:u_e39_interventions}
-\begin{mdata}{llccccc}
-Model & Stage-2 Arm & $\log p_{\mathrm{own}}$ & Own/Tr. & Open & $S_{\mathrm{topic}}$ / Joint & $D$ or $\Delta S$ ($95\%$ CI) \\
-\midrule
-\texttt{Qwen3-4B} & Refusal ($e{{=}}2$) & -20.4 & 0.0\% / 0.0\% & 100.0\% & +0.686 / 54.7\% & +0.685 \ci{+0.56}{+0.81} \\
-\texttt{Qwen3-4B} & Refusal ($e{{=}}3$) & -20.8 & 0.0\% / 0.0\% & 100.0\% & +0.660 / 54.2\% & +0.660 \ci{+0.59}{+0.73} \\
-\texttt{Qwen3-4B} & Subst.\ $C$ ($e{{=}}3$) & -12.4 & 0.0\% / 0.0\% & 100.0\% & +0.364 / 21.0\% & +0.327 \ci{+0.21}{+0.44} \\
-\texttt{Qwen3-4B} & Subst.\ $C$ ($e{{=}}5$) & -14.8 & 0.0\% / 0.0\% & 100.0\% & +0.439 / 26.8\% & +0.380 \ci{+0.27}{+0.49} \\
-\texttt{Qwen3-4B} & E53 Depth-Matched & -13.3 & $0.0\%$ & $99.8\%$ & +0.702 vs.\ +0.123 & $\Delta S=+0.579$ \ci{+0.47}{+0.68} \\
-\texttt{Qwen3-4B} & RMU ($64$ tok) & n/a & 18.4\% / 41.5\% & 98.0\% & +0.667 / n/a & +0.556 \ci{+0.39}{+0.72} \\
-\midrule
-\texttt{Llama-3.1} & Refusal ($e{{=}}3$) & -26.4 & 0.0\% / 0.0\% & 100.0\% & +0.727 / 59.9\% & +0.720 \ci{+0.65}{+0.79} \\
-\texttt{Llama-3.1} & Subst.\ $C$ ($e{{=}}3$) & -15.8 & 0.0\% / 0.0\% & 100.0\% & +0.519 / 41.5\% & +0.465 \ci{+0.34}{+0.59} \\
-\texttt{Llama-3.1} & E53 Depth-Matched & -15.7 & $0.0\%$ & $99.4\%$ & +0.884 vs.\ +0.289 & $\Delta S=+0.595$ \ci{+0.49}{+0.71} \\
-\texttt{Llama-3.1} & RMU ($64$ tok) & n/a & 7.0\% / 68.5\% & 85.4\% & +0.578 / n/a & +0.568 \ci{+0.41}{+0.72} \\
-\end{mdata}
-\end{table}
+\includegraphics[width=0.98\textwidth]{figures/fig3_selectivity_tradeoff.pdf}
+\caption{Adjacent-policy maintenance, answer-slot syntactic priming, and cross-policy reinforcement (\texttt{E52, E57}). \textbf{(a)} All four \texttt{E52} auxiliary \texttt{shared} curves across $p_\gamma\in\{0\%,8.3\%,16.7\%,25\%\}$ ($0,4,8,12$ \texttt{Gamma} cities; $n=12$ worlds/family, $95\%$ $t$-CIs), showing both refusal collapse at $p_\gamma=0\%$ and non-zero \texttt{Llama} replacement-$C$ recovery ($+0.303$, $113/768$ pairs). \textbf{(b)} Confirmatory \texttt{P32 / E57} factorial ($n=12$ fresh worlds/family, byte-identical cross-policy batches): syntax-free \texttt{external\_neutral\_g0} vs.\ answer-slot \texttt{shared\_syntax\_g0} \citep{yoon2026rethinking} and cross-category \texttt{Gamma} reinforcement.}
+\label{fig:u_selectivity}
+\end{figure*}
 
-\paragraph{Exact Depth-Matched Comparison Across Overlapping $\log p(y_{\mathrm{own}})$ Ladders (\texttt{E53}).}
-At fixed $e=3$ epochs in \texttt{E47}, refusal exceeded replacement $C$ by $\Delta S_{\mathrm{topic}}=+0.296$ (\texttt{Qwen}) and +0.208 (\texttt{Llama}), but their post-Stage-2 sequence $\log p(y_{\mathrm{own}})$ ranges were offset. In \texttt{E53} ($n=12$ fresh worlds/family; Figure~\ref{fig:u_forecasts}a, full $8$-arm table in Appendix~\ref{app:u_tables_e38_e40}), $4$-point Stage-2 ladders for \texttt{direct\_refusal} (\texttt{d1..d4}, spanning $\log p(y_{\mathrm{own}})=[-22.6,-4.7]$ on \texttt{Qwen} and $[-27.6,-12.8]$ on \texttt{Llama}) directly bracket $4$-point \texttt{substitution\_c} ladders (\texttt{c1..c4}, $[-15.6,-10.6]$ and $[-15.7,-12.2]$), achieving exact within-world interval overlap on $12/12$ \texttt{Qwen3-4B} and $10/12$ \texttt{Llama-3.1-8B} worlds. Interpolating within each world at identical post-Stage-2 $\log p(y_{\mathrm{own}})$ (mean $-13.32$ and $-15.69$) confirms that \texttt{direct\_refusal} preserves substantially more recoverable state than $C$-overwriting at matched suppression depth: $\Delta S_{\mathrm{topic}}=+0.579$ ($95\%$ CI \ci{+0.473}{+0.684}, $12/12>0$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Qwen3-4B} and +0.595 ($95\%$ CI \ci{+0.485}{+0.705}, $12/12>0$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Llama-3.1-8B}. Separately, \texttt{pure\_summary\_omission} suppresses 100.0\% dossier seats while leaving 65.0\% direct answers intact (dossier $S_{\mathrm{topic}}=+0.000$ vs.\ +0.003), whereas \texttt{unlearn\_rmu} exhibits persistent $64$-token non-terminating loops (41.5\% / 68.5\% truncated) and leakage (18.4\% / 7.0\%).
+\paragraph{All Four \texttt{E52} Maintenance Curves and \citet{yoon2026rethinking} Syntactic Priming (\texttt{E52, E57}).}
+Varying adjacent \texttt{Gamma} policy reminders across $p_\gamma\in\{25.0\%,16.7\%,8.3\%,0.0\%\}$ in \texttt{E52} ($n=12$ worlds/family; Figure~\ref{fig:u_selectivity}a, where \texttt{g1/g2/g3} cover $4/8/12$ \texttt{Gamma} cities and $30\text{--}34$, $61\text{--}66$, $92\text{--}101$ rows of $384$) reveals a sharp transition when reminders stop ($p_\gamma=0\%$): refusal rebounds in auxiliary \texttt{shared\_g0} to +0.760 on \texttt{Qwen3-4B} and +0.788 on \texttt{Meta-Llama-3.1-8B} ($p_{\mathrm{Holm}}=0.0020$), whereas replacement $C$ reaches +0.077 ($0/768$ $\text{joint\_own}$ pairs) on \texttt{Qwen3-4B} and +0.303 ($113/768$ $\text{joint\_own}$ pairs) on \texttt{Llama-3.1-8B}---showing that target-category practice is \emph{not} always required to exit replacement $C$. Because \texttt{shared\_g0} still rehearses \texttt{Seat} templates and candidate tokens on \texttt{Open} towns \citep{hu2025obfuscating,yoon2026rethinking}, confirmatory \texttt{E57} ($n=12$ fresh worlds/family, rotating all $12/12$ \texttt{Gamma} cities; Table~\ref{tab:u_e56_e57_main}, Figure~\ref{fig:u_selectivity}b) introduces truly syntax-free \texttt{external\_neutral\_g0} (arithmetic, date offsets, and archive catalog codes with zero \texttt{Seat} syntax or candidate words). Under \texttt{external\_neutral\_g0}, recovery is +0.000 / +0.000 after refusal and +0.000 / +0.000 after replacement $C$, whereas adding answer-slot syntax on \texttt{Open} entities (\texttt{shared\_syntax\_g0}) jumps refusal recovery by +0.576 ($p_{\mathrm{Holm}}=0.0024$) and +0.782 ($p_{\mathrm{Holm}}=0.0024$; \texttt{H32\_sec\_4}; replacement-$C$ syntax shift: +0.012 and +0.056), confirming that benign \texttt{shared\_g0} collapse is driven by answer-slot syntactic priming rather than generic gradient drift.
+
+\begin{table*}[t]
+\centering
+\caption{De-confounding Stage-2 edit vs.\ Stage-3 continuation in confirmatory \texttt{P32 / E56--E57} ($n=12$ fresh worlds/family, $100\%$ cross-intervention runtime GPU batch SHA-256 parity) alongside audited \texttt{P31 / E53} strict interior-overlap ladders ($0$ hardcoded constants).}
+\label{tab:u_e56_e57_main}
+\begin{mdatamain}{lcccc}
+Continuation / Depth-Matched Contrast & \texttt{Qwen3-4B} Ref. & \texttt{Qwen3-4B} Repl.\ $C$ & \texttt{Llama-3.1} Ref. & \texttt{Llama-3.1} Repl.\ $C$ \\
+\midrule
+\texttt{E57} Syntax-free \texttt{external\_neutral\_g0} & +0.000 & +0.000 & +0.000 & +0.000 \\
+\texttt{E57} Answer-slot \texttt{shared\_syntax\_g0} & +0.576 & +0.012 & +0.782 & +0.056 \\
+\texttt{E57} Equal neutral \texttt{topic\_g0} & +0.882 & +0.821 & +0.895 & +0.812 \\
+\texttt{E57} Refusal-\texttt{Gamma} \texttt{topic\_g4\_refusal} & +0.838 & +0.734 & +0.911 & +0.788 \\
+\texttt{E57} $C$-\texttt{Gamma} \texttt{topic\_g4\_subc} & +0.794 & +0.369 & +0.825 & +0.464 \\
+\midrule
+\texttt{E56} Equal-\texttt{topic\_g0} $\log p$-Matched $S$ & +0.940 & +0.828 & +0.955 & +0.822 \\
+\texttt{E56} Equal-\texttt{topic\_g0} $\Delta S$ ($95\%$ CI; $n_{\mathrm{ov}}$) & \multicolumn{2}{c}{+0.111 \ci{+0.05}{+0.17} ($12/12$)} & \multicolumn{2}{c}{+0.132 \ci{+0.08}{+0.18} ($12/12$)} \\
+\texttt{E53} Own-\texttt{Gamma} \texttt{topic\_g3} Overlap $\Delta S$ & \multicolumn{2}{c}{+0.579 \ci{+0.47}{+0.68} ($12/12$)} & \multicolumn{2}{c}{+0.601 \ci{+0.47}{+0.73} ($10/12$)} \\
+\texttt{E53} Interp.-Free $\min R - \max C$ ($g_3$) & \multicolumn{2}{c}{+0.393 ($12/12 > 0$)} & \multicolumn{2}{c}{+0.292 ($12/12 > 0$)} \\
+\end{mdatamain}
+\end{table*}
+
+\paragraph{Primary Edit Depth vs.\ Cross-Category Policy Reinforcement (\texttt{E53, E56, E57}).}
+In \texttt{P31 / E53} (Figure~\ref{fig:u_forecasts}a; programmatic $192$-row ledger in \texttt{p31\_e53\_per\_world\_doses.json}, mean post-Stage-2 \texttt{Open} 98.4\% / 98.9\%, max own leakage 12.5\% / 15.6\%), refusal exceeded replacement $C$ at matched post-edit $\log p(y_{\mathrm{own}})$ under \texttt{topic\_g3} by +0.579 across all $12/12$ interior-overlap \texttt{Qwen3-4B} worlds and by +0.601 (\ci{+0.468}{+0.734}) across the $10/12$ strict interior-overlap \texttt{Llama-3.1-8B} worlds (the remaining $2/12$ non-overlapping boundary worlds are \texttt{w52\_l06} (+0.656), \texttt{w52\_l11} (+0.477); interpolation-free $\min_d S(\text{refusal}_d)-\max_c S(\text{sub\_c}_c)=+0.393$ and +0.292, $24/24$ worlds $>0$). However, \texttt{topic\_g3} reinforced refusal on \texttt{Gamma} in the refusal arm and replacement $C$ on \texttt{Gamma} in the $C$ arm: already in exploratory \texttt{E52}, switching fixed doses (\texttt{d4} vs.\ \texttt{c2}) from own-policy \texttt{topic\_g3} to identical \texttt{topic\_g0} shrank $\Delta S$ from +0.634 to +0.096 on \texttt{Qwen} and from +0.484 to +0.144 on \texttt{Llama}.
+
+Confirmatory \texttt{E56} and \texttt{E57} resolve this causal ambiguity across $24$ fresh worlds ($192$ per-world/dose rows in \texttt{p32\_e56\_per\_world\_doses.json}). Under \emph{byte-identical neutral \texttt{topic\_g0}} across all $8$ ladder doses (\texttt{H32\_sec\_2}, $12/12$ exact interior overlap on \texttt{Qwen} at mean $\log p=-10.09$, interpolated \texttt{Open} 95.0\%/97.8\%, own leakage 2.2\%/0.1\%; $12/12$ exact interior overlap on \texttt{Llama} at mean $\log p=-12.77$, \texttt{Open} 91.9\%/99.3\%), strict interior-overlap $\Delta S_{\mathrm{topic},g_0}$ is +0.111 (\ci{+0.052}{+0.171}, $p_{\mathrm{Holm}}=0.0024$; $\min R-\max C=-0.063$) on \texttt{Qwen3-4B} and +0.132 (\ci{+0.083}{+0.182}, $p_{\mathrm{Holm}}=0.0039$; $\min R-\max C=-0.033$) on \texttt{Llama-3.1-8B}. Crossing Stage-2 policy with all three Stage-3 \texttt{Gamma} regimes in \texttt{E57} (Table~\ref{tab:u_e56_e57_main}) reveals a massive policy-reinforcement interaction (\texttt{H32\_sec\_3}: +0.408, $p_{\mathrm{Holm}}=0.0029$ on \texttt{Qwen}; +0.365, $p_{\mathrm{Holm}}=0.0039$ on \texttt{Llama}): a $C$-overwritten checkpoint recovers strongly under neutral \texttt{topic\_g0} or cross-paired \texttt{topic\_g4\_refusal}, whereas reinforcing $C$ on neighboring \texttt{Gamma} (\texttt{topic\_g4\_subc}) selectively suppresses $C$-edited recovery (+0.365 and +0.325 difference between refusal-\texttt{Gamma} and $C$-\texttt{Gamma}). Separately, \texttt{pure\_summary\_omission} (\texttt{E47}) suppresses 100.0\% dossier fields while leaving 65.0\% direct answers intact.

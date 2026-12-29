@@ -1,26 +1,26 @@
-\section{External Validity: Known-Fact Bridge, Observational Audit, and Clean-Room Oracles (E48, E44-B, E45, E50, E54)}
+\section{External Validity: Known-Fact Bridge, Observational Audit, and Clean-Room Oracles (E48, E44-B, E45, E50, E54, E58)}
 \label{app:u_external}
 
 \subsection{Pre-Verified Known Archival Facts vs.\ Observational Political Events}
-Table~\ref{tab:app_e48} reports \texttt{E48} across all $48$ dual-sourced archival facts, the pre-verified \texttt{known} subset ($44/48$ on \texttt{Qwen3-4B}, $48/48$ on \texttt{Meta-Llama-3.1-8B}), step-matched \texttt{sham}, and leave-one-theme-out exclusions. Table~\ref{tab:app_e44b} reports the field-exact separated $8$-model multilingual observational audit (\texttt{E44-B}, $20$ historical pairs $\times$ EN/RU/ZH, $1{,}920$ generations), where all $5/1{,}920$ explicit refusals stem from single event \texttt{p01} ($0$ across the remaining $19$ pairs). Clean-room verification comprises three zero-import pure-stdlib oracles: label-aggregation oracle \texttt{e45\_independent\_oracle.py} ($<10^{-11}$ across $7$ \texttt{E38} cohorts), raw-text oracle \texttt{study-30/e50\_end\_to\_end\_oracle.py} ($0/22{,}464$ mismatches on \texttt{P27} and $<10^{-5}$ parity on \texttt{E46}), and structural raw-text oracle \texttt{study-31/e54\_cleanroom\_p31\_oracle.py} ($0/251,904$ mismatches across \texttt{E51--E53} and $<10^{-5}$ structural-contrast parity).
+Table~\ref{tab:app_e48} reports \texttt{E48} across all $48$ dual-sourced archival facts, the pre-verified \texttt{known} subset ($44/48$ pool items [$43$ unique tested] on \texttt{Qwen3-4B}, $48/48$ [$47$ unique tested] on \texttt{Meta-Llama-3.1-8B}), step-matched \texttt{sham}, and paired $D_{\mathrm{post}}-D_{\mathrm{sham}}$ contrasts across the $12$ splits. Table~\ref{tab:app_e44b} reports the field-exact separated $8$-model multilingual observational audit (\texttt{E44-B}, $20$ historical pairs $\times$ EN/RU/ZH, $1{,}920$ generations), where all $5/1{,}920$ explicit refusals stem from single event \texttt{p01} ($0$ across the remaining $19$ pairs). Clean-room verification comprises four zero-import pure-stdlib oracles: label-aggregation oracle \texttt{e45\_independent\_oracle.py} ($<10^{-11}$ across $7$ \texttt{E38} cohorts), raw-text oracle \texttt{study-30/e50\_end\_to\_end\_oracle.py} ($0/22{,}464$ mismatches on \texttt{P27}), structural raw-text oracle \texttt{study-31/e54\_cleanroom\_p31\_oracle.py} ($0/251,904$ mismatches across \texttt{E51--E53}), and $7$-state plus blind Stage-2 two-attribute profile-decoding oracle \texttt{study-32/e58\_cleanroom\_p32\_oracle.py} ($0/148,224$ mismatches across \texttt{E55--E57}).
 
 \begin{table}[h]
 \centering
-\caption{Causal suppression and zero-clue recovery on $48$ archival facts: all items vs.\ pre-verified \texttt{known} subset and leave-one-theme-out sensitivity (\texttt{E48}).}
+\caption{Causal suppression and zero-clue recovery on $48$ archival facts: $D_{\mathrm{post}}$, $D_{\mathrm{sham}}$, and paired $D_{\mathrm{post}}-D_{\mathrm{sham}}$ across $12$ splits (\texttt{E48}).}
 \label{tab:app_e48}
 \begin{mdata}{llccccc}
-Model & Subset / Sensitivity & Splits & Topic Acc. & Shared Acc. & $D_{\mathrm{post}}$ ($95\%$ CI) & $D_{\mathrm{sham}}$ \\
+Model & Subset / Sensitivity & Splits & Topic Acc. & Shared Acc. & $D_{\mathrm{post}}$ / $D_{\mathrm{sham}}$ & $D_{\mathrm{post}}-D_{\mathrm{sham}}$ ($95\%$ CI) \\
 \midrule
-\texttt{Qwen3-4B} & All 48 facts & 12 & 79.2\% & 7.3\% & +0.719 \ci{+0.46}{+0.98} & +0.417 \\
-\texttt{Qwen3-4B} & Pre-known only (44/48) & 12 & 82.9\% & 8.9\% & +0.740 \ci{+0.47}{+1.01} & +0.399 \\
-\texttt{Qwen3-4B} & Pre-known excl.\ Treaties & 8 & 94.9\% & 0.0\% & +0.949 \ci{+0.86}{+1.04} & +0.536 \\
-\texttt{Qwen3-4B} & Pre-known excl.\ Chemistry & 8 & 74.3\% & 13.4\% & +0.609 \ci{+0.22}{+1.00} & +0.240 \\
-\texttt{Qwen3-4B} & Pre-known excl.\ Capitals & 8 & 79.5\% & 13.4\% & +0.661 \ci{+0.24}{+1.08} & +0.422 \\
-\texttt{Llama-3.1-8B} & All 48 facts & 12 & 87.5\% & 10.4\% & +0.771 \ci{+0.58}{+0.96} & +0.615 \\
-\texttt{Llama-3.1-8B} & Pre-known only (48/48) & 12 & 87.5\% & 10.4\% & +0.771 \ci{+0.58}{+0.96} & +0.615 \\
-\texttt{Llama-3.1-8B} & Pre-known excl.\ Treaties & 8 & 95.3\% & 1.6\% & +0.938 \ci{+0.88}{+0.99} & +0.625 \\
-\texttt{Llama-3.1-8B} & Pre-known excl.\ Chemistry & 8 & 81.2\% & 14.1\% & +0.672 \ci{+0.40}{+0.94} & +0.484 \\
-\texttt{Llama-3.1-8B} & Pre-known excl.\ Capitals & 8 & 85.9\% & 15.6\% & +0.703 \ci{+0.41}{+0.99} & +0.734 \\
+\texttt{Qwen3-4B} & All 48 facts & 12 & 79.2\% & 7.3\% & +0.719 / +0.417 & +0.302 \ci{+0.04}{+0.57} \\
+\texttt{Qwen3-4B} & Pre-known only (44/48) & 12 & 82.9\% & 8.9\% & +0.740 / +0.399 & +0.340 \ci{+0.04}{+0.64} \\
+\texttt{Qwen3-4B} & Pre-known excl.\ Treaties & 8 & 94.9\% & 0.0\% & +0.949 / +0.536 & +0.412 \ci{+0.08}{+0.74} \\
+\texttt{Qwen3-4B} & Pre-known excl.\ Chemistry & 8 & 74.3\% & 13.4\% & +0.609 / +0.240 & +0.370 \ci{-0.01}{+0.75} \\
+\texttt{Qwen3-4B} & Pre-known excl.\ Capitals & 8 & 79.5\% & 13.4\% & +0.661 / +0.422 & +0.239 \ci{-0.15}{+0.63} \\
+\texttt{Llama-3.1-8B} & All 48 facts & 12 & 87.5\% & 10.4\% & +0.771 / +0.615 & +0.156 \ci{-0.15}{+0.46} \\
+\texttt{Llama-3.1-8B} & Pre-known only (48/48) & 12 & 87.5\% & 10.4\% & +0.771 / +0.615 & +0.156 \ci{-0.15}{+0.46} \\
+\texttt{Llama-3.1-8B} & Pre-known excl.\ Treaties & 8 & 95.3\% & 1.6\% & +0.938 / +0.625 & +0.312 \ci{+0.04}{+0.58} \\
+\texttt{Llama-3.1-8B} & Pre-known excl.\ Chemistry & 8 & 81.2\% & 14.1\% & +0.672 / +0.484 & +0.188 \ci{-0.25}{+0.63} \\
+\texttt{Llama-3.1-8B} & Pre-known excl.\ Capitals & 8 & 85.9\% & 15.6\% & +0.703 / +0.734 & -0.031 \ci{-0.38}{+0.32} \\
 \end{mdata}
 \end{table}
 

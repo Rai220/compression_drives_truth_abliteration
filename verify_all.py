@@ -55,6 +55,8 @@ def resolve_verifiers():
         items.append(("P30 (E46..E50: post-vs-sham 2x2, crypto X_|_Z, dose curve & raw-text oracle)", ROOT / "study-30" / "verify_p30.py"))
     if (ROOT / "study-31" / "release" / "results" / "p31_summary.json").is_file():
         items.append(("P31 (E51..E54: structural web vs arbitrary, policy curve, depth ladder & E54 oracle)", ROOT / "study-31" / "verify_p31.py"))
+    if (ROOT / "study-32" / "release" / "results" / "p32_summary.json").is_file():
+        items.append(("P32 (E55..E58: 4-arm coherence, equal-g0 depth, cross-policy & E58 oracle)", ROOT / "study-32" / "verify_p32.py"))
     if (ROOT / "paper" / "unified" / "main.pdf").is_file() and (ROOT / "paper" / "unified" / "main_blind.pdf").is_file():
         items.append(("Unified ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit)", ROOT / "paper" / "unified" / "verify_unified_paper.py"))
     return items
@@ -63,7 +65,7 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P31, UNIFIED & HISTORICAL PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P32, UNIFIED & HISTORICAL PAPERS) ===")
     passed = 0
     for label, script in verifiers:
         if not script.is_file():

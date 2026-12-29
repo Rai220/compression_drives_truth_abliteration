@@ -1,7 +1,14 @@
 \section{Mechanisms, Single-History Subspace Curves, and Symmetric Provenance (E41--E43, E49)}
 \label{app:u_mechanisms}
 
-Table~\ref{tab:app_e41b} decomposes \texttt{P29} \texttt{E41-B} (evaluated on the $50/50$ \texttt{E42} coexistence checkpoint using a $24$-block permuted QR orthonormal basis). Table~\ref{tab:app_e49a} reports \texttt{E49-A} on \emph{true single-history twins} $(A,B)$ across $K_{\mathrm{sub}}\in\{1{,}024,4{,}096,16{,}384,36{,}864\}$ ($2$ independent bases per dimension, $n=8$ worlds). Table~\ref{tab:app_e42} reports \texttt{E42} whole-biography coexistence, and Table~\ref{tab:app_e49b} reports \texttt{E49-B} randomized symmetric-template out-of-world provenance (held-out twin $A$ vs.\ $B$ orientation $\mathrm{AUROC}=0.833$ under refusal and $0.813$ under substitution $C$).
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig5_provenance_and_external_transfer.pdf}
+\caption{Mechanistic, provenance, and cross-family forecasting boundaries (\texttt{E49-A, E49-B, E40}). \textbf{(a)} Single-history twin block-QR subspace dimension curve vs.\ MoE \texttt{router\_only}. \textbf{(b)} Held-out out-of-world provenance AUROC under symmetric consequence templates. \textbf{(c)} Zero-shot out-of-family Brier error on \texttt{Gemma-3-4B-IT} vs.\ training-prevalence constant (\texttt{0.2433}).}
+\label{fig:u_external}
+\end{figure}
+
+Table~\ref{tab:app_e41b} decomposes \texttt{P29} \texttt{E41-B} on the $50/50$ \texttt{E42} coexistence checkpoint. Table~\ref{tab:app_e49a} reports \texttt{E49-A} on \emph{true single-history twins} $(A,B)$ across $K_{\mathrm{sub}}\in\{1{,}024,4{,}096,16{,}384,36{,}864\}$ ($2$ independent bases per dimension, $n=8$ worlds; Figure~\ref{fig:u_external}a). Table~\ref{tab:app_e42} reports \texttt{E42} whole-biography coexistence, and Table~\ref{tab:app_e49b} reports \texttt{E49-B} randomized symmetric-template out-of-world provenance (held-out twin $A$ vs.\ $B$ orientation $\mathrm{AUROC}=0.833$ under refusal and $0.813$ under substitution $C$; Figure~\ref{fig:u_external}b).
 
 \begin{table}[h]
 \centering

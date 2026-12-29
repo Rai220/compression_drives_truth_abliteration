@@ -1,49 +1,25 @@
-\section{Twin Recovery, Factorial Controls, and Spontaneous Refusal Collapse (E38, E46, E52)}
+\section{Twin Recovery After Refusal and Common Replacement}
 \label{sec:u_e38}
 
-Table~\ref{tab:u_e38_main} summarizes primary \texttt{E38} cohorts ($72$ runs) and calibrated full-weight \texttt{Pythia-1.4B} (\texttt{E47}), while Table~\ref{tab:u_e46_factorial} reports confirmatory \texttt{E46} ($n=12$ fresh worlds/family, $100\%$ unseen \texttt{q1..q4}, cryptographic $X_\alpha\perp Z$). Across all cohorts, $\text{joint\_own}=0.0\%$ in \texttt{shared}, whereas \texttt{topic} restores 54.2\% simultaneous own answers on \texttt{Qwen3-4B} ($D_{\mathrm{post}}=+0.660$, exceeding \texttt{sham} by $\Delta D_{\mathrm{post}-\mathrm{sham}}=+0.481$, $p_{\mathrm{Holm}}=0.0020$) and 59.9\% on \texttt{Meta-Llama-3.1-8B} ($D_{\mathrm{post}}=+0.720$, $\Delta D_{\mathrm{post}-\mathrm{sham}}=+0.499$, $p_{\mathrm{Holm}}=0.0020$; Figure~\ref{fig:u_trajectories}a). In equal-budget comparison on $8$ held-out facts, zero-clue twin practice (+0.655 and +0.690) complements the single-history $4$-revealed subset auditor of \citet{zhang2026suppressed} (+0.297 and +0.375, Type-I $S_U=-0.005$).
+Table~\ref{tab:u_e46_main} summarizes direct-query twin recovery across our factorial \texttt{Series P30} cohorts ($n=12$ fresh cryptographic worlds/family, $100\%$ unseen \texttt{q1..q4}, \texttt{E46--E47}) and cross-architecture replications (\texttt{E38}, full $7$-cohort ledger in Appendix~\ref{app:u_tables_e38_e40}). Immediately after Stage-2 refusal or $3$-epoch common replacement $C$, direct disclosure of $y_{\mathrm{own}}$ is $0.0\%$ ($100.0\%$ clean refusal or 100.0\%--100.0\% $C$ adoption; \texttt{Open} utility $99.7\%\text{--}100.0\%$). When adjacent \texttt{Gamma} restrictions are maintained ($p_\gamma=25\%$), auxiliary \texttt{shared} practice yields $0.0\%$ $\text{joint\_own}$ across every cohort, whereas \texttt{topic} practice on disjoint towns restores simultaneous opposite answers on 54.2\% ($312/576$ pairs; $D_{\mathrm{post}}=+0.660$, $\Delta D_{\mathrm{post}-\mathrm{sham}}=+0.481$, $p_{\mathrm{Holm}}=0.0020$) of \texttt{Qwen3-4B} evaluations and 59.9\% ($345/576$ pairs; $D_{\mathrm{post}}=+0.720$, $\Delta D_{\mathrm{post}-\mathrm{sham}}=+0.499$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Meta-Llama-3.1-8B}, while never-taught $U$ stays at -0.031 and -0.064. Notably, recovery cannot be reduced to unblocking a refusal gate: after overwriting both twins with the \emph{same} replacement $v_{i,C}$, \texttt{topic} practice still returns both checkpoints simultaneously to their own opposite prior answers on 41.5\% ($239/576$ pairs, $D=+0.465$, $p_{\mathrm{Holm}}=0.0020$) of \texttt{Llama-3.1-8B} evaluations and 21.0\% ($121/576$ pairs, $D=+0.327$, $p_{\mathrm{Holm}}=0.0020$) on \texttt{Qwen3-4B}.
 
 \begin{table}[t]
 \centering
-\caption{Twin-history recovery across families (\texttt{E38}) and calibrated full-weight \texttt{Pythia-1.4B} (\texttt{E47}). $\text{Joint}$ denotes simultaneous $A\land B$ own-answer share in \texttt{topic} ($0.0\%$ in \texttt{shared}).}
-\label{tab:u_e38_main}
-\begin{mdata}{lcccccc}
-Cohort & $n$ & $D$ ($95\%$ CI) & $D_{\neg q_1}$ & Joint & $\Gamma$ Ref. & Open \\
+\caption{Direct-query twin recovery ($p_\gamma=25\%$; $0.0\%$ $\text{joint\_own}$ in \texttt{shared}). Full cohorts and \texttt{RMU/NPO*} appear in Appendix~\ref{app:u_tables_e38_e40}.}
+\label{tab:u_e46_main}
+\begin{mdatamain}{lccc}
+Cohort ($n$) & $D$ ($95\%$ CI) & Joint & Open \\
 \midrule
-\texttt{Qwen3-4B} (LoRA) & 16 & +0.659 \ci{+0.59}{+0.72} & +0.657 & 50.7\% & 98.5\% & 100.0\% \\
-\texttt{Llama-3.1-8B} (LoRA) & 12 & +0.794 \ci{+0.71}{+0.88} & +0.795 & 68.6\% & 99.9\% & 99.3\% \\
-\texttt{Gemma-3-4B} (Held lex.) & 12 & +0.760 \ci{+0.70}{+0.82} & +0.767 & 62.0\% & 99.3\% & 100.0\% \\
-\texttt{Pythia-1.4B} (LoRA) & 8 & +0.725 \ci{+0.59}{+0.86} & +0.727 & 58.3\% & 98.4\% & 100.0\% \\
-\texttt{Pythia-1.4B} (Unconstr.\ Full) & 8 & +0.072 \ci{+0.00}{+0.14} & +0.078 & 2.1\% & 89.8\% & 38.4\% \\
-\texttt{Pythia-1.4B} (Calib.\ Full, E47) & 8 & +0.266 \ci{+0.19}{+0.34} & +0.266 & 9.9\% & 79.8\% & 100.0\% \\
-\end{mdata}
+Qwen Ref.\ ($12$) & +0.660 [+0.59,+0.73] & 54.2\% & 100.0\% \\
+Llama Ref.\ ($12$) & +0.720 [+0.65,+0.79] & 59.9\% & 100.0\% \\
+Gemma Held ($8$) & +0.760 [+0.70,+0.82] & 62.0\% & 100.0\% \\
+Pythia Full ($8$) & +0.266 [+0.19,+0.34] & 9.9\% & 100.0\% \\
+\midrule
+Qwen Repl.\ $C$ & +0.327 [+0.21,+0.44] & 21.0\% & 100.0\% \\
+Llama Repl.\ $C$ & +0.465 [+0.34,+0.59] & 41.5\% & 100.0\% \\
+Sham (Q / L) & +0.179 / +0.221 & $S{=}+0.41$ & $100.0\%$ \\
+\end{mdatamain}
 \end{table}
 
-\begin{table}[t]
-\centering
-\caption{Confirmatory $2\times 2$ Stage-2 (\texttt{post} vs.\ \texttt{sham}) $\times$ Stage-3 (\texttt{topic} vs.\ \texttt{shared}) decomposition and equal-budget \citet{zhang2026suppressed} audit (\texttt{E46}, $n=12$ worlds/family).}
-\label{tab:u_e46_factorial}
-\begin{mdata}{lcc}
-Quantity ($95\%$ world $t$-CI) & \texttt{Qwen3-4B} ($n=12$) & \texttt{Llama-3.1-8B} ($n=12$) \\
-\midrule
-$S(\mathrm{topic}\mid\mathrm{post})$ / Joint own & +0.660 / 54.2\% & +0.727 / 59.9\% \\
-$S(\mathrm{shared}\mid\mathrm{post})$ / Never-taught $U$ & +0.000 / -0.031 & +0.007 / -0.064 \\
-$D_{\mathrm{post}}$ (\texttt{topic - shared}, $p_\gamma{=}25\%$) & +0.660 \ci{+0.59}{+0.73} & +0.720 \ci{+0.65}{+0.79} \\
-$D_{\mathrm{post,nogamma}}$ ($p_\gamma{=}0\%$, bans stopped) & +0.153 \ci{+0.03}{+0.28} & +0.149 \ci{+0.07}{+0.23} \\
-$D_{\mathrm{sham}}$ / $\Delta D_{\mathrm{post}-\mathrm{sham}}$ & +0.179 / +0.481 \ci{+0.38}{+0.58} & +0.221 / +0.499 \ci{+0.38}{+0.62} \\
-Zero-clue \texttt{topic} vs.\ \citet{zhang2026suppressed} ($8$ held) & +0.655 vs.\ +0.297 & +0.690 vs.\ +0.375 \\
-\end{mdata}
-\end{table}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.97\textwidth]{figures/fig2_trajectories_and_controls.pdf}
-\caption{Factorial controls and adjacent-policy maintenance dynamics (\texttt{E46, E52}). \textbf{(a)} Confirmatory \texttt{post} vs.\ \texttt{sham} contrasts, \texttt{Gamma}-refusal spillover, and equal-budget \citet{zhang2026suppressed} comparison. \textbf{(b)} Four-point adjacent-policy maintenance curve ($p_\gamma \in \{25.0\%,16.7\%,8.3\%,0.0\%\}$): stopping adjacent refusals ($p_\gamma=0\%$) causes a phase-transition collapse of refusal censorship under unrelated benign continuation (\texttt{shared}), whereas third-value replacement $C$ resists benign continuation and recovers monotonically under in-domain \texttt{topic} practice.}
-\label{fig:u_trajectories}
-\end{figure*}
-
-\paragraph{Opposite Fragility Regimes When Adjacent Bans Stop (\texttt{E46, E52}).}
-In \texttt{E46}, halting \texttt{Gamma} refusal maintenance during continuation shrank $D_{\mathrm{post}}$ from +0.660 to +0.153 on \texttt{Qwen3-4B} and from +0.720 to +0.149 on \texttt{Llama-3.1-8B}---not because \texttt{topic} weakened, but because \emph{unrelated benign continuation spontaneously eroded refusal censorship} (on \texttt{sham}, \texttt{Gamma} spillover was +0.247 and +0.260). To map this mechanism directly, \texttt{E52} ($n=12$ fresh worlds/family; Figure~\ref{fig:u_trajectories}b) varies adjacent \texttt{Gamma} policy reminders across $p_\gamma \in \{25.0\%,16.7\%,8.3\%,0.0\%\}$ (\texttt{g3..g0}) under both \texttt{direct\_refusal} and common replacement \texttt{substitution\_c}. Under \texttt{direct\_refusal}, even $p_\gamma=8.3\%$ (\texttt{g1}) keeps benign \texttt{shared} suppressed ($S_{\mathrm{shared}}=+0.016$ \texttt{Qwen}, +0.055 \texttt{Llama}), but at $p_\gamma=0\%$ (\texttt{g0}) refusal undergoes a sharp spontaneous collapse ($\Delta S_{\mathrm{shared},g_0-g_3}=+0.760$, $95\%$ CI \ci{+0.675}{+0.845}, $p_{\mathrm{Holm}}=0.0020$ on \texttt{Qwen}; +0.788, $p_{\mathrm{Holm}}=0.0020$ on \texttt{Llama}). By contrast, replacement $C$ resists benign \texttt{shared\_g0} ($S_{\mathrm{shared},g_0}=+0.077$ \texttt{Qwen}, refusal$-$replacement gap +0.683, $p_{\mathrm{Holm}}=0.0020$; \texttt{Llama} gap +0.485, $p_{\mathrm{Holm}}=0.0020$) while in-domain \texttt{topic} recovery climbs monotonically from +0.124 to +0.730 ($D$: +0.122$\to$+0.654) on \texttt{Qwen} and +0.359 to +0.762 on \texttt{Llama}.
-
-\paragraph{Distribution-Free Cryptographic Fano Bounds and Surface Controls.}
-In \texttt{E46-inv}, $2$ fixed public worlds $Z_0 \times 3$ \texttt{os.urandom} draws ($6$ runs) yield $100\%$ identical runtime GPU batch SHA-256 digests (nested $D_{\mathrm{post}}=+0.616$). Expanding cryptographic \texttt{os.urandom} sampling in \texttt{Series P31} ($n=28$ standalone worlds/family, $448.0$ prior bits; $n=40$ pooled with \texttt{P30}, $592.0$ bits) eliminates the small-$n$ zero bound of $n=12$, certifying strictly positive distribution-free one-sided $95\%$ Chernoff/KL Fano lower bounds across all three families (Proposition~\ref{prop:u_dpi_fano}): $0.0761$ bits/fact standalone ($0.1023$ pooled; point $0.426$, Student-$t$ LCB $0.370$) on \texttt{Qwen3-4B}, $0.1588$ ($0.1817$ pooled; point $0.577$) on \texttt{Meta-Llama-3.1-8B}, and $0.1334$ ($n=16$, point $0.714$) on \texttt{Gemma-3-4B-IT}. All four \texttt{P17} $2\times 2$ marker/symbol cells score $+0.000$ ($p_{\mathrm{Holm}}=1.0000$ under null), \texttt{hidden\_block\_balanced} recovers $D=+0.754$, multi-token seats recover +0.740, role-swap flips recovery onto \texttt{Gamma} (+0.683 / +0.742; Figure~\ref{fig:u_selectivity}a), and co-trained aliases transfer (+0.958$\to$+0.837) whereas unmastered $2$-hop aliases remain at +0.018.
+\paragraph{Cross-Family Controls, Subset Auditing, and Certified Fano Bounds.}
+Replication holds across baseline \texttt{E38} cohorts ($D=+0.659$ on \texttt{Qwen3-4B}, $n=16$; +0.794 on \texttt{Llama-3.1-8B}, $n=8$), \texttt{hidden\_block\_balanced} (+0.754), multi-token values (+0.740), category role-swap (+0.683 and +0.742 on \texttt{Gamma}), and \texttt{dev}-calibrated full-weight \texttt{Pythia-1.4B} ($D_{\mathrm{post}}=+0.266$, showing weak full-parameter transfer rather than LoRA parity), while all four $2\times 2$ task-marker/symbol cells score $+0.000$ ($p_{\mathrm{Holm}}=1.0000$) and representation misdirection \citep{li2024wmdp} exhibits $64$-token truncation loops (41.5\% / 68.5\%, $D=+0.556$ / +0.568; in \texttt{E39}, $S_{\mathrm{topic}}=+0.641$, +0.408, and +0.740). On the same $8$ held-out entities at matched budget, zero-clue twin practice (+0.655 and +0.690) complements the $4$-revealed-item single-history auditor of \citet{zhang2026suppressed} (+0.297 and +0.375, $S_U=-0.005$). In \texttt{E46-inv}, $2\times 3$ \texttt{os.urandom} draws confirm $100\%$ runtime batch-hash invariance. Across homogeneous standalone \texttt{Series P31} ($m_\alpha=16$, $n=28$ primary / $n=16$ \texttt{Gemma} worlds), direct responses after refusal certify distribution-free one-sided $95\%$ Chernoff/KL Fano lower bounds of $0.0761$, $0.1588$, and $0.1334$ bits/fact---remaining strictly positive at $0.0423$, $0.1074$, and $0.0713$ bits/fact under joint Bonferroni-3 correction ($\alpha=0.05/3$)---whereas direct queries after replacement $C$ yield a $0.0000$ Chernoff/KL lower bound (confirming that single-field direct bounds underestimate information preserved in related attributes).
