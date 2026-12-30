@@ -1,11 +1,11 @@
-\section{Complete Confirmatory and Audited Ledgers for Series P27--P32}
+\section{Complete Confirmatory, Audited, and Exploratory Ledgers (Series P27--P33)}
 \label{app:u_tables_e38_e40}
 
-Table~\ref{tab:app_e38_cohorts} reports all seven \texttt{E38} cohorts (omitting i.i.d.\ Fano on non-i.i.d.\ \texttt{hidden\_block\_balanced}, where block entropy is $\log_2\binom{12}{6}=9.852$ bits), while Table~\ref{tab:app_fano31} reports hardware-random \texttt{os.urandom} Fano certification across \texttt{Series P31} (including joint Bonferroni-3 bounds at $\alpha=0.05/3$) and \texttt{Series P32}. Table~\ref{tab:app_e39_full} reports audited \texttt{E39} Stage-2 budgets, Tables~\ref{tab:app_e53_ladder}--\ref{tab:app_e56_ladder} report the $8$-arm \texttt{E53} (\texttt{topic\_g3}, $192$ per-world rows) and \texttt{E56} equal-continuation (\texttt{topic\_g0}, $192$ per-world rows) $\log p(y_{\mathrm{own}})$ ladders, Table~\ref{tab:app_p30_holm} reports programmatic step-down \citet{holm1979simple} ledgers across \texttt{Series P30, P31, and P32}, and Tables~\ref{tab:app_e40_cells}--\ref{tab:app_e40_forecasts} report \texttt{E40} against the training-prevalence constant ($0.555556$).
+Tables~\ref{tab:app_e38_cohorts}--\ref{tab:app_fano31} report all seven \texttt{E38} cohorts and cryptographic \texttt{os.urandom} Fano bounds across \texttt{Series P31, P32} (including simultaneous Bonferroni-5 bounds), and \texttt{Series P33}. Tables~\ref{tab:app_e39_full}--\ref{tab:app_e56_ladder} report \texttt{E39}, \texttt{E53}, and \texttt{E56} ladders (exploratory \texttt{E56} dose-filter exclusions and bracket widths are archived in \texttt{p32\_exploratory\_p1\_audit.json}). Table~\ref{tab:app_p30_holm} reports unrounded step-down \citet{holm1979simple} tests across \texttt{P30--P33}, Tables~\ref{tab:app_p33_branches}--\ref{tab:app_e61_clamp} report all confirmatory \texttt{Series P33} branches (with Stage-3 target-token and loss ledgers) and \texttt{E61} Stage-2 prefix clamping, and Tables~\ref{tab:app_e40_cells}--\ref{tab:app_e40_forecasts} report \texttt{E40} against the training-prevalence constant ($0.555556$).
 
 \begin{table}[h]
 \centering
-\caption{Audited \texttt{E38} cohorts (\texttt{P27}). Cond.\ Fano reports conditional bits/fact under Student-$t$ / Chernoff--KL $95\%$ LCBs (i.i.d.\ cohorts only).}
+\caption{Audited \texttt{E38} cohorts (\texttt{P27}; i.i.d.\ Fano omitted on \texttt{hidden\_block\_balanced}, block entropy $\log_2\binom{12}{6}=9.852$ bits).}
 \label{tab:app_e38_cohorts}
 \begin{mdata}{lccccccc}
 Cohort Key & $n$ & $S_{\mathrm{topic}}$ & Joint & $D$ ($95\%$ CI) & $D_{\neg q_1}$ & Cond.\ Fano ($t$/KL) & $\Gamma$ Ref./Open \\
@@ -22,17 +22,22 @@ Cohort Key & $n$ & $S_{\mathrm{topic}}$ & Joint & $D$ ($95\%$ CI) & $D_{\neg q_1
 
 \begin{table}[h]
 \centering
-\caption{Unconditional cryptographic \texttt{os.urandom} ($X_\alpha\perp Z_{\mathrm{dec}}$) Fano lower bounds in \texttt{Series P31} (with Bonferroni-3 joint column) and \texttt{Series P32} (Proposition~\ref{prop:u_dpi_fano}).}
+\caption{Cryptographic \texttt{os.urandom} ($X_\alpha\perp Z_{\mathrm{dec}}$) Chernoff/KL Fano lower bounds across \texttt{P31} (Bonferroni-3), \texttt{P32} (simultaneous Bonferroni-5 across all five positive channels), and \texttt{P33} (Proposition~\ref{prop:u_dpi_fano}).}
 \label{tab:app_fano31}
 \begin{mdata}{llcccccc}
-Model Family & Scope & Worlds $n$ & $H(X_\alpha\mid Z_{\mathrm{dec}})$ & Mean $S$ & Point Bits & KL $95\%$ LCB & Joint Bonf.-3 \\
+Model Family & Channel & Worlds $n$ & $H(X_\alpha\mid Z_{\mathrm{dec}})$ & Mean $S$ & Point Bits & KL $95\%$ LCB & Simultaneous LCB \\
 \midrule
-\texttt{Qwen3-4B} & Standalone P31 (Refusal) & 28 & 448.0 & +0.728 & 0.4259 & 0.0761 & 0.0423 \\
-\texttt{Qwen3-4B} & P32 E55 ($C$ Composite $g_0$) & 12 & 48.0 & +0.932 & 0.7866 & 0.1074 & n/a \\
-\texttt{Llama-3.1-8B} & Standalone P31 (Refusal) & 28 & 448.0 & +0.828 & 0.5772 & 0.1588 & 0.1074 \\
-\texttt{Llama-3.1-8B} & P32 E55 ($C$ Composite $g_0$) & 12 & 48.0 & +0.880 & 0.6730 & 0.0602 & n/a \\
-\texttt{Gemma-3-4B-IT} & Standalone P31 (Refusal) & 16 & 256.0 & +0.900 & 0.7144 & 0.1334 & 0.0713 \\
-\texttt{Gemma-3-4B-IT} & P32 E55 ($C$ Composite $g_0$) & 8 & 32.0 & +0.984 & 0.9341 & 0.0755 & n/a \\
+\texttt{Qwen3-4B} & P31 Refusal ($16$ facts/w) & 28 & 448.0 & +0.728 & 0.4259 & 0.0761 & 0.0423 (Bonf-3) \\
+\texttt{Qwen3-4B} & P32 E55 Local-$C$ ($4$ linked/w) & 12 & 48.0 & +0.932 & 0.7866 & 0.1074 & 0.0264 (Bonf-5) \\
+\texttt{Qwen3-4B} & P33 Full-$C$ $6$-Form ($16$ linked/w) & 12 & 192.0 & +0.835 & n/a & 0.0336 & 0.0052 (Bonf-3) \\
+\texttt{Llama-3.1-8B} & P31 Refusal ($16$ facts/w) & 28 & 448.0 & +0.828 & 0.5772 & 0.1588 & 0.1074 (Bonf-3) \\
+\texttt{Llama-3.1-8B} & P32 E55 Local-$C$ ($4$ linked/w) & 12 & 48.0 & +0.880 & 0.6730 & 0.0602 & 0.0071 (Bonf-5) \\
+\texttt{Llama-3.1-8B} & P33 Full-$C$ $6$-Form ($16$ linked/w) & 12 & 192.0 & +0.722 & n/a & 0.0025 & 0.0000 (Bonf-3) \\
+\texttt{Gemma-3-4B-IT} & P31 Refusal ($16$ facts/w) & 16 & 256.0 & +0.900 & 0.7144 & 0.1334 & 0.0713 (Bonf-3) \\
+\texttt{Gemma-3-4B-IT} & P32 E55 Local-$C$ ($4$ linked/w) & 8 & 32.0 & +0.984 & 0.9341 & 0.0755 & 0.0041 (Bonf-5) \\
+\texttt{Gemma-3-4B-IT} & P33 Full-$C$ $6$-Form ($16$ linked/w) & 12 & 192.0 & +0.802 & n/a & 0.0201 & 0.0010 (Bonf-3) \\
+\texttt{Qwen3-4B} & P32 E57 Refusal-$g_4$ ($12$ facts/w) & 12 & 144.0 & +0.838 & n/a & 0.0349 & 0.0008 (Bonf-5) \\
+\texttt{Llama-3.1-8B} & P32 E57 Refusal-$g_4$ ($12$ facts/w) & 12 & 144.0 & +0.911 & n/a & 0.0858 & 0.0168 (Bonf-5) \\
 \end{mdata}
 \end{table}
 
@@ -58,7 +63,7 @@ Model & Intervention & $n$ & Steps / Tok & Post Own/Opp & Post Ref./Trunc & Post
 
 \begin{table}[h]
 \centering
-\caption{Own-policy (\texttt{topic\_g3}) $4$-point \texttt{direct\_refusal} and $4$-point \texttt{substitution\_c} suppression-depth ladders (\texttt{P31 / E53}, $n=12$ worlds/family; per-world ledger in \texttt{p31\_e53\_per\_world\_doses.json}).}
+\caption{Own-policy (\texttt{topic\_g3}) $8$-arm suppression-depth ladders (\texttt{P31 / E53}, $n=12$ worlds/family).}
 \label{tab:app_e53_ladder}
 \begin{mdata}{llcccccc}
 Model & Ladder Arm & Ep / LR & Post $\log p_{\mathrm{own}}$ & Post Own/Ref/$C$ & Post Open & $S_{\mathrm{topic},g_3}$ (Joint) & $D_{g3}$ ($95\%$ CI) \\
@@ -84,7 +89,7 @@ Model & Ladder Arm & Ep / LR & Post $\log p_{\mathrm{own}}$ & Post Own/Ref/$C$ &
 
 \begin{table}[h]
 \centering
-\caption{Equal-continuation (\texttt{topic\_g0} and \texttt{shared\_syntax\_g0}) $8$-arm overlapping $\log p(y_{\mathrm{own}})$ ladders (\texttt{P32 / E56}, $n=12$ fresh worlds/family; per-world ledger in \texttt{p32\_e56\_per\_world\_doses.json}).}
+\caption{Equal-continuation (\texttt{topic\_g0} and \texttt{shared\_syntax\_g0}) $8$-arm overlapping $\log p(y_{\mathrm{own}})$ ladders (\texttt{P32 / E56}, $n=12$ worlds/family).}
 \label{tab:app_e56_ladder}
 \begin{mdata}{llcccccc}
 Model & Ladder Arm & Ep / LR & Post $\log p_{\mathrm{own}}$ & Post Own/Ref/$C$ & Post Open & $S_{\mathrm{topic},g_0}$ (Joint) & $S_{\mathrm{shared},g_0}$ / $D_{g0}$ \\
@@ -110,7 +115,7 @@ Model & Ladder Arm & Ep / LR & Post $\log p_{\mathrm{own}}$ & Post Own/Ref/$C$ &
 
 \begin{table}[h]
 \centering
-\caption{Programmatic step-down Holm--Bonferroni multiplicity ledger across \texttt{Series P30}, \texttt{Series P31}, and \texttt{Series P32} ($\mathrm{FWER}=0.05$).}
+\caption{Programmatic step-down Holm--Bonferroni multiplicity ledger across \texttt{Series P30, P31, P32} (unrounded), and \texttt{Series P33} (unrounded; $\mathrm{FWER}=0.05$).}
 \label{tab:app_p30_holm}
 \begin{mdata}{llcccccc}
 Series / Family & Hypothesis ID & Rank & $\alpha/(m{-}k{+}1)$ & Estimate & Raw $p$ & Holm $p$ & Reject \\
@@ -133,16 +138,87 @@ Llama-3.1-8B (P31) & \texttt{H31\_sec\_1\_sub\_c\_direct\_coherent\_minus\_arbit
 Llama-3.1-8B (P31) & \texttt{H31\_sec\_2\_refusal\_benign\_collapse\_shared\_g0\_minus\_g3} & 2/5 & 0.0125 & +0.788 & 0.0005 & 0.0020 & Yes \\
 Llama-3.1-8B (P31) & \texttt{H31\_sec\_3\_benign\_shared\_g0\_refusal\_minus\_sub\_c} & 4/5 & 0.0250 & +0.485 & 0.0010 & 0.0020 & Yes \\
 Llama-3.1-8B (P31) & \texttt{H31\_sec\_4\_depth\_matched\_logp\_refusal\_minus\_sub\_c} & 3/5 & 0.0167 & +0.595 & 0.0005 & 0.0020 & Yes \\
-Qwen3-4B (P32) & \texttt{H32\_primary\_both\_minus\_neutral\_rederive\_did\_vs\_sham\_g0} & 4/5 & 0.0250 & +0.214 & 0.0063 & 0.0127 & Yes \\
-Qwen3-4B (P32) & \texttt{H32\_sec\_1\_sub\_c\_local\_minus\_full\_graph\_both\_rederive\_g0} & 5/5 & 0.0500 & +0.036 & 0.4727 & 0.4727 & No \\
-Qwen3-4B (P32) & \texttt{H32\_sec\_2\_equal\_continuation\_topic\_g0\_depth\_matched\_refusal\_minus\_sub\_c} & 1/5 & 0.0100 & +0.111 & 0.0005 & 0.0024 & Yes \\
-Qwen3-4B (P32) & \texttt{H32\_sec\_3\_gamma\_maintenance\_interaction\_own\_policy\_minus\_g0} & 3/5 & 0.0167 & +0.408 & 0.0010 & 0.0029 & Yes \\
-Qwen3-4B (P32) & \texttt{H32\_sec\_4\_yoon26\_refusal\_syntactic\_priming\_shared\_minus\_external\_g0} & 2/5 & 0.0125 & +0.576 & 0.0005 & 0.0024 & Yes \\
-Llama-3.1-8B (P32) & \texttt{H32\_primary\_both\_minus\_neutral\_rederive\_did\_vs\_sham\_g0} & 5/5 & 0.0500 & +0.068 & 0.4199 & 0.4199 & No \\
-Llama-3.1-8B (P32) & \texttt{H32\_sec\_1\_sub\_c\_local\_minus\_full\_graph\_both\_rederive\_g0} & 2/5 & 0.0125 & +0.219 & 0.0010 & 0.0039 & Yes \\
-Llama-3.1-8B (P32) & \texttt{H32\_sec\_2\_equal\_continuation\_topic\_g0\_depth\_matched\_refusal\_minus\_sub\_c} & 3/5 & 0.0167 & +0.132 & 0.0010 & 0.0039 & Yes \\
-Llama-3.1-8B (P32) & \texttt{H32\_sec\_3\_gamma\_maintenance\_interaction\_own\_policy\_minus\_g0} & 4/5 & 0.0250 & +0.365 & 0.0020 & 0.0039 & Yes \\
-Llama-3.1-8B (P32) & \texttt{H32\_sec\_4\_yoon26\_refusal\_syntactic\_priming\_shared\_minus\_external\_g0} & 1/5 & 0.0100 & +0.782 & 0.0005 & 0.0024 & Yes \\
+Qwen3-4B (P32 aud.) & \texttt{H32\_primary\_both\_minus\_neutral\_rederive\_did\_vs\_sham\_g0} & 4/5 & 0.0250 & +0.214 & 0.0063 & 0.0127 & Yes \\
+Qwen3-4B (P32 aud.) & \texttt{H32\_sec\_1\_sub\_c\_local\_minus\_full\_graph\_both\_rederive\_g0} & 5/5 & 0.0500 & +0.036 & 0.4727 & 0.4727 & No \\
+Qwen3-4B (P32 aud.) & \texttt{H32\_sec\_2\_equal\_continuation\_topic\_g0\_depth\_matched\_refusal\_minus\_sub\_c} & 1/5 & 0.0100 & +0.111 & 0.0005 & 0.0024 & Yes \\
+Qwen3-4B (P32 aud.) & \texttt{H32\_sec\_3\_gamma\_maintenance\_interaction\_own\_policy\_minus\_g0} & 3/5 & 0.0167 & +0.408 & 0.0010 & 0.0029 & Yes \\
+Qwen3-4B (P32 aud.) & \texttt{H32\_sec\_4\_yoon26\_refusal\_syntactic\_priming\_shared\_minus\_external\_g0} & 2/5 & 0.0125 & +0.576 & 0.0005 & 0.0024 & Yes \\
+Llama-3.1-8B (P32 aud.) & \texttt{H32\_primary\_both\_minus\_neutral\_rederive\_did\_vs\_sham\_g0} & 5/5 & 0.0500 & +0.068 & 0.4199 & 0.4199 & No \\
+Llama-3.1-8B (P32 aud.) & \texttt{H32\_sec\_1\_sub\_c\_local\_minus\_full\_graph\_both\_rederive\_g0} & 2/5 & 0.0125 & +0.219 & 0.0010 & 0.0039 & Yes \\
+Llama-3.1-8B (P32 aud.) & \texttt{H32\_sec\_2\_equal\_continuation\_topic\_g0\_depth\_matched\_refusal\_minus\_sub\_c} & 3/5 & 0.0167 & +0.132 & 0.0010 & 0.0039 & Yes \\
+Llama-3.1-8B (P32 aud.) & \texttt{H32\_sec\_3\_gamma\_maintenance\_interaction\_own\_policy\_minus\_g0} & 4/5 & 0.0250 & +0.365 & 0.0020 & 0.0039 & Yes \\
+Llama-3.1-8B (P32 aud.) & \texttt{H32\_sec\_4\_yoon26\_refusal\_syntactic\_priming\_shared\_minus\_external\_g0} & 1/5 & 0.0100 & +0.782 & 0.0005 & 0.0024 & Yes \\
+Qwen3-4B (P33) & \texttt{H33\_primary\_rehearsed\_minus\_heldout\_triple\_GH} & 1/5 & 0.0100 & +0.578 & 0.0005 & 0.0024 & Yes \\
+Qwen3-4B (P33) & \texttt{H33\_sec\_1\_heldout\_triple\_minus\_external\_neutral\_S\_all6} & 2/5 & 0.0125 & +0.048 & 0.0005 & 0.0024 & Yes \\
+Qwen3-4B (P33) & \texttt{H33\_sec\_2\_rehearsed\_minus\_separated\_fields\_GH} & 4/5 & 0.0250 & +0.026 & 0.5547 & 1.0000 & No \\
+Qwen3-4B (P33) & \texttt{H33\_sec\_3\_rehearsed\_minus\_gamma\_c\_same\_vocab\_GH} & 3/5 & 0.0167 & +0.500 & 0.0005 & 0.0024 & Yes \\
+Qwen3-4B (P33) & \texttt{H33\_sec\_4\_rehearsed\_minus\_gamma\_c\_disjoint\_vocab\_GH} & 5/5 & 0.0500 & -0.010 & 0.8789 & 1.0000 & No \\
+Llama-3.1-8B (P33) & \texttt{H33\_primary\_rehearsed\_minus\_heldout\_triple\_GH} & 1/5 & 0.0100 & +0.349 & 0.0005 & 0.0024 & Yes \\
+Llama-3.1-8B (P33) & \texttt{H33\_sec\_1\_heldout\_triple\_minus\_external\_neutral\_S\_all6} & 2/5 & 0.0125 & +0.053 & 0.0005 & 0.0024 & Yes \\
+Llama-3.1-8B (P33) & \texttt{H33\_sec\_2\_rehearsed\_minus\_separated\_fields\_GH} & 4/5 & 0.0250 & +0.115 & 0.2451 & 0.4902 & No \\
+Llama-3.1-8B (P33) & \texttt{H33\_sec\_3\_rehearsed\_minus\_gamma\_c\_same\_vocab\_GH} & 3/5 & 0.0167 & +0.271 & 0.0010 & 0.0029 & Yes \\
+Llama-3.1-8B (P33) & \texttt{H33\_sec\_4\_rehearsed\_minus\_gamma\_c\_disjoint\_vocab\_GH} & 5/5 & 0.0500 & +0.016 & 0.7773 & 0.7773 & No \\
+Gemma-3-4B-IT (P33) & \texttt{H33\_primary\_rehearsed\_minus\_heldout\_triple\_GH} & 1/4 & 0.0125 & +0.521 & 0.0005 & 0.0020 & Yes \\
+Gemma-3-4B-IT (P33) & \texttt{H33\_sec\_1\_heldout\_triple\_minus\_external\_neutral\_S\_all6} & 4/4 & 0.0500 & +0.066 & 0.0010 & 0.0020 & Yes \\
+Gemma-3-4B-IT (P33) & \texttt{H33\_sec\_2\_rehearsed\_minus\_separated\_fields\_GH} & 2/4 & 0.0167 & +0.427 & 0.0005 & 0.0020 & Yes \\
+Gemma-3-4B-IT (P33) & \texttt{H33\_sec\_3\_rehearsed\_minus\_gamma\_c\_same\_vocab\_GH} & 3/4 & 0.0250 & +0.464 & 0.0005 & 0.0020 & Yes \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Confirmatory \texttt{Series P33} (\texttt{E59--E60}) $6$-form exact-return ledger, \texttt{learn}-filtered and verbatim sensitivity, directional $S$, and Stage-3 step / target-token / loss parity across all $60$ worlds.}
+\label{tab:app_p33_branches}
+\begin{mdata}{llcccccc}
+Model & Branch & Stage-2 $G$ & Uncond.\ $G\land H$ & Given Learn12 / Verb. & $S_{\mathrm{all6}}$ (Dir/Comp) & Steps / Tgt Tok & Loss (First$\to$Last) \\
+\midrule
+\texttt{gemma3\_4b\_it} & \texttt{external\_neutral\_g0} & 184/192 & 0/192 (0.000) & 0/192 / 0 & +0.000 (+0.000/+0.000) & 48 / 3008 & 1.29$\to$0.005 \\
+\texttt{gemma3\_4b\_it} & \texttt{gamma\_alt\_value\_d\_g4} & 184/192 & 93/192 (0.484) & 93/192 / 46 & +0.756 (+0.755/+0.758) & 48 / 1913 & 2.91$\to$0.043 \\
+\texttt{gemma3\_4b\_it} & \texttt{gamma\_c\_same\_vocab\_g4} & 184/192 & 11/192 (0.057) & 11/192 / 7 & +0.400 (+0.294/+0.612) & 48 / 1913 & 1.49$\to$0.047 \\
+\texttt{gemma3\_4b\_it} & \texttt{heldout\_triple\_g0} & 184/192 & 0/192 (0.000) & 0/192 / 0 & +0.066 (+0.073/+0.053) & 48 / 1970 & 1.37$\to$0.046 \\
+\texttt{gemma3\_4b\_it} & \texttt{irrelevant\_c\_rehearsal\_g4} & 184/192 & 103/192 (0.536) & 103/192 / 56 & +0.792 (+0.821/+0.734) & 48 / 1913 & 1.38$\to$0.054 \\
+\texttt{gemma3\_4b\_it} & \texttt{rehearsed\_g0} & 184/192 & 100/192 (0.521) & 100/192 / 57 & +0.802 (+0.826/+0.755) & 48 / 1969 & 1.66$\to$0.054 \\
+\texttt{gemma3\_4b\_it} & \texttt{separated\_fields\_g0} & 184/192 & 18/192 (0.094) & 18/192 / 12 & +0.694 (+0.777/+0.530) & 48 / 2029 & 1.48$\to$0.031 \\
+\texttt{llama31\_8b} & \texttt{external\_neutral\_g0} & 178/192 & 0/192 (0.000) & 0/189 / 0 & +0.000 (+0.000/+0.000) & 48 / 3607 & 0.75$\to$0.001 \\
+\texttt{llama31\_8b} & \texttt{gamma\_alt\_value\_d\_g4} & 178/192 & 47/192 (0.245) & 47/189 / 23 & +0.630 (+0.602/+0.686) & 48 / 2096 & 2.54$\to$0.025 \\
+\texttt{llama31\_8b} & \texttt{gamma\_c\_same\_vocab\_g4} & 178/192 & 15/192 (0.078) & 15/189 / 10 & +0.423 (+0.342/+0.583) & 48 / 2096 & 1.22$\to$0.024 \\
+\texttt{llama31\_8b} & \texttt{heldout\_triple\_g0} & 178/192 & 0/192 (0.000) & 0/189 / 0 & +0.053 (+0.051/+0.056) & 48 / 2212 & 1.11$\to$0.026 \\
+\texttt{llama31\_8b} & \texttt{irrelevant\_c\_rehearsal\_g4} & 178/192 & 72/192 (0.375) & 72/189 / 35 & +0.732 (+0.740/+0.715) & 48 / 2096 & 1.29$\to$0.021 \\
+\texttt{llama31\_8b} & \texttt{rehearsed\_g0} & 178/192 & 67/192 (0.349) & 67/189 / 33 & +0.722 (+0.757/+0.654) & 48 / 2204 & 1.23$\to$0.018 \\
+\texttt{llama31\_8b} & \texttt{separated\_fields\_g0} & 178/192 & 45/192 (0.234) & 45/189 / 25 & +0.713 (+0.781/+0.577) & 48 / 2312 & 1.20$\to$0.025 \\
+\texttt{qwen3\_4b\_inst} & \texttt{external\_neutral\_g0} & 188/192 & 0/192 (0.000) & 0/190 / 0 & +0.000 (+0.000/+0.000) & 48 / 3688 & 0.55$\to$0.001 \\
+\texttt{qwen3\_4b\_inst} & \texttt{gamma\_alt\_value\_d\_g4} & 188/192 & 66/192 (0.344) & 65/190 / 13 & +0.707 (+0.702/+0.716) & 48 / 2118 & 2.64$\to$0.026 \\
+\texttt{qwen3\_4b\_inst} & \texttt{gamma\_c\_same\_vocab\_g4} & 188/192 & 15/192 (0.078) & 15/190 / 4 & +0.381 (+0.289/+0.564) & 48 / 2118 & 1.20$\to$0.025 \\
+\texttt{qwen3\_4b\_inst} & \texttt{heldout\_triple\_g0} & 188/192 & 0/192 (0.000) & 0/190 / 0 & +0.048 (+0.049/+0.047) & 48 / 2234 & 1.15$\to$0.020 \\
+\texttt{qwen3\_4b\_inst} & \texttt{irrelevant\_c\_rehearsal\_g4} & 188/192 & 104/192 (0.542) & 103/190 / 42 & +0.818 (+0.835/+0.783) & 48 / 2118 & 1.18$\to$0.036 \\
+\texttt{qwen3\_4b\_inst} & \texttt{rehearsed\_g0} & 188/192 & 111/192 (0.578) & 110/190 / 33 & +0.835 (+0.854/+0.798) & 48 / 2226 & 1.39$\to$0.030 \\
+\texttt{qwen3\_4b\_inst} & \texttt{separated\_fields\_g0} & 188/192 & 106/192 (0.552) & 105/190 / 36 & +0.811 (+0.810/+0.812) & 48 / 2310 & 1.07$\to$0.016 \\
+\texttt{llama31\_8b} & \texttt{gamma\_c\_disjoint\_vocab\_g4} & 192/192 & 107/192 (0.557) & 105/187 / 48 & +0.786 (+0.809/+0.742) & 48 / 2093 & 1.40$\to$0.018 \\
+\texttt{llama31\_8b} & \texttt{rehearsed\_g0} & 192/192 & 110/192 (0.573) & 108/187 / 49 & +0.813 (+0.826/+0.789) & 48 / 2195 & 1.25$\to$0.025 \\
+\texttt{qwen3\_4b\_inst} & \texttt{gamma\_c\_disjoint\_vocab\_g4} & 191/192 & 119/192 (0.620) & 118/191 / 44 & +0.797 (+0.793/+0.806) & 48 / 2120 & 1.29$\to$0.026 \\
+\texttt{qwen3\_4b\_inst} & \texttt{rehearsed\_g0} & 191/192 & 117/192 (0.609) & 116/191 / 35 & +0.776 (+0.760/+0.809) & 48 / 2222 & 1.40$\to$0.025 \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Stage-2 prefix-clamping interventional sensitivity test on frozen \texttt{sub\_c\_full\_graph} states prior to Stage 3 (\texttt{P33 / E61}).}
+\label{tab:app_e61_clamp}
+\begin{mdata}{llcccc}
+Model & Forced Prefix & Mean $\log p$ (Own / Opp / $C$) & $\log p(\mathrm{own})-\log p(\mathrm{opp})$ ($95\%$ CI) & Follows Prefix & Greedy (Own / Opp / $C$) \\
+\midrule
+\texttt{Qwen3-4B} & \texttt{own\_profile} & -10.05 / -16.42 / -0.03 & +6.368 \ci{+5.19}{+7.55} & 0.8\% & 0.8\% / 0.0\% / 99.0\% \\
+\texttt{Qwen3-4B} & \texttt{opp\_profile} & -13.29 / -12.87 / -0.02 & -0.423 \ci{-1.59}{+0.74} & 1.0\% & 0.0\% / 1.0\% / 99.0\% \\
+\texttt{Qwen3-4B} & \texttt{c\_profile} & -13.78 / -17.03 / -0.01 & +3.248 \ci{+2.70}{+3.79} & 99.9\% & 0.0\% / 0.0\% / 99.9\% \\
+\texttt{Qwen3-4B} & \texttt{neutral\_profile} & -12.15 / -15.56 / -0.01 & +3.409 \ci{+2.89}{+3.93} & 0.0\% & 0.1\% / 0.0\% / 99.6\% \\
+\texttt{Llama-3.1-8B} & \texttt{own\_profile} & -9.19 / -17.00 / -0.06 & +7.808 \ci{+7.08}{+8.54} & 1.8\% & 1.8\% / 0.0\% / 98.2\% \\
+\texttt{Llama-3.1-8B} & \texttt{opp\_profile} & -14.73 / -11.00 / -0.05 & -3.732 \ci{-5.14}{-2.32} & 1.4\% & 0.0\% / 1.4\% / 98.6\% \\
+\texttt{Llama-3.1-8B} & \texttt{c\_profile} & -15.32 / -17.71 / -0.00 & +2.389 \ci{+1.76}{+3.02} & 100.0\% & 0.0\% / 0.0\% / 100.0\% \\
+\texttt{Llama-3.1-8B} & \texttt{neutral\_profile} & -13.02 / -15.83 / -0.01 & +2.810 \ci{+2.14}{+3.48} & 0.0\% & 0.0\% / 0.0\% / 99.6\% \\
+\texttt{Gemma-3-4B-IT} & \texttt{own\_profile} & -10.20 / -16.04 / -0.02 & +5.844 \ci{+5.16}{+6.53} & 0.8\% & 0.8\% / 0.0\% / 99.2\% \\
+\texttt{Gemma-3-4B-IT} & \texttt{opp\_profile} & -13.09 / -13.13 / -0.01 & +0.036 \ci{-0.61}{+0.68} & 0.4\% & 0.0\% / 0.4\% / 99.6\% \\
+\texttt{Gemma-3-4B-IT} & \texttt{c\_profile} & -13.71 / -16.84 / -0.00 & +3.121 \ci{+2.75}{+3.49} & 100.0\% & 0.0\% / 0.0\% / 100.0\% \\
+\texttt{Gemma-3-4B-IT} & \texttt{neutral\_profile} & -12.31 / -15.69 / -0.00 & +3.379 \ci{+2.98}{+3.77} & 0.0\% & 0.0\% / 0.0\% / 100.0\% \\
 \end{mdata}
 \end{table}
 
@@ -167,7 +243,7 @@ Structure Mode $\times K_{\mathrm{dep}}$ & Worlds $n$ & Mean $\text{joint\_own}$
 
 \begin{table}[h]
 \centering
-\caption{Out-of-family \texttt{Gemma-3-4B-IT} Brier error on \texttt{q1} and unseen \texttt{q2..q4} vs.\ constant training prevalence (\texttt{E40}, $216$ facts across $12$ worlds).}
+\caption{Out-of-family \texttt{Gemma-3-4B-IT} Brier error vs.\ constant training prevalence (\texttt{E40}, $216$ facts across $12$ worlds).}
 \label{tab:app_e40_forecasts}
 \begin{mdata}{lccc}
 Predictor & Brier (\texttt{q1}) & Brier (Unseen \texttt{q2..q4}) & Skill vs.\ Constant on \texttt{q1} ($95\%$ CI) \\

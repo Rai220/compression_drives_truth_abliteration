@@ -57,6 +57,8 @@ def resolve_verifiers():
         items.append(("P31 (E51..E54: structural web vs arbitrary, policy curve, depth ladder & E54 oracle)", ROOT / "study-31" / "verify_p31.py"))
     if (ROOT / "study-32" / "release" / "results" / "p32_summary.json").is_file():
         items.append(("P32 (E55..E58: 4-arm coherence, equal-g0 depth, cross-policy & E58 oracle)", ROOT / "study-32" / "verify_p32.py"))
+    if (ROOT / "study-32" / "release_audited" / "results" / "p32_summary_audited.json").is_file():
+        items.append(("P32-Audit (Gemma profile fix, 10 adversarial traps & P1 exact return)", ROOT / "study-32" / "test_reanalyze32_audit.py"))
     if (ROOT / "study-33" / "release" / "results" / "p33_summary.json").is_file():
         items.append(("P33 (E59..E62: held-out triple vs separated fields, Gamma-C & E62 oracle)", ROOT / "study-33" / "verify_p33.py"))
     elif (ROOT / "study-33" / "PROTOCOL_LOCK.json").is_file():

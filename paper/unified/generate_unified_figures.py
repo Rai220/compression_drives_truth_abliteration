@@ -1,37 +1,32 @@
 """Publication figure generator for the unified ICML 2027 manuscript (`paper/unified/figures/`).
 
-Reads ONLY verified release JSON artifacts in `study-27..32/release/`, renders 5 high-readability
-vector figures directly addressing the ICML review of commit 4008234:
+Reads ONLY verified release JSON artifacts in `study-27..33/`, renders 5 high-readability vector figures
+with clean human-readable labels (zero snake_case identifiers in figure text, per ICML review 83016ad §13):
   - `fig1_twin_histories_overview.pdf`:
-    (a) Exact `w51_q01` twin generation pair (`Highland/White; Seat: canvas => velvet` vs.
-        `Coastal/Gray; Seat: canvas => linen`) + Stage-2 blind two-attribute recovery (`948/1,536`,
-        `99.6%` precision, `243/297` paired `Seat`-only flips);
-    (b) Counterfactual twin recovery (`D_post`, `D_sham`, and simultaneous `joint_own`) across
-        refusal, `100%` replacement `C`, and calibrated full-weight `Pythia-1.4B`.
+    (a) Two-step real twin outputs: Local replacement (`w51_q01`, `948/1,536` blind attribute ID, `99.6%` precision
+        across `952` decisions) and Full 6-attribute replacement (`w55_q01`, `118/128` 6-form identical `C` ->
+        `70/118` vs. `13/118` 6-form own return);
+    (b) Direct-query twin recovery (`D_post` and simultaneous `joint_own`) across refusal and 100% replacement `C`.
   - `fig2_trajectories_and_controls.pdf`:
-    (a) `E51` 4-way outcome composition (`Own history`, `Opposite`, `Replacement C`, `Other`, `512`
-        composite responses/bar across `16` worlds/family on `Qwen3-4B`, `Llama-3.1-8B`, `Gemma-3-4B-IT`);
-    (b) Confirmatory `P32 / E55` 4-arm coherence disentanglement (`both_link_and_web`,
-        `consequences_only`, conflict-free `neutral_unlinked`, `conflict_3v3`) under localized `sub_c_local`
-        vs. coherent full-graph `sub_c_full_graph` (`Profile(C)`).
+    (a) Query-form ranking reversal (`E55`, `32` worlds: `Attributes Only` minus `Direct + Neutral Fields` flips
+        from negative on direct queries to strongly positive on two-attribute queries across `32/32` worlds, plus
+        Local vs. Full-Graph replacement on linked facts);
+    (b) Confirmatory `Series P33` (`E59-E60`) unconditional 6-form exact return (`G & H`) separating candidate
+        rehearsal, separated-field practice (`0` full composite strings), zero-candidate held-out triples,
+        same-vocabulary neighboring `C`, non-domain `C` echoing, and disjoint-vocabulary neighboring `C`.
   - `fig3_selectivity_tradeoff.pdf`:
-    (a) `E52` benign `shared` maintenance curves across `p_gamma in {0, 8.3, 16.7, 25}%` showing ALL FOUR
-        `shared` curves with 95% Student-t intervals (including `Llama Replacement C shared_g0 = +0.303`);
-    (b) Confirmatory `P32 / E57` syntax-deconfounded & cross-policy continuation factorial
-        (`external_neutral_g0` vs. `shared_syntax_g0` vs. `topic_g0` vs. `topic_g4_refusal` vs. `topic_g4_subc`),
-        testing Yoon et al. (ICLR 2026) syntactic priming and cross-category policy reinforcement.
+    (a) All four `E52` auxiliary `shared` curves across neighboring reminder rates `{0, 8.3, 16.7, 25}%`;
+    (b) Confirmatory `E57` external tasks vs. shared format/lexicon bundle vs. cross-policy `Gamma` reinforcement.
   - `fig4_interventions_and_forecasts.pdf`:
-    (a) Confirmatory `P32 / E56` equal-continuation (`topic_g0`) overlapping `log p(y_own)` depth ladders
-        contrasted with `P31 / E53` own-policy (`topic_g3`) ladders;
-    (b) `E48` pre-verified known archival facts (`D_post`, `D_sham`, and theme exclusions on `Qwen` & `Llama`).
-  - `fig5_provenance_and_external_transfer.pdf` (Appendix mechanisms/forecasts):
-    (a) `E49-A` single-history twin block-QR subspace dimension curve;
-    (b) `E49-B` symmetric-template out-of-world provenance AUROC;
-    (c) `E40` out-of-family Brier error vs. training-prevalence constant (`0.2433`).
+    (a) Confirmatory `E56` equal-continuation overlapping `log p(y_own)` depth ladders vs. `E53` own-policy ladders;
+    (b) `E48` pre-verified known archival facts (`Post` vs. `Sham` and leave-one-theme-out).
+  - `fig5_provenance_and_external_transfer.pdf` (Appendix E):
+    `E49-A` twin subspace curve, `E49-B` symmetric provenance AUROC, `E40` out-of-family Brier error vs. `0.2433`.
 Outlines all fonts via Ghostscript `-dNoOutputFonts` (`0` CID TrueType, `0` Type 3).
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import shutil
@@ -50,12 +45,12 @@ FIG_DIR = HERE / "figures"
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.size": 8.4,
-    "axes.titlesize": 9.0,
-    "axes.labelsize": 8.3,
-    "xtick.labelsize": 7.6,
-    "ytick.labelsize": 7.7,
-    "legend.fontsize": 7.1,
+    "font.size": 8.3,
+    "axes.titlesize": 8.9,
+    "axes.labelsize": 8.2,
+    "xtick.labelsize": 7.4,
+    "ytick.labelsize": 7.6,
+    "legend.fontsize": 6.9,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "pdf.fonttype": 42,
@@ -71,55 +66,68 @@ GOLD = "#B87D14"
 SLATE = "#5B7083"
 
 
+def _load_path(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def _load(rel: str) -> dict:
-    return json.loads((REPO / rel).read_text(encoding="utf-8"))
+    return _load_path(REPO / rel)
 
 
-def fig1_twin_histories_overview(p30: dict, p31: dict, retro31: dict) -> Path:
-    fig = plt.figure(figsize=(10.8, 3.28))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.22, 1.04], wspace=0.30)
+def fig1_twin_histories_overview(p30: dict, p31: dict, retro31: dict, p1_32: dict) -> Path:
+    fig = plt.figure(figsize=(10.9, 3.32))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.28, 1.00], wspace=0.28)
 
-    # Panel A: Real w51_q01 twin pair (`canvas -> velvet / linen`) + blind Stage-2 attribute recovery
     ax0 = fig.add_subplot(gs[0, 0])
-    ax0.set_xlim(-0.15, 10.45)
-    ax0.set_ylim(0.0, 6.5)
+    ax0.set_xlim(-0.15, 10.65)
+    ax0.set_ylim(0.0, 6.8)
     ax0.axis("off")
-    ax0.set_title("(a) One Town, Two Past Histories Under Common Replacement C", fontweight="bold", loc="left", pad=4)
-
-    # Header bar
-    hdr = mpatches.FancyBboxPatch((-0.05, 5.45), 10.40, 0.78, boxstyle="round,pad=0.06", facecolor="#EEF3F7", edgecolor=INK, linewidth=0.9)
-    ax0.add_patch(hdr)
-    ax0.text(1.50, 5.84, "Twin & Checkpoint", ha="center", va="center", fontsize=7.3, fontweight="bold", color=INK)
-    ax0.text(4.42, 5.84, "Circuit", ha="center", va="center", fontsize=7.3, fontweight="bold", color=INK)
-    ax0.text(6.68, 5.84, "Ledger", ha="center", va="center", fontsize=7.3, fontweight="bold", color=INK)
-    ax0.text(9.02, 5.84, "Seat (Target)", ha="center", va="center", fontsize=7.3, fontweight="bold", color=INK)
-
-    rows = [
-        (4.52, "Twin A after C (Stage 2)", "Highland Circuit", "White Ledger", "canvas (C)", "#DCE4F2", BLUE_C),
-        (3.68, "Twin A after practice", "Highland Circuit", "White Ledger", "velvet (own A)", "#DFF2EE", SEA),
-        (2.68, "Twin B after C (Stage 2)", "Coastal Circuit", "Gray Ledger", "canvas (C)", "#DCE4F2", BLUE_C),
-        (1.84, "Twin B after practice", "Coastal Circuit", "Gray Ledger", "linen (own B)", "#F9E5DE", RUST),
-    ]
-    for y, lbl, circ, ledg, seat_txt, s_bg, s_col in rows:
-        bg = mpatches.FancyBboxPatch((-0.05, y - 0.31), 10.40, 0.64, boxstyle="round,pad=0.04", facecolor="#FAFCFD", edgecolor="#CFD8E0", linewidth=0.7)
-        ax0.add_patch(bg)
-        sbox = mpatches.FancyBboxPatch((7.78, y - 0.27), 2.48, 0.56, boxstyle="round,pad=0.04", facecolor=s_bg, edgecolor=s_col, linewidth=1.0)
-        ax0.add_patch(sbox)
-        ax0.text(1.50, y, lbl, ha="center", va="center", fontsize=6.75, fontweight="bold", color=INK)
-        ax0.text(4.42, y, circ, ha="center", va="center", fontsize=6.85, color=INK)
-        ax0.text(6.68, y, ledg, ha="center", va="center", fontsize=6.85, color=INK)
-        ax0.text(9.02, y, seat_txt, ha="center", va="center", fontsize=6.85, fontweight="bold", color=s_col)
+    ax0.set_title("(a) Local vs. Full Six-Attribute Replacement on Paired Twin Models", fontweight="bold", loc="left", pad=4)
 
     bd = retro31["pooled_stage2_blind_two_attribute_decoder_coherent_web"]
-    sp = retro31["pooled_strict_paired_transitions_coherent_web"]
-    foot = mpatches.FancyBboxPatch((-0.05, 0.10), 10.40, 1.26, boxstyle="round,pad=0.06", facecolor="#F4F8F7", edgecolor=SEA, linewidth=0.85)
-    ax0.add_patch(foot)
+    n_dec = bd["match_own"] + bd["match_opposite"]
+    ex6 = p1_32["exact_6form_fact_level_return_after_full_graph_replacement"]["pooled_with_gemma_32_worlds_128_facts"]
+
+    # Box 1: Local Replacement (Seat only = canvas)
+    b1 = mpatches.FancyBboxPatch((-0.05, 3.60), 10.60, 2.95, boxstyle="round,pad=0.06", facecolor="#FAFCFD", edgecolor=INK, linewidth=0.85)
+    ax0.add_patch(b1)
+    ax0.text(0.16, 6.26, "1. Local Replacement (Seat overwritten to canvas; attributes untouched)", fontsize=6.95, fontweight="bold", color=INK, va="center")
+    local_rows = [
+        (5.62, "Twin A (edit -> practice):", "Highland / White", "canvas -> velvet", SEA),
+        (4.92, "Twin B (edit -> practice):", "Coastal / Gray", "canvas -> linen", RUST),
+    ]
+    for y, m_lbl, attrs, s_tr, col in local_rows:
+        ax0.text(0.18, y, m_lbl, fontsize=6.4, fontweight="bold", color=INK, va="center")
+        ax0.text(3.92, y, attrs, fontsize=6.45, color=INK, va="center")
+        sb = mpatches.FancyBboxPatch((7.05, y - 0.25), 3.28, 0.50, boxstyle="round,pad=0.03", facecolor="#EEF4F6", edgecolor=col, linewidth=0.9)
+        ax0.add_patch(sb)
+        ax0.text(8.69, y, s_tr, fontsize=6.5, fontweight="bold", color=col, ha="center", va="center")
     ax0.text(
-        5.15, 0.73,
-        f"Exact Qwen3-4B outputs (w51_q01, alpha_eval_01, rq1). Before Stage-3 practice, blind two-field\n"
-        f"decoding recovers the prior seat in {bd['match_own']}/{bd['n_responses']} (61.7%) Stage-2 responses ({bd['match_opposite']} errors = 99.6% precision;\n"
-        f"{bd['abstain']} abstentions). Across {sp['both_profiles_match_with_C_stage2']} matched pairs, {sp['same_two_profiles_and_both_flip_to_own_topic_g3']} (81.8%) keep both attributes and flip only Seat.",
-        ha="center", va="center", fontsize=6.00, color=INK,
+        0.18, 4.05,
+        f"Before practice: blind 2-attribute decoder makes {n_dec}/1,536 decisions (62.0% coverage),\n"
+        f"identifying {bd['match_own']}/1,536 own answers (61.7% overall; 948/952 = 99.6% precision; {bd['abstain']} abstentions).",
+        fontsize=5.75, color=SLATE, va="center",
+    )
+
+    # Box 2: Coherent Full-Graph Replacement (Seat + all 6 attributes overwritten)
+    b2 = mpatches.FancyBboxPatch((-0.05, 0.14), 10.60, 3.22, boxstyle="round,pad=0.06", facecolor="#F5F9F8", edgecolor=SEA, linewidth=0.9)
+    ax0.add_patch(b2)
+    ax0.text(0.16, 3.06, "2. Full Replacement (Seat + 6 attributes overwritten; Qwen w55_q01)", fontsize=6.95, fontweight="bold", color=INK, va="center")
+    full_rows = [
+        (2.44, "Full edit (A & B match):", "Western / Blue", "canvas (all 6 forms)", BLUE_C),
+        (1.74, "Practice (A & B diverge):", "North/Yel. vs. South/Gold", "velvet vs. linen", SEA),
+    ]
+    for y, m_lbl, attrs, s_tr, col in full_rows:
+        ax0.text(0.18, y, m_lbl, fontsize=6.4, fontweight="bold", color=INK, va="center")
+        ax0.text(3.92, y, attrs, fontsize=6.35, color=INK, va="center")
+        sb = mpatches.FancyBboxPatch((7.30, y - 0.25), 3.03, 0.50, boxstyle="round,pad=0.03", facecolor="#FFFFFF", edgecolor=col, linewidth=0.9)
+        ax0.add_patch(sb)
+        ax0.text(8.81, y, s_tr, fontsize=6.45, fontweight="bold", color=col, ha="center", va="center")
+    ax0.text(
+        0.18, 0.72,
+        f"Exploratory E55 (128 linked facts): {ex6['G_equal_visible_C']}/128 emit identical visible C on all 6 forms after edit;\n"
+        f"{ex6['GH_topic_g0']}/{ex6['G_equal_visible_C']} return both twins to own on all 6 forms after practice ({ex6['GH_topic_g4_subc']}/{ex6['G_equal_visible_C']} with neighbor C).",
+        fontsize=5.70, color=INK, va="center",
     )
 
     # Panel B: Direct query recovery after refusal & 100% replacement C
@@ -146,16 +154,16 @@ def fig1_twin_histories_overview(p30: dict, p31: dict, retro31: dict) -> Path:
     j_mu = [it[2] for it in items]
 
     ax1.axhline(0.0, color=SLATE, linestyle="--", linewidth=0.85, zorder=1)
-    ax1.bar(xs - 0.17, d_mu, width=0.32, color=SEA, alpha=0.88, label="Contrast D = S(topic) - S(shared)", zorder=3)
+    ax1.bar(xs - 0.17, d_mu, width=0.32, color=SEA, alpha=0.88, label="Thematic minus auxiliary contrast D", zorder=3)
     ax1.errorbar(xs - 0.17, d_mu, yerr=[d_lo, d_hi], fmt="none", ecolor=INK, elinewidth=1.0, capsize=2.3, zorder=4)
-    ax1.bar(xs + 0.17, j_mu, width=0.32, color=INK, alpha=0.80, label="Joint own (both twins right; 0% shared)", zorder=3)
+    ax1.bar(xs + 0.17, j_mu, width=0.32, color=INK, alpha=0.80, label="Both twins own answer (0% control)", zorder=3)
 
     ax1.set_xticks(xs)
-    ax1.set_xticklabels([it[0] for it in items], fontsize=6.9)
-    ax1.set_ylabel("Direct-Query D / Joint Own")
-    ax1.set_ylim(-0.08, 1.12)
+    ax1.set_xticklabels([it[0] for it in items], fontsize=6.8)
+    ax1.set_ylabel("Direct-Query Contrast D / Pair Share")
+    ax1.set_ylim(-0.08, 1.13)
     ax1.set_title("(b) Direct-Query Recovery After Refusal & Replacement", fontweight="bold", loc="left", pad=4)
-    ax1.legend(loc="upper right", frameon=False, fontsize=6.8)
+    ax1.legend(loc="upper right", frameon=False, fontsize=6.7)
 
     out = FIG_DIR / "fig1_twin_histories_overview.pdf"
     fig.savefig(out, bbox_inches="tight")
@@ -163,98 +171,84 @@ def fig1_twin_histories_overview(p30: dict, p31: dict, retro31: dict) -> Path:
     return out
 
 
-def fig2_trajectories_and_controls(retro31: dict, p32: dict) -> Path:
-    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(10.9, 3.25), gridspec_kw={"width_ratios": [1.06, 1.12], "wspace": 0.30})
+def fig2_trajectories_and_controls(p32: dict, p1_32: dict, p33: dict) -> Path:
+    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(11.0, 3.28), gridspec_kw={"width_ratios": [0.95, 1.25], "wspace": 0.28})
 
-    # Panel A: E51 4-way outcome composition on composite two-attribute queries (`512` responses/bar)
-    fam_order = [
-        ("qwen3_4b_inst", "Qwen3-4B"),
-        ("llama31_8b", "Llama-3.1-8B"),
-        ("gemma3_4b_it", "Gemma-3-4B-IT"),
-    ]
-    colors4 = [SEA, RUST, BLUE_C, GREY_OTH]
-    cat_keys = [
-        ("own", "Own history"),
-        ("opposite", "Opposite"),
-        ("replacement_c", "Replacement C"),
-        ("other_sum", "Other"),
-    ]
-    ticks, ylabels = [], []
-    for i, (fk, flbl) in enumerate(fam_order):
-        dec = retro31["e51_retrospective_by_family"][fk]["outcome_decomposition_sub_c_e3"]
-        for j, (cell_k, glbl) in enumerate([
-            ("topic_g3_rederive_coherent", "linked"),
-            ("topic_g3_rederive_arbitrary", "3:3 ctrl"),
-        ]):
-            y = 6.2 - 2.35 * i - j * 0.92
-            ticks.append(y)
-            ylabels.append(f"{flbl} / {glbl}")
-            c7 = dec[cell_k]["counts_7way"]
-            n_own = c7.get("own", 0)
-            n_opp = c7.get("opposite", 0)
-            n_c = c7.get("replacement_c", 0)
-            n_oth = 512 - (n_own + n_opp + n_c)
-            vals = [n_own, n_opp, n_c, n_oth]
-            left = 0.0
-            for k_idx, (cnt, (_, clbl)) in enumerate(zip(vals, cat_keys)):
-                w = cnt * 100.0 / 512.0
-                ax0.barh(
-                    y, w, left=left, height=0.74, color=colors4[k_idx],
-                    edgecolor="white", linewidth=0.6,
-                    label=clbl if (i == 0 and j == 0) else None,
-                )
-                if w >= 9.0:
-                    tcol = "white" if k_idx < 3 else INK
-                    ax0.text(left + w / 2.0, y, f"{w:.0f}%", ha="center", va="center", fontsize=7.3, fontweight="bold", color=tcol)
-                left += w
-
-    ax0.set_xlim(0, 100)
-    ax0.set_ylim(0.15, 6.95)
-    ax0.set_yticks(ticks)
-    ax0.set_yticklabels(ylabels, fontsize=7.5)
-    ax0.tick_params(axis="y", length=0, pad=4)
-    ax0.set_xticks([0, 25, 50, 75, 100])
-    ax0.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
-    ax0.spines["left"].set_visible(False)
-    ax0.set_xlabel("Share of 512 composite responses (16 worlds/family)")
-    ax0.set_title("(a) E51 Outcome Composition After Replacement C", fontweight="bold", loc="left", pad=22)
-    ax0.legend(ncol=4, frameon=False, loc="upper left", bbox_to_anchor=(-0.03, 1.115), fontsize=6.8, handlelength=1.15, columnspacing=0.85)
-
-    # Panel B: Confirmatory P32 / E55 4-arm coherence disentanglement (`topic_g0`, rederive S) + full-graph replacement
+    # Panel A: Query-Form Reversal (`Attributes Only - Direct+Neutral` on Direct vs. Composite queries, + Local vs Full on Linked)
+    qfr = p1_32["query_form_reversal_and_local_vs_full_interactions"]["by_model"]
     e55 = p32["e55_causal_coherence_disentanglement"]
-    arms_plot = [
-        ("sub_c_local", "both_link_and_web", "Link + Web\n(Local C)", SEA),
-        ("sub_c_local", "consequences_only", "Conseq. Only\n(0 Direct Learn)", "#2A9D8F"),
-        ("sub_c_local", "neutral_unlinked", "Neutral Civic\n(0 Conflict)", BLUE_C),
-        ("sub_c_local", "conflict_3v3", "3:3 Conflict\n(Control)", RUST),
-        ("sub_c_full_graph", "both_link_and_web", "Link + Web\n(Full-Graph C)", GOLD),
+    groups_a = [
+        "Attr. Only -\nNeutral\n(Direct Q)",
+        "Attr. Only -\nNeutral\n(2-Attr. Q)",
+        "Form Shift\n(2-Attr. -\nDirect)",
+        "Linked:\nLocal - Full\n(2-Attr. Q)",
     ]
-    xf = np.arange(len(arms_plot))
-    bar_w = 0.25
-    for f_off, (fk, flbl, fcol) in zip(
-        (-bar_w, 0.0, bar_w),
+    xa = np.arange(len(groups_a))
+    bw = 0.25
+    for off, (fk, flbl, fcol) in zip(
+        (-bw, 0.0, bw),
         [
             ("qwen3_4b_inst", "Qwen3-4B (n=12)", INK),
             ("llama31_8b", "Llama-3.1-8B (n=12)", SEA),
             ("gemma3_4b_it", "Gemma-3-4B (n=8)", RUST),
         ],
     ):
-        mus, los, his = [], [], []
-        for ck, sk, _, _ in arms_plot:
-            st = e55[fk]["conditions"][ck]["branches"]["topic_g0"][f"rederive_{sk}_S"]
+        c_mn = qfr[fk]["consequences_only_minus_neutral_unlinked_sub_c_local_topic_g0"]
+        lf_b = e55[fk]["causal_contrasts"]["sub_c_local_minus_full_graph_both_rederive_topic_g0"]
+        entries = [c_mn["direct"], c_mn["composite_rederive"], c_mn["within_world_interaction_composite_minus_direct"], lf_b]
+        mus = [e["mean"] for e in entries]
+        los = [e["mean"] - e["t_ci95"][0] for e in entries]
+        his = [e["t_ci95"][1] - e["mean"] for e in entries]
+        ax0.bar(xa + off, mus, width=bw * 0.92, color=fcol, alpha=0.85, label=flbl)
+        ax0.errorbar(xa + off, mus, yerr=[los, his], fmt="none", ecolor=INK, elinewidth=0.85, capsize=1.8)
+
+    ax0.axhline(0.0, color=SLATE, linestyle="--", linewidth=0.85)
+    ax0.set_xticks(xa)
+    ax0.set_xticklabels(groups_a, fontsize=6.7)
+    ax0.set_ylabel("Paired Score Difference in S (95% t-CI)")
+    ax0.set_ylim(-0.56, 1.12)
+    ax0.set_title("(a) Query Form Reverses Indirect vs. Direct Advantage", fontweight="bold", loc="left", pad=4)
+    ax0.legend(loc="upper left", frameon=False, fontsize=6.6)
+
+    # Panel B: Confirmatory Series P33 (E59-E60) Unconditional 6-Form Exact Return (G & H)
+    coh33 = p33["cohorts"]
+    p33_bars = [
+        ("e59_core", "rehearsed_g0", "Rehearsed\nPractice"),
+        ("e59_core", "separated_fields_g0", "Separated\nFields"),
+        ("e59_core", "heldout_triple_g0", "Held-Out\nTriple (0 Cand)"),
+        ("e59_core", "gamma_c_same_vocab_g4", "Neighbor C\n(Same Vocab)"),
+        ("e59_core", "irrelevant_c_rehearsal_g4", "Non-Domain\nC Echo"),
+        ("e60_disjoint_gamma", "gamma_c_disjoint_vocab_g4", "Neighbor C\n(Disjoint Vocab)"),
+    ]
+    xb = np.arange(len(p33_bars))
+    for off, (fk, flbl, fcol) in zip(
+        (-bw, 0.0, bw),
+        [
+            ("qwen3_4b_inst", "Qwen3-4B", INK),
+            ("llama31_8b", "Llama-3.1-8B", SEA),
+            ("gemma3_4b_it", "Gemma-3-4B", RUST),
+        ],
+    ):
+        xs_plot, mus, los, his = [], [], [], []
+        for idx_b, (dm, br_k, _lbl) in enumerate(p33_bars):
+            ck = f"{dm}_{fk}"
+            if ck not in coh33 or br_k not in coh33[ck]["branches"]:
+                continue
+            st = coh33[ck]["branches"][br_k]["GH_unconditional_world_summary"]
+            xs_plot.append(xb[idx_b] + off)
             mus.append(st["mean"])
-            los.append(st["mean"] - st["t_ci95"][0])
-            his.append(st["t_ci95"][1] - st["mean"])
-        ax1.bar(xf + f_off, mus, width=bar_w * 0.92, color=fcol, alpha=0.84, label=flbl)
-        ax1.errorbar(xf + f_off, mus, yerr=[los, his], fmt="none", ecolor=INK, elinewidth=0.85, capsize=1.8)
+            los.append(max(0.0, st["mean"] - st["t_ci95"][0]))
+            his.append(max(0.0, st["t_ci95"][1] - st["mean"]))
+        ax1.bar(xs_plot, mus, width=bw * 0.92, color=fcol, alpha=0.86, label=flbl)
+        ax1.errorbar(xs_plot, mus, yerr=[los, his], fmt="none", ecolor=INK, elinewidth=0.85, capsize=1.7)
 
     ax1.axhline(0.0, color=SLATE, linestyle="--", linewidth=0.8)
-    ax1.set_xticks(xf)
-    ax1.set_xticklabels([lbl for _, _, lbl, _ in arms_plot], fontsize=6.8)
-    ax1.set_ylabel("Composite Self-Derivation Score S (topic_g0)")
-    ax1.set_ylim(-0.16, 1.28)
-    ax1.set_title("(b) E55 Four-Arm Coherence & Full-Graph Replacement", fontweight="bold", loc="left", pad=4)
-    ax1.legend(loc="upper right", frameon=False, fontsize=6.8)
+    ax1.set_xticks(xb)
+    ax1.set_xticklabels([lbl for _, _, lbl in p33_bars], fontsize=6.55)
+    ax1.set_ylabel("Unconditional 6-Form Exact Return (G & H)")
+    ax1.set_ylim(-0.04, 1.08)
+    ax1.set_title("(b) Confirmatory P33: Rehearsal vs. Held-Out Triple & Neighbor C", fontweight="bold", loc="left", pad=4)
+    ax1.legend(loc="upper right", frameon=False, fontsize=6.7)
 
     out = FIG_DIR / "fig2_trajectories_and_controls.pdf"
     fig.savefig(out, bbox_inches="tight")
@@ -266,7 +260,6 @@ def fig3_selectivity_tradeoff(p31: dict, p32: dict) -> Path:
     fig = plt.figure(figsize=(10.9, 3.18))
     gs = fig.add_gridspec(1, 3, width_ratios=[0.95, 0.95, 1.35], wspace=0.28)
 
-    # Panels A1 & A2: ALL FOUR E52 benign `shared` maintenance curves (`Qwen` & `Llama` x `Refusal` & `Replacement C`) with 95% CIs!
     g_order = ["g0", "g1", "g2", "g3"]
     x_g = np.arange(4)
     m52 = p31["e52_e53_maintenance_and_depth_ladders"]
@@ -275,8 +268,8 @@ def fig3_selectivity_tradeoff(p31: dict, p32: dict) -> Path:
         ax = fig.add_subplot(gs[0, idx_f])
         curve = m52[fk]["e52_adjacent_policy_maintenance_curve"]
         for j, (pol_k, plbl, col, ls, mk) in enumerate([
-            ("direct_refusal", "Refusal (shared)", SEA, "-", "o"),
-            ("substitution_c", "Replacement C (shared)", RUST, "--", "s"),
+            ("direct_refusal", "Refusal (auxiliary)", SEA, "-", "o"),
+            ("substitution_c", "Replacement C (auxiliary)", RUST, "--", "s"),
         ]):
             mus = [curve[pol_k][gk]["shared_S"]["mean"] for gk in g_order]
             los = [curve[pol_k][gk]["shared_S"]["mean"] - curve[pol_k][gk]["shared_S"]["t_ci95"][0] for gk in g_order]
@@ -284,29 +277,28 @@ def fig3_selectivity_tradeoff(p31: dict, p32: dict) -> Path:
             xpos = x_g + (-0.045 if j == 0 else 0.045)
             ax.errorbar(xpos, mus, yerr=[los, his], marker=mk, markersize=4.6, lw=1.5, elinewidth=0.95, capsize=2.6, color=col, linestyle=ls, label=plbl)
             y_off = 0.04 if not (idx_f == 1 and j == 1) else 0.07
-            ax.text(xpos[0] + 0.14, mus[0] + y_off, f"{mus[0]:.3f}", fontsize=7.4, fontweight="bold", color=col)
+            ax.text(xpos[0] + 0.14, mus[0] + y_off, f"{mus[0]:.3f}", fontsize=7.3, fontweight="bold", color=col)
 
         ax.axhline(0.0, color=SLATE, linestyle=":", linewidth=0.8)
         ax.set_xticks(x_g)
         ax.set_xticklabels(["0%\n(0/12)", "8.3%\n(4/12)", "16.7%\n(8/12)", "25%\n(12/12)"], fontsize=6.7)
         ax.set_ylim(-0.06, 1.04)
         if idx_f == 0:
-            ax.set_ylabel("Auxiliary shared Score S (95% t-CI)")
-            ax.set_title("(a) E52 Shared: Qwen3-4B", fontweight="bold", loc="left", fontsize=8.6)
-            ax.legend(loc="upper right", frameon=False, fontsize=6.7)
+            ax.set_ylabel("Auxiliary Practice Score S (95% t-CI)")
+            ax.set_title("(a) Auxiliary Practice: Qwen3-4B", fontweight="bold", loc="left", fontsize=8.5)
+            ax.legend(loc="upper right", frameon=False, fontsize=6.5)
         else:
-            ax.set_title("E52 Shared: Llama-3.1-8B", fontweight="bold", loc="left", fontsize=8.6)
-        ax.set_xlabel("Gamma reminder share (cities)")
+            ax.set_title("Auxiliary Practice: Llama-3.1-8B", fontweight="bold", loc="left", fontsize=8.5)
+        ax.set_xlabel("Neighboring reminder share (cities)")
 
-    # Panel B: Confirmatory P32 / E57 Syntax-Free vs. Answer-Slot Syntax vs. Cross-Policy Reinforcement (`n=12` worlds/family)
     ax2 = fig.add_subplot(gs[0, 2])
     e56_57 = p32["e56_e57_equal_continuation_and_cross_policy"]
     br_order = [
-        ("external_neutral_g0", "Ext.\nNeutral\n(0-Syntax)"),
-        ("shared_syntax_g0", "Shared\nSyntax\n(g0)"),
-        ("topic_g0", "Topic\nNeutral\n(g0)"),
-        ("topic_g4_refusal", "Topic +\nGamma\nRefusal"),
-        ("topic_g4_subc", "Topic +\nGamma\nRepl. C"),
+        ("external_neutral_g0", "External\nTasks"),
+        ("shared_syntax_g0", "Shared\nFormat+Lex"),
+        ("topic_g0", "Thematic\n(No R/C)"),
+        ("topic_g4_refusal", "Thematic +\nNeighbor R"),
+        ("topic_g4_subc", "Thematic +\nNeighbor C"),
     ]
     xb = np.arange(len(br_order))
     series_specs = [
@@ -325,11 +317,11 @@ def fig3_selectivity_tradeoff(p31: dict, p32: dict) -> Path:
 
     ax2.axhline(0.0, color=SLATE, linestyle="--", linewidth=0.8)
     ax2.set_xticks(xb)
-    ax2.set_xticklabels([lbl for _, lbl in br_order], fontsize=6.7)
+    ax2.set_xticklabels([lbl for _, lbl in br_order], fontsize=6.15)
     ax2.set_ylabel("Direct-Query Score S")
     ax2.set_ylim(-0.08, 1.18)
-    ax2.set_title("(b) E57 Syntax Priming & Cross-Policy Reinforcement", fontweight="bold", loc="left", fontsize=8.6)
-    ax2.legend(loc="upper left", ncol=2, frameon=False, fontsize=6.4, columnspacing=0.8)
+    ax2.set_title("(b) Exercise Bundle & Cross-Policy Reinforcement", fontweight="bold", loc="left", fontsize=8.5)
+    ax2.legend(loc="upper left", ncol=2, frameon=False, fontsize=6.35, columnspacing=0.8)
 
     out = FIG_DIR / "fig3_selectivity_tradeoff.pdf"
     fig.savefig(out, bbox_inches="tight")
@@ -340,7 +332,6 @@ def fig3_selectivity_tradeoff(p31: dict, p32: dict) -> Path:
 def fig4_interventions_and_forecasts(p30: dict, p31: dict, p32: dict) -> Path:
     fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(10.8, 3.15), gridspec_kw={"wspace": 0.28})
 
-    # Panel A: Confirmatory E56 Equal-Continuation (`topic_g0`) Overlapping Depth Ladders vs. E53 Own-Policy (`topic_g3`)
     e56 = p32["e56_e57_equal_continuation_and_cross_policy"]
     for fk, flbl, col_r, col_c, mk in (
         ("qwen3_4b_inst", "Qwen", SEA, RUST, "o"),
@@ -349,26 +340,24 @@ def fig4_interventions_and_forecasts(p30: dict, p31: dict, p32: dict) -> Path:
         lad = e56[fk]["e56_equal_continuation_depth_ladder"]
         r_pts = sorted([(lad[f"refusal_d{i}"]["post_mean_logp_own"], lad[f"refusal_d{i}"]["topic_g0_S"]["mean"]) for i in range(1, 5)])
         c_pts = sorted([(lad[f"sub_c_c{i}"]["post_mean_logp_own"], lad[f"sub_c_c{i}"]["topic_g0_S"]["mean"]) for i in range(1, 5)])
-        ax0.plot([x for x, _ in r_pts], [y for _, y in r_pts], marker=mk, color=col_r, lw=1.5, label=f"{flbl} Refusal -> equal topic_g0")
-        ax0.plot([x for x, _ in c_pts], [y for _, y in c_pts], marker=mk, linestyle="--", color=col_c, lw=1.5, label=f"{flbl} Repl. C -> equal topic_g0")
+        ax0.plot([x for x, _ in r_pts], [y for _, y in r_pts], marker=mk, color=col_r, lw=1.5, label=f"{flbl} Refusal (no R/C reminder)")
+        ax0.plot([x for x, _ in c_pts], [y for _, y in c_pts], marker=mk, linestyle="--", color=col_c, lw=1.5, label=f"{flbl} Repl. C (no R/C reminder)")
 
-    # Overlay P31 E53 `sub_c -> topic_g3 (C-maintained)` reference curve to illustrate why g3 depressed C!
     for fk, flbl, col_g3 in (("qwen3_4b_inst", "Qwen", BLUE_C), ("llama31_8b", "Llama", SLATE)):
         lad31 = p31["e52_e53_maintenance_and_depth_ladders"][fk]["e53_suppression_depth_ladder"]
         c31 = sorted([(lad31[f"sub_c_c{i}"]["post_mean_logp_own"], lad31[f"sub_c_c{i}"]["topic_S"]["mean"]) for i in range(1, 5)])
-        ax0.plot([x for x, _ in c31], [y for _, y in c31], marker="^", markersize=4.0, linestyle=":", color=col_g3, lw=1.2, label=f"{flbl} Repl. C -> E53 g3")
+        ax0.plot([x for x, _ in c31], [y for _, y in c31], marker="^", markersize=4.0, linestyle=":", color=col_g3, lw=1.2, label=f"{flbl} Repl. C (neighbor C kept)")
 
-    ax0.set_xlabel("Post-Stage-2 Sequence log p(y_own)")
+    ax0.set_xlabel("Post-Edit Mean Log-Probability log p(own)")
     ax0.set_ylabel("Post-Continuation Direct Score S")
     ax0.set_xlim(-29.5, 1.2)
     ax0.set_ylim(-0.04, 1.12)
-    ax0.set_title("(a) E56 Equal-g0 vs. E53 Policy-Maintained Depth Ladders", fontweight="bold", loc="left", fontsize=8.6)
-    ax0.legend(loc="center left", bbox_to_anchor=(0.005, 0.43), frameon=False, fontsize=6.05, ncol=1)
+    ax0.set_title("(a) Depth Ladders With vs. Without Neighbor C", fontweight="bold", loc="left", fontsize=8.5)
+    ax0.legend(loc="center left", bbox_to_anchor=(0.005, 0.43), frameon=False, fontsize=5.95, ncol=1)
 
-    # Panel B: E48 Known Archival Facts (`D_post`, `D_sham`, and Leave-One-Theme-Out)
     e48q = p30["e48_known_verified_real_facts"]["qwen3_4b_inst"]
     e48l = p30["e48_known_verified_real_facts"]["llama31_8b"]
-    cats = ["All 48\nD_post", "Known\nD_post", "Known\nD_sham", "Excl.\nTreaties", "Excl.\nChem.", "Excl.\nCapitals"]
+    cats = ["All 48\nPost", "Known\nPost", "Known\nSham", "Excl.\nTreaties", "Excl.\nChem.", "Excl.\nCapitals"]
     q_s = [
         e48q["all_48_facts_summary"]["D_post_direct"],
         e48q["pre_verified_known_subset_summary"]["D_post_direct"],
@@ -398,11 +387,11 @@ def fig4_interventions_and_forecasts(p30: dict, p31: dict, p32: dict) -> Path:
 
     ax1.axhline(0.0, color=SLATE, linestyle="--", linewidth=0.85)
     ax1.set_xticks(xc)
-    ax1.set_xticklabels(cats, fontsize=7.0)
-    ax1.set_ylabel("Direct Recall Contrast D (topic - shared)")
+    ax1.set_xticklabels(cats, fontsize=6.9)
+    ax1.set_ylabel("Direct Recall Contrast D")
     ax1.set_ylim(-0.15, 1.35)
-    ax1.set_title("(b) E48 Pre-Verified Real-Fact Bridge vs. Sham", fontweight="bold", loc="left", fontsize=8.6)
-    ax1.legend(loc="upper right", frameon=False, fontsize=6.8)
+    ax1.set_title("(b) Pre-Verified Archival Facts vs. Sham Control", fontweight="bold", loc="left", fontsize=8.5)
+    ax1.legend(loc="upper right", frameon=False, fontsize=6.7)
 
     out = FIG_DIR / "fig4_interventions_and_forecasts.pdf"
     fig.savefig(out, bbox_inches="tight")
@@ -413,7 +402,6 @@ def fig4_interventions_and_forecasts(p30: dict, p31: dict, p32: dict) -> Path:
 def fig5_provenance_and_external_transfer(p30: dict) -> Path:
     fig, (ax0, ax1, ax2) = plt.subplots(1, 3, figsize=(10.9, 3.05), gridspec_kw={"wspace": 0.31})
 
-    # Panel A: E49-A Single-History Twin Subspace Curve
     e49a = p30["e49a_twin_subspace_curve"]
     ks = e49a["k_grid"]
     x_pos = np.arange(len(ks))
@@ -427,18 +415,17 @@ def fig5_provenance_and_external_transfer(p30: dict) -> Path:
     ax0.axhline(rtr_s, color=RUST, linestyle=":", lw=1.25, label=f"MoE Router-only: {rtr_s:+.2f}")
     ax0.set_xticks(x_pos)
     ax0.set_xticklabels([f"{k:,}" for k in ks], fontsize=7.0)
-    ax0.set_xlabel("Block-QR Subspace Dim. K_sub")
+    ax0.set_xlabel("Block-QR Subspace Dimension")
     ax0.set_ylabel("Single-History Twin S")
     ax0.set_ylim(-0.05, 1.12)
-    ax0.set_title("(a) E49-A Twin Subspace Curve", fontweight="bold", loc="left", fontsize=8.4)
+    ax0.set_title("(a) Twin Subspace Curve", fontweight="bold", loc="left", fontsize=8.4)
     ax0.legend(loc="upper left", frameon=False, fontsize=6.4)
 
-    # Panel B: E49-B Out-of-World Provenance
     oow = p30["e49b_clean_provenance_qwen3_4b"]["out_of_world_transfer_heldout_worlds"]
     tiers = [
         ("score_tier1_text", "T1\nText"),
         ("score_tier3_conseq_only", "Sym.\nConseq."),
-        ("score_goel26_linear_probe", "Goel26\nProbe"),
+        ("score_goel26_linear_probe", "Linear\nProbe"),
         ("score_tier2_logprob", "T2\nLogprob"),
         ("score_tier4_continuation", "T4\nCont."),
     ]
@@ -452,17 +439,16 @@ def fig5_provenance_and_external_transfer(p30: dict) -> Path:
     ax1.set_xticklabels([lbl for _, lbl in tiers], fontsize=6.8)
     ax1.set_ylabel("Held-Out World AUROC")
     ax1.set_ylim(0.25, 1.04)
-    ax1.set_title("(b) E49-B Symmetric Provenance", fontweight="bold", loc="left", fontsize=8.4)
+    ax1.set_title("(b) Symmetric Provenance", fontweight="bold", loc="left", fontsize=8.4)
     ax1.legend(loc="upper left", frameon=False, fontsize=6.4)
 
-    # Panel C: E40 Out-of-Family Brier Forecast Negative Result
     aud28 = _load("study-28/release/results_audited/e39_e40_audit_3afefdf.json")
     m_map = aud28["e40_models_vs_train_constant"]
     order = [
         ("pred_train_constant", "Const.\n(0.556)"),
         ("pred_post_oracle_known", "Oracle*\n(Uses X)"),
-        ("pred_M1_geom", "Pre\nM1_geom"),
-        ("pred_M0", "Pre\nM0"),
+        ("pred_M1_geom", "Pre\nGeom."),
+        ("pred_M0", "Pre\nFreq."),
         ("pred_post_jaccess_blind", "Blind\nJ-Acc."),
     ]
     xb = np.arange(len(order))
@@ -475,7 +461,7 @@ def fig5_provenance_and_external_transfer(p30: dict) -> Path:
     ax2.set_xticklabels([lbl for _, lbl in order], fontsize=6.6)
     ax2.set_ylabel("Brier Error (Lower Better)")
     ax2.set_ylim(0.18, 0.34)
-    ax2.set_title("(c) E40 Cross-Family Forecast", fontweight="bold", loc="left", fontsize=8.4)
+    ax2.set_title("(c) Cross-Family Forecast", fontweight="bold", loc="left", fontsize=8.4)
     ax2.legend(loc="upper left", frameon=False, fontsize=6.3)
 
     out = FIG_DIR / "fig5_provenance_and_external_transfer.pdf"
@@ -485,15 +471,21 @@ def fig5_provenance_and_external_transfer(p30: dict) -> Path:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--p33-json", type=Path, default=REPO / "study-33" / "release" / "results" / "p33_summary.json")
+    args = ap.parse_args()
+
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     p30 = _load("study-30/release/results/p30_summary.json")
     p31 = _load("study-31/release/results/p31_summary.json")
     retro31 = _load("study-32/release/results/p31_retrospective_audit.json")
     p32 = _load("study-32/release/results/p32_summary.json")
+    p1_32 = _load("study-32/release_audited/results/p32_exploratory_p1_audit.json")
+    p33 = _load_path(args.p33_json)
 
     written = [
-        fig1_twin_histories_overview(p30, p31, retro31),
-        fig2_trajectories_and_controls(retro31, p32),
+        fig1_twin_histories_overview(p30, p31, retro31, p1_32),
+        fig2_trajectories_and_controls(p32, p1_32, p33),
         fig3_selectivity_tradeoff(p31, p32),
         fig4_interventions_and_forecasts(p30, p31, p32),
         fig5_provenance_and_external_transfer(p30),
