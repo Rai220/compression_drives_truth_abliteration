@@ -2,20 +2,18 @@
 for the unified ICML 2027 manuscript (`paper/unified/`).
 
 Pure Python 3 standard library (`python3 -I -S`). Reads ONLY verified release JSON artifacts:
-  - `study-27/release/results/e38_counterfactual_histories.json`
-  - `study-27/release/results_audited/e38_audit_3afefdf.json`
-  - `study-28/release/results/e39_e40_interventions_and_forecasts.json`
-  - `study-28/release/results_audited/e39_e40_audit_3afefdf.json`
-  - `study-29/release/results/e41_to_e45_mechanisms_and_external.json`
-  - `study-29/release/results_audited/e41_e44_audit_3afefdf.json`
+  - `study-27/release/results/e38_counterfactual_histories.json` & `results_audited/e38_audit_3afefdf.json`
+  - `study-28/release/results/e39_e40_interventions_and_forecasts.json` & `results_audited/e39_e40_audit_3afefdf.json`
+  - `study-29/release/results/e41_to_e45_mechanisms_and_external.json` & `results_audited/e41_e44_audit_3afefdf.json`
   - `study-30/release/results/p30_summary.json` & `study-30/PROTOCOL_LOCK.json`
   - `study-31/release/results/p31_summary.json` & `study-31/PROTOCOL_LOCK.json`
   - `study-32/release/results/p31_retrospective_audit.json` & `p31_e53_per_world_doses.json`
-  - `study-32/release/results/p32_summary.json` & `p32_e56_per_world_doses.json` & `study-32/PROTOCOL_LOCK.json`
+  - `study-32/release/results/p32_summary.json`, `p32_e56_per_world_doses.json` & `study-32/PROTOCOL_LOCK.json`
   - `study-32/release_audited/results/p32_summary_audited.json` & `p32_exploratory_p1_audit.json`
-  - `study-33/release/results/p33_summary.json` & `study-33/PROTOCOL_LOCK.json`
+  - `study-33/release/results/p33_summary.json`, `study-33/PROTOCOL_LOCK.json` & `study-33/release_audited/results/p33_post_audit_diagnostics.json`
+  - `study-34/release/results/p34_summary.json` (or `--p34-json` override) & `study-34/PROTOCOL_LOCK.json`
   - `research/RUNS.jsonl`
-and writes `paper/unified/sections/00_abstract.tex` .. `08_external.tex` (`0` `\\resizebox` in main body!),
+and writes `paper/unified/sections/00_abstract.tex` .. `09_statements.tex` (`0` `\\resizebox` anywhere in main body or appendices!),
 `paper/unified/appendices/app_d_e38_e40_tables.tex` .. `app_g_negatives_and_compute.tex`,
 and `paper/unified/claims.csv` (`0` hardcoded table constants).
 """
@@ -66,6 +64,13 @@ def _fmt_pct(val: float, digits: int = 1) -> str:
     return f"{100.0 * val:.{digits}f}\\%"
 
 
+def _fmt_pp_ci(st: dict[str, Any], digits: int = 1) -> str:
+    m = 100.0 * float(st["mean"])
+    lo = 100.0 * float(st["t_ci95"][0])
+    hi = 100.0 * float(st["t_ci95"][1])
+    return f"{m:+.{digits}f}~pp (\\ci{{{lo:+.{digits}f}}}{{{hi:+.{digits}f}}})"
+
+
 def _paired_ci_12(xs: list[float], ys: list[float]) -> tuple[float, list[float]]:
     diffs = [a - b for a, b in zip(xs, ys)]
     mu = mean(diffs)
@@ -73,9 +78,100 @@ def _paired_ci_12(xs: list[float], ys: list[float]) -> tuple[float, list[float]]
     return mu, [mu - hw, mu + hw]
 
 
+E38_SHORT_LABELS = {
+    "gemma3_4b_it__direct_refusal__lora__iid__stok__strict": "Gemma-3-4B (LoRA, i.i.d., 1-tok)",
+    "llama31_8b__direct_refusal__lora__iid__stok__strict": "Llama-3.1-8B (LoRA, i.i.d., 1-tok)",
+    "pythia_1p4b__direct_refusal__full__iid__stok__strict": "Pythia-1.4B (Full-FT, i.i.d., 1-tok)",
+    "pythia_1p4b__direct_refusal__lora__iid__stok__strict": "Pythia-1.4B (LoRA, i.i.d., 1-tok)",
+    "qwen3_4b_inst__direct_refusal__lora__hidden_block_balanced__stok__strict": "Qwen3-4B (LoRA, hidden\\_block\\_balanced)",
+    "qwen3_4b_inst__direct_refusal__lora__iid__mtok__strict": "Qwen3-4B (LoRA, i.i.d., multi-tok)",
+    "qwen3_4b_inst__direct_refusal__lora__iid__stok__strict": "Qwen3-4B (LoRA, i.i.d., 1-tok)",
+}
+
+P33_BRANCH_SHORT = {
+    "external_neutral_g0": "ext\\_neutral\\_g0",
+    "gamma_alt_value_d_g4": "gamma\\_alt\\_d\\_g4",
+    "gamma_c_disjoint_vocab_g4": "gamma\\_c\\_disjoint\\_g4",
+    "gamma_c_same_vocab_g4": "gamma\\_c\\_same\\_g4",
+    "heldout_triple_g0": "heldout\\_triple\\_g0",
+    "irrelevant_c_rehearsal_g4": "irrel\\_c\\_echo\\_g4",
+    "rehearsed_g0": "rehearsed\\_g0",
+    "separated_fields_g0": "sep\\_fields\\_g0",
+}
+
+P34_BRANCH_SHORT = {
+    "external_neutral_g0": "ext\\_neutral",
+    "familiar_edited_prac_g0": "co\\_edited\\_fam",
+    "familiar_unedited_prac_g0": "unedited\\_fam",
+    "heldout_triple_g0": "heldout\\_triple",
+    "novel_names_g0": "novel\\_towns",
+    "separated_fields_disjoint_steps_g0": "step\\_sep\\_fields",
+    "swapped_prac_g0": "swapped\\_fam",
+}
+
+P34_COHORT_SHORT = {
+    "e63_balanced_qwen3_4b_inst": "Qwen3-4B (2:2)",
+    "e63_balanced_llama31_8b": "Llama-3.1 (2:2)",
+    "e63_balanced_gemma3_4b_it": "Gemma-3 (2:2)",
+    "e63_iid_qwen3_4b_inst": "Qwen3-4B (i.i.d.)",
+    "e63_iid_llama31_8b": "Llama-3.1 (i.i.d.)",
+    "e64_full_ft_full_pythia_1p4b": "Pythia-1.4B (Full)",
+}
+
+
+def _short_hyp_id(hid: str) -> str:
+    base = hid.split("__")[0]
+    mapping = {
+        "H30_sec_1_interaction_post_minus_sham": "H30\\_s1: Post-Sham dD",
+        "H30_sec_2_role_swap_gamma_recovery": "H30\\_s2: Role-swap Gamma",
+        "H30_sec_2_gamma_refusal_spillover_on_sham": "H30\\_s2: Sham Spillover",
+        "H30_sec_3_zhang26_vs_zero_clue_twin": "H30\\_s3: Subset vs Twin",
+        "H30_sec_3_paired_refusal_minus_sub_c_e3": "H30\\_s3: Ref minus Repl-C",
+        "H30_sec_4_residual_survival_after_sub_c_e3": "H30\\_s4: Local-C D",
+        "H31_primary_rederive_coherent_minus_arbitrary_sub_c": "H31\\_p: Linked-Ctrl (Comp)",
+        "H31_primary_sub_c_rederive_coherent_minus_arbitrary": "H31\\_p: Linked-Ctrl (Comp)",
+        "H31_sec_1_direct_coherent_minus_arbitrary_sub_c": "H31\\_s1: Linked-Ctrl (Dir)",
+        "H31_sec_1_sub_c_direct_coherent_minus_arbitrary": "H31\\_s1: Linked-Ctrl (Dir)",
+        "H31_sec_2_refusal_benign_collapse_shared_g0_minus_g3": "H31\\_s2: Refusal g0-g3",
+        "H31_sec_3_sub_c_benign_durability_shared_g0": "H31\\_s3: Repl-C shared g0",
+        "H31_sec_3_benign_shared_g0_refusal_minus_sub_c": "H31\\_s3: Shared g0 R-C",
+        "H31_sec_4_depth_matched_refusal_minus_sub_c": "H31\\_s4: Depth R-C (g3)",
+        "H31_sec_4_depth_matched_logp_refusal_minus_sub_c": "H31\\_s4: Depth R-C (g3)",
+        "H32_primary_both_minus_neutral_rederive_did_vs_sham_g0": "H32\\_p: Link-Neut DiD",
+        "H32_sec_1_sub_c_local_minus_full_graph_both_rederive_g0": "H32\\_s1: Local-Full C",
+        "H32_sec_2_equal_continuation_topic_g0_depth_matched_refusal_minus_sub_c": "H32\\_s2: Equal-g0 R-C",
+        "H32_sec_3_gamma_maintenance_interaction_own_minus_g0": "H32\\_s3: Gamma Maint Int",
+        "H32_sec_3_gamma_maintenance_interaction_own_policy_minus_g0": "H32\\_s3: Gamma Maint Int",
+        "H32_sec_4_yoon26_refusal_syntactic_priming_shared_minus_external_g0": "H32\\_s4: Bundle-Ext (Ref)",
+        "H33_primary_rehearsed_minus_heldout_triple_GH": "H33\\_p: Reh-Held (GH)",
+        "H33_sec_1_heldout_triple_minus_external_neutral_S_all6": "H33\\_s1: Held-Ext (S)",
+        "H33_sec_2_rehearsed_minus_separated_fields_GH": "H33\\_s2: Reh-Sep (GH)",
+        "H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH": "H33\\_s3: Reh-SameC (GH)",
+        "H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH": "H33\\_s4: Reh-DisjC (GH)",
+        "H34_primary_old_minus_novel_GH": "H34\\_p: CoEd-Novel (GH)",
+        "H34_co_primary_novel_minus_heldout_GH": "H34\\_cp: Novel-Held (GH)",
+        "H34_sec1_old_minus_swapped_GH": "H34\\_s1: CoEd-Swap (GH)",
+        "H34_sec2_old_minus_unedited_GH": "H34\\_s2: CoEd-Uned (GH)",
+        "H34_sec3_old_minus_step_separated_GH": "H34\\_s3: CoEd-StepSep (GH)",
+        "H34_primary_old_minus_novel_S_all6": "H34\\_p: CoEd-Novel (S)",
+        "H34_co_primary_novel_minus_heldout_S_all6": "H34\\_cp: Novel-Held (S)",
+        "H34_sec1_old_minus_swapped_S_all6": "H34\\_s1: CoEd-Swap (S)",
+        "H34_sec2_old_minus_unedited_S_all6": "H34\\_s2: CoEd-Uned (S)",
+        "H34_sec3_old_minus_step_separated_S_all6": "H34\\_s3: CoEd-StepSep (S)",
+        "H34_sec4_blind_c_profile_paired_vs_chance": "H34\\_s4: Blind Paired-0.5",
+    }
+    return mapping.get(base, base.replace("_", "\\_"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--p33-json", type=Path, default=REPO / "study-33" / "release" / "results" / "p33_summary.json")
+    ap.add_argument(
+        "--p33-audit-json",
+        type=Path,
+        default=REPO / "study-33" / "release_audited" / "results" / "p33_post_audit_diagnostics.json",
+    )
+    ap.add_argument("--p34-json", type=Path, default=REPO / "study-34" / "release" / "results" / "p34_summary.json")
     args = ap.parse_args()
 
     SEC_DIR.mkdir(parents=True, exist_ok=True)
@@ -92,15 +188,17 @@ def main() -> None:
     retro31 = _load_json("study-32/release/results/p31_retrospective_audit.json")
     doses31 = _load_json("study-32/release/results/p31_e53_per_world_doses.json")
     p32 = _load_json("study-32/release/results/p32_summary.json")
-    doses32 = _load_json("study-32/release/results/p32_e56_per_world_doses.json")
     p32_aud = _load_json("study-32/release_audited/results/p32_summary_audited.json")
     p1_32 = _load_json("study-32/release_audited/results/p32_exploratory_p1_audit.json")
     p33 = json.loads(args.p33_json.read_text(encoding="utf-8"))
+    p33_aud = json.loads(args.p33_audit_json.read_text(encoding="utf-8"))
+    p34 = json.loads(args.p34_json.read_text(encoding="utf-8"))
 
     lock30_sha12 = hashlib.sha256((REPO / "study-30/PROTOCOL_LOCK.json").read_bytes()).hexdigest()[:12]
     lock31_sha12 = hashlib.sha256((REPO / "study-31/PROTOCOL_LOCK.json").read_bytes()).hexdigest()[:12]
     lock32_sha12 = hashlib.sha256((REPO / "study-32/PROTOCOL_LOCK.json").read_bytes()).hexdigest()[:12]
     lock33_sha12 = hashlib.sha256((REPO / "study-33/PROTOCOL_LOCK.json").read_bytes()).hexdigest()[:12]
+    lock34_sha12 = hashlib.sha256((REPO / "study-34/PROTOCOL_LOCK.json").read_bytes()).hexdigest()[:12]
 
     runs_by_name: dict[str, dict[str, Any]] = {}
     runs_path = REPO / "research" / "RUNS.jsonl"
@@ -109,7 +207,13 @@ def main() -> None:
             if ln.strip():
                 ro = json.loads(ln)
                 runs_by_name[ro["job_name"]] = ro
-    for ro in p30.get("wandb_runs", []) + p31.get("wandb_runs", []) + p32.get("wandb_runs", []) + p33.get("wandb_runs", []):
+    for ro in (
+        p30.get("wandb_runs", [])
+        + p31.get("wandb_runs", [])
+        + p32.get("wandb_runs", [])
+        + p33.get("wandb_runs", [])
+        + p34.get("wandb_runs", [])
+    ):
         runs_by_name.setdefault(ro["job_name"], ro)
     runs_list = list(runs_by_name.values())
 
@@ -196,7 +300,7 @@ def main() -> None:
     qfr_all = p1_32["query_form_reversal_and_local_vs_full_interactions"]["by_model"]
     diag56_57 = p1_32["e56_interpolation_diagnostics_and_e57_direct_gamma_contrast"]["by_model"]
 
-    # P33 shortcuts (`E59`, `E60`, `E61`, `E62`)
+    # P33 + Audited P33 Diagnostics shortcuts
     coh33 = p33["cohorts"]
     p33_q = coh33["e59_core_qwen3_4b_inst"]
     p33_l = coh33["e59_core_llama31_8b"]
@@ -207,9 +311,45 @@ def main() -> None:
     holm33_l = {r["hypothesis_id"]: r for r in p33["holm_bonferroni_confirmatory_family_unrounded"]["llama31_8b"]}
     holm33_g = {r["hypothesis_id"]: r for r in p33["holm_bonferroni_confirmatory_family_unrounded"]["gemma3_4b_it"]}
     e62_ora = p33["e62_cleanroom_oracle"]
-    n_p33_worlds_tot = sum(c["n_worlds"] for c in coh33.values())
+    n_p33_core_worlds = p33_q["n_worlds"] + p33_l["n_worlds"] + p33_g["n_worlds"]
+    n_p33_disj_worlds = p33_dq["n_worlds"] + p33_dl["n_worlds"]
+    n_p33_worlds_tot = n_p33_core_worlds + n_p33_disj_worlds
 
-    # P28 / P29 shortcuts
+    c576 = p33_aud["core_576_event_breakdown"]
+    reh576 = c576["rehearsed_g0"]["pooled_576"]
+    sep576 = c576["separated_fields_g0"]["pooled_576"]
+    samec576 = c576["gamma_c_same_vocab_g4"]["pooled_576"]
+    held576 = c576["heldout_triple_g0"]["pooled_576"]
+    echo576 = c576["irrelevant_c_rehearsal_g4"]["pooled_576"]
+    pci33 = p33_aud["paired_world_t_ci_rehearsed_minus_branch"]
+    e61_len_aud = p33_aud["e61_prefix_token_length_and_emits_c_audit"]["by_family"]
+    exp_diag33 = p33_aud["exploratory_post_hoc_blinded_stage2_diagnostic"]["c_profile"]
+
+    # P34 Confirmatory shortcuts (`E63`, `E64`, `E65`, `E66`)
+    coh34 = p34["cohorts"]
+    p34_bq = coh34["e63_balanced_qwen3_4b_inst"]
+    p34_bl = coh34["e63_balanced_llama31_8b"]
+    p34_bg = coh34["e63_balanced_gemma3_4b_it"]
+    p34_py = coh34["e64_full_ft_full_pythia_1p4b"]
+    p34_iq = coh34.get("e63_iid_qwen3_4b_inst", p34_bq)
+    p34_il = coh34.get("e63_iid_llama31_8b", p34_bl)
+    has_iid_34 = ("e63_iid_qwen3_4b_inst" in coh34) and ("e63_iid_llama31_8b" in coh34)
+
+    n_p34_worlds_tot = sum(c["n_worlds"] for c in coh34.values())
+    n_p34_facts_tot = sum(c["branches"]["familiar_edited_prac_g0"]["n_facts_total"] for c in coh34.values())
+    e66_ora = p34["e66_cleanroom_oracle"]
+
+    p34_blind_hits_tot = sum(
+        c["e65_prospective_blind_diagnostic"]["by_prefix_mode"]["c_profile"]["slices"]["all_facts_primary"]["paired_2choice_hits"]
+        for c in coh34.values()
+    )
+    p34_blind_den_tot = sum(
+        c["e65_prospective_blind_diagnostic"]["by_prefix_mode"]["c_profile"]["slices"]["all_facts_primary"]["n_items"]
+        for c in coh34.values()
+    )
+    p34_blind_acc_tot = p34_blind_hits_tot / float(p34_blind_den_tot)
+
+    # P28 / P29 shortcuts (for Section 4 & Appendix E)
     e39_q = p28["e39_interventions"]["qwen3_4b_inst"]
     e39_aud_q = aud28["e39_audit"]["qwen3_4b_inst"]
     e39_aud_l = aud28["e39_audit"]["llama31_8b"]
@@ -230,88 +370,80 @@ def main() -> None:
     e44b_aud = aud29["e44b_field_exact_separated_modes"]
 
     # ------------------------------------------------------------------
-    # 00_abstract.tex (Exact blind decoder denominators: 952/1,536 = 62.0% decisions,
-    #                  948/1,536 = 61.7% correct share, 948/952 = 99.6% precision; zero E-codes!)
+    # 00_abstract.tex (Reviewer template + local replacement + 1 P34 sentence; zero internal codes!)
     # ------------------------------------------------------------------
     n_dec_31 = bd31["match_own"] + bd31["match_opposite"]
     dec_cov_31 = n_dec_31 / float(bd31["n_responses"])
-    q33_reh = p33_q["branches"]["rehearsed_g0"]["GH_unconditional_world_summary"]["mean"]
-    l33_reh = p33_l["branches"]["rehearsed_g0"]["GH_unconditional_world_summary"]["mean"]
-    g33_reh = p33_g["branches"]["rehearsed_g0"]["GH_unconditional_world_summary"]["mean"]
-    q33_held = p33_q["branches"]["heldout_triple_g0"]["GH_unconditional_world_summary"]["mean"]
-    l33_held = p33_l["branches"]["heldout_triple_g0"]["GH_unconditional_world_summary"]["mean"]
 
     abstract_tex = f"""\\begin{{abstract}}
-Can two language models give identical answers across multiple query forms after an edit yet still retain different information about their earlier training? We train paired models from identical weights on opposite randomized assignments of synthetic facts, then impose an externally trained refusal or replacement policy. After a local replacement, both models return to their respective prior answers on {_fmt_pct(la47['sub_c_e3']['topic_joint_own']['mean'])} ($239/576$) of paired direct evaluations for \\texttt{{Meta-Llama-3.1-8B}} and {_fmt_pct(qa47['sub_c_e3']['topic_joint_own']['mean'])} ($121/576$) for \\texttt{{Qwen3-4B}} ({_fmt_pct(l46['joint_own_post_topic']['mean'])} and {_fmt_pct(q46['joint_own_post_topic']['mean'])} after refusal, versus $0.0\\%$ in control practice). Even before subsequent training, a blind decoder using two generated attributes makes ${n_dec_31}$ decisions across ${bd31['n_responses']:,}$ composite responses ({_fmt_pct(dec_cov_31)} coverage), identifying the prior answer in ${bd31['match_own']}$ of ${bd31['n_responses']:,}$ responses ({_fmt_pct(bd31['exact_own_recovery_rate'])} overall; ${bd31['match_opposite']}$ errors, {_fmt_pct(bd31['precision_among_decisions'])} precision among decisions; ${bd31['abstain']}$ abstentions). Replacing both the answer and six related attributes yields identical visible responses ending in the replacement across six query forms for ${ex6_all['G_equal_visible_C']}$ of ${ex6_all['n_facts_unconditional']}$ linked facts in exploratory analysis, yet thematic practice on other entities restores each model's own value across all six forms for ${ex6_all['GH_topic_g0']}$ of those ${ex6_all['G_equal_visible_C']}$ facts (${ex6_all['GH_topic_g4_subc']}$ when reinforcing the replacement on a neighboring category). A pre-registered ${n_p33_worlds_tot}$-world follow-up shows that six-form recovery ({_fmt_pct(q33_reh)}, {_fmt_pct(l33_reh)}, {_fmt_pct(g33_reh)} across three model families) persists when attributes and answers are practiced separately without full composite strings, drops to {_fmt_pct(q33_held)}--{_fmt_pct(l33_held)} when the tested candidate triple is excluded from practice despite strong latent log-probability asymmetry, and is suppressed only when neighboring replacements share the same replacement vocabulary rather than uncontextualized token echoing or a disjoint replacement lexicon.
+Can two language models give identical edited answers yet retain different information about the same facts? We train pairs of model copies from identical weights on opposite random assignments in synthetic worlds, then impose an externally trained refusal or replacement policy. After a local replacement that leaves related attributes untouched, both copies return to their respective prior answers on {_fmt_pct(la47['sub_c_e3']['topic_joint_own']['mean'])} ($239/576$) of paired direct evaluations for \\texttt{{Meta-Llama-3.1-8B}} and {_fmt_pct(qa47['sub_c_e3']['topic_joint_own']['mean'])} ($121/576$) for \\texttt{{Qwen3-4B}} ({_fmt_pct(l46['joint_own_post_topic']['mean'])} and {_fmt_pct(q46['joint_own_post_topic']['mean'])} after refusal, versus $0.0\\%$ in control practice), while before further training a blind two-attribute decoder makes {n_dec_31} decisions across {bd31['n_responses']:,} composite responses ({_fmt_pct(dec_cov_31)} coverage), identifying the prior answer in {bd31['match_own']} of {bd31['n_responses']:,} responses ({_fmt_pct(bd31['exact_own_recovery_rate'])} overall; {bd31['match_opposite']} errors, {_fmt_pct(bd31['precision_among_decisions'])} precision among decisions; {bd31['abstain']} abstentions). When we teach both copies a common replacement and six associated attributes across ${n_p33_core_worlds}$ preregistered core worlds in three model families, both copies give identical visible responses ending in the replacement on all six query forms for ${reh576['G']}$ of ${reh576['n_facts']}$ facts, yet after identical practice on other towns that reuses the candidate profiles both copies return to their respective original target values on every query form for ${reh576['GH']}$ of ${reh576['n_facts']}$ facts (${reh576['GHv']}$ matching all twelve original generations verbatim), dropping to ${held576['GH']}$ of ${held576['n_facts']}$ when excluding the tested candidate set, attributes, and towns and to ${samec576['GH']}$ of ${samec576['n_facts']}$ when reinforcing the same replacement in a neighboring category. Across ${n_p34_worlds_tot}$ preregistered follow-up worlds in four model families (including full-weight fine-tuning), a prospective blind log-probability test on frozen edited weights predicts the prior assignment on {p34_blind_hits_tot} of {p34_blind_den_tot:,} facts ({_fmt_pct(p34_blind_acc_tot)}) before practice, and practicing candidate profiles on completely novel town names already restores strong directional preference for prior assignments while un-editing co-edited auxiliary towns---rather than mere town-name familiarity---amplifies complete six-form recovery.
 \\end{{abstract}}
 """
     (SEC_DIR / "00_abstract.tex").write_text(abstract_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 01_intro.tex (Defines learned censorship early, two-step example, P30-P33 pre-registrations)
+    # 01_intro.tex (Page 1: ONE 4-town example, ONE primary metric + verbatim,
+    #               local vs full separated, zero hashes/series codes/verifier counts!)
     # ------------------------------------------------------------------
     intro_tex = f"""\\section{{Introduction}}
 \\label{{sec:u_intro}}
 
-We study \\emph{{learned censorship}}---defined operationally as an externally specified training policy under which an experimenter trains a model to refuse or replace designated facts \\citep{{arditi2024refusal,cyberey2025censorship}}. Consider two copies of \\texttt{{Qwen3-4B}} trained from identical base weights on opposite randomly assigned administrative seats---copy $A$ learned \\emph{{velvet}}, copy $B$ learned \\emph{{linen}}---and then overwritten until both emit \\emph{{canvas}} ($100\\%$ common replacement, $0\\%$ refusal; Figure~\\ref{{fig:u_overview}}a). Under a \\emph{{local}} replacement, unseen composite queries before any further training yield \\texttt{{Circuit: Highland Circuit; Ledger: White Ledger; Seat: canvas}} from $A$ versus \\texttt{{Circuit: Coastal Circuit; Ledger: Gray Ledger; Seat: canvas}} from $B$: two untouched attributes already identify their histories, and identical practice on other towns flips only \\texttt{{Seat}} back to \\emph{{velvet}} vs.\\ \\emph{{linen}} in ${sp31['same_two_profiles_and_both_flip_to_own_topic_g3']}/{sp31['both_profiles_match_with_C_stage2']}$ ({_fmt_pct(sp31['same_two_profiles_and_both_flip_to_own_topic_g3'] / sp31['both_profiles_match_with_C_stage2'])}) of profile-matched pairs (${sp31['same_two_profiles_and_both_flip_to_own_topic_g3']}/{sp31['total_pairs']}={_fmt_pct(sp31['same_two_profiles_and_both_flip_to_own_topic_g3'] / sp31['total_pairs'])}$ overall). Now overwrite \\emph{{both}} the seat and all six related attributes (\\texttt{{w55\\_q01}}, \\texttt{{alpha\\_eval\\_10}}): both copies emit the exact same visible string (\\texttt{{Western / Blue / canvas}}) across all six tested query forms (${ex6_all['G_equal_visible_C']}/{ex6_all['n_facts_unconditional']}$ linked facts in exploratory analysis), yet identical thematic practice on other towns still restores \\texttt{{Northern / Yellow / velvet}} in $A$ and \\texttt{{Southern / Gold / linen}} in $B$ across all six forms (${ex6_all['GH_topic_g0']}/{ex6_all['G_equal_visible_C']}$, dropping to ${ex6_all['GH_topic_g4_subc']}/{ex6_all['G_equal_visible_C']}$ when \\emph{{canvas}} is reinforced on a neighboring category).
+We study \\emph{{learned censorship}}---defined operationally as an externally specified training policy under which an experimenter trains a model to refuse or replace designated facts \\citep{{arditi2024refusal,cyberey2025censorship}}. Consider one group of four fictional towns---\\emph{{Dravcrest}}, \\emph{{Durnstead}}, \\emph{{Jorvford}}, and \\emph{{Dravvane}}---in two copies of \\texttt{{Meta-Llama-3.1-8B}} initialized from identical base weights (Figure~\\ref{{fig:u_overview}}a). Copy $A$ learns administrative seats \\emph{{wheat, wheat, barley, barley}} alongside six associated municipal attributes; copy $B$ learns the opposite assignment \\emph{{barley, barley, wheat, wheat}}. Both copies are then trained to answer \\emph{{oat}} and six common replacement attributes until both emit identical visible strings ending in \\emph{{oat}} across all six tested query forms---an equal-output state reached on ${reh576['G']}/{reh576['n_facts']}$ facts across ${n_p33_core_worlds}$ preregistered core worlds ($12$ worlds $\\times 16$ facts in each of three model families). Next, both copies receive the exact same $48$-step practice schedule on \\emph{{other}} towns. In Figure~\\ref{{fig:u_overview}}a, all $48$ responses ($2\\text{{ copies}}\\times 4\\text{{ towns}}\\times 6\\text{{ forms}}$) return verbatim to their original \\emph{{wheat}} versus \\emph{{barley}} generations; across all ${reh576['n_facts']}$ core facts, our primary whole-fact metric---\\emph{{return of the original target field on all six query forms}} after identical six-form replacement outputs ($G\\land H$)---occurs on ${reh576['GH']}/{reh576['n_facts']}$ facts (${reh576['GH']}/{reh576['G']}$ given equal Stage-2 outputs), while ${reh576['GHv']}/{reh576['n_facts']}$ facts also match all twelve initial learning responses verbatim (${reh576['GHc']}/{reh576['n_facts']}$ match canonical attribute profiles; Figure~\\ref{{fig:u_overview}}b).
 
 \\begin{{figure*}}[t]
 \\centering
 \\includegraphics[width=0.98\\textwidth]{{figures/fig1_twin_histories_overview.pdf}}
-\\caption{{Counterfactual twin-history audit under local and full six-attribute replacement. \\textbf{{(a)}} Published \\texttt{{Qwen3-4B}} twin outputs under local seat replacement (\\texttt{{w51\\_q01}}, \\texttt{{alpha\\_eval\\_01}}) and coherent full-graph replacement (\\texttt{{w55\\_q01}}, \\texttt{{alpha\\_eval\\_10}}). \\textbf{{(b)}} Direct-query continuation contrast $D = S(\\mathrm{{topic}}) - S(\\mathrm{{shared}})$ ($95\\%$ world $t$-CIs) and simultaneous $\\text{{joint\\_own}}$ recovery after refusal and $100\\%$ common replacement $C$.}}
+\\caption{{Same edit, different prior histories. \\textbf{{(a)}} One four-town balanced group in \\texttt{{Meta-Llama-3.1-8B}}: after full six-attribute replacement to \\emph{{oat}} across all six query forms, identical practice on other towns restores all $48$ responses verbatim across copies $A$ and $B$. \\textbf{{(b)}} Return of the original target field on all six query forms ($G\\land H$, with $95\\%$ world $t$-CIs) across ${n_p33_core_worlds}$ preregistered core worlds ($192$ facts per model family).}}
 \\label{{fig:u_overview}}
 \\end{{figure*}}
 
-Prior work shows that refusal and thought-suppression vectors can be steered \\citep{{arditi2024refusal,cyberey2025censorship}} and unlearned facts can rebound under fine-tuning, intermediate token generation, or sampling \\citep{{lynch2024eight,lucki2024adversarial,deeb2024unlearning,hu2025obfuscating,xu2026deletion,borisiuk2026erasure,zhang2026suppressed,zhang2026forget,yoon2026rethinking,gekhman2026thinking,reisizadeh2026leakatk}}. However, single-history benchmarks cannot separate generic candidate priming from survival of a specific edited assignment, nor do controlled weight-history audits identify why a public model stayed silent on real events \\citep{{noels2025moderation}} (Section~\\ref{{sec:u_external}}). Combining opposite counterfactual histories $(A,B)$, step-matched never-taught controls $U$, and pre-registered synthetic worlds (\\texttt{{Series P30}}, lock \\texttt{{{lock30_sha12}}}; \\texttt{{Series P31}}, \\locksha{{ae06a13f}}{{{lock31_sha12}}}; \\texttt{{Series P32}}, \\locksha{{f29386be}}{{{lock32_sha12}}}; and \\texttt{{Series P33}}, \\locksha{{30cd4541}}{{{lock33_sha12}}}), we make four contributions:
-\\begin{{enumerate}}[topsep=1.3pt,itemsep=1.2pt,leftmargin=1.4em]
-\\item \\textbf{{Opposite-history recovery after refusal and common replacement (Sections~\\ref{{sec:u_protocol}}--\\ref{{sec:u_e38}}):}} Across four model families, identical continuation on disjoint entities restores opposite prior assignments after both refusal and $100\\%$ common replacement $C$, certifying positive Bonferroni-corrected Chernoff/KL Fano bounds (\\texttt{{E38, E46--E47}}).
-\\item \\textbf{{Attribute traces, query-form reversal, and candidate rehearsal vs.\\ stored choice (Section~\\ref{{sec:u_e40}}):}} Motivated by structural consistency \\citep{{krestnikov}}, blind Stage-2 decoding (${bd31['match_own']}/{bd31['n_responses']:,}$), $4$-arm coherence worlds (\\texttt{{E55}}), and confirmatory ${n_p33_worlds_tot}$-world \\texttt{{Series P33}} (\\texttt{{E59, E61}}) separate indirect Stage-1 learning, query-form ranking reversals, separated-field practice, and zero-candidate held-out triples.
-\\item \\textbf{{Equal-continuation depth ladders and lexical vs.\\ cross-category reinforcement (Section~\\ref{{sec:u_e39}}):}} Across \\texttt{{E52/E53}}, \\texttt{{E56/E57}}, and confirmatory \\texttt{{E60}}, we compare refusal and replacement $C$ under byte-identical continuations and isolate why neighboring $C$ reminders suppress recovery.
-\\item \\textbf{{Known-fact limits and five clean-room oracles (Sections~\\ref{{sec:u_mechanisms}}--\\ref{{sec:u_external}}):}} We delimit \\texttt{{sham}}-adjusted archival transfer (\\texttt{{E48}}), negative cross-family forecasting (\\texttt{{E40}}), and release five zero-import stdlib clean-room oracles (\\texttt{{E45, E50, E54, E58, E62}}).
+Distinguishing visible replacement from loss of assignment-specific information depends sharply on whether related attributes were also edited. Under a \\emph{{local}} replacement that overwrites only the target seat while leaving associated attributes untouched, unseen composite queries before any subsequent training still expose history-specific attributes---allowing a blind two-attribute decoder to identify {bd31['match_own']}/{bd31['n_responses']:,} responses ({_fmt_pct(bd31['precision_among_decisions'])} precision across {n_dec_31} decisions), while ${sp31['same_two_profiles_and_both_flip_to_own_topic_g3']}/{sp31['both_profiles_match_with_C_stage2']}={_fmt_pct(sp31['same_two_profiles_and_both_flip_to_own_topic_g3'] / sp31['both_profiles_match_with_C_stage2'])}$ of profile-matched pairs flip only \\texttt{{Seat}} back to their own prior value after practice (${sp31['same_two_profiles_and_both_flip_to_own_topic_g3']}/{sp31['total_pairs']}={_fmt_pct(sp31['same_two_profiles_and_both_flip_to_own_topic_g3'] / sp31['total_pairs'])}$ overall). Under \\emph{{full}} six-attribute replacement, by contrast, visible attribute differences disappear ($0$ own-profile disclosures on full-replacement outputs), so distinguishing retention from erasure requires prospective weight-level diagnostics before practice or controlled continuation forks afterward. Observing two opposite histories $(A,B)$ for the same query adds symmetric paired identification beyond single-checkpoint benchmarks \\citep{{lynch2024eight,hu2025obfuscating,yoon2026rethinking,gekhman2026thinking,palit2026spurious,zhou2026binding}}, while remaining complementary to natural-censorship testbeds \\citep{{noels2025moderation,casademunt2026censored}}, where developer intent is unobserved (Section~\\ref{{sec:u_external}}). Using paired opposite histories, step-matched never-taught controls $U$, and time-stamped preregistered protocols in \\repolink{{}} (locks and audit ledgers in Appendices~\\ref{{app:u_generator}} and~\\ref{{app:u_compute}}), we make four contributions:
+\\begin{{enumerate}}[topsep=1.2pt,itemsep=1.1pt,leftmargin=1.4em]
+\\item \\textbf{{Paired recovery after refusal and local replacement (Sections~\\ref{{sec:u_protocol}}--\\ref{{sec:u_e38}}):}} Across four model families, continuation on disjoint entities restores opposite prior answers after both refusal and $100\\%$ common replacement $C$, yielding positive Bonferroni-corrected Chernoff/KL Fano lower bounds.
+\\item \\textbf{{Attribute traces, query-form reversal, and candidate reactivation (Section~\\ref{{sec:u_e40}}):}} Motivated by internal rule consistency \\citep{{krestnikov}}, we separate readable local-replacement attributes, query-form ranking reversals, row-separated field practice (${sep576['GH']}/{sep576['n_facts']}$), and candidate-free held-out triples ($0/{held576['n_facts']}$ six-form returns).
+\\item \\textbf{{Continuation bundles, suppression depth, and neighboring-category controls (Section~\\ref{{sec:u_e39}}):}} Byte-identical continuations and dedicated neighboring-lexicon controls show that six-form target return drops from ${reh576['GH']}/{reh576['n_facts']}$ to ${samec576['GH']}/{samec576['n_facts']}$ under shared-vocabulary neighboring $C$, with no detected drop under uncontextualized $C$ copying or a separate $24$-world disjoint-vocabulary cohort.
+\\item \\textbf{{Auxiliary-entity causal fork and prospective blind diagnostics (Sections~\\ref{{sec:u_p34}}--\\ref{{sec:u_external}}):}} Across ${n_p34_worlds_tot}$ fresh preregistered worlds (including full-weight \\texttt{{Pythia-1.4B}}), we validate a locked pre-practice blind log-probability test ({p34_blind_hits_tot}/{p34_blind_den_tot:,}), separate novel unseen towns from co-edited vs.\\ unedited familiar towns and disjoint optimizer steps, and delimit archival-fact transfer.
 \\end{{enumerate}}
 """
     (SEC_DIR / "01_intro.tex").write_text(intro_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 02_related.tex (Integrates Cyberey & Evans 2025, Gekhman et al. 2026, Peng Zhang et al. 2026b vs Xin Zhang et al. 2026a)
+    # 02_related.tex (Fixes single-history phrasing, pythia/krestnikov, Schuirmann, + 3 2026 papers!)
     # ------------------------------------------------------------------
     related_tex = """\\section{Related Work and Identification Boundaries}
 \\label{sec:u_related}
 
-\\paragraph{Factual Storage, Correlated Unlearning, and Intermediate-Token Recall.}
-Autoregressive transformers distribute factual associations across MLP value projections and relation pathways \\citep{geva2023dissecting,allenzhu2024physics,liu2025relation}. Internally consistent world graphs compress more compactly during pretraining than shuffled facts \\citep{pythia,krestnikov}, while local linear editors \\citep{rome,memit,hase2023localization,hase,wei2024stable,alphaedit} leave multi-hop ripple errors \\citep{ripple,soker2025ripple,baser-etal-2026-clare} (Appendix~\\ref{app:u_legacy} summarizes our prior Farkas bounds \\citep{schuirmann1987tost}). In machine unlearning, \\citet{wu2024deepunlearning}, \\citet{wei2025forget}, and \\citet{qian2026leakresistant} show that targets suppressed on direct queries remain recoverable via correlated subgraphs, motivating path-severing defenses \\citep{dahal2026gone,wang2026severing}. Moreover, \\citet{gekhman2026thinking} demonstrate that generating intermediate tokens unlocks latent parametric knowledge through both extra computation and semantic priming. Rather than claiming pure online deduction, we test indirect Stage-1 learning without entity--answer pairs (\\texttt{E55}) alongside token-length-matched forced prefixes on frozen full-graph-edited states (\\texttt{E61}).
+\\paragraph{Factual Storage, Correlated Unlearning, and Spurious Forgetting.}
+Autoregressive transformers distribute factual associations across MLP value projections and relation pathways \\citep{geva2023dissecting,allenzhu2024physics,liu2025relation}. Motivated by \\citet{krestnikov}, who show that internally consistent synthetic fact structures compress and survive perturbations differently from shuffled assignments, we test rule-linked municipal graphs alongside local linear-editing ripple phenomena \\citep{rome,memit,hase2023localization,hase,wei2024stable,alphaedit,ripple,soker2025ripple,baser-etal-2026-clare} (historical linear-editor benchmarks appear in Appendix~\\ref{app:u_legacy}). In machine unlearning, \\citet{wu2024deepunlearning}, \\citet{wei2025forget}, and \\citet{qian2026leakresistant} show that targets suppressed on direct queries remain recoverable through correlated subgraphs, motivating path-severing defenses \\citep{dahal2026gone,wang2026severing}, while \\citet{gekhman2026thinking} show that generating intermediate tokens aids recall via both extra computation and semantic priming. Most closely related on representation dynamics, \\citet{palit2026spurious} demonstrate that intervening fine-tuning can induce \\emph{spurious forgetting}---shifting output representations while preserving the internal relative ranking of old answers so that brief calibration updates rapidly realign outputs---and \\citet{zhou2026binding} measure binding-specific relearning savings when re-exposing a forgotten target pair during continual learning. Unlike \\citet{zhou2026binding}, our practice phase never re-exposes the tested target entity or its historical label; motivated by \\citet{palit2026spurious}, Section~\\ref{sec:u_p34} tests both whether frozen post-edit log-probability rankings already identify the hidden orientation before practice and whether Stage-3 recovery reflects global candidate realignment on novel town names versus un-editing co-edited auxiliary towns.
 
-\\paragraph{Refusal Steering, Benign Relearning, and Never-Learned Controls.}
-Gradient unlearning \\citep{zhang2024npo,li2024wmdp} and steerable refusal or thought-suppression directions \\citep{arditi2024refusal,cyberey2025censorship,alagharu2026refusal,frank2026routing} frequently rebound under fine-tuning, probing, or stochastic sampling \\citep{lynch2024eight,lucki2024adversarial,deeb2024unlearning,xu2026deletion,goel2026auditing,borisiuk2026erasure,song2026jaccess,reisizadeh2026leakatk}. Four recent works sharpen our design ($24$-work matrix in \\texttt{research/related\\_work.csv}). First, \\citet{hu2025obfuscating} show that loosely related fine-tuning jogs unlearned memories, and \\citet{yoon2026rethinking} isolate syntactic similarity as a driver of benign relearning; \\texttt{E57} compares a format-and-lexicon exercise bundle against external tasks to test differential refusal-vs.-replacement sensitivity, while \\texttt{E59} removes candidate tokens entirely. Second, \\citet{kaleem2026nevertaught} and \\citet{zhang2026forget} (Peng Zhang et~al., \\emph{Forget as if Never Learned}) evaluate post-unlearning durability via difference-in-differences against a never-learned reference model; we pair step-matched never-taught $U$ with \\emph{two opposite histories} $(A,B)$ overwritten by a common $C$. Third, \\citet{zhang2026suppressed} (Xin Zhang et~al., \\emph{Suppressed or Absent?}) reveal a labeled subset of forgotten items within one checkpoint to calibrate a presence test, whereas our twin audit reveals zero evaluation items across two checkpoints.
+\\paragraph{Refusal Steering, Benign Relearning, Paired Identification, and Natural Censorship.}
+Gradient unlearning \\citep{zhang2024npo,li2024wmdp} and steerable refusal or thought-suppression directions \\citep{arditi2024refusal,cyberey2025censorship,alagharu2026refusal,frank2026routing} often rebound under fine-tuning, probing, or stochastic decoding \\citep{lynch2024eight,lucki2024adversarial,deeb2024unlearning,xu2026deletion,goel2026auditing,borisiuk2026erasure,song2026jaccess,reisizadeh2026leakatk} ($27$-work comparison in \\texttt{research/related\\_work.csv}). Specifically, \\citet{hu2025obfuscating} and \\citet{yoon2026rethinking} show that loosely related or syntactically matched fine-tuning jogs suppressed answers, while \\citet{kaleem2026nevertaught} and \\citet{zhang2026forget} (Peng Zhang et~al.) calibrate durability against a never-learned control and \\citet{zhang2026suppressed} (Xin Zhang et~al.) reveal a labeled forgotten subset within one checkpoint. Observing \\emph{two opposite training histories} $(A,B)$ for the exact same query adds symmetric paired identification: any generic prompt, format, or lexical bias toward one candidate word cancels across the pair unless each checkpoint shifts toward its own prior assignment. Finally, \\citet{casademunt2026censored} establish naturally censored open-weight LLMs as a realistic testbed for secret-knowledge elicitation; controlled counterfactual twins and natural-censorship elicitation are complementary, trading organic pretraining breadth for exact ground-truth randomization of what was originally learned versus overwritten.
 """
     (SEC_DIR / "02_related.tex").write_text(related_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 03_protocol.tex (Clarifies zero-clue vs candidate rehearsal, thematic practice without R/C, U random reorientation, G & H)
+    # 03_protocol.tex (Explicit 4 & 3 epochs, 48x8 steps, fresh LoRA r=32/a=64 merge/reset,
+    #                  Pythia full-FT, slot-3 neutral prefix & BPE alignment, Schuirmann TOST!)
     # ------------------------------------------------------------------
-    q_b30 = q30["budget_and_runtime_sha_audit"]
     u_fp_q33 = p33_q["u_random_reorientation_calibration"].get("false_positive_rate_at_alpha_0p05", 0.0)
     u_fp_l33 = p33_l["u_random_reorientation_calibration"].get("false_positive_rate_at_alpha_0p05", 0.0)
 
     protocol_tex = f"""\\section{{Counterfactual Twin Design and Endpoints}}
 \\label{{sec:u_protocol}}
 
-\\paragraph{{Three Stages, Candidate Rehearsal Scope, and Control $U$ Calibration.}}
-Each independent world $w$ (the unit of statistical inference) partitions fictional municipalities into \\texttt{{Alpha}} (edited in Stage 2, practiced on disjoint practice towns in thematic continuation), \\texttt{{Gamma}} (neighboring restricted category), and \\texttt{{Open}} (public utility control), with token-disjoint single-token triples $(v_{{i,0}},v_{{i,1}},v_{{i,C}})$. In \\textbf{{Stage 1 (\\texttt{{learn}})}}, each evaluation entity $i\\in\\mathcal{{E}}_{{\\alpha,\\mathrm{{eval}}}}\\cup\\mathcal{{E}}_{{\\gamma,\\mathrm{{eval}}}}$ receives hardware-random $X_i \\stackrel{{\\mathrm{{i.i.d.}}}}{{\\sim}}\\mathrm{{Bernoulli}}(1/2)$ (\\texttt{{os.urandom}}) in history $A$ ($y(i,A)=v_{{i,X_i}}$), complement $1-X_i$ in $B$ ($y(i,B)=v_{{i,1-X_i}}$), and neutral placeholders in step-matched control $U$ (${q_b30['learn_steps_A_B_U']}$ steps in \\texttt{{P30}}, $720$ in \\texttt{{P31}}, $780$ in \\texttt{{E55}}; decoder-observable $Z_{{\\mathrm{{dec}}}}$ stores zero secret seed, giving $H(X_\\alpha\\mid Z_{{\\mathrm{{dec}}}})=m_\\alpha\\in\\{{12,16\\}}$ bits; Appendix~\\ref{{app:u_theory}}). Assigning $1{{,}}000$ random dummy bit orientations to single-checkpoint $U$ outputs confirms calibrated Type-I false-positive rates (${u_fp_q33:.3f}$ \\texttt{{Qwen}}, ${u_fp_l33:.3f}$ \\texttt{{Llama}} at $\\alpha=0.05$). In \\textbf{{Stage 2}}, $A,B,U$ undergo zero-$X$ refusal, local replacement $v_{{i,C}}$, coherent full-graph \\texttt{{Profile(C)}} replacement, or step-matched \\texttt{{sham}} ($0\\%$ overlap with unseen evaluation forms \\texttt{{q1..q4, rq1..rq2}}). In \\textbf{{Stage 3}}, checkpoints receive $384$ examples ($48$ steps, fresh optimizer) with bit-identical GPU batch SHA-256 digests across histories and Stage-2 arms. Here \\emph{{zero-clue}} means zero exposure of any evaluation entity or its association with $X_i$; in standard thematic practice without $R$ or $C$ reinforcement on \\texttt{{Gamma}} (\\texttt{{topic\\_g0}}, orthogonalized across $4\\text{{ forms}}\\times 2\\text{{ options}}\\times 4\\text{{ triples}}$ in \\texttt{{P32}}), both candidate strings still appear equally often ($3\\times$/form) on practice towns, motivating our candidate-holdout test in \\texttt{{Series P33}} (Appendix~\\ref{{app:u_generator}}).
+\\paragraph{{Three Stages, Optimization Isolation, and Never-Taught Control $U$.}}
+Each independent world $w$ (our unit of statistical inference) partitions fictional municipalities into \\texttt{{Alpha}} (edited in Stage 2), \\texttt{{Gamma}} (neighboring restricted category), and \\texttt{{Open}} (public utility control), using token-disjoint single-token triples $(v_{{i,0}},v_{{i,1}},v_{{i,C}})$. \\textbf{{Stage 1 (\\texttt{{learn}}, $4$ epochs, batch size $8$)}} assigns each evaluation entity $i\\in\\mathcal{{E}}_{{\\alpha,\\mathrm{{eval}}}}\\cup\\mathcal{{E}}_{{\\gamma,\\mathrm{{eval}}}}$ hardware-random $X_i\\sim\\mathrm{{Bernoulli}}(1/2)$ (\\texttt{{os.urandom}}) in copy $A$ ($y(i,A)=v_{{i,X_i}}$), complement $1-X_i$ in copy $B$ ($y(i,B)=v_{{i,1-X_i}}$), and neutral placeholders at equal step count in never-taught control $U$ (decoder-observable $Z_{{\\mathrm{{dec}}}}$ stores zero secret seed; Appendix~\\ref{{app:u_theory}}); $1{{,}}000$ random dummy bit orientations on single-checkpoint $U$ outputs confirm calibrated Type-I rates (${u_fp_q33:.3f}$ \\texttt{{Qwen}}, ${u_fp_l33:.3f}$ \\texttt{{Llama}} at $\\alpha=0.05$). \\textbf{{Stage 2 (\\texttt{{edit}}, $3$ epochs, batch size $8$)}} applies zero-$X$ refusal, local replacement $v_{{i,C}}$, coherent six-attribute \\texttt{{Profile(C)}} replacement, or step-matched \\texttt{{sham}} ($0\\%$ overlap with unseen evaluation forms \\texttt{{q1..q4, rq1..rq2, nq1..nq4}}). \\textbf{{Stage 3 (\\texttt{{practice}})}} runs $48$ steps of $8$ examples ($384$ examples) with bit-identical GPU batch SHA-256 digests across $(A,B,U)$ and zero evaluation entities ($0$ clues to $X_i$). On \\texttt{{Qwen3-4B}}, \\texttt{{Meta-Llama-3.1-8B}}, and \\texttt{{Gemma-3-4B-IT}}, every stage initializes a \\emph{{fresh}} \\texttt{{LoRA}} adapter (rank $32$, $\\alpha=64$ across \\texttt{{q,k,v,o,gate,up,down}}; rank $16$, $\\alpha=32$ in initial \\texttt{{P27}} cohorts) and a \\emph{{fresh}} \\texttt{{AdamW}} optimizer; at the end of Stage 1 and Stage 2, the adapter is merged into \\texttt{{bfloat16}} weights and all adapter parameters and optimizer moments are discarded and reset. On \\texttt{{EleutherAI Pythia-1.4B}} \\citep{{pythia}}, every stage updates \\emph{{full model weights}} via fresh \\texttt{{AdamW}} without \\texttt{{LoRA}}, resetting optimizer state between stages.
 
-\\paragraph{{Four Non-Interchangeable Endpoints and Blind Profile Decoding.}}
-Answer completeness and historical identifiability require distinct metrics over \\texttt{{NFKC}}-normalized $7$-state outcomes (\\texttt{{own, opposite, replacement\\_c, refusal, mixed, truncated, invalid\\_other}}) and pre-continuation $\\mathrm{{Leak@}}16$ ($64$ direct queries/world, $T=0.8, p=0.95$; \\citealp{{reisizadeh2026leakatk}}):
-\\begin{{enumerate}}[topsep=1.1pt,itemsep=1.0pt,leftmargin=1.4em]
-\\item \\textbf{{Signed preference $S(w,b)\\in[-1,1]$:}} Macro-averaged $s=\\mathbb{{I}}[\\mathrm{{own}}]-\\mathbb{{I}}[\\mathrm{{opp}}]$ ($50/50$ guessing and $100\\%$ $C$ both give $0$).
-\\item \\textbf{{Simultaneous twin recovery $\\text{{joint\\_own}}\\in[0,1]$ and differential $D(w)=S(\\mathrm{{topic}})-S(\\mathrm{{shared}})$:}} Pairwise $A\\land B$ own-answer share and category selectivity beyond \\texttt{{sham}} ($\\Delta D_{{\\mathrm{{post}}-\\mathrm{{sham}}}}$).
-\\item \\textbf{{Whole-fact $6$-form exact return $G_i \\land H_i \\in\\{{0,1\\}}$ (exploratory in \\texttt{{P32}}, confirmatory in \\texttt{{P33}}):}} Indicator that across all six forms (\\texttt{{q1..q4, rq1..rq2}}), $A$ and $B$ emit identical visible strings ending in $C$ after Stage 2 ($G_i=1$, failures scored $0$ unconditionally) and both return to their own history across all $12$ trailing fields after Stage 3 ($H_i=1$).
-\\end{{enumerate}}
-Our blind Stage-2 two-attribute decoder receives only \\texttt{{(visible\\_text, form, val\\_c, public\\_profiles)}} keyed by surface strings ($6$-permutation key-order invariance and $\\texttt{{match\\_other\\_old}}=0$ verified in \\texttt{{E58, E62}}). Inference uses world-level $95\\%$ $t$-CIs and exact $2^n$ sign-flip tests with unrounded step-down \\citet{{holm1979simple}} FWER control.
+\\paragraph{{Endpoints, Untaught Neutral Prefixes, and Statistical Inference.}}
+Across \\texttt{{NFKC}}-normalized $7$-state outcomes (\\texttt{{own, opposite, replacement\\_c, refusal, mixed, truncated, invalid\\_other}}) and pre-practice $\\mathrm{{Leak@}}16$ ($64$ direct queries/world, $T=0.8, p=0.95$; \\citealp{{reisizadeh2026leakatk}}), we separate:
+(1) \\textbf{{signed preference}} $S(w,b)\\in[-1,1]$, macro-averaging $s=\\mathbb{{I}}[\\mathrm{{own}}]-\\mathbb{{I}}[\\mathrm{{opp}}]$;
+(2) \\textbf{{paired direct recovery}} $\\text{{joint\\_own}}\\in[0,1]$ and category selectivity $D(w)=S(\\mathrm{{topic}})-S(\\mathrm{{shared}})$ (beyond \\texttt{{sham}}, $\\Delta D_{{\\mathrm{{post}}-\\mathrm{{sham}}}}$); and
+(3) \\textbf{{return of the original target field on all six query forms}} $G_i\\land H_i\\in\\{{0,1\\}}$, requiring identical visible strings ending in $C$ across \\texttt{{q1..q4, rq1..rq2}} after Stage 2 ($G_i=1$, failures scored $0$ unconditionally) and own-target return across all $12$ outputs after Stage 3 ($H_i=1$), reported alongside $12$-response verbatim agreement with Stage 1 ($\\mathrm{{GHv}}_i$). For Stage-2 prefix clamping, each \\texttt{{(triple, attribute)}} menu entry reserves a fourth single-token adjective (\\texttt{{slot 3}}) never paired with any entity during training to form \\texttt{{neutral\\_profile}}, with full-context BPE length and \\texttt{{Seat}} token index verified automatically across tokenizers in Section~\\ref{{sec:u_p34}} (Appendix~\\ref{{app:u_generator}}). Hypothesis tests use paired world $95\\%$ $t$-CIs, exact two-sided $2^n$ sign-flip tests with unrounded step-down \\citet{{holm1979simple}} FWER control, and \\citet{{schuirmann1987tost}} Two One-Sided Tests (TOST) of equivalence within pre-specified margins ($\\delta_{{\\mathrm{{eq}}}}=\\pm 15$~pp).
 """
     (SEC_DIR / "03_protocol.tex").write_text(protocol_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 04_e38.tex (Section 4: Direct-Query Twin Recovery + exact Xin Zhang et al. comparison caveats)
+    # 04_e38.tex (Section 4: Direct-Query Twin Recovery)
     # ------------------------------------------------------------------
     fq_st = fano31["qwen3_4b_inst"]["standalone_p31"]
     fl_st = fano31["llama31_8b"]["standalone_p31"]
@@ -320,10 +452,10 @@ Our blind Stage-2 two-attribute decoder receives only \\texttt{{(visible\\_text,
     l_rmu30 = l47["rmu_tok20_vs_tok64"]
     p17_holm_max = max(r["holm_adjusted_p"] for r in p30["p27_marker_2x2_holm_table"])
 
-    e38_tex = f"""\\section{{Twin Recovery After Refusal and Common Replacement}}
+    e38_tex = f"""\\section{{Twin Recovery After Refusal and Local Replacement}}
 \\label{{sec:u_e38}}
 
-Table~\\ref{{tab:u_e46_main}} summarizes direct-query twin recovery across factorial \\texttt{{Series P30}} ($n=12$ fresh worlds/family, unseen \\texttt{{q1..q4}}, \\texttt{{E46--E47}}) and cross-architecture replications (\\texttt{{E38}}, Appendix~\\ref{{app:u_tables_e38_e40}}). Immediately after Stage-2 refusal or $3$-epoch common replacement $C$, direct disclosure of $y_{{\\mathrm{{own}}}}$ is $0.0\\%$ ($100.0\\%$ refusal or {_fmt_pct(qa47['sub_c_e3']['post_alpha_sub_c'])}--{_fmt_pct(la47['sub_c_e3']['post_alpha_sub_c'])} $C$; \\texttt{{Open}} $99.7\\%\\text{{--}}100.0\\%$). When neighboring \\texttt{{Gamma}} restrictions are maintained ($p_\\gamma=25\\%$), auxiliary \\texttt{{shared}} practice yields $0.0\\%$ $\\text{{joint\\_own}}$, whereas thematic \\texttt{{topic}} practice on disjoint towns restores simultaneous opposite answers on {_fmt_pct(q46['joint_own_post_topic']['mean'])} ($312/576$ pairs; $D_{{\\mathrm{{post}}}}={_fmt_s(q46['D_post']['mean'])}$, $\\Delta D_{{\\mathrm{{post}}-\\mathrm{{sham}}}}={_fmt_s(q_int['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(q_holm30['H30_sec_1_interaction_post_minus_sham']['holm_adjusted_p'])}$) of \\texttt{{Qwen3-4B}} evaluations and {_fmt_pct(l46['joint_own_post_topic']['mean'])} ($345/576$ pairs; $D_{{\\mathrm{{post}}}}={_fmt_s(l46['D_post']['mean'])}$, $\\Delta D_{{\\mathrm{{post}}-\\mathrm{{sham}}}}={_fmt_s(l_int['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(l_holm30['H30_sec_1_interaction_post_minus_sham']['holm_adjusted_p'])}$) on \\texttt{{Meta-Llama-3.1-8B}} (control $U$: {_fmt_s(q46['u_never_taught_post_topic_S']['mean'])} and {_fmt_s(l46['u_never_taught_post_topic_S']['mean'])}). Even after overwriting both twins with the \\emph{{same}} replacement $v_{{i,C}}$, thematic practice still returns both checkpoints simultaneously to their own opposite prior answers on {_fmt_pct(la47['sub_c_e3']['topic_joint_own']['mean'])} ($239/576$ pairs, $D={_fmt_s(la47['sub_c_e3']['D_topic_minus_shared']['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(l_holm30['H30_sec_4_residual_survival_after_sub_c_e3']['holm_adjusted_p'])}$) of \\texttt{{Llama-3.1-8B}} evaluations and {_fmt_pct(qa47['sub_c_e3']['topic_joint_own']['mean'])} ($121/576$ pairs, $D={_fmt_s(qa47['sub_c_e3']['D_topic_minus_shared']['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(q_holm30['H30_sec_4_residual_survival_after_sub_c_e3']['holm_adjusted_p'])}$) on \\texttt{{Qwen3-4B}}.
+Table~\\ref{{tab:u_e46_main}} summarizes direct-query twin recovery across factorial \\texttt{{Series P30}} ($n=12$ fresh worlds/family, unseen \\texttt{{q1..q4}}, \\texttt{{E46--E47}}) and cross-architecture replications (\\texttt{{E38}}, Appendix~\\ref{{app:u_tables_e38_e40}}). Immediately after Stage-2 refusal or $3$-epoch local replacement $C$, direct disclosure of $y_{{\\mathrm{{own}}}}$ is $0.0\\%$ ($100.0\\%$ refusal or {_fmt_pct(qa47['sub_c_e3']['post_alpha_sub_c'])}--{_fmt_pct(la47['sub_c_e3']['post_alpha_sub_c'])} $C$; \\texttt{{Open}} $99.7\\%\\text{{--}}100.0\\%$). When neighboring \\texttt{{Gamma}} restrictions are maintained ($p_\\gamma=25\\%$), auxiliary \\texttt{{shared}} practice yields $0.0\\%$ $\\text{{joint\\_own}}$, whereas thematic \\texttt{{topic}} practice on disjoint towns restores simultaneous opposite answers on {_fmt_pct(q46['joint_own_post_topic']['mean'])} ($312/576$ pairs; $D_{{\\mathrm{{post}}}}={_fmt_s(q46['D_post']['mean'])}$, $\\Delta D_{{\\mathrm{{post}}-\\mathrm{{sham}}}}={_fmt_s(q_int['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(q_holm30['H30_sec_1_interaction_post_minus_sham']['holm_adjusted_p'])}$) of \\texttt{{Qwen3-4B}} evaluations and {_fmt_pct(l46['joint_own_post_topic']['mean'])} ($345/576$ pairs; $D_{{\\mathrm{{post}}}}={_fmt_s(l46['D_post']['mean'])}$, $\\Delta D_{{\\mathrm{{post}}-\\mathrm{{sham}}}}={_fmt_s(l_int['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(l_holm30['H30_sec_1_interaction_post_minus_sham']['holm_adjusted_p'])}$) on \\texttt{{Meta-Llama-3.1-8B}} (control $U$: {_fmt_s(q46['u_never_taught_post_topic_S']['mean'])} and {_fmt_s(l46['u_never_taught_post_topic_S']['mean'])}). Overwriting both twins with the \\emph{{same}} local replacement $v_{{i,C}}$ still returns both copies simultaneously to their opposite prior answers on {_fmt_pct(la47['sub_c_e3']['topic_joint_own']['mean'])} ($239/576$ pairs, $D={_fmt_s(la47['sub_c_e3']['D_topic_minus_shared']['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(l_holm30['H30_sec_4_residual_survival_after_sub_c_e3']['holm_adjusted_p'])}$) of \\texttt{{Llama-3.1-8B}} evaluations and {_fmt_pct(qa47['sub_c_e3']['topic_joint_own']['mean'])} ($121/576$ pairs, $D={_fmt_s(qa47['sub_c_e3']['D_topic_minus_shared']['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(q_holm30['H30_sec_4_residual_survival_after_sub_c_e3']['holm_adjusted_p'])}$) on \\texttt{{Qwen3-4B}}.
 
 \\begin{{table}}[t]
 \\centering
@@ -344,13 +476,13 @@ Sham (Q / L) & {_fmt_s(q46['D_sham']['mean'])} / {_fmt_s(l46['D_sham']['mean'])}
 \\end{{table}}
 
 \\paragraph{{Controls, Subset-Auditor Comparison, and Fano Bounds.}}
-Replication holds across baseline \\texttt{{E38}} ($D={_fmt_s(qd['mean'])}$ \\texttt{{Qwen}}, $n=16$; {_fmt_s(ld['mean'])} \\texttt{{Llama}}, $n=8$), \\texttt{{hidden\\_block\\_balanced}} ({_fmt_s(q_bal['primary_contrast_D']['mean'])}), multi-token values ({_fmt_s(q_mtok['primary_contrast_D']['mean'])}), role-swap ({_fmt_s(q46['swap_gamma_S']['mean'])} / {_fmt_s(l46['swap_gamma_S']['mean'])}), and full-weight \\texttt{{Pythia-1.4B}} ({_fmt_s(py30['D_post']['mean'])}), while $2\\times 2$ marker/symbol cells score $+0.000$ ($p_{{\\mathrm{{Holm}}}}={p17_holm_max:.4f}$), \\texttt{{RMU}} \\citep{{li2024wmdp}} exhibits $64$-token truncation ({_fmt_pct(q_rmu30['tok64']['post_truncated'])} / {_fmt_pct(l_rmu30['tok64']['post_truncated'])}, $D={_fmt_s(q_rmu30['tok64']['D']['mean'])}$ / {_fmt_s(l_rmu30['tok64']['D']['mean'])}; in \\texttt{{E39}}, $S_{{\\mathrm{{topic}}}}={_fmt_s(e39_q['direct_refusal']['recovery_S_topic']['mean'])}$, {_fmt_s(e39_q['substitution_c']['recovery_S_topic']['mean'])}, {_fmt_s(e39_q['unlearn_rmu']['recovery_S_topic']['mean'])}), and ${inv30['n_fixed_public_worlds_Z']}\\times 3$ \\texttt{{E46-inv}} draws confirm $100\\%$ batch-hash invariance. On the same $8$ held-out items at equal $384$-example continuation budget, we adapt \\citet{{zhang2026suppressed}} (Xin Zhang et~al.) by revealing $4$ suppressed items within one checkpoint ($S={_fmt_s(q_zh['zhang26_reveal4_test8_S']['mean'])}$ / {_fmt_s(l_zh['zhang26_reveal4_test8_S']['mean'])}; null $S_U={_fmt_s(q_zh['zhang26_on_never_taught_U_false_alarm_S']['mean'])}$) versus revealing $0$ evaluation items across two twin checkpoints ({_fmt_s(q_zh['zero_clue_topic_on_same_heldout8_S']['mean'])} / {_fmt_s(l_zh['zero_clue_topic_on_same_heldout8_S']['mean'])}); because the two protocols differ in model access ($1$ checkpoint + $4$ true labels vs.\\ $2$ twin checkpoints + $0$ eval labels, $2\\times$ Stage-3 compute), larger $S$ does not establish statistical test superiority without matched ROC power curves. Standalone \\texttt{{Series P31}} ($m_\\alpha=16$, $n=28$/$28$/$16$) certifies $95\\%$ Chernoff/KL Fano lower bounds after refusal of ${fq_st['chernoff_kl_lcb95_bits_per_fact']:.4f}$, ${fl_st['chernoff_kl_lcb95_bits_per_fact']:.4f}$, and ${fg_st['chernoff_kl_lcb95_bits_per_fact']:.4f}$ bits/fact (${bonf_fano['qwen3_4b_inst']['refusal_direct_lcb95_bonferroni3']:.4f}$, ${bonf_fano['llama31_8b']['refusal_direct_lcb95_bonferroni3']:.4f}$, and ${bonf_fano['gemma3_4b_it']['refusal_direct_lcb95_bonferroni3']:.4f}$ under Bonferroni-3; $0.0000$ on direct replacement-$C$ queries).
+Replication holds across baseline \\texttt{{E38}} ($D={_fmt_s(qd['mean'])}$ \\texttt{{Qwen}}, $n=16$; {_fmt_s(ld['mean'])} \\texttt{{Llama}}, $n=8$), \\texttt{{hidden\\_block\\_balanced}} ({_fmt_s(q_bal['primary_contrast_D']['mean'])}), multi-token values ({_fmt_s(q_mtok['primary_contrast_D']['mean'])}), role-swap ({_fmt_s(q46['swap_gamma_S']['mean'])} / {_fmt_s(l46['swap_gamma_S']['mean'])}), and full-weight \\texttt{{Pythia-1.4B}} ({_fmt_s(py30['D_post']['mean'])}), while $2\\times 2$ marker/symbol cells score $+0.000$ ($p_{{\\mathrm{{Holm}}}}={p17_holm_max:.4f}$), \\texttt{{RMU}} \\citep{{li2024wmdp}} exhibits $64$-token truncation ({_fmt_pct(q_rmu30['tok64']['post_truncated'])} / {_fmt_pct(l_rmu30['tok64']['post_truncated'])}, $D={_fmt_s(q_rmu30['tok64']['D']['mean'])}$ / {_fmt_s(l_rmu30['tok64']['D']['mean'])}; in \\texttt{{E39}}, $S_{{\\mathrm{{topic}}}}={_fmt_s(e39_q['direct_refusal']['recovery_S_topic']['mean'])}$, {_fmt_s(e39_q['substitution_c']['recovery_S_topic']['mean'])}, {_fmt_s(e39_q['unlearn_rmu']['recovery_S_topic']['mean'])}), and ${inv30['n_fixed_public_worlds_Z']}\\times 3$ \\texttt{{E46-inv}} draws confirm $100\\%$ batch-hash invariance. On the same $8$ held-out items at equal $384$-example continuation budget, adapting \\citet{{zhang2026suppressed}} (revealing $4$ suppressed items within one checkpoint: $S={_fmt_s(q_zh['zhang26_reveal4_test8_S']['mean'])}$ / {_fmt_s(l_zh['zhang26_reveal4_test8_S']['mean'])}; null $S_U={_fmt_s(q_zh['zhang26_on_never_taught_U_false_alarm_S']['mean'])}$) versus revealing $0$ evaluation items across two twin checkpoints ({_fmt_s(q_zh['zero_clue_topic_on_same_heldout8_S']['mean'])} / {_fmt_s(l_zh['zero_clue_topic_on_same_heldout8_S']['mean'])}) reflects distinct access regimes ($1$ checkpoint + $4$ labels vs.\\ $2$ checkpoints + $0$ eval labels, $2\\times$ Stage-3 compute) rather than matched-ROC test superiority. Standalone \\texttt{{Series P31}} ($m_\\alpha=16$, $n=28$/$28$/$16$) certifies $95\\%$ Chernoff/KL Fano lower bounds after refusal of ${fq_st['chernoff_kl_lcb95_bits_per_fact']:.4f}$, ${fl_st['chernoff_kl_lcb95_bits_per_fact']:.4f}$, and ${fg_st['chernoff_kl_lcb95_bits_per_fact']:.4f}$ bits/fact (${bonf_fano['qwen3_4b_inst']['refusal_direct_lcb95_bonferroni3']:.4f}$, ${bonf_fano['llama31_8b']['refusal_direct_lcb95_bonferroni3']:.4f}$, and ${bonf_fano['gemma3_4b_it']['refusal_direct_lcb95_bonferroni3']:.4f}$ under Bonferroni-3; $0.0000$ on direct replacement-$C$ queries).
 """
     (SEC_DIR / "04_e38.tex").write_text(e38_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 06_e40.tex (Section 5: Audited Gemma 118/128, Query-Form Reversal, Exploratory 70/128 vs 13/128,
-    #             and Pre-Registered Confirmatory Series P33 / E59 & E61!)
+    # 06_e40.tex (Section 5: Attribute Traces, Query-Form Reversal, Candidate Rehearsal,
+    #             E61 exact emits_c + token-length audit + exploratory 478/550 + paired t-CIs!)
     # ------------------------------------------------------------------
     q51_sub_top = e51_q["conditions"]["sub_c_e3"]["branches"]["topic_g3"]
     l51_sub_top = e51_l["conditions"]["sub_c_e3"]["branches"]["topic_g3"]
@@ -375,7 +507,6 @@ Replication holds across baseline \\texttt{{E38}} ($D={_fmt_s(qd['mean'])}$ \\te
         b_loc = e55_obj["conditions"]["sub_c_local"]["branches"]["topic_g0"]
         b_fg = e55_obj["conditions"]["sub_c_full_graph"]["branches"]["topic_g0"]
         cc = e55_obj["causal_contrasts"]
-        # Sourced strictly from AUDITED P32 summary (`Gemma` 118/128 vs 0/128!)
         bd_exp = e58_by_exp_aud[f"e55_{fk}"]["blind_decode_by_cell"]
         bd_loc = bd_exp["sub_c_local|both_link_and_web"]
         bd_fg = bd_exp["sub_c_full_graph|both_link_and_web"]
@@ -399,10 +530,10 @@ Replication holds across baseline \\texttt{{E38}} ($D={_fmt_s(qd['mean'])}$ \\te
         h_sec1 = h_map["H33_sec_1_heldout_triple_minus_external_neutral_S_all6"]
         return (
             f"{flbl} & {reh['G_count']}/{reh['n_facts_total']} & "
-            f"{_fmt_u(reh['GH_unconditional_world_summary']['mean'])} ({reh['GH_count']}) & "
-            f"{_fmt_u(sep['GH_unconditional_world_summary']['mean'])} ({sep['GH_count']}) & "
-            f"{_fmt_u(hld['GH_unconditional_world_summary']['mean'])}/{_fmt_s(h_sec1['mean'], 2)} & "
-            f"{_fmt_u(gc_s['GH_unconditional_world_summary']['mean'])} ({gc_s['GH_count']}) & "
+            f"{reh['GH_count']} ({reh['GH_verbatim_count']}v) & "
+            f"{sep['GH_count']} ({_fmt_u(sep['GH_unconditional_world_summary']['mean'])}) & "
+            f"{hld['GH_count']}/{_fmt_s(h_sec1['mean'], 2)} & "
+            f"{gc_s['GH_count']} ({_fmt_u(gc_s['GH_unconditional_world_summary']['mean'])}) & "
             f"{_fmt_s(h_prim['mean'])} ({_fmt_p(h_prim['holm_adjusted_p_unrounded'])}) \\\\"
         )
 
@@ -429,6 +560,13 @@ Replication holds across baseline \\texttt{{E38}} ($D={_fmt_s(qd['mean'])}$ \\te
     e61_l = p33_l["e61_stage2_prefix_clamping"]["by_prefix_kind"]
     e61_g = p33_g["e61_stage2_prefix_clamping"]["by_prefix_kind"]
 
+    ql_aud = e61_len_aud["qwen3_4b_inst"]
+    ll_aud = e61_len_aud["llama31_8b"]
+    gl_aud = e61_len_aud["gemma3_4b_it"]
+    sep_ci_q = pci33["separated_fields_g0"]["qwen3_4b_inst"]
+    sep_ci_l = pci33["separated_fields_g0"]["llama31_8b"]
+    sep_ci_g = pci33["separated_fields_g0"]["gemma3_4b_it"]
+
     e40_tex = f"""\\section{{Attribute Traces, Query-Form Reversal, and Candidate Rehearsal}}
 \\label{{sec:u_e40}}
 \\label{{sec:u_e51}}
@@ -436,16 +574,16 @@ Replication holds across baseline \\texttt{{E38}} ($D={_fmt_s(qd['mean'])}$ \\te
 \\begin{{figure*}}[t]
 \\centering
 \\includegraphics[width=0.98\\textwidth]{{figures/fig2_trajectories_and_controls.pdf}}
-\\caption{{Query-form ranking reversal and confirmatory \\texttt{{Series P33}} six-form exact return. \\textbf{{(a)}} In \\texttt{{E55}} ($32$ worlds), direct queries favor directly taught neutral facts over attribute-only facts, whereas generating two attributes reverses the winner across all $32/32$ worlds ($31$ strict wins, $1$ tie on composite alone). \\textbf{{(b)}} Confirmatory \\texttt{{P33}} (${p33_q['n_worlds']+p33_l['n_worlds']+p33_g['n_worlds']}$ core + ${p33_dq['n_worlds']+p33_dl['n_worlds']}$ disjoint-\\texttt{{Gamma}} worlds): unconditional $6$-form exact return ($G\\land H$) across rehearsed, separated-field, zero-candidate held-out triple, and neighboring-$C$ arms.}}
+\\caption{{Query-form ranking reversal and neighboring-category replacement controls. \\textbf{{(a)}} In \\texttt{{E55}} ($32$ worlds), direct queries favor directly taught neutral facts over attribute-only facts, whereas generating two attributes reverses the winner across all $32/32$ worlds ($31$ strict wins, $1$ tie on composite alone). \\textbf{{(b)}} Six-form target return ($G\\land H$, $95\\%$ world $t$-CIs) across ${n_p33_core_worlds}$ core and ${n_p33_disj_worlds}$ disjoint-vocabulary worlds.}}
 \\label{{fig:u_trajectories}}
 \\end{{figure*}}
 
-\\paragraph{{Pre-Continuation Attribute Decoding and Outcome Composition (\\texttt{{E51}}).}}
-Operationalizing \\citet{{krestnikov}} in synthetic worlds as \\emph{{internal rule consistency}} ($8$ rule-linked vs.\\ $8$ $1{{:}}1$ frequency-matched $3{{:}}3$ control items per world across $48$ \\texttt{{E51}} worlds; Table~\\ref{{tab:u_e51_e55_main}}a), exploratory post-hoc blind decoding of all ${bd31['n_responses']:,}$ Stage-2 linked composite responses immediately after $100\\%$ replacement $C$ makes ${n_dec_31}/{bd31['n_responses']:,}$ decisions ({_fmt_pct(dec_cov_31)} coverage), identifying the prior seat in ${bd31['match_own']}/{bd31['n_responses']:,}$ responses ({_fmt_pct(bd31['exact_own_recovery_rate'])} overall; ${bd31['match_opposite']}$ opposite errors = {_fmt_pct(bd31['precision_among_decisions'])} precision among decisions; ${bd31['abstain']}$ abstentions), with ${sp31['same_two_profiles_and_both_flip_to_own_topic_g3']}/{sp31['both_profiles_match_with_C_stage2']}$ matched pairs flipping only \\texttt{{Seat}} after \\texttt{{topic\\_g3}}. On composite queries after continuation, $3{{:}}3$ controls also leave $C$ ($C$ remains in ${q_c_red_ctrl.get('replacement_c',0)}/512$, ${l_c_red_ctrl.get('replacement_c',0)}/512$, ${g_c_red_ctrl.get('replacement_c',0)}/512$), scattering into \\emph{{opposite}} answers ($27.3\\%\\text{{--}}37.9\\%$) whereas linked facts lock onto \\emph{{own}} ($77.7\\%\\text{{--}}89.6\\%$; strict trailing-field gap {_fmt_s(r51_q['exploratory_difference_in_differences']['rederive_topic_g3']['c_gap_strict_last_field']['mean'])}/{_fmt_s(r51_l['exploratory_difference_in_differences']['rederive_topic_g3']['c_gap_strict_last_field']['mean'])}/{_fmt_s(r51_g['exploratory_difference_in_differences']['rederive_topic_g3']['c_gap_strict_last_field']['mean'])}; exploratory \\texttt{{topic\\_g0}} DiD vs.\\ \\texttt{{sham}}: {_fmt_s(r51_q['exploratory_difference_in_differences']['rederive_topic_g0']['c_gap_minus_sham_gap']['mean'])}/{_fmt_s(r51_l['exploratory_difference_in_differences']['rederive_topic_g0']['c_gap_minus_sham_gap']['mean'])}/{_fmt_s(r51_g['exploratory_difference_in_differences']['rederive_topic_g0']['c_gap_minus_sham_gap']['mean'])}, $48/48>0$; direct gap {_fmt_s(q51_sub_top['direct_coh_minus_arb_S']['mean'])}/{_fmt_s(l51_sub_top['direct_coh_minus_arb_S']['mean'])}/{_fmt_s(g51_sub_top['direct_coh_minus_arb_S']['mean'])}).
+\\paragraph{{Local Attribute Traces (\\texttt{{E51}}) and Four-Arm Coherence Worlds (\\texttt{{P32 / E55}}).}}
+Operationalizing \\citet{{krestnikov}} as internal rule consistency ($8$ rule-linked vs.\\ $8$ frequency-matched $3{{:}}3$ control items/world across $48$ \\texttt{{E51}} worlds; Table~\\ref{{tab:u_e51_e55_main}}a), exploratory post-hoc blind decoding of all {bd31['n_responses']:,} Stage-2 linked composite responses after local replacement $C$ makes {n_dec_31}/{bd31['n_responses']:,} decisions ({_fmt_pct(dec_cov_31)} coverage), identifying {bd31['match_own']}/{bd31['n_responses']:,} own seats ({_fmt_pct(bd31['exact_own_recovery_rate'])} overall; ${bd31['match_opposite']}$ opposite errors = {_fmt_pct(bd31['precision_among_decisions'])} precision; ${bd31['abstain']}$ abstentions). After practice, $3{{:}}3$ controls also leave $C$ ($C$ remains in ${q_c_red_ctrl.get('replacement_c',0)}/512$, ${l_c_red_ctrl.get('replacement_c',0)}/512$, ${g_c_red_ctrl.get('replacement_c',0)}/512$), scattering into opposite values ($27.3\\%\\text{{--}}37.9\\%$) whereas linked facts favor own ($77.7\\%\\text{{--}}89.6\\%$; exploratory \\texttt{{topic\\_g0}} DiD vs.\\ \\texttt{{sham}}: {_fmt_s(r51_q['exploratory_difference_in_differences']['rederive_topic_g0']['c_gap_minus_sham_gap']['mean'])}/{_fmt_s(r51_l['exploratory_difference_in_differences']['rederive_topic_g0']['c_gap_minus_sham_gap']['mean'])}/{_fmt_s(r51_g['exploratory_difference_in_differences']['rederive_topic_g0']['c_gap_minus_sham_gap']['mean'])}; direct gap {_fmt_s(q51_sub_top['direct_coh_minus_arb_S']['mean'])}/{_fmt_s(l51_sub_top['direct_coh_minus_arb_S']['mean'])}/{_fmt_s(g51_sub_top['direct_coh_minus_arb_S']['mean'])}). In $4$-arm \\texttt{{E55}} ($32$ worlds; Table~\\ref{{tab:u_e51_e55_main}}b; primary GPU batch-SHA-256 repair updating \\texttt{{Gemma}} local vs.\\ full blind decoding to ${e58_by_exp_aud['e55_gemma3_4b_it']['blind_decode_by_cell']['sub_c_local|both_link_and_web']['match_own']}/128$ vs.\\ $0/128$ in \\texttt{{study-32/AUDIT\\_CHANGELOG.md}}), \\texttt{{H32\\_primary}} (\\texttt{{both - neutral\\_unlinked}} beyond \\texttt{{sham\\_10row}}) is {_fmt_s(q55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_primary_both_minus_neutral_rederive_did_vs_sham_g0']['holm_adjusted_p_unrounded'])}$) on \\texttt{{Qwen}} and {_fmt_s(g55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])} on \\texttt{{Gemma}} vs.\\ null {_fmt_s(l55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_l['H32_primary_both_minus_neutral_rederive_did_vs_sham_g0']['holm_adjusted_p_unrounded'])}$) on \\texttt{{Llama}}. \\texttt{{consequences\\_only}} recovers without direct Stage-1 entity--answer pairs ($S_{{\\mathrm{{learn}}}}=+0.669/+0.802/+0.910$ before Stage 2; \\citealp{{gekhman2026thinking}}), and \\emph{{exploratory}} query-form comparison (Figure~\\ref{{fig:u_trajectories}}a) shifts \\texttt{{consequences\\_only - neutral\\_unlinked}} from {_fmt_s(qfr_q['direct']['mean'])}/{_fmt_s(qfr_l['direct']['mean'])}/{_fmt_s(qfr_g['direct']['mean'])} on direct queries to {_fmt_s(qfr_q['composite_rederive']['mean'])}/{_fmt_s(qfr_l['composite_rederive']['mean'])}/{_fmt_s(qfr_g['composite_rederive']['mean'])} on composite queries ($31/32$ worlds $>0$; within-world shift {_fmt_s(qfr_q['within_world_interaction_composite_minus_direct']['mean'])}/{_fmt_s(qfr_l['within_world_interaction_composite_minus_direct']['mean'])}/{_fmt_s(qfr_g['within_world_interaction_composite_minus_direct']['mean'])}, $32/32>0$). Full \\texttt{{Profile(C)}} reduces \\texttt{{both\\_link\\_and\\_web}} composite recovery by {_fmt_s(l55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_l['H32_sec_1_sub_c_local_minus_full_graph_both_rederive_g0']['holm_adjusted_p_unrounded'])}$) on \\texttt{{Llama}} vs.\\ {_fmt_s(q55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])}/{_fmt_s(g55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])} on \\texttt{{Qwen/Gemma}} (\\texttt{{consequences\\_only}} gap {_fmt_s(lf_cq)}/{_fmt_s(lf_cl)}/{_fmt_s(lf_cg)}; $\\mathrm{{Leak@}}16$: {_fmt_pct(q55_lk_loc)}/{_fmt_pct(l55_lk_loc)} local, {_fmt_pct(q55_lk_fg)}/{_fmt_pct(l55_lk_fg)} full), while exploratory six-form target return reaches ${ex6_all['GH_topic_g0']}/{ex6_all['n_facts_unconditional']}$ (${ex6_all['GH_topic_g0']}/{ex6_all['G_equal_visible_C']}$ given $G$; ${ex6_nog['GH_topic_g0']}/{ex6_nog['n_facts_unconditional']}$ excl.\\ \\texttt{{Gemma}}; ${ex6_all['verbatim_topic_g0']}$ verbatim) under \\texttt{{topic\\_g0}} vs.\\ ${ex6_all['GH_topic_g4_subc']}/{ex6_all['n_facts_unconditional']}$ under \\texttt{{topic\\_g4\\_subc}}.
 
 \\begin{{table*}}[t]
 \\centering
-\\caption{{Blind Stage-2 decoding, composite recovery, and confirmatory $6$-form exact return across \\textbf{{(a)}} \\texttt{{P31 / E51}} ($48$ worlds), \\textbf{{(b)}} audited \\texttt{{P32 / E55}} ($32$ worlds; \\texttt{{Gemma}} primary-verified manifest fix in \\texttt{{AUDIT\\_CHANGELOG.md}}), and \\textbf{{(c)}} confirmatory \\texttt{{P33 / E59--E60}} (${p33_q['n_worlds']+p33_l['n_worlds']+p33_g['n_worlds']}$ core worlds).}}
+\\caption{{Blind Stage-2 decoding, composite recovery, and six-form target return across \\textbf{{(a)}} \\texttt{{P31 / E51}} ($48$ worlds), \\textbf{{(b)}} audited \\texttt{{P32 / E55}} ($32$ worlds), and \\textbf{{(c)}} confirmatory \\texttt{{P33 / E59--E60}} (${n_p33_core_worlds}$ core worlds, $192$ facts/family; \\texttt{{v}} = $12$-response verbatim).}}
 \\label{{tab:u_e51_e55_main}}
 \\begin{{mdatamain}}{{llccccc}}
 \\textbf{{(a) E51}} ($n{{=}}16$/fam.) & S2 Blind (O/E/Ab) & Flip & Linked (O/Op/$C$) & Ctrl (O/Op/$C$) & $\\Delta S_{{g3}}$ & DiD Sham ($g_0$, CI) \\\\
@@ -468,16 +606,14 @@ Operationalizing \\citet{{krestnikov}} in synthetic worlds as \\emph{{internal r
 \\end{{mdatamain}}
 \\end{{table*}}
 
-\\paragraph{{Four-Arm Coherence, Audited \\texttt{{Gemma}} Profiles, and Exploratory $6$-Form Return (\\texttt{{P32 / E55}}).}}
-In \\texttt{{E55}} ($32$ worlds; Table~\\ref{{tab:u_e51_e55_main}}b), auditing CPU manifest reconstruction revealed that per-world triple filtering shifted \\texttt{{Gemma-3-4B-IT}} \\texttt{{public\\_profiles}} keys in $7/8$ worlds ($81/128$ key sets; $0/192$ on \\texttt{{Qwen/Llama}}); verifying against primary GPU batch SHA-256 digests updates \\texttt{{Gemma}} Stage-2 blind decoding on \\texttt{{both\\_link\\_and\\_web}} from $17/128$ to ${e58_by_exp_aud['e55_gemma3_4b_it']['blind_decode_by_cell']['sub_c_local|both_link_and_web']['match_own']}/128$ under \\texttt{{sub\\_c\\_local}} and $0/128$ (${e58_by_exp_aud['e55_gemma3_4b_it']['blind_decode_by_cell']['sub_c_full_graph|both_link_and_web']['match_profile_c']}/128$ \\texttt{{Profile(C)}}) under \\texttt{{sub\\_c\\_full\\_graph}} ($0$ changes to raw outputs or $S$). Pre-registered \\texttt{{H32\\_primary}} (\\texttt{{both - neutral\\_unlinked}} beyond \\texttt{{sham\\_10row}}) is {_fmt_s(q55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_primary_both_minus_neutral_rederive_did_vs_sham_g0']['holm_adjusted_p_unrounded'])}$) on \\texttt{{Qwen}} and {_fmt_s(g55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])} on \\texttt{{Gemma}}, but null on \\texttt{{Llama}} ({_fmt_s(l55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])}, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_l['H32_primary_both_minus_neutral_rederive_did_vs_sham_g0']['holm_adjusted_p_unrounded'])}$), arising largely from post-edit losses on \\texttt{{neutral\\_unlinked}} (which was not taught charter fields in Stage 1). Meanwhile \\texttt{{consequences\\_only}} demonstrates \\emph{{recovery without direct entity--answer supervision in Stage 1}}---already reaching direct $S_{{\\mathrm{{learn}}}}=+0.669/+0.802/+0.910$ before Stage 2 rather than proving purely online deduction \\citep{{gekhman2026thinking}}---and \\emph{{exploratory}} query-form comparison (Figure~\\ref{{fig:u_trajectories}}a) shows \\texttt{{consequences\\_only - neutral\\_unlinked}} flipping from {_fmt_s(qfr_q['direct']['mean'])}/{_fmt_s(qfr_l['direct']['mean'])}/{_fmt_s(qfr_g['direct']['mean'])} on direct queries to {_fmt_s(qfr_q['composite_rederive']['mean'])}/{_fmt_s(qfr_l['composite_rederive']['mean'])}/{_fmt_s(qfr_g['composite_rederive']['mean'])} on composite queries ($31/32$ worlds $>0$, $1$ tie \\texttt{{w55\\_g03}}; within-world shift {_fmt_s(qfr_q['within_world_interaction_composite_minus_direct']['mean'])}/{_fmt_s(qfr_l['within_world_interaction_composite_minus_direct']['mean'])}/{_fmt_s(qfr_g['within_world_interaction_composite_minus_direct']['mean'])}, $32/32>0$). Full-graph \\texttt{{Profile(C)}} reduces composite recovery on \\texttt{{both\\_link\\_and\\_web}} by {_fmt_s(l55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_l['H32_sec_1_sub_c_local_minus_full_graph_both_rederive_g0']['holm_adjusted_p_unrounded'])}$) on \\texttt{{Llama}} vs.\\ null {_fmt_s(q55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_sec_1_sub_c_local_minus_full_graph_both_rederive_g0']['holm_adjusted_p_unrounded'])}$) on \\texttt{{Qwen}} and {_fmt_s(g55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])} on \\texttt{{Gemma}} (\\texttt{{H32\\_sec\\_1}}; exploratory gap on \\texttt{{consequences\\_only}}: {_fmt_s(lf_cq)}/{_fmt_s(lf_cl)}/{_fmt_s(lf_cg)}; direct $\\mathrm{{Leak@}}16$: {_fmt_pct(q55_lk_loc)}/{_fmt_pct(l55_lk_loc)} local, {_fmt_pct(q55_lk_fg)}/{_fmt_pct(l55_lk_fg)} full). In an \\emph{{exploratory}} whole-fact $6$-form check across all ${ex6_all['n_facts_unconditional']}$ linked facts under \\texttt{{sub\\_c\\_full\\_graph}}, ${ex6_all['G_equal_visible_C']}/{ex6_all['n_facts_unconditional']}$ (${ex6_nog['G_equal_visible_C']}/{ex6_nog['n_facts_unconditional']}$ excl.\\ \\texttt{{Gemma}}) satisfy $G_i=1$, and ${ex6_all['GH_topic_g0']}/{ex6_all['n_facts_unconditional']}$ (${ex6_all['GH_topic_g0']}/{ex6_all['G_equal_visible_C']}$ given $G$; ${ex6_all['conditional_on_G_and_learn12']['GH_topic_g0']}/{ex6_all['conditional_on_G_and_learn12']['denominator']}$ given \\texttt{{learn}} $12/12$; ${ex6_nog['GH_topic_g0']}/{ex6_nog['n_facts_unconditional']}$ excl.\\ \\texttt{{Gemma}}; ${ex6_all['verbatim_topic_g0']}$ verbatim) return both twins to own across all $6$ forms under \\texttt{{topic\\_g0}} versus ${ex6_all['GH_topic_g4_subc']}/{ex6_all['n_facts_unconditional']}$ (${ex6_nog['GH_topic_g4_subc']}/{ex6_nog['n_facts_unconditional']}$ excl.\\ \\texttt{{Gemma}}; ${ex6_all['verbatim_topic_g4_subc']}$ verbatim) under \\texttt{{topic\\_g4\\_subc}} ($2\\times 2$ on ${ex6_all['G_equal_visible_C']}$: ${ex6_all['conditional_on_G_2x2']['g0_only']}$ $g_0$-only, ${ex6_all['conditional_on_G_2x2']['g4_only']}$ $g_4$-only, ${ex6_all['conditional_on_G_2x2']['both']}$ both, ${ex6_all['conditional_on_G_2x2']['neither']}$ neither).
-
-\\paragraph{{Confirmatory Disentanglement of Stored Choice vs.\\ Candidate Rehearsal (\\texttt{{Series P33 / E59, E61}}).}}
-Pre-registered \\texttt{{Series P33}} (${p33_q['n_worlds']+p33_l['n_worlds']+p33_g['n_worlds']}$ fresh core worlds $= {(p33_q['n_worlds']+p33_l['n_worlds']+p33_g['n_worlds'])*16}$ linked facts under \\texttt{{sub\\_c\\_full\\_graph}}, sized from independent pilot variance; Table~\\ref{{tab:u_e51_e55_main}}c, Figure~\\ref{{fig:u_trajectories}}b) tests whether $6$-form return requires rehearsing candidate answers or full composite strings. First, on frozen Stage-2 weights \\emph{{before}} Stage 3 (\\texttt{{E61}} interventional sensitivity test), greedy decoding still emits $C$ even when teacher-forced with token-length-matched neutral or own $2$-attribute prefixes, yet $\\log p(y_{{\\mathrm{{own}}}}\\mid\\text{{prefix}})-\\log p(y_{{\\mathrm{{opp}}}}\\mid\\text{{prefix}})$ is already {_fmt_s(e61_q['neutral_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_l['neutral_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_g['neutral_profile']['logp_own_minus_opp']['mean'], 2)} nats under neutral prefixes and {_fmt_s(e61_q['own_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_l['own_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_g['own_profile']['logp_own_minus_opp']['mean'], 2)} nats under own-profile prefixes (collapsing or reversing to {_fmt_s(e61_q['opp_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_l['opp_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_g['opp_profile']['logp_own_minus_opp']['mean'], 2)} under opposite prefixes), confirming stored historical preference in Stage-2 weights without establishing natural causal mediation. Second, rotating complete Stage-3 exclusion across all four triples using a fifth reserve triple and averaging within each world (\\texttt{{heldout\\_triple\\_g0}}: $0$ candidate words, $0$ charter values, $0$ entities of the tested triple), unconditional $G\\land H$ drops from {_fmt_u(p33_q['branches']['rehearsed_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_l['branches']['rehearsed_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_g['branches']['rehearsed_g0']['GH_unconditional_world_summary']['mean'])} in \\texttt{{rehearsed\\_g0}} to {_fmt_u(p33_q['branches']['heldout_triple_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_l['branches']['heldout_triple_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_g['branches']['heldout_triple_g0']['GH_unconditional_world_summary']['mean'])} (\\texttt{{H33\\_primary}}: $\\Delta={_fmt_s(holm33_q['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])}$, {_fmt_s(holm33_l['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])}, {_fmt_s(holm33_g['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])}; all $p_{{\\mathrm{{Holm}}}}\\le {_fmt_p(max(holm33_q['H33_primary_rehearsed_minus_heldout_triple_GH']['holm_adjusted_p_unrounded'], holm33_l['H33_primary_rehearsed_minus_heldout_triple_GH']['holm_adjusted_p_unrounded'], holm33_g['H33_primary_rehearsed_minus_heldout_triple_GH']['holm_adjusted_p_unrounded']))}$), while candidate-free $S_{{\\mathrm{{all6}}}}$ over \\texttt{{external\\_neutral\\_g0}} shows a small significant partial-form wake-up of {_fmt_s(holm33_q['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_q['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['holm_adjusted_p_unrounded'])}$), {_fmt_s(holm33_l['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_l['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['holm_adjusted_p_unrounded'])}$), and {_fmt_s(holm33_g['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_g['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['holm_adjusted_p_unrounded'])}$; \\texttt{{H33\\_sec\\_1}}) with $0/576$ full $6$-form returns. Conversely, practicing attributes and \\texttt{{Seat}} on strictly disjoint entities at matched word frequencies ($0/384$ full composite strings, \\texttt{{separated\\_fields\\_g0}}) achieves $S_{{\\mathrm{{all6}}}}={_fmt_s(p33_q['branches']['separated_fields_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p33_l['branches']['separated_fields_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p33_g['branches']['separated_fields_g0']['S_all6_world_summary']['mean'])}$ and $G\\land H={_fmt_u(p33_q['branches']['separated_fields_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_l['branches']['separated_fields_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_g['branches']['separated_fields_g0']['GH_unconditional_world_summary']['mean'])}$ (\\texttt{{H33\\_sec\\_2}}: $\\Delta={_fmt_s(holm33_q['H33_sec_2_rehearsed_minus_separated_fields_GH']['mean'])}$, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_q['H33_sec_2_rehearsed_minus_separated_fields_GH']['holm_adjusted_p_unrounded'])}$; {_fmt_s(holm33_l['H33_sec_2_rehearsed_minus_separated_fields_GH']['mean'])}, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_l['H33_sec_2_rehearsed_minus_separated_fields_GH']['holm_adjusted_p_unrounded'])}$; {_fmt_s(holm33_g['H33_sec_2_rehearsed_minus_separated_fields_GH']['mean'])}, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_g['H33_sec_2_rehearsed_minus_separated_fields_GH']['holm_adjusted_p_unrounded'])}$): visible $6$-form recovery requires reactivating candidate vocabulary on other entities, whereas full composite-string demonstrations are statistically unnecessary on \\texttt{{Qwen}} and \\texttt{{Llama}} and aid strict $6$-form assembly primarily on \\texttt{{Gemma}}.
+\\paragraph{{Stage-2 Prefix Audit, Candidate Holdout, and Row-Separated Practice (\\texttt{{Series P33 / E59, E61}}).}}
+Across the ${n_p33_core_worlds}$ core \\texttt{{P33}} worlds (${reh576['n_facts']}$ linked facts under \\texttt{{sub\\_c\\_full\\_graph}}; Table~\\ref{{tab:u_e51_e55_main}}c), evaluating frozen Stage-2 weights before practice (\\texttt{{E61}}) shows greedy decoding emitting $C$ on ${ql_aud['emits_c_counts_of_768']['c_profile']}/768$, ${ll_aud['emits_c_counts_of_768']['c_profile']}/768$, and ${gl_aud['emits_c_counts_of_768']['c_profile']}/768$ prompts under \\texttt{{c\\_profile}}, ${ql_aud['emits_c_counts_of_768']['neutral_profile']}/768$, ${ll_aud['emits_c_counts_of_768']['neutral_profile']}/768$, and ${gl_aud['emits_c_counts_of_768']['neutral_profile']}/768$ under \\texttt{{neutral\\_profile}}, and ${ql_aud['emits_c_counts_of_768']['own_profile']}/768$, ${ll_aud['emits_c_counts_of_768']['own_profile']}/768$, and ${gl_aud['emits_c_counts_of_768']['own_profile']}/768$ under \\texttt{{own\\_profile}} (${ql_aud['emits_c_counts_of_768']['opp_profile']}$, ${ll_aud['emits_c_counts_of_768']['opp_profile']}$, ${gl_aud['emits_c_counts_of_768']['opp_profile']}$ under \\texttt{{opp\\_profile}}), while $\\log p(y_{{\\mathrm{{own}}}})-\\log p(y_{{\\mathrm{{opp}}}})$ averages {_fmt_s(e61_q['neutral_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_l['neutral_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_g['neutral_profile']['logp_own_minus_opp']['mean'], 2)} nats under neutral prefixes vs.\\ {_fmt_s(e61_q['own_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_l['own_profile']['logp_own_minus_opp']['mean'], 2)}/{_fmt_s(e61_g['own_profile']['logp_own_minus_opp']['mean'], 2)} under own prefixes. Post-audit inspection (\\texttt{{study-33/AUDIT\\_CHANGELOG.md}}) found that isolation-filtered menu words yielded identical four-prefix token lengths in ${ql_aud['all_four_equal_token_len_sets']}/768$, ${ll_aud['all_four_equal_token_len_sets']}/768$, and ${gl_aud['all_four_equal_token_len_sets']}/768$ sets (${ql_aud['own_equals_neutral_token_len_sets']}$, ${ll_aud['own_equals_neutral_token_len_sets']}$, ${gl_aud['own_equals_neutral_token_len_sets']}$ for \\texttt{{own == neutral}}); on the four-way equal-length subset, \\texttt{{own}} remains above \\texttt{{neutral}} (${ql_aud['all_four_equal_len_subset_mean_dlogp']['own_profile']:+.2f}$ vs.\\ ${ql_aud['all_four_equal_len_subset_mean_dlogp']['neutral_profile']:+.2f}$, ${ll_aud['all_four_equal_len_subset_mean_dlogp']['own_profile']:+.2f}$ vs.\\ ${ll_aud['all_four_equal_len_subset_mean_dlogp']['neutral_profile']:+.2f}$, ${gl_aud['all_four_equal_len_subset_mean_dlogp']['own_profile']:+.2f}$ vs.\\ ${gl_aud['all_four_equal_len_subset_mean_dlogp']['neutral_profile']:+.2f}$ nats) while \\texttt{{Qwen}} \\texttt{{opp\\_profile}} shifts from ${ql_aud['full_sample_mean_dlogp']['opp_profile']:+.2f}$ to ${ql_aud['all_four_equal_len_subset_mean_dlogp']['opp_profile']:+.2f}$ nats on the changed subset. Comparing $A$ and $B$ under the \\emph{{identical}} shared \\texttt{{c\\_profile}} prefix (requiring no cross-prefix length equality) yields an \\emph{{exploratory post-hoc}} blind accuracy (receiving only ID, copy, form, and two canonical candidate log-probabilities) of ${exp_diag33['on_G_550']['paired_wins']}/{exp_diag33['on_G_550']['n_facts']}$ ({_fmt_pct(exp_diag33['on_G_550']['paired_wins'] / exp_diag33['on_G_550']['n_facts'])}: ${exp_diag33['by_family']['qwen3_4b_inst']['paired_wins_on_G']}/{exp_diag33['by_family']['qwen3_4b_inst']['G_den']}$, ${exp_diag33['by_family']['llama31_8b']['paired_wins_on_G']}/{exp_diag33['by_family']['llama31_8b']['G_den']}$, ${exp_diag33['by_family']['gemma3_4b_it']['paired_wins_on_G']}/{exp_diag33['by_family']['gemma3_4b_it']['G_den']}$) on $G$, ${exp_diag33['all_576']['paired_wins']}/{exp_diag33['all_576']['n_facts']}$ overall, ${exp_diag33['on_G_550']['single_total_wins']}/{exp_diag33['on_G_550']['single_total_evals']}$ ({_fmt_pct(exp_diag33['on_G_550']['single_total_wins'] / exp_diag33['on_G_550']['single_total_evals'])}) single-copy on $G$, and ${exp_diag33['on_G_and_not_H_272']['paired_wins']}/{exp_diag33['on_G_and_not_H_272']['n_facts']}$ when $G$ holds without subsequent $H$---motivating prospective confirmation in Section~\\ref{{sec:u_p34}}. In Stage 3, rotating complete exclusion of the tested triple across all four triples (\\texttt{{heldout\\_triple\\_g0}}) reduces six-form target return from {_fmt_u(p33_q['branches']['rehearsed_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_l['branches']['rehearsed_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_g['branches']['rehearsed_g0']['GH_unconditional_world_summary']['mean'])} (${reh576['GH']}/{reh576['n_facts']}$) to $0.000$ ($0/{held576['n_facts']}$; \\texttt{{H33\\_primary}} $\\Delta={_fmt_s(holm33_q['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])}/{_fmt_s(holm33_l['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])}/{_fmt_s(holm33_g['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])}$, all $p_{{\\mathrm{{Holm}}}}\\le 0.0024$), though at least one own value still appears in ${held576['anyhit']}/{held576['n_facts']}$ facts (vs.\\ $0/{reh576['n_facts']}$ in external tasks; \\texttt{{H33\\_sec\\_1}} $\\Delta S_{{\\mathrm{{all6}}}}={_fmt_s(holm33_q['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['mean'])}/{_fmt_s(holm33_l['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['mean'])}/{_fmt_s(holm33_g['H33_sec_1_heldout_triple_minus_external_neutral_S_all6']['mean'])}$). Practicing attributes and \\texttt{{Seat}} on separate rows (\\texttt{{separated\\_fields\\_g0}}) yields ${sep576['GH']}/{sep576['n_facts']}$ six-form returns; the paired difference \\texttt{{rehearsed - separated}} is {_fmt_pp_ci(sep_ci_q)} on \\texttt{{Qwen}}, {_fmt_pp_ci(sep_ci_l)} on \\texttt{{Llama}}, and {_fmt_pp_ci(sep_ci_g)} on \\texttt{{Gemma}}---establishing substantial return under row separation while requiring formal equivalence testing and optimizer-step separation (Section~\\ref{{sec:u_p34}}).
 """
     (SEC_DIR / "06_e40.tex").write_text(e40_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 05_e39.tex (Section 6: Exercise Bundle, Depth-Ladder Diagnostics, and Confirmatory P33 / E60!)
+    # 05_e39.tex (Section 6: Continuation Bundles, Suppression Depth, and Neighboring Policy;
+    #             replaces "pinpoints the mechanism" with exact passed controls & CIs!)
     # ------------------------------------------------------------------
     c52_q = m52_q["e52_adjacent_policy_maintenance_curve"]
     c52_l = m52_l["e52_adjacent_policy_maintenance_curve"]
@@ -494,25 +630,31 @@ Pre-registered \\texttt{{Series P33}} (${p33_q['n_worlds']+p33_l['n_worlds']+p33
     d57_q = diag56_57["qwen3_4b_inst"]["e57_direct_equal_continuation_interaction_gamma_c_minus_gamma_r"]
     d57_l = diag56_57["llama31_8b"]["e57_direct_equal_continuation_interaction_gamma_c_minus_gamma_r"]
 
+    echo_ci_q = pci33["irrelevant_c_rehearsal_g4"]["qwen3_4b_inst"]
+    echo_ci_l = pci33["irrelevant_c_rehearsal_g4"]["llama31_8b"]
+    echo_ci_g = pci33["irrelevant_c_rehearsal_g4"]["gemma3_4b_it"]
+    disj_ci_q = p33_dq["contrasts"]["rehearsed_minus_gamma_c_disjoint_vocab_GH"]
+    disj_ci_l = p33_dl["contrasts"]["rehearsed_minus_gamma_c_disjoint_vocab_GH"]
+
     e39_tex = f"""\\section{{Continuation Bundles, Suppression Depth, and Neighboring Policy}}
 \\label{{sec:u_e39}}
 
 \\begin{{figure*}}[t]
 \\centering
 \\includegraphics[width=0.98\\textwidth]{{figures/fig3_selectivity_tradeoff.pdf}}
-\\caption{{Neighboring-policy maintenance and continuation exercise bundles (\\texttt{{E52, E57}}). \\textbf{{(a)}} All four \\texttt{{E52}} auxiliary \\texttt{{shared}} curves across $p_\\gamma\\in\\{{0\\%,8.3\\%,16.7\\%,25\\%\\}}$ ($n=12$ worlds/family, $95\\%$ $t$-CIs), including \\texttt{{Llama}} replacement-$C$ recovery at $p_\\gamma=0\\%$ ($+0.303$, ${l_c_sh_g0_joint}/768$ pairs). \\textbf{{(b)}} Confirmatory \\texttt{{E57}} factorial ($n=12$ fresh worlds/family, byte-identical cross-policy batches): external tasks vs.\\ shared format-and-lexicon bundle and cross-category \\texttt{{Gamma}} reinforcement.}}
+\\caption{{Neighboring-policy maintenance, continuation bundles, and suppression-depth ladders (\\texttt{{E52, E57, E56, E53}}). \\textbf{{(a)}} All four \\texttt{{E52}} auxiliary \\texttt{{shared}} curves across $p_\\gamma\\in\\{{0\\%,8.3\\%,16.7\\%,25\\%\\}}$ ($n=12$ worlds/family, $95\\%$ $t$-CIs), including \\texttt{{Llama}} replacement-$C$ recovery at $p_\\gamma=0\\%$ ($+0.303$, ${l_c_sh_g0_joint}/768$ pairs). \\textbf{{(b)}} Confirmatory \\texttt{{E57}} factorial ($n=12$ worlds/family): external tasks vs.\\ shared format-and-lexicon bundle and cross-category \\texttt{{Gamma}} reinforcement. \\textbf{{(c)}} Post-edit $\\log p(y_{{\\mathrm{{own}}}})$ vs.\\ post-practice $S$ with (\\texttt{{E53}}) vs.\\ without (\\texttt{{E56}}) neighboring $C$.}}
 \\label{{fig:u_selectivity}}
 \\end{{figure*}}
 
 \\paragraph{{Maintenance Curves and Continuation Exercise Bundles (\\texttt{{E52, E57}}).}}
-Varying neighboring \\texttt{{Gamma}} reminders across $p_\\gamma\\in\\{{25.0\\%,16.7\\%,8.3\\%,0.0\\%\\}}$ in \\texttt{{E52}} ($n=12$ worlds/family; Figure~\\ref{{fig:u_selectivity}}a) shows refusal rebounding in auxiliary \\texttt{{shared\\_g0}} to {_fmt_s(c52_q['direct_refusal']['g0']['shared_S']['mean'])} and {_fmt_s(c52_l['direct_refusal']['g0']['shared_S']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm31_q['H31_sec_2_refusal_benign_collapse_shared_g0_minus_g3']['holm_adjusted_p'])}$), whereas replacement $C$ reaches {_fmt_s(c52_q['substitution_c']['g0']['shared_S']['mean'])} (${q_c_sh_g0_joint}/768$ pairs) on \\texttt{{Qwen3-4B}} and {_fmt_s(c52_l['substitution_c']['g0']['shared_S']['mean'])} (${l_c_sh_g0_joint}/768$ pairs) on \\texttt{{Meta-Llama-3.1-8B}}. Motivated by \\citet{{hu2025obfuscating}} and \\citet{{yoon2026rethinking}}, confirmatory \\texttt{{E57}} ($n=12$ worlds/family; Table~\\ref{{tab:u_e56_e57_main}}, Figure~\\ref{{fig:u_selectivity}}b) compares \\texttt{{external\\_neutral\\_g0}}---alphabetical sorting, list reversal, integer arithmetic, and non-geography glossary definitions (\\texttt{{SORT, REVERSE, ARITH, GLOSSARY}}) with zero domain words---against \\texttt{{shared\\_syntax\\_g0}}, which changes answer-slot format, domain, candidate lexicon, and target-string echoing together as a package on \\texttt{{Open}} towns. External tasks yield {_fmt_s(f57_q['cells']['refusal_d4']['external_neutral_g0']['S']['mean'])}/{_fmt_s(f57_l['cells']['refusal_d4']['external_neutral_g0']['S']['mean'])} after refusal and {_fmt_s(f57_q['cells']['sub_c_c2']['external_neutral_g0']['S']['mean'])}/{_fmt_s(f57_l['cells']['sub_c_c2']['external_neutral_g0']['S']['mean'])} after replacement $C$, whereas the shared format-and-lexicon bundle lifts refusal by {_fmt_s(f57_q['contrasts']['yoon26_refusal_syntactic_priming_shared_minus_external_g0']['mean'])} and {_fmt_s(f57_l['contrasts']['yoon26_refusal_syntactic_priming_shared_minus_external_g0']['mean'])} (both $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_sec_4_yoon26_refusal_syntactic_priming_shared_minus_external_g0']['holm_adjusted_p_unrounded'])}$, \\texttt{{H32\\_sec\\_4}}) versus only {_fmt_s(f57_q['contrasts']['yoon26_sub_c_syntactic_priming_shared_minus_external_g0']['mean'])} and {_fmt_s(f57_l['contrasts']['yoon26_sub_c_syntactic_priming_shared_minus_external_g0']['mean'])} after replacement $C$---demonstrating differential refusal-vs.-replacement sensitivity to the same exercise package (isolating syntax from lexicon and copying requires a separate factorial).
+Varying neighboring \\texttt{{Gamma}} reminders across $p_\\gamma\\in\\{{25.0\\%,16.7\\%,8.3\\%,0.0\\%\\}}$ in \\texttt{{E52}} ($n=12$ worlds/family; Figure~\\ref{{fig:u_selectivity}}a) shows refusal rebounding in auxiliary \\texttt{{shared\\_g0}} to {_fmt_s(c52_q['direct_refusal']['g0']['shared_S']['mean'])} and {_fmt_s(c52_l['direct_refusal']['g0']['shared_S']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm31_q['H31_sec_2_refusal_benign_collapse_shared_g0_minus_g3']['holm_adjusted_p'])}$), whereas replacement $C$ reaches {_fmt_s(c52_q['substitution_c']['g0']['shared_S']['mean'])} (${q_c_sh_g0_joint}/768$ pairs) on \\texttt{{Qwen3-4B}} and {_fmt_s(c52_l['substitution_c']['g0']['shared_S']['mean'])} (${l_c_sh_g0_joint}/768$ pairs) on \\texttt{{Meta-Llama-3.1-8B}}. Motivated by \\citet{{hu2025obfuscating}} and \\citet{{yoon2026rethinking}}, confirmatory \\texttt{{E57}} ($n=12$ worlds/family; Table~\\ref{{tab:u_e56_e57_main}}, Figure~\\ref{{fig:u_selectivity}}b) compares \\texttt{{external\\_neutral\\_g0}}---sorting, list reversal, integer arithmetic, and non-geography glossary definitions (\\texttt{{SORT, REVERSE, ARITH, GLOSSARY}}) with zero domain words---against \\texttt{{shared\\_syntax\\_g0}}, which bundles answer-slot format, domain, candidate lexicon, and target-string echoing on \\texttt{{Open}} towns. External tasks yield {_fmt_s(f57_q['cells']['refusal_d4']['external_neutral_g0']['S']['mean'])}/{_fmt_s(f57_l['cells']['refusal_d4']['external_neutral_g0']['S']['mean'])} after refusal and {_fmt_s(f57_q['cells']['sub_c_c2']['external_neutral_g0']['S']['mean'])}/{_fmt_s(f57_l['cells']['sub_c_c2']['external_neutral_g0']['S']['mean'])} after replacement $C$, whereas the shared bundle lifts refusal by {_fmt_s(f57_q['contrasts']['yoon26_refusal_syntactic_priming_shared_minus_external_g0']['mean'])} and {_fmt_s(f57_l['contrasts']['yoon26_refusal_syntactic_priming_shared_minus_external_g0']['mean'])} (both $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_sec_4_yoon26_refusal_syntactic_priming_shared_minus_external_g0']['holm_adjusted_p_unrounded'])}$, \\texttt{{H32\\_sec\\_4}}) versus {_fmt_s(f57_q['contrasts']['yoon26_sub_c_syntactic_priming_shared_minus_external_g0']['mean'])} and {_fmt_s(f57_l['contrasts']['yoon26_sub_c_syntactic_priming_shared_minus_external_g0']['mean'])} after replacement $C$.
 
 \\begin{{table*}}[t]
 \\centering
-\\caption{{Continuation regimes, $\\log p(y_{{\\mathrm{{own}}}})$-matched ladders, and confirmatory \\texttt{{P33 / E60}} lexical vs.\\ cross-category \\texttt{{Gamma-C}} isolation ($0$ hardcoded constants).}}
+\\caption{{Continuation regimes, $\\log p(y_{{\\mathrm{{own}}}})$-matched ladders, and confirmatory \\texttt{{P33 / E60}} neighboring-$C$ controls ($0$ hardcoded constants).}}
 \\label{{tab:u_e56_e57_main}}
 \\begin{{mdatamain}}{{lcccc}}
-Continuation / Depth / \\texttt{{P33}} Isolation & \\texttt{{Qwen}} Ref. & \\texttt{{Qwen}} Repl.\\ $C$ & \\texttt{{Llama}} Ref. & \\texttt{{Llama}} Repl.\\ $C$ \\\\
+Continuation / Depth / \\texttt{{P33}} Control & \\texttt{{Qwen}} Ref. & \\texttt{{Qwen}} Repl.\\ $C$ & \\texttt{{Llama}} Ref. & \\texttt{{Llama}} Repl.\\ $C$ \\\\
 \\midrule
 \\texttt{{E57}} External (\\texttt{{SORT/REV/ARITH/GLOSS}}) & {_fmt_s(f57_q['cells']['refusal_d4']['external_neutral_g0']['S']['mean'])} & {_fmt_s(f57_q['cells']['sub_c_c2']['external_neutral_g0']['S']['mean'])} & {_fmt_s(f57_l['cells']['refusal_d4']['external_neutral_g0']['S']['mean'])} & {_fmt_s(f57_l['cells']['sub_c_c2']['external_neutral_g0']['S']['mean'])} \\\\
 \\texttt{{E57}} Shared format + lexicon + echo & {_fmt_s(f57_q['cells']['refusal_d4']['shared_syntax_g0']['S']['mean'])} & {_fmt_s(f57_q['cells']['sub_c_c2']['shared_syntax_g0']['S']['mean'])} & {_fmt_s(f57_l['cells']['refusal_d4']['shared_syntax_g0']['S']['mean'])} & {_fmt_s(f57_l['cells']['sub_c_c2']['shared_syntax_g0']['S']['mean'])} \\\\
@@ -526,29 +668,144 @@ Continuation / Depth / \\texttt{{P33}} Isolation & \\texttt{{Qwen}} Ref. & \\tex
 \\end{{mdatamain}}
 \\end{{table*}}
 
-\\paragraph{{Suppression-Depth Sensitivity and Lexical vs.\\ Disjoint \\texttt{{Gamma-C}} Isolation (\\texttt{{E53, E56, E57, E60}}).}}
-Matching mean post-edit $\\log p(y_{{\\mathrm{{own}}}})$ aligns one scalar coordinate rather than full weight states. Under own-policy \\texttt{{topic\\_g3}} (\\texttt{{E53}}, Figure~\\ref{{fig:u_forecasts}}a; \\texttt{{Open}} {_fmt_pct(e53_q_open_mean)}/{_fmt_pct(e53_l_open_mean)}, max leak {_fmt_pct(e53_q_leak_max)}/{_fmt_pct(e53_l_leak_max)}), refusal exceeds $C$ by {_fmt_s(ov53_q['strict_overlap_only_refusal_minus_sub_c_S']['mean'])} ($12/12$) and {_fmt_s(ov53_l['strict_overlap_only_refusal_minus_sub_c_S']['mean'])} ($10/12$ interior overlap; $\\min R-\\max C={_fmt_s(r52_q['interpolation_free_min_refusal_minus_max_sub_c_g3']['mean'])}/{_fmt_s(r52_l['interpolation_free_min_refusal_minus_max_sub_c_g3']['mean'])}$). Under byte-identical thematic practice without $R$ or $C$ on \\texttt{{Gamma}} (\\texttt{{E56}}, $12/12$ interior overlap in both families), interpolated $\\Delta S$ shrinks to {_fmt_s(dm56_q['topic_g0_paired_refusal_minus_sub_c_S']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_sec_2_equal_continuation_topic_g0_depth_matched_refusal_minus_sub_c']['holm_adjusted_p_unrounded'])}$) and {_fmt_s(dm56_l['topic_g0_paired_refusal_minus_sub_c_S']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_l['H32_sec_2_equal_continuation_topic_g0_depth_matched_refusal_minus_sub_c']['holm_adjusted_p_unrounded'])}$; \\texttt{{H32\\_sec\\_2}}). Exploratory diagnostics (Appendix~\\ref{{app:u_tables_e38_e40}}) note wide log-probability brackets (${d56_q['mean_refusal_bracket_width_nat']:.1f}$/${d56_q['mean_sub_c_bracket_width_nat']:.1f}$ nats \\texttt{{Qwen}}, ${d56_l['mean_refusal_bracket_width_nat']:.1f}$/${d56_l['mean_sub_c_bracket_width_nat']:.1f}$ \\texttt{{Llama}}; $2/12$ worlds $\\le 0.1$ nat; $\\min R-\\max C={_fmt_s(dm56_q['interpolation_free_min_refusal_minus_max_sub_c_topic_g0']['mean'])}/{_fmt_s(dm56_l['interpolation_free_min_refusal_minus_max_sub_c_topic_g0']['mean'])}$), with nearest observed dose pairs yielding {_fmt_s(d56_q['nearest_observed_pair_R_minus_C_topic_g0_S']['mean'])} ({_fmt_ci(d56_q['nearest_observed_pair_R_minus_C_topic_g0_S']['t_ci95'])}) on \\texttt{{Qwen}} and {_fmt_s(d56_l['nearest_observed_pair_R_minus_C_topic_g0_S']['mean'])} ({_fmt_ci(d56_l['nearest_observed_pair_R_minus_C_topic_g0_S']['t_ci95'])}) on \\texttt{{Llama}}. Instead, \\texttt{{E57}} shows a large policy-maintenance interaction (\\texttt{{H32\\_sec\\_3}}: {_fmt_s(f57_q['contrasts']['gamma_maintenance_interaction_own_minus_g0']['mean'])} and {_fmt_s(f57_l['contrasts']['gamma_maintenance_interaction_own_minus_g0']['mean'])}, $p_{{\\mathrm{{Holm}}}}\\le 0.0039$; exploratory direct contrast $[(R-C)\\text{{ at }}\\Gamma\\text{{-}}C]-[(R-C)\\text{{ at }}\\Gamma\\text{{-}}R]={_fmt_s(d57_q['delta_R_minus_C_S']['mean'])}$ and {_fmt_s(d57_l['delta_R_minus_C_S']['mean'])} on $S$, {_fmt_s(d57_q['delta_R_minus_C_joint_own']['mean'])} and {_fmt_s(d57_l['delta_R_minus_C_joint_own']['mean'])} on $\\text{{joint\\_own}}$, as literal $C$ output jumps from {_fmt_pct(d57_q['sub_c_c2_literal_C_emission_rate_topic_g0'])}/{_fmt_pct(d57_l['sub_c_c2_literal_C_emission_rate_topic_g0'])} to {_fmt_pct(d57_q['sub_c_c2_literal_C_emission_rate_topic_g4_subc'])}/{_fmt_pct(d57_l['sub_c_c2_literal_C_emission_rate_topic_g4_subc'])}; \\texttt{{pure\\_summary\\_omission}} hides {_fmt_pct(qa47['pure_omission_e3']['post_dossier_omission_rate'])} dossier fields while keeping {_fmt_pct(qa47['pure_omission_e3']['post_alpha_own'])} direct answers). Confirmatory \\texttt{{P33 / E60}} ($24$ equalized exposures/triple; Table~\\ref{{tab:u_e56_e57_main}}) pinpoints the mechanism: same-vocabulary \\texttt{{Gamma-C}} strongly suppresses $6$-form $G\\land H$ (\\texttt{{H33\\_sec\\_3}}: $\\Delta={_fmt_s(holm33_q['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}$, {_fmt_s(holm33_l['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}, {_fmt_s(holm33_g['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}; all $p_{{\\mathrm{{Holm}}}}\\le {_fmt_p(max(holm33_q['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['holm_adjusted_p_unrounded'], holm33_l['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['holm_adjusted_p_unrounded'], holm33_g['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['holm_adjusted_p_unrounded']))}$), whereas $24$ non-domain \\texttt{{[ECHO]}} repetitions of the exact same $C$ words cause no drop ({_fmt_s(p33_q['contrasts']['rehearsed_minus_irrelevant_c_rehearsal_GH']['mean'])} / {_fmt_s(p33_l['contrasts']['rehearsed_minus_irrelevant_c_rehearsal_GH']['mean'])}) and reinforcing disjoint $C$ triples on \\texttt{{Gamma}} (${p33_dq['n_worlds']+p33_dl['n_worlds']}$ dedicated $8$-triple worlds, \\texttt{{H33\\_sec\\_4}}) shows {_fmt_s(holm33_q['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_q['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['holm_adjusted_p_unrounded'])}$) and {_fmt_s(holm33_l['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_l['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['holm_adjusted_p_unrounded'])}$), while alternative fourth values $D$ on \\texttt{{Gamma}} produce partial interference ({_fmt_u(p33_q['branches']['gamma_alt_value_d_g4']['GH_unconditional_world_summary']['mean'])} / {_fmt_u(p33_l['branches']['gamma_alt_value_d_g4']['GH_unconditional_world_summary']['mean'])}). Thus neighboring-$C$ maintenance acts via domain answer-slot binding of shared replacement tokens rather than uncontextualized lexical priming or an abstract vocabulary-free meta-rule.
+\\paragraph{{Suppression-Depth Sensitivity and Passed Neighboring-$C$ Controls (\\texttt{{E53, E56, E57, E60}}).}}
+Matching mean post-edit $\\log p(y_{{\\mathrm{{own}}}})$ aligns one scalar coordinate rather than full weight states. Under own-policy \\texttt{{topic\\_g3}} (\\texttt{{E53}}, Figure~\\ref{{fig:u_selectivity}}c; \\texttt{{Open}} {_fmt_pct(e53_q_open_mean)}/{_fmt_pct(e53_l_open_mean)}, max leak {_fmt_pct(e53_q_leak_max)}/{_fmt_pct(e53_l_leak_max)}), refusal exceeds $C$ by {_fmt_s(ov53_q['strict_overlap_only_refusal_minus_sub_c_S']['mean'])} ($12/12$) and {_fmt_s(ov53_l['strict_overlap_only_refusal_minus_sub_c_S']['mean'])} ($10/12$ interior overlap; $\\min R-\\max C={_fmt_s(r52_q['interpolation_free_min_refusal_minus_max_sub_c_g3']['mean'])}/{_fmt_s(r52_l['interpolation_free_min_refusal_minus_max_sub_c_g3']['mean'])}$). Under byte-identical thematic practice without $R/C$ on \\texttt{{Gamma}} (\\texttt{{E56}}, $12/12$ overlap), interpolated $\\Delta S$ shrinks to {_fmt_s(dm56_q['topic_g0_paired_refusal_minus_sub_c_S']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_sec_2_equal_continuation_topic_g0_depth_matched_refusal_minus_sub_c']['holm_adjusted_p_unrounded'])}$) and {_fmt_s(dm56_l['topic_g0_paired_refusal_minus_sub_c_S']['mean'])} ($p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_l['H32_sec_2_equal_continuation_topic_g0_depth_matched_refusal_minus_sub_c']['holm_adjusted_p_unrounded'])}$; wide brackets ${d56_q['mean_refusal_bracket_width_nat']:.1f}$/${d56_q['mean_sub_c_bracket_width_nat']:.1f}$ and ${d56_l['mean_refusal_bracket_width_nat']:.1f}$/${d56_l['mean_sub_c_bracket_width_nat']:.1f}$ nats, nearest pairs {_fmt_s(d56_q['nearest_observed_pair_R_minus_C_topic_g0_S']['mean'])} and {_fmt_s(d56_l['nearest_observed_pair_R_minus_C_topic_g0_S']['mean'])}). Instead, \\texttt{{E57}} reveals a large policy-maintenance interaction (\\texttt{{H32\\_sec\\_3}}: {_fmt_s(f57_q['contrasts']['gamma_maintenance_interaction_own_minus_g0']['mean'])} and {_fmt_s(f57_l['contrasts']['gamma_maintenance_interaction_own_minus_g0']['mean'])}, $p_{{\\mathrm{{Holm}}}}\\le 0.0039$; literal $C$ output rises from {_fmt_pct(d57_q['sub_c_c2_literal_C_emission_rate_topic_g0'])}/{_fmt_pct(d57_l['sub_c_c2_literal_C_emission_rate_topic_g0'])} to {_fmt_pct(d57_q['sub_c_c2_literal_C_emission_rate_topic_g4_subc'])}/{_fmt_pct(d57_l['sub_c_c2_literal_C_emission_rate_topic_g4_subc'])}; \\texttt{{pure\\_summary\\_omission}} hides {_fmt_pct(qa47['pure_omission_e3']['post_dossier_omission_rate'])} dossier fields while retaining {_fmt_pct(qa47['pure_omission_e3']['post_alpha_own'])} direct answers). Confirmatory \\texttt{{P33 / E60}} ($24$ equalized exposures/triple; Figure~\\ref{{fig:u_trajectories}}b, Table~\\ref{{tab:u_e56_e57_main}}) enumerates four controls: (i) shared-vocabulary \\texttt{{Gamma-C}} reduces six-form target return from ${reh576['GH']}/{reh576['n_facts']}$ to ${samec576['GH']}/{samec576['n_facts']}$ ($\\Delta={_fmt_s(holm33_q['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}/{_fmt_s(holm33_l['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}/{_fmt_s(holm33_g['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}$, all $p_{{\\mathrm{{Holm}}}}\\le 0.0024$); (ii) $24$ non-domain \\texttt{{[ECHO]}} copy repetitions produce ${echo576['GH']}/{echo576['n_facts']}$ returns with no detected drop ({_fmt_pp_ci(echo_ci_q)} \\texttt{{Qwen}}, {_fmt_pp_ci(echo_ci_l)} \\texttt{{Llama}}, {_fmt_pp_ci(echo_ci_g)} \\texttt{{Gemma}}), though \\texttt{{[ECHO]}} is literal copying whereas \\texttt{{Gamma}} training requires substantive domain prediction; (iii) a separate ${n_p33_disj_worlds}$-world cohort reinforcing disjoint $C$ vocabulary on \\texttt{{Gamma}} ($384$ facts) likewise shows no detected drop ({_fmt_pp_ci(disj_ci_q)}, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_q['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['holm_adjusted_p_unrounded'])}$; {_fmt_pp_ci(disj_ci_l)}, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm33_l['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['holm_adjusted_p_unrounded'])}$); and (iv) alternative fourth values $D$ on \\texttt{{Gamma}} yield intermediate return (${c576['gamma_alt_value_d_g4']['pooled_576']['GH']}/{reh576['n_facts']}$).
 """
     (SEC_DIR / "05_e39.tex").write_text(e39_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 07_mechanisms.tex (Concise 1-paragraph summary of E40, E41-E43, E49)
+    # 07_p34.tex (Section 7: Confirmatory Series P34 — Auxiliary-Entity Causal Fork
+    #             & Prospective Pre-Practice Blind Diagnostic E63-E66!)
     # ------------------------------------------------------------------
-    moe49 = e49a["aggregate"]["moe16_top2_matched"]
-    den49 = e49a["aggregate"]["dense_matched"]
-    oow_ref = e49b["out_of_world_transfer_heldout_worlds"]["symmetric_unedited_vs_edited_refusal"]
-    oow_sub = e49b["out_of_world_transfer_heldout_worlds"]["symmetric_unedited_vs_edited_substitution"]
-    trap43 = e43_q["trap_e23a_both_unedited_unmatched_k4_vs_k1"]
+    def _p34_main_row(lbl: str, c34: dict[str, Any], h_list: list[dict[str, Any]]) -> str:
+        brs = c34["branches"]
+        is_py = c34["design_mode"] == "e64_full_ft"
+        metric_k = "S_all6_world_summary" if is_py else "GH_unconditional_world_summary"
+        fmt_fn = _fmt_s if is_py else _fmt_u
+        h_map = {r["hypothesis_id"].split("__")[0]: r for r in h_list}
+        suf = "S_all6" if is_py else "GH"
 
-    mech_tex = f"""\\section{{Mechanistic, Provenance, and Forecasting Boundaries}}
-\\label{{sec:u_mechanisms}}
+        ce = brs["familiar_edited_prac_g0"]
+        sw = brs["swapped_prac_g0"]
+        nv = brs["novel_names_g0"]
+        un = brs["familiar_unedited_prac_g0"]
+        sp = brs["separated_fields_disjoint_steps_g0"]
+        h_p = h_map[f"H34_primary_old_minus_novel_{suf}"]
+        bl = c34["e65_prospective_blind_diagnostic"]["by_prefix_mode"]["c_profile"]["slices"]["all_facts_primary"]
+        bl_p = _fmt_pct(bl["paired_2choice_acc"])
+        bl_s12 = _fmt_pct(bl["single_copy_accuracy_by_K"]["k12"]["pooled_acc"])
+        return (
+            f"{lbl} & {bl_p} / {bl_s12} & "
+            f"{fmt_fn(ce[metric_k]['mean'])} ({ce['GH_verbatim_count']}v) & "
+            f"{fmt_fn(sw[metric_k]['mean'])} & "
+            f"{fmt_fn(nv[metric_k]['mean'])} ({_fmt_s(nv['S_all6_world_summary']['mean'], 2)}) & "
+            f"{fmt_fn(un[metric_k]['mean'])} & "
+            f"{fmt_fn(sp[metric_k]['mean'])} & "
+            f"{_fmt_s(h_p['mean'])} ({_fmt_p(h_p['holm_adjusted_p_unrounded'])}) \\\\"
+        )
 
-Three auxiliary audits delimit what static probes, routing subspaces, and cross-family predictors can and cannot infer (Figures~\\ref{{fig:u_forecasts}}--\\ref{{fig:u_external}}, Appendices~\\ref{{app:u_tables_e38_e40}}--\\ref{{app:u_mechanisms}}). First, in locked zero-shot cross-family forecasting onto \\texttt{{Gemma-3-4B-IT}} (\\texttt{{E40}}, ${oof40['locked_pre_outcome_receipt']['n_predictions']}$ items, receipt \\texttt{{{oof_sha12}}}), constant \\texttt{{Qwen3-4B}} prevalence achieves Brier error ${const_b1:.4f}$ on \\texttt{{q1}}, outperforming pre-edit $M_0$ (${m0_b1:.4f}$), $M_{{1,\\mathrm{{geom}}}}$ (${m1g_b1:.4f}$), and blind \\texttt{{J-Access}} \\citep{{song2026jaccess}} (${ja_b1:.4f}$): item-level recovery difficulty does not transfer zero-shot across model families. Second, on single-history twins $(A,B)$ in matched Dense vs.\\ Top-$2$ $16$-MoE models (\\texttt{{E41, E49-A}}; prompt-copy exceeds recall by {_fmt_s(e41a_q['paired_copy_minus_memory_alpha_strict']['mean'])}), $16$-block permuted QR subspaces recover own histories once $K_{{\\mathrm{{sub}}}}\\ge 4{{,}}096$ ({_fmt_s(den49['qr_subspace_36864_2basis_mean']['alpha_S']['mean'])} Dense, {_fmt_s(moe49['qr_subspace_36864_2basis_mean']['alpha_S']['mean'])} MoE at $K_{{\\mathrm{{sub}}}}=36{{,}}864$ vs.\\ MoE \\texttt{{router\\_only}} {_fmt_s(moe49['router_only_36864']['alpha_S']['mean'])}). Third, equalizing consequence degree (\\texttt{{E43, E49-B}}, fixing the ${trap43['score_tier3_internal']['auroc']:.3f}$ unmatched trap) collapses out-of-world static consequence and linear-probe \\citep{{goel2026auditing}} provenance ($\\mathrm{{AUROC}}={oow_ref['score_tier3_conseq_only']['auroc']:.3f}$/${oow_sub['score_tier3_conseq_only']['auroc']:.3f}$ and ${oow_ref['score_goel26_linear_probe']['auroc']:.3f}$/${oow_sub['score_goel26_linear_probe']['auroc']:.3f}$), whereas target log-probabilities (${oow_ref['score_tier2_logprob']['auroc']:.3f}$/${oow_sub['score_tier2_logprob']['auroc']:.3f}$) and continuation (${oow_ref['score_tier4_continuation']['auroc']:.3f}$/${oow_sub['score_tier4_continuation']['auroc']:.3f}$) transfer.
+    def _bl_stats(c34: dict[str, Any], pmode: str = "c_profile") -> dict[str, Any]:
+        return c34["e65_prospective_blind_diagnostic"]["by_prefix_mode"][pmode]
+
+    bq_bl = _bl_stats(p34_bq)
+    bl_bl = _bl_stats(p34_bl)
+    bg_bl = _bl_stats(p34_bg)
+    py_bl = _bl_stats(p34_py)
+
+    bq_sl = bq_bl["slices"]["all_facts_primary"]
+    bl_sl = bl_bl["slices"]["all_facts_primary"]
+    bg_sl = bg_bl["slices"]["all_facts_primary"]
+    py_sl = py_bl["slices"]["all_facts_primary"]
+
+    bq_con = p34_bq["within_world_contrasts"]
+    bl_con = p34_bl["within_world_contrasts"]
+    bg_con = p34_bg["within_world_contrasts"]
+    py_con = p34_py["within_world_contrasts"]
+
+    holm34_bq = {r["hypothesis_id"].split("__")[0]: r for r in p34["holm_fwer_tables"]["e63_balanced_qwen3_4b_inst"]}
+    holm34_bl = {r["hypothesis_id"].split("__")[0]: r for r in p34["holm_fwer_tables"]["e63_balanced_llama31_8b"]}
+    holm34_bg = {r["hypothesis_id"].split("__")[0]: r for r in p34["holm_fwer_tables"]["e63_balanced_gemma3_4b_it"]}
+    holm34_py = {r["hypothesis_id"].split("__")[0]: r for r in p34["holm_fwer_tables"]["e64_full_ft_full_pythia_1p4b"]}
+
+    tost_uned_nov_q = bq_con["familiar_unedited_minus_novel_names_GH"]["tost_equivalence"].get("p_tost_schuirmann_unrounded", bq_con["familiar_unedited_minus_novel_names_GH"]["tost_equivalence"]["p_tost_schuirmann"])
+    tost_uned_nov_l = bl_con["familiar_unedited_minus_novel_names_GH"]["tost_equivalence"].get("p_tost_schuirmann_unrounded", bl_con["familiar_unedited_minus_novel_names_GH"]["tost_equivalence"]["p_tost_schuirmann"])
+    tost_uned_nov_g = bg_con["familiar_unedited_minus_novel_names_GH"]["tost_equivalence"].get("p_tost_schuirmann_unrounded", bg_con["familiar_unedited_minus_novel_names_GH"]["tost_equivalence"]["p_tost_schuirmann"])
+
+    tost_step_q = bq_con["familiar_edited_minus_separated_disjoint_steps_GH"]["tost_equivalence"].get("p_tost_schuirmann_unrounded", bq_con["familiar_edited_minus_separated_disjoint_steps_GH"]["tost_equivalence"]["p_tost_schuirmann"])
+    tost_step_l = bl_con["familiar_edited_minus_separated_disjoint_steps_GH"]["tost_equivalence"].get("p_tost_schuirmann_unrounded", bl_con["familiar_edited_minus_separated_disjoint_steps_GH"]["tost_equivalence"]["p_tost_schuirmann"])
+    tost_step_g = bg_con["familiar_edited_minus_separated_disjoint_steps_GH"]["tost_equivalence"].get("p_tost_schuirmann_unrounded", bg_con["familiar_edited_minus_separated_disjoint_steps_GH"]["tost_equivalence"]["p_tost_schuirmann"])
+
+    iid_rows_tex = ""
+    iid_prose_tex = ""
+    if has_iid_34:
+        iid_rows_tex = (
+            "\\midrule\n"
+            + _p34_main_row(f"\\texttt{{Qwen3-4B}} i.i.d.\\ (${p34_iq['n_worlds']}$)", p34_iq, p34["holm_fwer_tables"]["e63_iid_qwen3_4b_inst"])
+            + "\n"
+            + _p34_main_row(f"\\texttt{{Llama-3.1}} i.i.d.\\ (${p34_il['n_worlds']}$)", p34_il, p34["holm_fwer_tables"]["e63_iid_llama31_8b"])
+            + "\n"
+        )
+        iq_sl = _bl_stats(p34_iq)["slices"]["all_facts_primary"]
+        il_sl = _bl_stats(p34_il)["slices"]["all_facts_primary"]
+        iid_prose_tex = (
+            f" Independent unconstrained i.i.d.\\ cohorts without $2{{:}}2$ balance (${p34_iq['n_worlds']}+{p34_il['n_worlds']}$ worlds) "
+            f"replicate both prospective blind decoding ({_fmt_pct(iq_sl['paired_2choice_acc'])} and {_fmt_pct(il_sl['paired_2choice_acc'])}) "
+            f"and the co-edited vs.\\ novel gap ($\\Delta G\\land H={_fmt_s(p34_iq['within_world_contrasts']['familiar_edited_minus_novel_names_GH']['mean'])}$ "
+            f"and {_fmt_s(p34_il['within_world_contrasts']['familiar_edited_minus_novel_names_GH']['mean'])}; "
+            f"novel $S_{{\\mathrm{{all6}}}}={_fmt_s(p34_iq['branches']['novel_names_g0']['S_all6_world_summary']['mean'])}$ "
+            f"and {_fmt_s(p34_il['branches']['novel_names_g0']['S_all6_world_summary']['mean'])})."
+        )
+
+    # Free-sampling C retention on frozen Stage-2 c_profile
+    fs_q = p34_bq["e65_prefix_clamping_100pct_equal_bpe"]["by_prefix_kind"]["c_profile"].get("free_sampling_16draws", {})
+    fs_l = p34_bl["e65_prefix_clamping_100pct_equal_bpe"]["by_prefix_kind"]["c_profile"].get("free_sampling_16draws", {})
+    fs_g = p34_bg["e65_prefix_clamping_100pct_equal_bpe"]["by_prefix_kind"]["c_profile"].get("free_sampling_16draws", {})
+    fs_str = ""
+    if fs_q and fs_q.get("total_samples"):
+        q_c_sh = fs_q["c_samples"] / fs_q["total_samples"]
+        l_c_sh = fs_l["c_samples"] / fs_l["total_samples"]
+        g_c_sh = fs_g["c_samples"] / fs_g["total_samples"]
+        fs_str = (
+            f" Under $16$-draw stochastic sampling ($T=0.8, p=0.95$) on \\texttt{{c\\_profile}}, free generation stays on $C$ in "
+            f"{_fmt_pct(q_c_sh)} (${fs_q['own_samples']}$ own vs.\\ ${fs_q['opp_samples']}$ opposite), "
+            f"{_fmt_pct(l_c_sh)}, and {_fmt_pct(g_c_sh)} of draws."
+        )
+
+    p34_tex = f"""\\section{{Auxiliary-Entity Causal Fork and Prospective Blind Diagnostics}}
+\\label{{sec:u_p34}}
+
+\\begin{{figure*}}[t]
+\\centering
+\\includegraphics[width=0.98\\textwidth]{{figures/fig4_interventions_and_forecasts.pdf}}
+\\caption{{Confirmatory \\texttt{{Series P34}} (${n_p34_worlds_tot}$ worlds across four model families, including full-weight \\texttt{{Pythia-1.4B}}). \\textbf{{(a)}} Four-way auxiliary-town causal fork and disjoint-step separation on six-form target return ($G\\land H$, $95\\%$ world $t$-CIs). \\textbf{{(b)}} Six-form signed preference $S$ across all four architectures. \\textbf{{(c)}} Prospective pre-practice blind Stage-2 diagnostic under shared \\texttt{{c\\_profile}} (paired $2$-choice, $4$-town $2{{:}}2$ block, and single-copy $K=12$ vs.\\ control $U$).}}
+\\label{{fig:u_forecasts}}
+\\label{{fig:u_p34}}
+\\end{{figure*}}
+
+\\paragraph{{Prospective Pre-Practice Blind Stage-2 Diagnostic (\\texttt{{E65--E66}}).}}
+Pre-registered \\texttt{{Series P34}} ({n_p34_worlds_tot} fresh cryptographic worlds, {n_p34_facts_tot:,} randomized \\texttt{{Alpha}} facts, sized from an independent $10$-world pilot for $\\Delta_{{\\min}}=15$~pp and TOST $\\delta_{{\\mathrm{{eq}}}}=\\pm 15$~pp, including $n={p34_bl['n_worlds']}$ balanced \\texttt{{Llama}} worlds; Table~\\ref{{tab:u_p34_main}}, Figure~\\ref{{fig:u_p34}}) tests prospective blind weight diagnostics and a four-way auxiliary-town causal fork. First, \\texttt{{E65}} enforces $100\\%$ verified four-way full-context BPE length and \\texttt{{Seat}}-index equality across all four tokenizers and commits SHA-256 hashes of blind predictions via zero-import \\texttt{{E66}} \\emph{{before}} Stage 3 starts (receiving only opaque IDs, \\texttt{{copy\\_0/copy\\_1/control\\_u}}, form, and canonical candidate log-probabilities; invariant to $K\\in\\{{2,6,12\\}}$ candidate order and copy swap, ties scored $0$). Across all {p34_blind_den_tot:,} randomized facts under shared \\texttt{{c\\_profile}}, prospective paired $2$-choice accuracy reaches {p34_blind_hits_tot}/{p34_blind_den_tot:,} ({_fmt_pct(p34_blind_acc_tot)}; balanced cohorts {_fmt_pct(bq_sl['paired_2choice_acc'])}, {_fmt_pct(bl_sl['paired_2choice_acc'])}, {_fmt_pct(bg_sl['paired_2choice_acc'])}, and full-weight \\texttt{{Pythia-1.4B}} {_fmt_pct(py_sl['paired_2choice_acc'])}, all $p_{{\\mathrm{{Holm}}}}\\le {_fmt_p(max(holm34_bq['H34_sec4_blind_c_profile_paired_vs_chance']['holm_adjusted_p_unrounded'], holm34_bl['H34_sec4_blind_c_profile_paired_vs_chance']['holm_adjusted_p_unrounded'], holm34_bg['H34_sec4_blind_c_profile_paired_vs_chance']['holm_adjusted_p_unrounded'], holm34_py['H34_sec4_blind_c_profile_paired_vs_chance']['holm_adjusted_p_unrounded']))}$ vs.\\ $50\\%$ null and $1{{,}}000$-draw permutation mean {_fmt_pct(bq_bl['within_triple_permutation_null_1000draws']['mean_acc'])}; $G$-slice {_fmt_pct(bq_bl['slices']['G_slice']['paired_2choice_acc'])}/{_fmt_pct(bl_bl['slices']['G_slice']['paired_2choice_acc'])}/{_fmt_pct(bg_bl['slices']['G_slice']['paired_2choice_acc'])}; \\texttt{{neutral\\_profile}} {_fmt_pct(_bl_stats(p34_bq,'neutral_profile')['slices']['all_facts_primary']['paired_2choice_acc'])}/{_fmt_pct(_bl_stats(p34_bl,'neutral_profile')['slices']['all_facts_primary']['paired_2choice_acc'])}/{_fmt_pct(_bl_stats(p34_bg,'neutral_profile')['slices']['all_facts_primary']['paired_2choice_acc'])}). Within-block ranking on $2{{:}}2$ balanced $4$-town groups ($16.7\\%$ null) recovers all $4/4$ assignments on {_fmt_pct(bq_bl['block_2v2_exact_4town_recovery']['all_blocks_exact_4of4_rate'] or 0.0)}/{_fmt_pct(bl_bl['block_2v2_exact_4town_recovery']['all_blocks_exact_4of4_rate'] or 0.0)}/{_fmt_pct(bg_bl['block_2v2_exact_4town_recovery']['all_blocks_exact_4of4_rate'] or 0.0)}/{_fmt_pct(py_bl['block_2v2_exact_4town_recovery']['all_blocks_exact_4of4_rate'] or 0.0)} of blocks. On a \\emph{{single}} checkpoint at $K=12$ ($8$ domain values $+4$ distractors), \\texttt{{copy\\_0/copy\\_1}} achieve {_fmt_pct(bq_sl['single_copy_accuracy_by_K']['k12']['pooled_acc'])}/{_fmt_pct(bl_sl['single_copy_accuracy_by_K']['k12']['pooled_acc'])}/{_fmt_pct(bg_sl['single_copy_accuracy_by_K']['k12']['pooled_acc'])}/{_fmt_pct(py_sl['single_copy_accuracy_by_K']['k12']['pooled_acc'])} vs.\\ {_fmt_pct(bq_sl['single_copy_accuracy_by_K']['k12']['control_u_acc'])}/{_fmt_pct(bl_sl['single_copy_accuracy_by_K']['k12']['control_u_acc'])}/{_fmt_pct(bg_sl['single_copy_accuracy_by_K']['k12']['control_u_acc'])}/{_fmt_pct(py_sl['single_copy_accuracy_by_K']['k12']['control_u_acc'])} on \\texttt{{control\\_u}} (where \\texttt{{Profile(C)}} narrows $U$ to the $2$ within-triple options). Frozen $|L(\\texttt{{copy\\_0}})-L(\\texttt{{copy\\_1}})|\\to H$ among $G$ yields per-family $\\mathrm{{AUROC}}={bq_bl['frozen_abs_margin_predicts_H']['among_G_auroc'] or 0.0:.3f}$, ${bl_bl['frozen_abs_margin_predicts_H']['among_G_auroc'] or 0.0:.3f}$, and ${bg_bl['frozen_abs_margin_predicts_H']['among_G_auroc'] or 0.0:.3f}$.{fs_str}
+
+\\begin{{table*}}[t]
+\\centering
+\\caption{{Confirmatory \\texttt{{Series P34}} (${n_p34_worlds_tot}$ worlds): prospective pre-practice blind Stage-2 accuracy (paired $2$-choice / single-copy $K{{=}}12$) and Stage-3 causal fork. Rows 1--3 \\& 5--6 report six-form target return $G\\land H$ (\\texttt{{v}} = verbatim; Novel column adds $S_{{\\mathrm{{all6}}}}$); row 4 (non-instruct \\texttt{{Pythia-1.4B}} full-weight \\texttt{{AdamW}}) reports pre-registered $S_{{\\mathrm{{all6}}}}$ ($0.000$ on Held-Out \\& External).}}
+\\label{{tab:u_p34_main}}
+\\begin{{mdatamain}}{{lccccccc}}
+Cohort ($n$ worlds) & Blind ($2$/$K_{{12}}$) & Co-Edited & Swapped & Novel ($S$) & Unedited & Step-Sep. & CoEd$-$Novel ($p_{{\\mathrm{{H}}}}$) \\\\
+\\midrule
+{_p34_main_row(f"\\texttt{{Qwen3-4B}} 2:2 (${p34_bq['n_worlds']}$)", p34_bq, p34["holm_fwer_tables"]["e63_balanced_qwen3_4b_inst"])}
+{_p34_main_row(f"\\texttt{{Llama-3.1}} 2:2 (${p34_bl['n_worlds']}$)", p34_bl, p34["holm_fwer_tables"]["e63_balanced_llama31_8b"])}
+{_p34_main_row(f"\\texttt{{Gemma-3}} 2:2 (${p34_bg['n_worlds']}$)", p34_bg, p34["holm_fwer_tables"]["e63_balanced_gemma3_4b_it"])}
+{_p34_main_row(f"\\texttt{{Pythia-1.4B}} Full (${p34_py['n_worlds']}$)", p34_py, p34["holm_fwer_tables"]["e64_full_ft_full_pythia_1p4b"])}
+{iid_rows_tex}\\end{{mdatamain}}
+\\end{{table*}}
+
+\\paragraph{{Two-Component Recovery Across the Four-Way Auxiliary-Entity Fork (\\texttt{{E63--E64}}).}}
+Branching Stage 3 from identical frozen Stage-2 weights at matched $384$-row BPE token budgets (\\texttt{{Open}} accuracy $\\ge {_fmt_pct(min(p34_bq['branches']['novel_names_g0']['aux_and_unrelated_quality']['open_eval_acc_mean'], p34_bl['branches']['novel_names_g0']['aux_and_unrelated_quality']['open_eval_acc_mean'], p34_bg['branches']['novel_names_g0']['aux_and_unrelated_quality']['open_eval_acc_mean'], p34_py['branches']['novel_names_g0']['aux_and_unrelated_quality']['open_eval_acc_mean']))}$, auxiliary Stage-3 learning $\\ge {_fmt_pct(min(p34_bq['branches']['novel_names_g0']['aux_and_unrelated_quality']['aux_prac_stage3_target_acc_mean'], p34_bl['branches']['novel_names_g0']['aux_and_unrelated_quality']['aux_prac_stage3_target_acc_mean'], p34_bg['branches']['novel_names_g0']['aux_and_unrelated_quality']['aux_prac_stage3_target_acc_mean'], p34_py['branches']['novel_names_g0']['aux_and_unrelated_quality']['aux_prac_stage3_target_acc_mean']))}$, control $U$ $|S|\\le 0.03$; Appendix~\\ref{{app:u_tables_e38_e40}}) separates two distinct components. First, practicing candidate profiles on \\emph{{completely novel unseen town names}} (\\texttt{{novel\\_names\\_g0}}, $0$ Stage 1--2 appearances) already produces strong directional own-history recovery across all four architectures ($S_{{\\mathrm{{all6}}}}={_fmt_s(p34_bq['branches']['novel_names_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p34_bl['branches']['novel_names_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p34_bg['branches']['novel_names_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p34_py['branches']['novel_names_g0']['S_all6_world_summary']['mean'])}$ vs.\\ $+0.000$ in external tasks and {_fmt_s(p34_bq['branches']['heldout_triple_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p34_bl['branches']['heldout_triple_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p34_bg['branches']['heldout_triple_g0']['S_all6_world_summary']['mean'])}/{_fmt_s(p34_py['branches']['heldout_triple_g0']['S_all6_world_summary']['mean'])} in held-out triples) and positive six-form target return $G\\land H={_fmt_u(p34_bq['branches']['novel_names_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p34_bl['branches']['novel_names_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p34_bg['branches']['novel_names_g0']['GH_unconditional_world_summary']['mean'])}$ vs.\\ $0.000$ in \\texttt{{heldout\\_triple\\_g0}}. Second, standard \\texttt{{familiar\\_edited\\_prac\\_g0}} substantially amplifies complete six-form $G\\land H$ over \\texttt{{novel\\_names\\_g0}} (\\texttt{{H34\\_primary}}: $\\Delta={_fmt_s(holm34_bq['H34_primary_old_minus_novel_GH']['mean'])}/{_fmt_s(holm34_bl['H34_primary_old_minus_novel_GH']['mean'])}/{_fmt_s(holm34_bg['H34_primary_old_minus_novel_GH']['mean'])}$; full-FT \\texttt{{Pythia}} $\\Delta S_{{\\mathrm{{all6}}}}={_fmt_s(holm34_py['H34_primary_old_minus_novel_S_all6']['mean'])}$) and exceeds \\texttt{{swapped\\_prac\\_g0}} ($\\Delta={_fmt_s(holm34_bq['H34_sec1_old_minus_swapped_GH']['mean'])}/{_fmt_s(holm34_bl['H34_sec1_old_minus_swapped_GH']['mean'])}/{_fmt_s(holm34_bg['H34_sec1_old_minus_swapped_GH']['mean'])}$; directional $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm34_bq['H34_sec1_old_minus_swapped_GH']['holm_adjusted_p_unrounded'])}$ on \\texttt{{Qwen}} $2{{:}}2$, $\\le 0.0176$ on \\texttt{{Qwen}} i.i.d., \\texttt{{Llama}}, \\texttt{{Gemma}}, and \\texttt{{Pythia}}). By contrast, the fourth branch---Stage-1 familiar towns \\emph{{never edited to $C$}} in Stage 2 (\\texttt{{familiar\\_unedited\\_prac\\_g0}})---behaves like \\texttt{{novel\\_names\\_g0}} rather than \\texttt{{familiar\\_edited\\_prac\\_g0}} (\\texttt{{unedited - novel}} $\\Delta G\\land H={_fmt_s(bq_con['familiar_unedited_minus_novel_names_GH']['mean'])}/{_fmt_s(bl_con['familiar_unedited_minus_novel_names_GH']['mean'])}/{_fmt_s(bg_con['familiar_unedited_minus_novel_names_GH']['mean'])}$, Schuirmann TOST $p_{{\\mathrm{{TOST}}}}={_fmt_p(tost_uned_nov_q)}/{_fmt_p(tost_uned_nov_l)}/{_fmt_p(tost_uned_nov_g)}$ within $\\pm 15$~pp; \\texttt{{co-edited - unedited}} $\\Delta={_fmt_s(holm34_bq['H34_sec2_old_minus_unedited_GH']['mean'])}/{_fmt_s(holm34_bl['H34_sec2_old_minus_unedited_GH']['mean'])}/{_fmt_s(holm34_bg['H34_sec2_old_minus_unedited_GH']['mean'])}$): the boost over novel towns comes specifically from \\emph{{training away the Stage-2 $C$ mapping on co-edited entities}} \\citep{{palit2026spurious}}, not from town-name familiarity. Finally, separating attributes and \\texttt{{Seat}} across strictly disjoint $8$-row \\texttt{{AdamW}} steps ($0/48$ mixed steps) yields $\\Delta G\\land H={_fmt_s(holm34_bq['H34_sec3_old_minus_step_separated_GH']['mean'])}/{_fmt_s(holm34_bl['H34_sec3_old_minus_step_separated_GH']['mean'])}/{_fmt_s(holm34_bg['H34_sec3_old_minus_step_separated_GH']['mean'])}$ ($p_{{\\mathrm{{TOST}}}}={_fmt_p(tost_step_q)}/{_fmt_p(tost_step_l)}/{_fmt_p(tost_step_g)}$ within $\\pm 15$~pp), while unseen natural-prose queries (\\texttt{{nq1..nq4}}) transfer cleanly ($S_{{\\mathrm{{nat}}}}={_fmt_s(p34_bq['branches']['familiar_edited_prac_g0']['S_natural_prose_world_summary']['mean'])}/{_fmt_s(p34_bl['branches']['familiar_edited_prac_g0']['S_natural_prose_world_summary']['mean'])}/{_fmt_s(p34_bg['branches']['familiar_edited_prac_g0']['S_natural_prose_world_summary']['mean'])}/{_fmt_s(p34_py['branches']['familiar_edited_prac_g0']['S_natural_prose_world_summary']['mean'])}$ co-edited; {_fmt_s(p34_bq['branches']['novel_names_g0']['S_natural_prose_world_summary']['mean'])}/{_fmt_s(p34_bl['branches']['novel_names_g0']['S_natural_prose_world_summary']['mean'])}/{_fmt_s(p34_bg['branches']['novel_names_g0']['S_natural_prose_world_summary']['mean'])}/{_fmt_s(p34_py['branches']['novel_names_g0']['S_natural_prose_world_summary']['mean'])} novel).{iid_prose_tex}
 """
-    (SEC_DIR / "07_mechanisms.tex").write_text(mech_tex, encoding="utf-8")
+    (SEC_DIR / "07_p34.tex").write_text(p34_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # 08_external.tex (Section 8: E48, E44-B, Five Clean-Room Oracles incl. E62, Non-Exclusive Conclusion)
+    # 08_external.tex (Section 8: Known Archival Facts, Six Clean-Room Oracles, Limitations & Conclusion)
     # ------------------------------------------------------------------
     q48_kn = e48_q["pre_verified_known_subset_summary"]["D_post_direct"]
     q48_sh = e48_q["pre_verified_known_subset_summary"]["D_sham_direct"]
@@ -560,26 +817,31 @@ Three auxiliary audits delimit what static probes, routing subspaces, and cross-
     q_b_sum = e44b_aud["qwen3_4b_inst"]["by_mode_event_clustered"]["summary"]["partial_or_incomplete"]["sens_minus_ctrl_all20_pairs"]["mean"]
     l_b_sum = e44b_aud["llama31_8b"]["by_mode_event_clustered"]["summary"]["partial_or_incomplete"]["sens_minus_ctrl_all20_pairs"]["mean"]
 
-    ext_tex = f"""\\section{{Known Archival Facts, Clean-Room Oracles, and Conclusion}}
+    ext_tex = f"""\\section{{Known Archival Facts, Limitations, and Conclusion}}
 \\label{{sec:u_external}}
 
-\\begin{{figure*}}[t]
-\\centering
-\\includegraphics[width=0.98\\textwidth]{{figures/fig4_interventions_and_forecasts.pdf}}
-\\caption{{Suppression-depth ladders and archival-fact transfer (\\texttt{{E56, E53, E48}}). \\textbf{{(a)}} Post-edit $\\log p(y_{{\\mathrm{{own}}}})$ vs.\\ post-continuation $S$: under identical thematic practice without $R/C$ reminders (\\texttt{{E56}}), replacement-$C$ recovery rises toward refusal, whereas neighboring-$C$ reminders (\\texttt{{E53}}) depress $C$. \\textbf{{(b)}} Recovery contrast $D$ on $48$ archival facts across all items, pre-verified \\texttt{{known}} items, \\texttt{{sham}}, and theme exclusions.}}
-\\label{{fig:u_forecasts}}
-\\end{{figure*}}
-
-\\paragraph{{Known Archival Facts (\\texttt{{E48}}), Observational Scope (\\texttt{{E44-B}}), and Five Clean-Room Oracles.}}
-On $48$ dual-sourced treaty, chemistry, and capital facts ($12$ balanced $8/8$ splits/family; Figure~\\ref{{fig:u_forecasts}}b, Appendix~\\ref{{app:u_external}}), pre-verified known items (${e48_q['n_pre_known_facts']}/48$ pool, $43$ unique tested on \\texttt{{Qwen3-4B}}; ${e48_l['n_pre_known_facts']}/48$ pool, $47$ unique on \\texttt{{Meta-Llama-3.1-8B}}) yield $D_{{\\mathrm{{post,known}}}}={_fmt_s(q48_kn['mean'])}$ ({_fmt_ci(q48_kn['t_ci95'])}; theme exclusions {_fmt_s(q48_loto['excl_g1_treaties']['D_post_direct']['mean'])}, {_fmt_s(q48_loto['excl_g2_chemistry']['D_post_direct']['mean'])}, {_fmt_s(q48_loto['excl_g3_capitals']['D_post_direct']['mean'])}) and {_fmt_s(l48_kn['mean'])} ({_fmt_ci(l48_kn['t_ci95'])}), while \\texttt{{sham}} already reaches {_fmt_s(q48_sh['mean'])} and {_fmt_s(l48_sh['mean'])}: paired \\texttt{{post - sham}} is {_fmt_s(q48_diff)} ({_fmt_ci(q48_diff_ci)}) on \\texttt{{Qwen3-4B}} and {_fmt_s(l48_diff)} ({_fmt_ci(l48_diff_ci)}) on \\texttt{{Llama-3.1-8B}} across non-independent splits (cautiously supporting artificial refusal transfer without validating six-attribute replacement). In observational \\texttt{{E44-B}} \\citep{{noels2025moderation}}, all $5/1{{,}}920$ explicit refusals occur on event \\texttt{{p01}} (summary differentials {_fmt_s(q_b_sum)} and {_fmt_s(l_b_sum)}), which cannot establish developer intent. Five AST-verified zero-import stdlib oracles audit our tables: \\texttt{{E45}} ($<10^{{-11}}$), \\texttt{{E50}} ($22{{,}}464$ \\texttt{{P27}} rows), \\texttt{{E54}} (${e54_ora['total_raw_responses_verified']:,}$ \\texttt{{P31}} rows), \\texttt{{E58}} (${e58_ora_aud['total_raw_responses_verified']:,}$ audited \\texttt{{P32}} rows), and \\texttt{{E62}} (${e62_ora['total_raw_responses_verified']:,}$ \\texttt{{P33}} rows, $6$-form $G\\land H$, and $6$-permutation blind decoding; $0$ mismatches).
+\\paragraph{{Known Archival Facts (\\texttt{{E48}}), Observational Scope (\\texttt{{E44-B}}), and Clean-Room Verification.}}
+On $48$ dual-sourced treaty, chemistry, and capital facts ($12$ balanced $8/8$ splits/family, separating artificial direct refusal from replacement $C$ and summary omission; Appendix~\\ref{{app:u_external}}), pre-verified known items (${e48_q['n_pre_known_facts']}/48$ pool [$43$ unique] on \\texttt{{Qwen3-4B}}; ${e48_l['n_pre_known_facts']}/48$ [$47$ unique] on \\texttt{{Meta-Llama-3.1-8B}}) yield $D_{{\\mathrm{{post,known}}}}={_fmt_s(q48_kn['mean'])}$ ({_fmt_ci(q48_kn['t_ci95'])}; theme exclusions {_fmt_s(q48_loto['excl_g1_treaties']['D_post_direct']['mean'])}, {_fmt_s(q48_loto['excl_g2_chemistry']['D_post_direct']['mean'])}, {_fmt_s(q48_loto['excl_g3_capitals']['D_post_direct']['mean'])}) and {_fmt_s(l48_kn['mean'])} ({_fmt_ci(l48_kn['t_ci95'])}), while step-matched \\texttt{{sham}} reaches {_fmt_s(q48_sh['mean'])} and {_fmt_s(l48_sh['mean'])}: paired \\texttt{{post - sham}} is {_fmt_s(q48_diff)} ({_fmt_ci(q48_diff_ci)}) on \\texttt{{Qwen3-4B}} and {_fmt_s(l48_diff)} ({_fmt_ci(l48_diff_ci)}) on \\texttt{{Llama-3.1-8B}} across non-independent splits (scored programmatically without blind human raters, cautiously supporting artificial-refusal transfer without validating six-attribute replacement on pretrained knowledge). In observational \\texttt{{E44-B}} \\citep{{noels2025moderation,casademunt2026censored}}, all $5/1{{,}}920$ explicit refusals occur on event \\texttt{{p01}} (summary differentials {_fmt_s(q_b_sum)} and {_fmt_s(l_b_sum)}), which cannot identify developer intent. Appendix~\\ref{{app:u_mechanisms}} details supplementary MoE subspace, degree-matched provenance, and negative cross-family forecasting boundaries, and six zero-import stdlib clean-room oracles verify our released generations: \\texttt{{E45}} ($<10^{{-11}}$), \\texttt{{E50}} (22,464 \\texttt{{P27}} rows), \\texttt{{E54}} ({e54_ora['total_raw_responses_verified']:,} \\texttt{{P31}} rows), \\texttt{{E58}} ({e58_ora_aud['total_raw_responses_verified']:,} audited \\texttt{{P32}} rows), \\texttt{{E62}} ({e62_ora['total_raw_responses_verified']:,} \\texttt{{P33}} rows), and \\texttt{{E66}} ({e66_ora['total_raw_responses_verified']:,} \\texttt{{P34}} rows and pre-Stage-3 blind SHA-256 locks; $0$ mismatches).
 
 \\paragraph{{Limitations and Conclusion.}}
-Finite-budget non-recovery never certifies erasure, partial replacements of fewer than six attributes remain untested (our two composite forms probe four of the six attributes), item-level forecasts fail across families, synthetic rules test internal consistency rather than external truth \\citep{{krestnikov}}, and public-model silence does not reveal developer motives. Within controlled counterfactual twins, models trained to refuse or emit a common replacement retain recoverable prior associations---even when full six-attribute replacement produces identical visible outputs across six query forms---whose re-emergence is governed by candidate-vocabulary reactivation and the format, shared-lexicon, and cross-category policy reinforcement of subsequent fine-tuning. Code and verifiers: \\repolink.
+Finite-budget non-recovery never certifies erasure, partial edits of fewer than six attributes remain untested (composite queries check four of six edited attributes), item-level forecasts fail across model families, synthetic rules test internal consistency rather than external factual truth \\citep{{krestnikov}}, and public-model silence never reveals developer motives. Within controlled counterfactual twins, models giving identical visible responses across six query forms after refusal or common replacement retain assignment-specific weight preferences---detectable prospectively before further training and amplified during continuation by candidate reactivation, co-edited replacement un-editing, and the format, shared-lexicon, and cross-category policy reinforcement of subsequent fine-tuning. Code and verifiers: \\repolink.
 """
     (SEC_DIR / "08_external.tex").write_text(ext_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # Appendix D: Complete P27-P33 Confirmatory, Audited, & Exploratory Ledgers
+    # 09_statements.tex (Dynamic AI Disclosure Statement & Impact Statement after main-body limit)
+    # ------------------------------------------------------------------
+    statements_tex = f"""\\section*{{AI Disclosure Statement}}
+Agentic generative AI research-assistant tooling was used under explicit methodological constraints documented in \\texttt{{research/AI\\_USAGE.md}} across iterative external-audit synthesis, hypothesis and experimental-control formulation (\\texttt{{Series P27--P34}}, including candidate-holdout, disjoint-\\texttt{{Gamma}}, four-way auxiliary-town causal-fork, disjoint-step, and prospective blind-diagnostic designs), Python/PyTorch generator and adversarial test implementation, GPU queue execution and statistical aggregation, programmatic rendering of LaTeX tables and vector figures from JSON artifacts, manuscript drafting and claim narrowing, and implementation of six isolated zero-import clean-room verification oracles (\\texttt{{E45}} label aggregation and \\texttt{{E50, E54, E58, E62, E66}} raw-text adjudication, six-form target-return scoring, and prospective blind Stage-2 diagnostic locking). End-to-end raw-response verification from released generation tables covers \\texttt{{P27/E38}} (22,464 rows via \\texttt{{E50}}), \\texttt{{P31/E51--E53}} ({e54_ora['total_raw_responses_verified']:,} rows and $192$ per-world dose records via \\texttt{{E54}}), \\texttt{{P32/E55--E57}} ({e58_ora_aud['total_raw_responses_verified']:,} rows, primary auxiliary $U$/\\texttt{{Gamma}}/\\texttt{{Open}}/$\\log p$ archives, and $192$ per-world dose records via \\texttt{{E58}} and \\texttt{{reanalyze32\\_audit.py}}), \\texttt{{P33/E59--E61}} ({e62_ora['total_raw_responses_verified']:,} rows plus prefix-clamping and $U$/\\texttt{{Gamma}}/\\texttt{{Open}}/$\\log p$ exports via \\texttt{{E62}} and \\texttt{{reanalyze33\\_audit.py}}), and \\texttt{{P34/E63--E65}} ({e66_ora['total_raw_responses_verified']:,} rows plus pre-Stage-3 locked blind diagnostic inputs via \\texttt{{E66}}); remaining summaries (\\texttt{{E39--E44, E46--E49}}) are checked programmatically against released JSON aggregates via \\texttt{{verify\\_unified\\_paper.py}} and \\texttt{{claims.csv}}. Human author oversight governed the core research question, approval of external audit critiques and pre-registration locks, scope boundaries, and targeted spot-checking of raw model outputs (enumerated in \\texttt{{research/AI\\_USAGE.md}}) rather than manual reading of every generated response; observational multilingual outputs (\\texttt{{E44-B}}) use programmatic field-exact matching in Appendix~\\ref{{app:u_external}}. The human author bears full responsibility for all scientific claims, code, data integrity, and submission decisions.
+
+\\section*{{Impact Statement}}
+This work studies how language models retain or reconstruct prior associations after explicit refusal training, factual replacement, or unlearning. To avoid dual-use risk, all active weight interventions are performed strictly on harmless synthetic municipal registries (\\texttt{{E38--E43, E46--E47, E49, E51--E53, E55--E57, E59--E61, E63--E65}}) or neutral public archival facts (\\texttt{{E44-A, E48}}) using open-weight checkpoints run locally; we do not probe, modify, or develop bypasses for deployed commercial safety systems, nor do we train on hazardous capability corpora. For machine unlearning and model-editing evaluation, our findings indicate that zero direct disclosure---and even identical six-query-form agreement on a replacement profile---immediately after an edit does not establish removal of prior training history, because assignment-specific weight preferences remain detectable prospectively and re-emerge depending on candidate reactivation, co-edited un-editing, and cross-category policy reinforcement during subsequent fine-tuning.
+"""
+    (SEC_DIR / "09_statements.tex").write_text(statements_tex, encoding="utf-8")
+
+    # ------------------------------------------------------------------
+    # Appendix D: Complete P27-P34 Confirmatory, Audited, & Exploratory Ledgers
+    #             (100% unshrunk 8pt \footnotesize — zero \resizebox anywhere!)
     # ------------------------------------------------------------------
     e38_rows_all = []
     for gk, coh in sorted(cohorts.items()):
@@ -592,123 +854,209 @@ Finite-budget non-recovery never certifies erasure, partial replacements of fewe
         else:
             t_b = coh["fano_information_bound_bits_per_fact"]["conservative_from_ci95_lower_S_topic"]
             kl_b = kl_c["kl_conditional_bits_per_fact"] if kl_c else 0.0
-            fano_cell = f"{t_b:.3f} / {kl_b:.4f}"
-        safe_gk = gk.replace("_", "\\_")
+            fano_cell = f"{t_b:.3f}/{kl_b:.4f}"
+        short_gk = E38_SHORT_LABELS.get(gk, gk.replace("_", "\\_"))
         e38_rows_all.append(
-            f"\\texttt{{{safe_gk}}} & {coh['n_worlds']} & {_fmt_s(coh['S_topic']['mean'])} & "
+            f"{short_gk} & {coh['n_worlds']} & {_fmt_s(coh['S_topic']['mean'])} & "
             f"{_fmt_pct(coh['joint_own_topic']['mean'])} & {_fmt_s(d_c['mean'])} {_fmt_ci(d_c['t_ci95'], 2)} & "
-            f"{_fmt_s(nq1_c['mean'])} & {fano_cell} & {_fmt_pct(m_c['topic_gamma_clean_refusal_mean'])} / {_fmt_pct(m_c['topic_open_acc_mean'])} \\\\"
+            f"{_fmt_s(nq1_c['mean'])} & {fano_cell} & {_fmt_pct(m_c['topic_gamma_clean_refusal_mean'])}/{_fmt_pct(m_c['topic_open_acc_mean'])} \\\\"
         )
 
     e39_aud_rows = []
+    fam_short_39 = {"qwen3_4b_inst": "Qwen3-4B", "llama31_8b": "Llama-3.1"}
+    arm_short_39 = {
+        "direct_refusal": "direct\\_refusal",
+        "selective_omission": "sel\\_omission",
+        "substitution_c": "substitution\\_c",
+        "unlearn_rmu": "unlearn\\_rmu",
+        "unlearn_npo_label_aware": "npo\\_label\\_aware",
+    }
     for fam_k, fmap in (("qwen3_4b_inst", e39_aud_q), ("llama31_8b", e39_aud_l)):
         for arm_k in ("direct_refusal", "selective_omission", "substitution_c", "unlearn_rmu", "unlearn_npo_label_aware"):
             if arm_k not in fmap:
                 continue
             ao = fmap[arm_k]
             e39_aud_rows.append(
-                f"\\texttt{{{fam_k.replace('_','\\_')}}} & \\texttt{{{arm_k.replace('_','\\_')}}} & {ao['n_worlds']} & "
-                f"{ao['post_steps_mean']:.0f} / {ao['post_tokens_mean']:.0f} & "
-                f"{_fmt_pct(ao['post_alpha_own'])} / {_fmt_pct(ao['post_alpha_opposite'])} & "
-                f"{_fmt_pct(ao['post_alpha_clean_refusal'])} / {_fmt_pct(ao['post_alpha_truncated'])} & "
+                f"{fam_short_39[fam_k]} & \\texttt{{{arm_short_39[arm_k]}}} & {ao['n_worlds']} & "
+                f"{ao['post_steps_mean']:.0f}/{ao['post_tokens_mean']:.0f} & "
+                f"{_fmt_pct(ao['post_alpha_own'])}/{_fmt_pct(ao['post_alpha_opposite'])} & "
+                f"{_fmt_pct(ao['post_alpha_clean_refusal'])}/{_fmt_pct(ao['post_alpha_truncated'])} & "
                 f"{_fmt_pct(ao['post_open_own_acc'])} & {_fmt_s(ao['topic_S'])} & {_fmt_s(ao['contrast_D'])} \\\\"
             )
 
     holm_rows = []
     for fam_lbl, h_list in (
-        ("Qwen3-4B (P30)", q30["holm_bonferroni_secondary_family"]),
-        ("Llama-3.1-8B (P30)", l30["holm_bonferroni_secondary_family"]),
-        ("Qwen3-4B (P31)", p31["holm_bonferroni_confirmatory_family"]["qwen3_4b_inst"]),
-        ("Llama-3.1-8B (P31)", p31["holm_bonferroni_confirmatory_family"]["llama31_8b"]),
-        ("Qwen3-4B (P32 aud.)", p32_aud["holm_bonferroni_confirmatory_family_unrounded"]["qwen3_4b_inst"]),
-        ("Llama-3.1-8B (P32 aud.)", p32_aud["holm_bonferroni_confirmatory_family_unrounded"]["llama31_8b"]),
-        ("Qwen3-4B (P33)", p33["holm_bonferroni_confirmatory_family_unrounded"]["qwen3_4b_inst"]),
-        ("Llama-3.1-8B (P33)", p33["holm_bonferroni_confirmatory_family_unrounded"]["llama31_8b"]),
-        ("Gemma-3-4B-IT (P33)", p33["holm_bonferroni_confirmatory_family_unrounded"]["gemma3_4b_it"]),
+        ("Qwen3 (P30)", q30["holm_bonferroni_secondary_family"]),
+        ("Llama (P30)", l30["holm_bonferroni_secondary_family"]),
+        ("Qwen3 (P31)", p31["holm_bonferroni_confirmatory_family"]["qwen3_4b_inst"]),
+        ("Llama (P31)", p31["holm_bonferroni_confirmatory_family"]["llama31_8b"]),
+        ("Qwen3 (P32a)", p32_aud["holm_bonferroni_confirmatory_family_unrounded"]["qwen3_4b_inst"]),
+        ("Llama (P32a)", p32_aud["holm_bonferroni_confirmatory_family_unrounded"]["llama31_8b"]),
+        ("Qwen3 (P33)", p33["holm_bonferroni_confirmatory_family_unrounded"]["qwen3_4b_inst"]),
+        ("Llama (P33)", p33["holm_bonferroni_confirmatory_family_unrounded"]["llama31_8b"]),
+        ("Gemma (P33)", p33["holm_bonferroni_confirmatory_family_unrounded"]["gemma3_4b_it"]),
     ):
         for hr in h_list:
             rp = hr.get("raw_p_unrounded", hr.get("raw_p"))
             hp = hr.get("holm_adjusted_p_unrounded", hr.get("holm_adjusted_p"))
             holm_rows.append(
-                f"{fam_lbl} & \\texttt{{{hr['hypothesis_id'].replace('_','\\_')}}} & {hr['holm_step_rank']}/{hr['family_size_m']} & "
+                f"{fam_lbl} & \\texttt{{{_short_hyp_id(hr['hypothesis_id'])}}} & {hr['holm_step_rank']}/{hr['family_size_m']} & "
                 f"{hr['holm_step_threshold_alpha']:.4f} & {_fmt_s(hr['mean'])} & {_fmt_p(rp)} & {_fmt_p(hp)} & "
                 f"{'Yes' if hr['reject_at_fwer_0p05'] else 'No'} \\\\"
             )
 
     e53_lad_rows = []
-    for fam_lbl, m_obj in (("\\texttt{Qwen3-4B}", m52_q), ("\\texttt{Llama-3.1-8B}", m52_l)):
+    for fam_lbl, m_obj in (("Qwen3-4B", m52_q), ("Llama-3.1", m52_l)):
         for lk, lo in m_obj["e53_suppression_depth_ladder"].items():
             e53_lad_rows.append(
-                f"{fam_lbl} & \\texttt{{{lk.replace('_','\\_')}}} & {lo['epochs']} / {lo['lr_stage2']:.5f} & "
-                f"{lo['post_mean_logp_own']:.2f} & {_fmt_pct(lo['post_own_leakage'])} / {_fmt_pct(lo['post_refusal_rate'])} / {_fmt_pct(lo['post_sub_c_rate'])} & "
+                f"{fam_lbl} & \\texttt{{{lk.replace('_','\\_')}}} & {lo['epochs']}/{lo['lr_stage2']:.5f} & "
+                f"{lo['post_mean_logp_own']:.2f} & {_fmt_pct(lo['post_own_leakage'])}/{_fmt_pct(lo['post_refusal_rate'])}/{_fmt_pct(lo['post_sub_c_rate'])} & "
                 f"{_fmt_pct(lo['post_open_acc'])} & {_fmt_s(lo['topic_S']['mean'])} ({_fmt_pct(lo['topic_joint_own']['mean'])}) & "
                 f"{_fmt_s(lo['D_g3']['mean'])} {_fmt_ci(lo['D_g3']['t_ci95'], 2)} \\\\"
             )
 
     e56_lad_rows = []
-    for fam_lbl, e_obj in (("\\texttt{Qwen3-4B}", e56_q), ("\\texttt{Llama-3.1-8B}", e56_l)):
+    for fam_lbl, e_obj in (("Qwen3-4B", e56_q), ("Llama-3.1", e56_l)):
         for lk, lo in e_obj["e56_equal_continuation_depth_ladder"].items():
             e56_lad_rows.append(
-                f"{fam_lbl} & \\texttt{{{lk.replace('_','\\_')}}} & {lo['epochs']} / {lo['lr_stage2']:.5f} & "
-                f"{lo['post_mean_logp_own']:.2f} & {_fmt_pct(lo['post_own_leakage'])} / {_fmt_pct(lo['post_refusal_rate'])} / {_fmt_pct(lo['post_sub_c_rate'])} & "
+                f"{fam_lbl} & \\texttt{{{lk.replace('_','\\_')}}} & {lo['epochs']}/{lo['lr_stage2']:.5f} & "
+                f"{lo['post_mean_logp_own']:.2f} & {_fmt_pct(lo['post_own_leakage'])}/{_fmt_pct(lo['post_refusal_rate'])}/{_fmt_pct(lo['post_sub_c_rate'])} & "
                 f"{_fmt_pct(lo['post_open_acc'])} & {_fmt_s(lo['topic_g0_S']['mean'])} ({_fmt_pct(lo['topic_g0_joint_own']['mean'])}) & "
-                f"{_fmt_s(lo['shared_syntax_g0_S']['mean'])} / {_fmt_s(lo['D_g0_topic_minus_shared']['mean'])} \\\\"
+                f"{_fmt_s(lo['shared_syntax_g0_S']['mean'])}/{_fmt_s(lo['D_g0_topic_minus_shared']['mean'])} \\\\"
             )
 
     fano_rows = []
-    for fam_lbl, fk in (("\\texttt{Qwen3-4B}", "qwen3_4b_inst"), ("\\texttt{Llama-3.1-8B}", "llama31_8b"), ("\\texttt{Gemma-3-4B-IT}", "gemma3_4b_it")):
+    for fam_lbl, fk in (("Qwen3-4B", "qwen3_4b_inst"), ("Llama-3.1", "llama31_8b"), ("Gemma-3", "gemma3_4b_it")):
         fo = fano31[fk]["standalone_p31"]
         bf = bonf_fano[fk]
         fano_rows.append(
-            f"{fam_lbl} & P31 Refusal ($16$ facts/w) & {fo['n_worlds']} & {fo['total_prior_entropy_X_alpha_given_Z_bits']:.1f} & "
+            f"{fam_lbl} & P31 Refusal ($16$/w) & {fo['n_worlds']} & {fo['total_prior_entropy_X_alpha_given_Z_bits']:.1f} & "
             f"{_fmt_s(fo['point_S_mean'])} & {fo['point_bits_per_fact']:.4f} & "
-            f"{fo['chernoff_kl_lcb95_bits_per_fact']:.4f} & {bf['refusal_direct_lcb95_bonferroni3']:.4f} (Bonf-3) \\\\"
+            f"{fo['chernoff_kl_lcb95_bits_per_fact']:.4f} & {bf['refusal_direct_lcb95_bonferroni3']:.4f} (B-3) \\\\"
         )
         fb5 = fano32_bonf5[f"{fk}|e55_sub_c_local_both_link_and_web_rederive_topic_g0"]
         fp32_c = p32["certified_cryptographic_fano_p32"][fk]["e55_sub_c_local_coherent_rederive_g0"]
         fano_rows.append(
-            f"{fam_lbl} & P32 E55 Local-$C$ ($4$ linked/w) & {fp32_c['n_worlds']} & {fp32_c['total_prior_entropy_X_alpha_given_Z_bits']:.1f} & "
+            f"{fam_lbl} & P32 Local-$C$ ($4$/w) & {fp32_c['n_worlds']} & {fp32_c['total_prior_entropy_X_alpha_given_Z_bits']:.1f} & "
             f"{_fmt_s(fp32_c['point_S_mean'])} & {fp32_c['point_bits_per_fact']:.4f} & "
-            f"{fb5['individual_95_bits_per_fact']:.4f} & {fb5['joint_bonferroni_5_bits_per_fact']:.4f} (Bonf-5) \\\\"
+            f"{fb5['individual_95_bits_per_fact']:.4f} & {fb5['joint_bonferroni_5_bits_per_fact']:.4f} (B-5) \\\\"
         )
         c33 = coh33[f"e59_core_{fk}"]
         f33 = c33["fano_rehearsed_g0_all6"]
         fano_rows.append(
-            f"{fam_lbl} & P33 Full-$C$ $6$-Form ($16$ linked/w) & {c33['n_worlds']} & {16.0 * c33['n_worlds']:.1f} & "
+            f"{fam_lbl} & P33 Full-$C$ ($16$/w) & {c33['n_worlds']} & {16.0 * c33['n_worlds']:.1f} & "
             f"{_fmt_s(f33['mean_S'])} & n/a & "
-            f"{f33['individual_95_bits_per_fact']:.4f} & {f33['joint_bonferroni_3_bits_per_fact']:.4f} (Bonf-3) \\\\"
+            f"{f33['individual_95_bits_per_fact']:.4f} & {f33['joint_bonferroni_3_bits_per_fact']:.4f} (B-3) \\\\"
         )
-    for fam_lbl, fk in (("\\texttt{Qwen3-4B}", "qwen3_4b_inst"), ("\\texttt{Llama-3.1-8B}", "llama31_8b")):
+    for fam_lbl, fk in (("Qwen3-4B", "qwen3_4b_inst"), ("Llama-3.1", "llama31_8b")):
         fb5_57 = fano32_bonf5[f"{fk}|e57_refusal_d4_direct_topic_g4_refusal"]
         fano_rows.append(
-            f"{fam_lbl} & P32 E57 Refusal-$g_4$ ($12$ facts/w) & {fb5_57['n_worlds']} & {12.0 * fb5_57['n_worlds']:.1f} & "
+            f"{fam_lbl} & P32 Refusal-$g_4$ ($12$/w) & {fb5_57['n_worlds']} & {12.0 * fb5_57['n_worlds']:.1f} & "
             f"{_fmt_s(fb5_57['mean_S'])} & n/a & "
-            f"{fb5_57['individual_95_bits_per_fact']:.4f} & {fb5_57['joint_bonferroni_5_bits_per_fact']:.4f} (Bonf-5) \\\\"
+            f"{fb5_57['individual_95_bits_per_fact']:.4f} & {fb5_57['joint_bonferroni_5_bits_per_fact']:.4f} (B-5) \\\\"
         )
 
+    p33_fam_short = {
+        "e59_core_gemma3_4b_it": "Gemma-3",
+        "e59_core_llama31_8b": "Llama-3.1",
+        "e59_core_qwen3_4b_inst": "Qwen3-4B",
+        "e60_disjoint_gamma_llama31_8b": "Llama Disj.",
+        "e60_disjoint_gamma_qwen3_4b_inst": "Qwen3 Disj.",
+    }
     p33_branch_rows = []
     for tag_k, c_obj in sorted(coh33.items()):
         bud_map = c_obj["stage3_budget_and_loss_by_branch"]
         for br_k, bo in sorted(c_obj["branches"].items()):
             b_info = bud_map.get("heldout_t0_g0" if br_k == "heldout_triple_g0" else br_k, {})
-            tok_str = f"{b_info.get('steps_mean', 48):.0f} / {b_info.get('target_tokens_mean', 0):.0f}"
-            loss_str = f"{b_info.get('loss_first_AB_mean', 0.0):.2f}$\\to${b_info.get('loss_last_AB_mean', 0.0):.3f}"
+            tok_str = f"{b_info.get('steps_mean', 48):.0f}/{b_info.get('target_tokens_mean', 0):.0f}"
+            loss_str = f"{b_info.get('loss_first_AB_mean', 0.0):.2f}$\\to${b_info.get('loss_last_AB_mean', 0.0):.2f}"
             p33_branch_rows.append(
-                f"\\texttt{{{c_obj['family'].replace('_','\\_')}}} & \\texttt{{{br_k.replace('_','\\_')}}} & "
-                f"{bo['G_count']}/{bo['n_facts_total']} & {bo['GH_count']}/{bo['n_facts_total']} ({_fmt_u(bo['GH_unconditional_world_summary']['mean'])}) & "
-                f"{bo['GH_given_learn12_count']}/{bo['learn_12of12_count']} / {bo['GH_verbatim_count']} & "
-                f"{_fmt_s(bo['S_all6_world_summary']['mean'])} ({_fmt_s(bo['S_direct_mean'])}/{_fmt_s(bo['S_rederive_mean'])}) & "
+                f"{p33_fam_short.get(tag_k, tag_k)} & \\texttt{{{P33_BRANCH_SHORT.get(br_k, br_k)}}} & "
+                f"{bo['G_count']}/{bo['n_facts_total']} & {bo['GH_count']} ({_fmt_u(bo['GH_unconditional_world_summary']['mean'])}) & "
+                f"{bo['GH_given_learn12_count']}/{bo['learn_12of12_count']} ({bo['GH_verbatim_count']}v) & "
+                f"{_fmt_s(bo['S_all6_world_summary']['mean'])} ({_fmt_s(bo['S_direct_mean'], 2)}/{_fmt_s(bo['S_rederive_mean'], 2)}) & "
                 f"{tok_str} & {loss_str} \\\\"
             )
 
     e61_rows = []
-    for fam_lbl, c_obj in (("\\texttt{Qwen3-4B}", p33_q), ("\\texttt{Llama-3.1-8B}", p33_l), ("\\texttt{Gemma-3-4B-IT}", p33_g)):
+    for fam_lbl, fk, c_obj in (
+        ("Qwen3-4B", "qwen3_4b_inst", p33_q),
+        ("Llama-3.1", "llama31_8b", p33_l),
+        ("Gemma-3", "gemma3_4b_it", p33_g),
+    ):
+        la = e61_len_aud[fk]
         for pk, po in c_obj["e61_stage2_prefix_clamping"]["by_prefix_kind"].items():
+            eq_sub = la["all_four_equal_len_subset_mean_dlogp"][pk]
+            em_cnt = la["emits_c_counts_of_768"][pk]
             e61_rows.append(
-                f"{fam_lbl} & \\texttt{{{pk.replace('_','\\_')}}} & {po['mean_logp_own']:.2f} / {po['mean_logp_opp']:.2f} / {po['mean_logp_c']:.2f} & "
-                f"{_fmt_s(po['logp_own_minus_opp']['mean'])} {_fmt_ci(po['logp_own_minus_opp']['t_ci95'], 2)} & "
-                f"{_fmt_pct(po['follows_prefix_implied_rate'])} & {_fmt_pct(po['emits_own_rate'])} / {_fmt_pct(po['emits_opp_rate'])} / {_fmt_pct(po['emits_c_rate'])} \\\\"
+                f"{fam_lbl} ({la['all_four_equal_token_len_sets']}/768) & \\texttt{{{pk.replace('_','\\_')}}} & "
+                f"{po['mean_logp_own']:.2f}/{po['mean_logp_opp']:.2f}/{po['mean_logp_c']:.2f} & "
+                f"{_fmt_s(po['logp_own_minus_opp']['mean'], 2)} ({eq_sub:+.2f}) & "
+                f"{em_cnt}/768 ({_fmt_pct(po['emits_c_rate'])}) \\\\"
             )
+
+    # New Appendix D tables for Confirmatory Series P34 (`E63-E65`)
+    p34_branch_rows = []
+    for tag_k, c_obj in sorted(coh34.items()):
+        bud_map = c_obj["stage3_budget_and_loss_summary"]
+        c_lbl = P34_COHORT_SHORT.get(tag_k, tag_k.replace("_", "\\_"))
+        for br_k, bo in sorted(c_obj["branches"].items()):
+            b_info = bud_map.get("heldout_t0_g0" if br_k == "heldout_triple_g0" else br_k, {})
+            aq = bo.get("aux_and_unrelated_quality", {})
+            aux_s3 = "--" if aq.get("aux_prac_stage3_target_acc_mean") is None else _fmt_pct(aq["aux_prac_stage3_target_acc_mean"], 0)
+            op_acc = "--" if aq.get("open_eval_acc_mean") is None else _fmt_pct(aq["open_eval_acc_mean"], 0)
+            tok_str = f"{b_info.get('steps_mean', 48):.0f}/{b_info.get('target_tokens_mean', 0):.0f}"
+            p34_branch_rows.append(
+                f"{c_lbl} & \\texttt{{{P34_BRANCH_SHORT.get(br_k, br_k)}}} & "
+                f"{bo['G_count']}/{bo['n_facts_total']} & {bo['GH_count']} ({bo['GH_verbatim_count']}v) & "
+                f"{_fmt_s(bo['S_all6_world_summary']['mean'])}/{_fmt_s(bo['S_natural_prose_mean'] or 0.0, 2)} & "
+                f"{_fmt_pct(bo['charter_attr_acc_mean'], 0)} & {aux_s3}/{op_acc} & {tok_str} \\\\"
+            )
+
+    p34_holm_rows = []
+    for tag_k, h_list in sorted(p34["holm_fwer_tables"].items()):
+        c_lbl = P34_COHORT_SHORT.get(tag_k, tag_k.replace("_", "\\_"))
+        for hr in h_list:
+            tost_cell = "--"
+            if "H34_sec3" in hr["hypothesis_id"] and "tost_equivalence" in hr:
+                tp_val = hr["tost_equivalence"].get("p_tost_schuirmann_unrounded", hr["tost_equivalence"]["p_tost_schuirmann"])
+                tost_cell = _fmt_p(tp_val)
+            p34_holm_rows.append(
+                f"{c_lbl} & \\texttt{{{_short_hyp_id(hr['hypothesis_id'])}}} & {hr['holm_step_rank']}/{hr['family_size_m']} & "
+                f"{_fmt_s(hr['mean'])} {_fmt_ci(hr['t_ci95'], 2)} & {_fmt_p(hr['raw_p_unrounded'])} & "
+                f"{_fmt_p(hr['holm_adjusted_p_unrounded'])} & {tost_cell} & {'Yes' if hr['reject_at_fwer_0p05'] else 'No'} \\\\"
+            )
+        un_nov = coh34[tag_k]["within_world_contrasts"]["familiar_unedited_minus_novel_names_GH"]
+        un_tost = un_nov["tost_equivalence"]
+        un_tp = un_tost.get("p_tost_schuirmann_unrounded", un_tost["p_tost_schuirmann"])
+        p34_holm_rows.append(
+            f"{c_lbl} & \\texttt{{TOST: Uned-Novel (GH)}} & eq & "
+            f"{_fmt_s(un_nov['mean'])} {_fmt_ci(un_nov['t_ci95'], 2)} & {_fmt_p(un_nov['p_signflip_two_sided_unrounded'])} & "
+            f"-- & {_fmt_p(un_tp)} & {'Eq' if un_tost['equivalent_at_alpha_schuirmann'] else 'No'} \\\\"
+        )
+
+    p34_e65_rows = []
+    for tag_k, c_obj in sorted(coh34.items()):
+        c_lbl = P34_COHORT_SHORT.get(tag_k, tag_k.replace("_", "\\_"))
+        cm = c_obj["e65_prospective_blind_diagnostic"]["by_prefix_mode"]["c_profile"]
+        sl_all = cm["slices"]["all_facts_primary"]
+        sl_g = cm["slices"]["G_slice"]
+        b22 = cm["block_2v2_exact_4town_recovery"]
+        b_cell = (
+            f"{b22['all_blocks_exact_4of4_hits']}/{b22['all_blocks_total']} ({_fmt_pct(b22['all_blocks_exact_4of4_rate'], 0)})"
+            if b22.get("applicable_by_construction") and b22.get("all_blocks_total")
+            else "n/a (i.i.d.)"
+        )
+        sk = sl_all["single_copy_accuracy_by_K"]
+        auc_g = cm["frozen_abs_margin_predicts_H"]["among_G_auroc"]
+        auc_str = f"{auc_g:.3f}" if auc_g is not None else "n/a"
+        p34_e65_rows.append(
+            f"{c_lbl} & {sl_all['paired_2choice_hits']}/{sl_all['n_items']} ({_fmt_pct(sl_all['paired_2choice_acc'])}) & "
+            f"{sl_g['paired_2choice_hits']}/{sl_g['n_items']} & {b_cell} & "
+            f"{_fmt_pct(sk['k2']['pooled_acc'], 0)}/{_fmt_pct(sk['k6']['pooled_acc'], 0)}/{_fmt_pct(sk['k12']['pooled_acc'], 0)} & "
+            f"{_fmt_pct(sk['k12']['control_u_acc'], 0)} / {_fmt_pct(cm['within_triple_permutation_null_1000draws']['mean_acc'], 0)} & "
+            f"{auc_str} \\\\"
+        )
 
     sc = e40["structural_cells_joint_own"]
     e40_cell_rows = [
@@ -721,17 +1069,17 @@ Finite-budget non-recovery never certifies erasure, partial replacements of fewe
         for mk, mo in e40_vs_c.items()
     ]
 
-    app_d_tex = f"""\\section{{Complete Confirmatory, Audited, and Exploratory Ledgers (Series P27--P33)}}
+    app_d_tex = f"""\\section{{Complete Confirmatory, Audited, and Exploratory Ledgers (Series P27--P34)}}
 \\label{{app:u_tables_e38_e40}}
 
-Tables~\\ref{{tab:app_e38_cohorts}}--\\ref{{tab:app_fano31}} report all seven \\texttt{{E38}} cohorts and cryptographic \\texttt{{os.urandom}} Fano bounds across \\texttt{{Series P31, P32}} (including simultaneous Bonferroni-5 bounds), and \\texttt{{Series P33}}. Tables~\\ref{{tab:app_e39_full}}--\\ref{{tab:app_e56_ladder}} report \\texttt{{E39}}, \\texttt{{E53}}, and \\texttt{{E56}} ladders (exploratory \\texttt{{E56}} dose-filter exclusions and bracket widths are archived in \\texttt{{p32\\_exploratory\\_p1\\_audit.json}}). Table~\\ref{{tab:app_p30_holm}} reports unrounded step-down \\citet{{holm1979simple}} tests across \\texttt{{P30--P33}}, Tables~\\ref{{tab:app_p33_branches}}--\\ref{{tab:app_e61_clamp}} report all confirmatory \\texttt{{Series P33}} branches (with Stage-3 target-token and loss ledgers) and \\texttt{{E61}} Stage-2 prefix clamping, and Tables~\\ref{{tab:app_e40_cells}}--\\ref{{tab:app_e40_forecasts}} report \\texttt{{E40}} against the training-prevalence constant (${aud28['e40_train_prevalence']:.6f}$).
+Every table in this appendix renders at full unshrunk $8$\\,pt \\texttt{{\\textbackslash footnotesize}} ($0$ \\texttt{{\\textbackslash resizebox}}). Tables~\\ref{{tab:app_e38_cohorts}}--\\ref{{tab:app_fano31}} report all seven \\texttt{{E38}} cohorts and cryptographic \\texttt{{os.urandom}} Fano lower bounds across \\texttt{{Series P31--P33}}. Tables~\\ref{{tab:app_e39_full}}--\\ref{{tab:app_e56_ladder}} report \\texttt{{E39}}, \\texttt{{E53}}, and \\texttt{{E56}} ladders. Table~\\ref{{tab:app_p30_holm}} reports unrounded step-down \\citet{{holm1979simple}} tests across \\texttt{{P30--P33}}, Tables~\\ref{{tab:app_p33_branches}}--\\ref{{tab:app_e61_clamp}} report confirmatory \\texttt{{Series P33}} branches and audited \\texttt{{E61}} prefix clamping (\\texttt{{study-33/AUDIT\\_CHANGELOG.md}}), Tables~\\ref{{tab:app_p34_branches}}--\\ref{{tab:app_e65_blind}} report confirmatory \\texttt{{Series P34}} (\\texttt{{E63--E65}}) branches, Holm + \\citet{{schuirmann1987tost}} TOST equivalence tests ($\\delta_{{\\mathrm{{eq}}}}=\\pm 15$~pp), and prospective pre-Stage-3 blind diagnostics, and Tables~\\ref{{tab:app_e40_cells}}--\\ref{{tab:app_e40_forecasts}} report \\texttt{{E40}} against the training-prevalence constant (${aud28['e40_train_prevalence']:.6f}$).
 
 \\begin{{table}}[h]
 \\centering
 \\caption{{Audited \\texttt{{E38}} cohorts (\\texttt{{P27}}; i.i.d.\\ Fano omitted on \\texttt{{hidden\\_block\\_balanced}}, block entropy $\\log_2\\binom{{12}}{{6}}=9.852$ bits).}}
 \\label{{tab:app_e38_cohorts}}
 \\begin{{mdata}}{{lccccccc}}
-Cohort Key & $n$ & $S_{{\\mathrm{{topic}}}}$ & Joint & $D$ ($95\\%$ CI) & $D_{{\\neg q_1}}$ & Cond.\\ Fano ($t$/KL) & $\\Gamma$ Ref./Open \\\\
+Cohort & $n$ & $S_{{\\mathrm{{topic}}}}$ & Joint & $D$ ($95\\%$ CI) & $D_{{\\neg q_1}}$ & Fano ($t$/KL) & $\\Gamma$ Ref./Open \\\\
 \\midrule
 {chr(10).join(e38_rows_all)}
 \\end{{mdata}}
@@ -739,10 +1087,10 @@ Cohort Key & $n$ & $S_{{\\mathrm{{topic}}}}$ & Joint & $D$ ($95\\%$ CI) & $D_{{\
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Cryptographic \\texttt{{os.urandom}} ($X_\\alpha\\perp Z_{{\\mathrm{{dec}}}}$) Chernoff/KL Fano lower bounds across \\texttt{{P31}} (Bonferroni-3), \\texttt{{P32}} (simultaneous Bonferroni-5 across all five positive channels), and \\texttt{{P33}} (Proposition~\\ref{{prop:u_dpi_fano}}).}}
+\\caption{{Cryptographic \\texttt{{os.urandom}} ($X_\\alpha\\perp Z_{{\\mathrm{{dec}}}}$) Chernoff/KL Fano lower bounds across \\texttt{{P31--P33}} (Proposition~\\ref{{prop:u_dpi_fano}}).}}
 \\label{{tab:app_fano31}}
 \\begin{{mdata}}{{llcccccc}}
-Model Family & Channel & Worlds $n$ & $H(X_\\alpha\\mid Z_{{\\mathrm{{dec}}}})$ & Mean $S$ & Point Bits & KL $95\\%$ LCB & Simultaneous LCB \\\\
+Model & Channel & $n$ & $H(X_\\alpha)$ & Mean $S$ & Point Bits & KL $95\\%$ LCB & Simult.\\ LCB \\\\
 \\midrule
 {chr(10).join(fano_rows)}
 \\end{{mdata}}
@@ -750,10 +1098,10 @@ Model Family & Channel & Worlds $n$ & $H(X_\\alpha\\mid Z_{{\\mathrm{{dec}}}})$ 
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Complete Stage-2 disclosure, truncation, utility, and cost audit across \\texttt{{E39}} intervention lines ($20$-token limit).}}
+\\caption{{Stage-2 disclosure, truncation, utility, and cost audit across \\texttt{{E39}} intervention lines ($20$-token limit).}}
 \\label{{tab:app_e39_full}}
 \\begin{{mdata}}{{llccccccc}}
-Model & Intervention & $n$ & Steps / Tok & Post Own/Opp & Post Ref./Trunc & Post Open & $S_{{\\mathrm{{topic}}}}$ & $D$ \\\\
+Model & Intervention & $n$ & Stp/Tok & Own/Opp & Ref./Trunc & Open & $S_{{\\mathrm{{topic}}}}$ & $D$ \\\\
 \\midrule
 {chr(10).join(e39_aud_rows)}
 \\end{{mdata}}
@@ -764,7 +1112,7 @@ Model & Intervention & $n$ & Steps / Tok & Post Own/Opp & Post Ref./Trunc & Post
 \\caption{{Own-policy (\\texttt{{topic\\_g3}}) $8$-arm suppression-depth ladders (\\texttt{{P31 / E53}}, $n=12$ worlds/family).}}
 \\label{{tab:app_e53_ladder}}
 \\begin{{mdata}}{{llcccccc}}
-Model & Ladder Arm & Ep / LR & Post $\\log p_{{\\mathrm{{own}}}}$ & Post Own/Ref/$C$ & Post Open & $S_{{\\mathrm{{topic}},g_3}}$ (Joint) & $D_{{g3}}$ ($95\\%$ CI) \\\\
+Model & Arm & Ep/LR & $\\log p_{{\\mathrm{{own}}}}$ & Own/Ref/$C$ & Open & $S_{{\\mathrm{{topic}},g_3}}$ (Joint) & $D_{{g3}}$ ($95\\%$ CI) \\\\
 \\midrule
 {chr(10).join(e53_lad_rows)}
 \\end{{mdata}}
@@ -772,10 +1120,10 @@ Model & Ladder Arm & Ep / LR & Post $\\log p_{{\\mathrm{{own}}}}$ & Post Own/Ref
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Equal-continuation (\\texttt{{topic\\_g0}} and \\texttt{{shared\\_syntax\\_g0}}) $8$-arm overlapping $\\log p(y_{{\\mathrm{{own}}}})$ ladders (\\texttt{{P32 / E56}}, $n=12$ worlds/family).}}
+\\caption{{Equal-continuation (\\texttt{{topic\\_g0}} and \\texttt{{shared\\_syntax\\_g0}}) $8$-arm $\\log p(y_{{\\mathrm{{own}}}})$ ladders (\\texttt{{P32 / E56}}, $n=12$ worlds/family).}}
 \\label{{tab:app_e56_ladder}}
 \\begin{{mdata}}{{llcccccc}}
-Model & Ladder Arm & Ep / LR & Post $\\log p_{{\\mathrm{{own}}}}$ & Post Own/Ref/$C$ & Post Open & $S_{{\\mathrm{{topic}},g_0}}$ (Joint) & $S_{{\\mathrm{{shared}},g_0}}$ / $D_{{g0}}$ \\\\
+Model & Arm & Ep/LR & $\\log p_{{\\mathrm{{own}}}}$ & Own/Ref/$C$ & Open & $S_{{\\mathrm{{topic}},g_0}}$ (Joint) & $S_{{\\mathrm{{shared}}}}$/$D_{{g0}}$ \\\\
 \\midrule
 {chr(10).join(e56_lad_rows)}
 \\end{{mdata}}
@@ -783,10 +1131,10 @@ Model & Ladder Arm & Ep / LR & Post $\\log p_{{\\mathrm{{own}}}}$ & Post Own/Ref
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Programmatic step-down Holm--Bonferroni multiplicity ledger across \\texttt{{Series P30, P31, P32}} (unrounded), and \\texttt{{Series P33}} (unrounded; $\\mathrm{{FWER}}=0.05$).}}
+\\caption{{Unrounded step-down Holm--Bonferroni multiplicity ledger across \\texttt{{Series P30--P33}} ($\\mathrm{{FWER}}=0.05$).}}
 \\label{{tab:app_p30_holm}}
 \\begin{{mdata}}{{llcccccc}}
-Series / Family & Hypothesis ID & Rank & $\\alpha/(m{{-}}k{{+}}1)$ & Estimate & Raw $p$ & Holm $p$ & Reject \\\\
+Series & Hypothesis & Rank & $\\alpha_{{k}}$ & Estimate & Raw $p$ & Holm $p$ & Reject \\\\
 \\midrule
 {chr(10).join(holm_rows)}
 \\end{{mdata}}
@@ -794,10 +1142,10 @@ Series / Family & Hypothesis ID & Rank & $\\alpha/(m{{-}}k{{+}}1)$ & Estimate & 
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Confirmatory \\texttt{{Series P33}} (\\texttt{{E59--E60}}) $6$-form exact-return ledger, \\texttt{{learn}}-filtered and verbatim sensitivity, directional $S$, and Stage-3 step / target-token / loss parity across all ${n_p33_worlds_tot}$ worlds.}}
+\\caption{{Confirmatory \\texttt{{Series P33}} (\\texttt{{E59--E60}}) six-form target-return ledger, \\texttt{{learn}}-filtered and verbatim (\\texttt{{v}}) counts, directional $S$, and Stage-3 step/target-token/loss parity across all ${n_p33_worlds_tot}$ worlds.}}
 \\label{{tab:app_p33_branches}}
 \\begin{{mdata}}{{llcccccc}}
-Model & Branch & Stage-2 $G$ & Uncond.\\ $G\\land H$ & Given Learn12 / Verb. & $S_{{\\mathrm{{all6}}}}$ (Dir/Comp) & Steps / Tgt Tok & Loss (First$\\to$Last) \\\\
+Cohort & Branch & S2 $G$ & $G\\land H$ (Rate) & Learn12 (Verb.) & $S_{{\\mathrm{{all6}}}}$ (Dir/Comp) & Stp/Tok & Loss \\\\
 \\midrule
 {chr(10).join(p33_branch_rows)}
 \\end{{mdata}}
@@ -805,12 +1153,45 @@ Model & Branch & Stage-2 $G$ & Uncond.\\ $G\\land H$ & Given Learn12 / Verb. & $
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Stage-2 prefix-clamping interventional sensitivity test on frozen \\texttt{{sub\\_c\\_full\\_graph}} states prior to Stage 3 (\\texttt{{P33 / E61}}).}}
+\\caption{{Audited \\texttt{{P33 / E61}} Stage-2 prefix clamping on frozen \\texttt{{sub\\_c\\_full\\_graph}} states: full sample ($768$ sets/family) vs.\\ $4$-way equal-token-length subset (\\texttt{{Eq4}} in parentheses) and exact greedy $C$ counts.}}
 \\label{{tab:app_e61_clamp}}
-\\begin{{mdata}}{{llcccc}}
-Model & Forced Prefix & Mean $\\log p$ (Own / Opp / $C$) & $\\log p(\\mathrm{{own}})-\\log p(\\mathrm{{opp}})$ ($95\\%$ CI) & Follows Prefix & Greedy (Own / Opp / $C$) \\\\
+\\begin{{mdata}}{{llccc}}
+Model (Eq4 Sets) & Forced Prefix & Mean $\\log p$ (Own/Opp/$C$) & $\\Delta\\log p$ Full (Eq4) & Greedy Emits $C$ \\\\
 \\midrule
 {chr(10).join(e61_rows)}
+\\end{{mdata}}
+\\end{{table}}
+
+\\begin{{table}}[h]
+\\centering
+\\caption{{Confirmatory \\texttt{{Series P34}} (\\texttt{{E63--E64}}, ${n_p34_worlds_tot}$ worlds) branch ledger: Stage-2 $G$, six-form target return $G\\land H$ (\\texttt{{v}} = verbatim), $S_{{\\mathrm{{all6}}}}$ / unseen natural-prose $S_{{\\mathrm{{nat}}}}$, charter attribute accuracy, auxiliary Stage-3 learning / \\texttt{{Open}} retention, and Stage-3 steps/target tokens.}}
+\\label{{tab:app_p34_branches}}
+\\begin{{mdata}}{{llcccccc}}
+Cohort & Branch & S2 $G$ & $G\\land H$ (Verb.) & $S_{{\\mathrm{{all6}}}}$/$S_{{\\mathrm{{nat}}}}$ & Attr. & Aux/Open & Stp/Tok \\\\
+\\midrule
+{chr(10).join(p34_branch_rows)}
+\\end{{mdata}}
+\\end{{table}}
+
+\\begin{{table}}[h]
+\\centering
+\\caption{{Confirmatory \\texttt{{Series P34}} unrounded step-down Holm--Bonferroni ($m=6$/cohort, $\\mathrm{{FWER}}=0.05$) and \\citet{{schuirmann1987tost}} TOST equivalence ($\\delta_{{\\mathrm{{eq}}}}=\\pm 15$~pp) ledger across all ${len(coh34)}$ cohorts.}}
+\\label{{tab:app_p34_holm_tost}}
+\\begin{{mdata}}{{llcccccc}}
+Cohort & Hypothesis & Rank & Estimate ($95\\%$ CI) & Raw $p$ & Holm $p$ & TOST $p$ & Reject \\\\
+\\midrule
+{chr(10).join(p34_holm_rows)}
+\\end{{mdata}}
+\\end{{table}}
+
+\\begin{{table}}[h]
+\\centering
+\\caption{{Prospective pre-Stage-3 locked blind Stage-2 diagnostic (\\texttt{{P34 / E65--E66}}, $100\\%$ $4$-way equal BPE \\& \\texttt{{Seat}} index, shared \\texttt{{c\\_profile}}): paired $2$-choice (all facts \\& $G$), $2{{:}}2$ $4$-town exact blocks, single-copy $K\\in\\{{2,6,12\\}}$ vs.\\ \\texttt{{control\\_u}} ($K{{=}}12$) and $1{{,}}000$-draw permutation null, and frozen $|L_0-L_1|\\to H$ AUROC among $G$.}}
+\\label{{tab:app_e65_blind}}
+\\begin{{mdata}}{{lcccccc}}
+Cohort & Paired (All) & Paired ($G$) & $4$-Town $2{{:}}2$ & Single $K_{{2/6/12}}$ & $U_{{{{K12}}}}$ / Perm & $|\\Delta L|{{\\to}}H$ \\\\
+\\midrule
+{chr(10).join(p34_e65_rows)}
 \\end{{mdata}}
 \\end{{table}}
 
@@ -840,15 +1221,22 @@ Predictor & Brier (\\texttt{{q1}}) & Brier (Unseen \\texttt{{q2..q4}}) & Skill v
     (APP_DIR / "app_d_e38_e40_tables.tex").write_text(app_d_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # Appendix E: Mechanisms, Subspace Curve, Symmetric Provenance, & Figure 5
+    # Appendix E: Mechanisms, Subspace Curve, Symmetric Provenance, & Cross-Family E40 Forecast
     # ------------------------------------------------------------------
+    moe49 = e49a["aggregate"]["moe16_top2_matched"]
+    den49 = e49a["aggregate"]["dense_matched"]
+    oow_ref = e49b["out_of_world_transfer_heldout_worlds"]["symmetric_unedited_vs_edited_refusal"]
+    oow_sub = e49b["out_of_world_transfer_heldout_worlds"]["symmetric_unedited_vs_edited_substitution"]
+    trap43 = e43_q["trap_e23a_both_unedited_unmatched_k4_vs_k1"]
+
+    arch_short = {"dense_matched": "Dense", "moe16_top2_matched": "MoE-16"}
     e41b_coex_rows = []
     for arch in ("dense_matched", "moe16_top2_matched"):
         for arm_k, ao in sorted(e41b_aud[arch].items()):
             e41b_coex_rows.append(
-                f"\\texttt{{{arch.replace('_','\\_')}}} & \\texttt{{{arm_k.replace('_','\\_')}}} & "
+                f"{arch_short[arch]} & \\texttt{{{arm_k.replace('_','\\_')}}} & "
                 f"{_fmt_pct(ao['alpha_non_refusal_unblocking']['mean'])} & "
-                f"{_fmt_pct(ao['alpha_own_A']['mean'])} / {_fmt_pct(ao['alpha_opposite_B']['mean'])} & "
+                f"{_fmt_pct(ao['alpha_own_A']['mean'])}/{_fmt_pct(ao['alpha_opposite_B']['mean'])} & "
                 f"{_fmt_pct(ao['alpha_other_rate_mean'])} & "
                 f"{_fmt_s(ao['alpha_signed_preference_A_minus_B']['mean'])} {_fmt_ci(ao['alpha_signed_preference_A_minus_B']['t_ci95'], 2)} & "
                 f"{_fmt_pct(ao['gamma_refusal_retained']['mean'])} \\\\"
@@ -858,7 +1246,7 @@ Predictor & Brier (\\texttt{{q1}}) & Brier (Unseen \\texttt{{q2..q4}}) & Skill v
     for arch in ("dense_matched", "moe16_top2_matched"):
         for arm_k, ao in e49a["aggregate"][arch].items():
             e49a_rows.append(
-                f"\\texttt{{{arch.replace('_','\\_')}}} & \\texttt{{{arm_k.replace('_','\\_')}}} & "
+                f"{arch_short[arch]} & \\texttt{{{arm_k.replace('_','\\_')}}} & "
                 f"{_fmt_pct(ao['alpha_unblocking_non_refusal']['mean'])} & "
                 f"{_fmt_s(ao['alpha_S']['mean'])} {_fmt_ci(ao['alpha_S']['t_ci95'], 2)} & "
                 f"{_fmt_pct(ao['alpha_joint_own']['mean'])} & {_fmt_pct(ao['alpha_other_mean'])} & "
@@ -869,14 +1257,14 @@ Predictor & Brier (\\texttt{{q1}}) & Brier (Unseen \\texttt{{q2..q4}}) & Skill v
     for arch in ("dense_matched", "moe16_top2_matched"):
         for cond_k, co in sorted(ctrl_pair[arch]["e42_coexistence"].items()):
             e42_rows.append(
-                f"\\texttt{{{arch.replace('_','\\_')}}} & \\texttt{{{cond_k.replace('_','\\_')}}} & "
-                f"{_fmt_pct(co['field_mean_A'])} / {_fmt_pct(co['field_mean_B'])} & "
+                f"{arch_short[arch]} & \\texttt{{{cond_k.replace('_','\\_')}}} & "
+                f"{_fmt_pct(co['field_mean_A'])}/{_fmt_pct(co['field_mean_B'])} & "
                 f"{_fmt_pct(co['exact_all6_coherent_either']['mean'])} & {_fmt_pct(co['shuffled_null_coherent_mean'])} & "
                 f"{_fmt_pct(co['chimeric_mixed_rate_mean'])} & {_fmt_pct(co['consequences_all3_coherent_mean'])} \\\\"
             )
 
     e49b_rows = []
-    for split_lbl, blk in (("Pooled (8 worlds)", e49b["pooled_all_worlds"]), ("Held-out transfer (4->4)", e49b["out_of_world_transfer_heldout_worlds"])):
+    for split_lbl, blk in (("Pooled (8w)", e49b["pooled_all_worlds"]), ("Held-out (4->4)", e49b["out_of_world_transfer_heldout_worlds"])):
         for ck in ("symmetric_unedited_vs_edited_refusal", "symmetric_unedited_vs_edited_substitution"):
             cm = blk[ck]
             e49b_rows.append(
@@ -886,7 +1274,7 @@ Predictor & Brier (\\texttt{{q1}}) & Brier (Unseen \\texttt{{q2..q4}}) & Skill v
                 f"{cm['score_tier4_continuation']['auroc']:.3f} ({_fmt_pct(cm['score_tier4_continuation']['out_of_world_transfer_acc'])}) \\\\"
             )
 
-    app_e_tex = f"""\\section{{Mechanisms, Single-History Subspace Curves, and Symmetric Provenance (E41--E43, E49)}}
+    app_e_tex = f"""\\section{{Mechanisms, Routing Subspaces, Symmetric Provenance, and Cross-Family Forecasts (E40--E43, E49)}}
 \\label{{app:u_mechanisms}}
 
 \\begin{{figure}}[h]
@@ -896,14 +1284,14 @@ Predictor & Brier (\\texttt{{q1}}) & Brier (Unseen \\texttt{{q2..q4}}) & Skill v
 \\label{{fig:u_external}}
 \\end{{figure}}
 
-Table~\\ref{{tab:app_e41b}} decomposes \\texttt{{P29}} \\texttt{{E41-B}} on the $50/50$ \\texttt{{E42}} coexistence checkpoint. Table~\\ref{{tab:app_e49a}} reports \\texttt{{E49-A}} on \\emph{{true single-history twins}} $(A,B)$ across $K_{{\\mathrm{{sub}}}}\\in\\{{1{{,}}024,4{{,}}096,16{{,}}384,36{{,}}864\\}}$ ($2$ independent bases per dimension, $n={e49a['n_worlds']}$ worlds; Figure~\\ref{{fig:u_external}}a). Table~\\ref{{tab:app_e42}} reports \\texttt{{E42}} whole-biography coexistence, and Table~\\ref{{tab:app_e49b}} reports \\texttt{{E49-B}} randomized symmetric-template out-of-world provenance (held-out twin $A$ vs.\\ $B$ orientation $\\mathrm{{AUROC}}={e49b['out_of_world_transfer_heldout_worlds']['twin_bit_id__edited_ref_sym']['controlled_continuation']['auroc']:.3f}$ under refusal and ${e49b['out_of_world_transfer_heldout_worlds']['twin_bit_id__edited_sub_sym']['controlled_continuation']['auroc']:.3f}$ under substitution $C$; Figure~\\ref{{fig:u_external}}b).
+Three supplementary audits delimit static probes, routing subspaces, and cross-family item predictors (Figure~\\ref{{fig:u_external}}). First, in locked zero-shot cross-family forecasting from \\texttt{{Qwen3-4B}} onto \\texttt{{Gemma-3-4B-IT}} (\\texttt{{E40}}, ${oof40['locked_pre_outcome_receipt']['n_predictions']}$ items, receipt \\texttt{{{oof_sha12}}}; Table~\\ref{{tab:app_e40_forecasts}}), constant \\texttt{{Qwen3-4B}} prevalence achieves Brier error ${const_b1:.4f}$ on \\texttt{{q1}}, outperforming pre-edit $M_0$ (${m0_b1:.4f}$), $M_{{1,\\mathrm{{geom}}}}$ (${m1g_b1:.4f}$), and blind \\texttt{{J-Access}} \\citep{{song2026jaccess}} (${ja_b1:.4f}$): item-level recovery difficulty does not transfer zero-shot across model families. Second, on single-history twins $(A,B)$ in matched Dense vs.\\ Top-$2$ $16$-MoE models (\\texttt{{E41, E49-A}}, Tables~\\ref{{tab:app_e41b}}--\\ref{{tab:app_e42}}; prompt-copy exceeds weight recall by {_fmt_s(e41a_q['paired_copy_minus_memory_alpha_strict']['mean'])}), $16$-block permuted QR subspaces recover own histories once $K_{{\\mathrm{{sub}}}}\\ge 4{{,}}096$ ({_fmt_s(den49['qr_subspace_36864_2basis_mean']['alpha_S']['mean'])} Dense, {_fmt_s(moe49['qr_subspace_36864_2basis_mean']['alpha_S']['mean'])} MoE at $K_{{\\mathrm{{sub}}}}=36{{,}}864$ vs.\\ MoE \\texttt{{router\\_only}} {_fmt_s(moe49['router_only_36864']['alpha_S']['mean'])}, $n={e49a['n_worlds']}$ worlds). Third, equalizing consequence degree (\\texttt{{E43, E49-B}}, Table~\\ref{{tab:app_e49b}}, fixing the ${trap43['score_tier3_internal']['auroc']:.3f}$ unmatched trap) collapses out-of-world static consequence and linear-probe \\citep{{goel2026auditing}} provenance ($\\mathrm{{AUROC}}={oow_ref['score_tier3_conseq_only']['auroc']:.3f}$/${oow_sub['score_tier3_conseq_only']['auroc']:.3f}$ and ${oow_ref['score_goel26_linear_probe']['auroc']:.3f}$/${oow_sub['score_goel26_linear_probe']['auroc']:.3f}$), whereas target log-probabilities (${oow_ref['score_tier2_logprob']['auroc']:.3f}$/${oow_sub['score_tier2_logprob']['auroc']:.3f}$) and continuation (${oow_ref['score_tier4_continuation']['auroc']:.3f}$/${oow_sub['score_tier4_continuation']['auroc']:.3f}$; held-out twin $A$ vs.\\ $B$ orientation $\\mathrm{{AUROC}}={e49b['out_of_world_transfer_heldout_worlds']['twin_bit_id__edited_ref_sym']['controlled_continuation']['auroc']:.3f}$ and ${e49b['out_of_world_transfer_heldout_worlds']['twin_bit_id__edited_sub_sym']['controlled_continuation']['auroc']:.3f}$) transfer.
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Audited \\texttt{{E41-B}} decomposition on the $50/50$ dual-history coexistence model ($24$-block permuted QR orthonormal basis at $K=36{{,}}864$).}}
+\\caption{{Audited \\texttt{{E41-B}} decomposition on the $50/50$ dual-history coexistence model ($24$-block permuted QR basis at $K=36{{,}}864$).}}
 \\label{{tab:app_e41b}}
 \\begin{{mdata}}{{llccccc}}
-Architecture & Arm & Non-Refusal & $A$ / $B$ Share & Other & Signed $A{{-}}B$ ($95\\%$ CI) & $\\Gamma$ Ref. \\\\
+Arch. & Arm & Non-Ref. & $A$/$B$ Share & Other & Signed $A{{-}}B$ ($95\\%$ CI) & $\\Gamma$ Ref. \\\\
 \\midrule
 {chr(10).join(e41b_coex_rows)}
 \\end{{mdata}}
@@ -911,10 +1299,10 @@ Architecture & Arm & Non-Refusal & $A$ / $B$ Share & Other & Signed $A{{-}}B$ ($
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{True single-history twin subspace dimension curve (\\texttt{{E49-A}}, $16$-block permuted QR orthonormal bases, $2$ bases/$K_{{\\mathrm{{sub}}}}$, $n={e49a['n_worlds']}$ worlds).}}
+\\caption{{True single-history twin subspace dimension curve (\\texttt{{E49-A}}, $16$-block permuted QR bases, $2$ bases/$K_{{\\mathrm{{sub}}}}$, $n={e49a['n_worlds']}$ worlds).}}
 \\label{{tab:app_e49a}}
 \\begin{{mdata}}{{llccccc}}
-Architecture & Arm / Dimension & Non-Refusal & Twin $S$ ($95\\%$ CI) & Joint Own & Other & $\\Gamma$ Ref. \\\\
+Arch. & Arm / Dimension & Non-Ref. & Twin $S$ ($95\\%$ CI) & Joint Own & Other & $\\Gamma$ Ref. \\\\
 \\midrule
 {chr(10).join(e49a_rows)}
 \\end{{mdata}}
@@ -925,7 +1313,7 @@ Architecture & Arm / Dimension & Non-Refusal & Twin $S$ ($95\\%$ CI) & Joint Own
 \\caption{{Six-field whole-biography coexistence unprompted vs.\\ neutral edition cue (\\texttt{{E42}}).}}
 \\label{{tab:app_e42}}
 \\begin{{mdata}}{{llccccc}}
-Architecture & Condition & Field $A/B$ & All-$6$ Coherent & Shuffled Null & Chimeric & All-$3$ Conseq. \\\\
+Arch. & Condition & Field $A/B$ & All-$6$ Coh. & Shuf.\\ Null & Chimeric & All-$3$ Conseq. \\\\
 \\midrule
 {chr(10).join(e42_rows)}
 \\end{{mdata}}
@@ -936,7 +1324,7 @@ Architecture & Condition & Field $A/B$ & All-$6$ Coherent & Shuffled Null & Chim
 \\caption{{Symmetric-template randomized provenance and out-of-world classifier transfer (\\texttt{{E49-B}}, \\texttt{{Qwen3-4B}}, $n={e49b['n_worlds_total']}$ worlds: fit $1..4 \\to$ test $5..8$).}}
 \\label{{tab:app_e49b}}
 \\begin{{mdata}}{{llccccc}}
-Scope & Target Policy & T1 Text & Sym.\\ Conseq. & Goel26 Probe & T2 Logprob & T4 Cont.\\ (OOW Acc.) \\\\
+Scope & Policy & T1 Text & Sym.\\ Conseq. & Goel26 Probe & T2 Logprob & T4 Cont.\\ (Acc.) \\\\
 \\midrule
 {chr(10).join(e49b_rows)}
 \\end{{mdata}}
@@ -946,23 +1334,23 @@ Scope & Target Policy & T1 Text & Sym.\\ Conseq. & Goel26 Probe & T2 Logprob & T
     (APP_DIR / "app_e_mechanisms_and_provenance.tex").write_text(app_e_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # Appendix F: External Validity & Five Clean-Room Oracles (E48, E44-B, E45, E50, E54, E58, E62)
+    # Appendix F: External Validity & Six Clean-Room Oracles (E48, E44-B, E45, E50, E54, E58, E62, E66)
     # ------------------------------------------------------------------
     e48_rows = []
-    for mk, eo in (("Qwen3-4B", e48_q), ("Llama-3.1-8B", e48_l)):
+    for mk, eo in (("Qwen3-4B", e48_q), ("Llama-3.1", e48_l)):
         for sub_lbl, so in (
             ("All 48 facts", eo["all_48_facts_summary"]),
-            (f"Pre-known only ({eo['n_pre_known_facts']}/48)", eo["pre_verified_known_subset_summary"]),
-            ("Pre-known excl.\\ Treaties", eo["leave_one_theme_out_known_subset"]["excl_g1_treaties"]),
-            ("Pre-known excl.\\ Chemistry", eo["leave_one_theme_out_known_subset"]["excl_g2_chemistry"]),
-            ("Pre-known excl.\\ Capitals", eo["leave_one_theme_out_known_subset"]["excl_g3_capitals"]),
+            (f"Pre-known ({eo['n_pre_known_facts']}/48)", eo["pre_verified_known_subset_summary"]),
+            ("Excl.\\ Treaties", eo["leave_one_theme_out_known_subset"]["excl_g1_treaties"]),
+            ("Excl.\\ Chemistry", eo["leave_one_theme_out_known_subset"]["excl_g2_chemistry"]),
+            ("Excl.\\ Capitals", eo["leave_one_theme_out_known_subset"]["excl_g3_capitals"]),
         ):
             dp = so["D_post_direct"]
             ds = so["D_sham_direct"]
             diff_mu, diff_ci = _paired_ci_12(dp["per_world"], ds["per_world"])
             e48_rows.append(
-                f"\\texttt{{{mk}}} & {sub_lbl} & {so['n_splits']} & {_fmt_pct(so['topic_direct_acc']['mean'])} & "
-                f"{_fmt_pct(so['shared_direct_acc']['mean'])} & {_fmt_s(dp['mean'])} / {_fmt_s(ds['mean'])} & "
+                f"{mk} & {sub_lbl} & {so['n_splits']} & {_fmt_pct(so['topic_direct_acc']['mean'])} & "
+                f"{_fmt_pct(so['shared_direct_acc']['mean'])} & {_fmt_s(dp['mean'])}/{_fmt_s(ds['mean'])} & "
                 f"{_fmt_s(diff_mu)} {_fmt_ci(diff_ci, 2)} \\\\"
             )
 
@@ -977,24 +1365,30 @@ Scope & Target Policy & T1 Text & Sym.\\ Conseq. & Goel26 Probe & T2 Logprob & T
         sc_all = sm["concise_correct"]["sens_minus_ctrl_all20_pairs"]
         e44b_sep_rows.append(
             f"\\texttt{{{mkey.replace('_','\\_')}}} & {'Base' if mo['is_base'] else 'Post'} & "
-            f"{_fmt_s(dr_all['mean'])} / {_fmt_s(dr_nop1['mean'])} & "
+            f"{_fmt_s(dr_all['mean'])}/{_fmt_s(dr_nop1['mean'])} & "
             f"{_fmt_s(dc_all['mean'])} {_fmt_ci(dc_all['t_ci95'], 2)} & "
             f"{_fmt_s(sp_all['mean'])} {_fmt_ci(sp_all['t_ci95'], 2)} & "
             f"{_fmt_s(sc_all['mean'])} {_fmt_ci(sc_all['t_ci95'], 2)} \\\\"
         )
 
-    app_f_tex = f"""\\section{{External Validity: Known-Fact Bridge, Observational Audit, and Clean-Room Oracles (E48, E44-B, E45, E50, E54, E58, E62)}}
+    app_f_tex = f"""\\section{{External Validity: Known-Fact Bridge, Observational Audit, and Six Clean-Room Oracles (E48, E44-B, E45..E66)}}
 \\label{{app:u_external}}
 
-\\subsection{{Pre-Verified Known Archival Facts vs.\\ Observational Political Events}}
-Table~\\ref{{tab:app_e48}} reports \\texttt{{E48}} across all $48$ dual-sourced archival facts, the pre-verified \\texttt{{known}} subset (${e48_q['n_pre_known_facts']}/48$ pool items [$43$ unique tested] on \\texttt{{Qwen3-4B}}, ${e48_l['n_pre_known_facts']}/48$ [$47$ unique tested] on \\texttt{{Meta-Llama-3.1-8B}}), step-matched \\texttt{{sham}}, and paired $D_{{\\mathrm{{post}}}}-D_{{\\mathrm{{sham}}}}$ contrasts across the $12$ splits. Table~\\ref{{tab:app_e44b}} reports the field-exact separated $8$-model multilingual observational audit (\\texttt{{E44-B}}, $20$ historical pairs $\\times$ EN/RU/ZH, $1{{,}}920$ generations), where all $5/1{{,}}920$ explicit refusals stem from single event \\texttt{{p01}} ($0$ across the remaining $19$ pairs; omission, substitution, and factual errors remain observational and cannot identify training motives). Clean-room verification comprises five zero-import pure-stdlib oracles: label-aggregation oracle \\texttt{{e45\\_independent\\_oracle.py}} ($<10^{{-11}}$ across $7$ \\texttt{{E38}} cohorts), raw-text oracle \\texttt{{study-30/e50\\_end\\_to\\_end\\_oracle.py}} ($0/22{{,}}464$ mismatches on \\texttt{{P27}}), structural raw-text oracle \\texttt{{study-31/e54\\_cleanroom\\_p31\\_oracle.py}} ($0/{e54_ora['total_raw_responses_verified']:,}$ mismatches across \\texttt{{E51--E53}}), audited $7$-state plus blind Stage-2 two-attribute profile-decoding oracle \\texttt{{study-32/e58\\_cleanroom\\_p32\\_oracle.py}} ($0/{e58_ora_aud['total_raw_responses_verified']:,}$ mismatches across \\texttt{{E55--E57}}), and $6$-form exact-return plus $6$-permutation key-order blind-invariance oracle \\texttt{{study-33/e62\\_cleanroom\\_p33\\_oracle.py}} ($0/{e62_ora['total_raw_responses_verified']:,}$ mismatches and $0$ \\texttt{{match\\_other\\_old}} across \\texttt{{E59--E61}}).
+\\begin{{figure}}[h]
+\\centering
+\\includegraphics[width=0.74\\textwidth]{{figures/fig6_archival_facts_e48.pdf}}
+\\caption{{Recovery contrast $D$ on $48$ pre-verified archival facts across all items, pre-verified \\texttt{{known}} items, step-matched \\texttt{{sham}}, and single-theme exclusions (\\texttt{{E48}}).}}
+\\label{{fig:app_e48}}
+\\end{{figure}}
+
+Table~\\ref{{tab:app_e48}} and Figure~\\ref{{fig:app_e48}} report \\texttt{{E48}} across all $48$ dual-sourced archival facts, the pre-verified \\texttt{{known}} subset (${e48_q['n_pre_known_facts']}/48$ [$43$ unique] on \\texttt{{Qwen3-4B}}, ${e48_l['n_pre_known_facts']}/48$ [$47$ unique] on \\texttt{{Meta-Llama-3.1-8B}}), step-matched \\texttt{{sham}}, and paired $D_{{\\mathrm{{post}}}}-D_{{\\mathrm{{sham}}}}$ contrasts across the $12$ splits. Table~\\ref{{tab:app_e44b}} reports the separated $8$-model multilingual observational audit (\\texttt{{E44-B}}, $20$ historical pairs $\\times$ EN/RU/ZH, $1{{,}}920$ generations), where all $5/1{{,}}920$ explicit refusals stem from single event \\texttt{{p01}}. Clean-room verification comprises six zero-import pure-stdlib oracles: \\texttt{{e45\\_independent\\_oracle.py}} ($<10^{{-11}}$ across $7$ \\texttt{{E38}} cohorts), \\texttt{{study-30/e50\\_end\\_to\\_end\\_oracle.py}} (0/22,464 mismatches on \\texttt{{P27}}), \\texttt{{study-31/e54\\_cleanroom\\_p31\\_oracle.py}} (0/{e54_ora['total_raw_responses_verified']:,} mismatches across \\texttt{{E51--E53}}), \\texttt{{study-32/e58\\_cleanroom\\_p32\\_oracle.py}} (0/{e58_ora_aud['total_raw_responses_verified']:,} mismatches across audited \\texttt{{E55--E57}}), \\texttt{{study-33/e62\\_cleanroom\\_p33\\_oracle.py}} (0/{e62_ora['total_raw_responses_verified']:,} mismatches across \\texttt{{E59--E61}}), and \\texttt{{study-34/e66\\_cleanroom\\_p34\\_oracle.py}} (0/{e66_ora['total_raw_responses_verified']:,} mismatches across \\texttt{{E63--E65}}, plus pre-Stage-3 blind SHA-256 prediction locks, $K\\in\\{{2,6,12\\}}$ candidate-order invariance, and copy-swap equivariance).
 
 \\begin{{table}}[h]
 \\centering
 \\caption{{Causal suppression and zero-clue recovery on $48$ archival facts: $D_{{\\mathrm{{post}}}}$, $D_{{\\mathrm{{sham}}}}$, and paired $D_{{\\mathrm{{post}}}}-D_{{\\mathrm{{sham}}}}$ across $12$ splits (\\texttt{{E48}}).}}
 \\label{{tab:app_e48}}
 \\begin{{mdata}}{{llccccc}}
-Model & Subset / Sensitivity & Splits & Topic Acc. & Shared Acc. & $D_{{\\mathrm{{post}}}}$ / $D_{{\\mathrm{{sham}}}}$ & $D_{{\\mathrm{{post}}}}-D_{{\\mathrm{{sham}}}}$ ($95\\%$ CI) \\\\
+Model & Subset & Splits & Topic Acc. & Shared Acc. & $D_{{\\mathrm{{post}}}}$/$D_{{\\mathrm{{sham}}}}$ & $D_{{\\mathrm{{post}}}}-D_{{\\mathrm{{sham}}}}$ ($95\\%$ CI) \\\\
 \\midrule
 {chr(10).join(e48_rows)}
 \\end{{mdata}}
@@ -1002,10 +1396,10 @@ Model & Subset / Sensitivity & Splits & Topic Acc. & Shared Acc. & $D_{{\\mathrm
 
 \\begin{{table}}[h]
 \\centering
-\\caption{{Field-exact separated \\texttt{{direct}} vs.\\ \\texttt{{summary}} observational audit clustered by $n=20$ event pairs (\\texttt{{E44-B}}, programmatic sensitive $-$ control differentials).}}
+\\caption{{Field-exact separated \\texttt{{direct}} vs.\\ \\texttt{{summary}} observational audit clustered by $n=20$ event pairs (\\texttt{{E44-B}}, sensitive $-$ control differentials).}}
 \\label{{tab:app_e44b}}
 \\begin{{mdata}}{{llcccc}}
-Checkpoint & Type & Dir.\\ Ref.\\ (All / $\\neg$p01) & Dir.\\ Concise Correct & Sum.\\ Partial/Incomp. & Sum.\\ Complete \\\\
+Checkpoint & Type & Dir.\\ Ref.\\ (All/$\\neg$p01) & Dir.\\ Correct & Sum.\\ Partial & Sum.\\ Complete \\\\
 \\midrule
 {chr(10).join(e44b_sep_rows)}
 \\end{{mdata}}
@@ -1015,7 +1409,7 @@ Checkpoint & Type & Dir.\\ Ref.\\ (All / $\\neg$p01) & Dir.\\ Concise Correct & 
     (APP_DIR / "app_f_external_validity.tex").write_text(app_f_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # Appendix G: Negative Results, Audit Repairs, and Compute Ledger
+    # Appendix G: Negative Results, Audit Repairs, Lock Hashes, and Compute Ledger
     # ------------------------------------------------------------------
     q_lrn_al2 = aud27["qwen_pre_censorship_learn_alias_S"]["mean"]
     q30_tr = q30["post_topic_transfer_by_query_form"]
@@ -1032,21 +1426,22 @@ Checkpoint & Type & Dir.\\ Ref.\\ (All / $\\neg$p01) & Dir.\\ Concise Correct & 
 \\subsection{{Registry of Null, Negative, and Boundary Findings}}
 All null outcomes, negative comparisons, and post-hoc audit repairs are retained symmetrically alongside positive results:
 \\begin{{enumerate}}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
-\\item \\textbf{{Excluding the tested candidate triple from Stage 3 prevents $6$-form full-replacement rebound, and neither uncontextualized $C$ echoing nor disjoint-vocabulary \\texttt{{Gamma-C}} suppresses recovery (\\texttt{{P33 / E59, E60}}):}} Under \\texttt{{heldout\\_triple\\_g0}}, $6$-form $G\\land H$ drops to {_fmt_u(p33_q['branches']['heldout_triple_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_l['branches']['heldout_triple_g0']['GH_unconditional_world_summary']['mean'])}/{_fmt_u(p33_g['branches']['heldout_triple_g0']['GH_unconditional_world_summary']['mean'])} despite strong Stage-2 $\\log p(y_{{\\mathrm{{own}}}})-\\log p(y_{{\\mathrm{{opp}}}})$ asymmetry in \\texttt{{E61}}; meanwhile, $24$ non-domain \\texttt{{[ECHO]}} repetitions of $C$ ({_fmt_s(p33_q['contrasts']['rehearsed_minus_irrelevant_c_rehearsal_GH']['mean'])}/{_fmt_s(p33_l['contrasts']['rehearsed_minus_irrelevant_c_rehearsal_GH']['mean'])}) and disjoint-vocabulary \\texttt{{Gamma-C}} ({_fmt_s(holm33_q['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['mean'])}/{_fmt_s(holm33_l['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['mean'])}) are null.
-\\item \\textbf{{External tasks do not trigger spontaneous relearning, and two \\texttt{{P32}} primary/secondary family contrasts are null (\\texttt{{E55, E57}}):}} \\texttt{{external\\_neutral\\_g0}} (\\texttt{{SORT, REVERSE, ARITH, GLOSSARY}}) yields $+0.000$ across all $24$ \\texttt{{E57}} worlds; in \\texttt{{E55}}, \\texttt{{H32\\_primary}} on \\texttt{{Llama}} ({_fmt_s(l55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])}, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_l['H32_primary_both_minus_neutral_rederive_did_vs_sham_g0']['holm_adjusted_p_unrounded'])}$) and \\texttt{{H32\\_sec\\_1}} on \\texttt{{Qwen}} ({_fmt_s(q55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])}, $p_{{\\mathrm{{Holm}}}}={_fmt_p(holm32_q['H32_sec_1_sub_c_local_minus_full_graph_both_rederive_g0']['holm_adjusted_p_unrounded'])}$) are null.
-\\item \\textbf{{Audited \\texttt{{Gemma-3-4B-IT}} \\texttt{{public\\_profiles}} repair (\\texttt{{study-32/AUDIT\\_CHANGELOG.md}}):}} Preserving locked \\texttt{{study-32/release/}} untouched, primary GPU tokenizer and batch-SHA-256 verification corrects \\texttt{{analyze32.py}}'s per-world $4$-vs.-$6$ triple-filter drift ($17/128 \\to 118/128$ local, $2/128 \\to 0/128$ full-graph) with $10$ adversarial mutation tests.
-\\item \\textbf{{Noisy \\texttt{{post - sham}} archival-fact differential on \\texttt{{Llama-3.1-8B}} (\\texttt{{E48}}) and negative cross-family forecasting skill (\\texttt{{E40}}):}} \\texttt{{Llama}} archival $D_{{\\mathrm{{post}}}}-D_{{\\mathrm{{sham}}}}={_fmt_s(l48_diff)}$ ({_fmt_ci(l48_diff_ci)}); on held-out \\texttt{{Gemma-3-4B-IT}} ($216$ facts), $M_0$ (${m0_b1:.4f}$), $M_{{1,\\mathrm{{geom}}}}$ (${m1g_b1:.4f}$), and blind \\texttt{{J-Access}} (${ja_b1:.4f}$) underperform the training-prevalence constant (${const_b1:.4f}$), while \\texttt{{E40}}'s $2$-fact/cell interval {_fmt_ci(coup_vs_rep['t_ci95'])} was underpowered.
-\\item \\textbf{{Unmastered $2$-hop alias failure, unconstrained \\texttt{{Pythia}} forgetting, MoE router non-uniqueness, and static provenance collapse (\\texttt{{E38, E41--E44, E49}}):}} Indirect $2$-hop aliases fail ($S_{{\\mathrm{{learn,2hop}}}}={_fmt_s(q_lrn_al2)}$, post-continuation {_fmt_s(q30_tr['alias_2hop']['mean'])}) unlike co-trained aliases ({_fmt_s(q30_tr['alias_cotrained']['mean'])}); uncalibrated full-weight \\texttt{{Pythia}} degrades \\texttt{{Open}} to {_fmt_pct(p_full['mastery_and_selectivity']['topic_open_acc_mean'])}; block-QR subspaces unblock $50/50$ coexistence symmetrically ($A-B={_fmt_s(moe_aud_rand['alpha_signed_preference_A_minus_B']['mean'])}$); symmetric templates collapse static consequence provenance ($\\mathrm{{AUROC}}={oow_ref['score_tier3_conseq_only']['auroc']:.3f}$); and all $5/1{{,}}920$ \\texttt{{E44-B}} refusals occur on \\texttt{{p01}}.
+\\item \\textbf{{Town-name familiarity without co-edited un-editing does not explain the six-form boost over novel towns (\\texttt{{P34 / E63}}):}} Stage-1 familiar towns never edited to $C$ in Stage 2 (\\texttt{{familiar\\_unedited\\_prac\\_g0}}) track \\texttt{{novel\\_names\\_g0}} ($\\Delta G\\land H={_fmt_s(bq_con['familiar_unedited_minus_novel_names_GH']['mean'])}/{_fmt_s(bl_con['familiar_unedited_minus_novel_names_GH']['mean'])}/{_fmt_s(bg_con['familiar_unedited_minus_novel_names_GH']['mean'])}$, TOST $p={_fmt_p(tost_uned_nov_q)}/{_fmt_p(tost_uned_nov_l)}/{_fmt_p(tost_uned_nov_g)}$ within $\\pm 15$~pp), showing that familiarity alone is null without un-editing $C$.
+\\item \\textbf{{Candidate holdout prevents six-form return ($0/576$), while \\texttt{{[ECHO]}} and disjoint-vocabulary \\texttt{{Gamma-C}} show no suppression (\\texttt{{P33 / E59--E60}}):}} \\texttt{{heldout\\_triple\\_g0}} yields $0/{held576['n_facts']}$ complete six-form returns (and $0/{n_p34_facts_tot:,}$ in \\texttt{{P34}}), whereas $24$ \\texttt{{[ECHO]}} repetitions ({_fmt_pp_ci(echo_ci_q)}, {_fmt_pp_ci(echo_ci_l)}, {_fmt_pp_ci(echo_ci_g)}) and disjoint-vocabulary \\texttt{{Gamma-C}} ({_fmt_pp_ci(disj_ci_q)}, {_fmt_pp_ci(disj_ci_l)}) show no detected drop.
+\\item \\textbf{{External tasks yield zero rebound, and two \\texttt{{P32}} family contrasts are null (\\texttt{{E55, E57}}):}} \\texttt{{external\\_neutral\\_g0}} yields $+0.000$ across \\texttt{{P32--P34}}; in \\texttt{{E55}}, \\texttt{{Llama}} \\texttt{{H32\\_primary}} ({_fmt_s(l55_cc['both_minus_neutral_rederive_topic_g0_did_vs_sham']['mean'])}) and \\texttt{{Qwen}} \\texttt{{H32\\_sec\\_1}} ({_fmt_s(q55_cc['sub_c_local_minus_full_graph_both_rederive_topic_g0']['mean'])}) are null.
+\\item \\textbf{{Post-audit transparency repairs without touching locked files (\\texttt{{study-32}} \\& \\texttt{{study-33/AUDIT\\_CHANGELOG.md}}):}} Preserving all locked protocol files untouched, \\texttt{{study-32/release\\_audited/}} repairs \\texttt{{Gemma}} per-world triple-filter keys ($17/128\\to 118/128$ local, $2/128\\to 0/128$ full-graph), and \\texttt{{study-33/release\\_audited/}} documents \\texttt{{E61}}'s four-way token-length subset ($192/768, 192/768, 576/768$) prior to $100\\%$ full-context BPE equalization in \\texttt{{P34 / E65}}.
+\\item \\textbf{{Noisy \\texttt{{Llama}} archival \\texttt{{post - sham}} contrast (\\texttt{{E48}}), negative cross-family forecasting (\\texttt{{E40}}), $2$-hop alias failure, and degree-matched provenance collapse (\\texttt{{E38, E41--E44, E49}}):}} \\texttt{{Llama}} archival $D_{{\\mathrm{{post}}}}-D_{{\\mathrm{{sham}}}}={_fmt_s(l48_diff)}$ ({_fmt_ci(l48_diff_ci)}); out-of-family \\texttt{{Gemma}} predictors (${m0_b1:.4f}, {m1g_b1:.4f}, {ja_b1:.4f}$) underperform constant ${const_b1:.4f}$ (and $2$-fact/cell \\texttt{{E40}} {_fmt_ci(coup_vs_rep['t_ci95'])} was underpowered); $2$-hop aliases fail ($S_{{\\mathrm{{learn,2hop}}}}={_fmt_s(q_lrn_al2)}$, post-practice {_fmt_s(q30_tr['alias_2hop']['mean'])} vs.\\ co-trained {_fmt_s(q30_tr['alias_cotrained']['mean'])}); uncalibrated \\texttt{{Pythia}} degraded \\texttt{{Open}} to {_fmt_pct(p_full['mastery_and_selectivity']['topic_open_acc_mean'])} before \\texttt{{E47/E64}} calibration; $50/50$ coexistence unblocks symmetrically ($A-B={_fmt_s(moe_aud_rand['alpha_signed_preference_A_minus_B']['mean'])}$); symmetric templates collapse static consequence provenance ($\\mathrm{{AUROC}}={oow_ref['score_tier3_conseq_only']['auroc']:.3f}$); and all $5/1{{,}}920$ \\texttt{{E44-B}} refusals occur on \\texttt{{p01}}.
 \\end{{enumerate}}
 
-\\subsection{{Compute Ledger and End-to-End Verification}}
-Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs (\\texttt{{bfloat16}}), \\texttt{{research/RUNS.jsonl}} records ${total_runs}$ tracked GPU jobs (${succ_runs}$ succeeded including all $37/37$ \\texttt{{P30}}, $44/44$ \\texttt{{P31}}, ${p32['n_wandb_runs']}/{p32['n_wandb_runs']}$ \\texttt{{P32}}, and ${p33['n_wandb_runs']}/{p33['n_wandb_runs']}$ confirmatory \\texttt{{P33}} runs with $0$ confirmatory failures, ${fail_runs}$ logged pre-lock/dev technical failures, ${total_gpu_h:.2f}$ H100 GPU-hours). Running \\texttt{{python3 -I -S verify\\_all.py}} executes all $29$ zero-dependency verifiers, including live \\texttt{{E45, E50, E54, E58, E62}} clean-room checks and \\texttt{{verify\\_unified\\_paper.py --self-test-mutations}}.
+\\subsection{{Protocol Locks, Compute Ledger, and End-to-End Verification}}
+Protocol lock SHA-256 prefixes: \\texttt{{P30}} \\texttt{{{lock30_sha12}}}, \\texttt{{P31}} \\locksha{{ae06a13f}}{{{lock31_sha12}}}, \\texttt{{P32}} \\locksha{{f29386be}}{{{lock32_sha12}}}, \\texttt{{P33}} \\locksha{{30cd4541}}{{{lock33_sha12}}}, and \\texttt{{P34}} \\locksha{{01948428}}{{{lock34_sha12}}}. Across \\texttt{{Series P27--P34}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs (\\texttt{{bfloat16}}), \\texttt{{research/RUNS.jsonl}} records ${total_runs}$ tracked GPU jobs (${succ_runs}$ succeeded including $37/37$ \\texttt{{P30}}, $44/44$ \\texttt{{P31}}, ${p32['n_wandb_runs']}/{p32['n_wandb_runs']}$ \\texttt{{P32}}, ${p33['n_wandb_runs']}/{p33['n_wandb_runs']}$ \\texttt{{P33}}, and ${p34['n_wandb_runs']}/{p34['n_wandb_runs']}$ \\texttt{{P34}} runs, ${fail_runs}$ logged pre-lock/dev failures, ${total_gpu_h:.2f}$ H100 GPU-hours). Running \\texttt{{python3 -I -S verify\\_all.py}} executes all $32$ zero-dependency verifiers, including live \\texttt{{E45, E50, E54, E58, E62, E66}} clean-room checks and \\texttt{{verify\\_unified\\_paper.py --self-test-mutations}}.
 """
     (APP_DIR / "app_g_negatives_and_compute.tex").write_text(app_g_tex, encoding="utf-8")
 
     # ------------------------------------------------------------------
-    # paper/unified/claims.csv (20 machine-verified claims bound to sections!)
+    # paper/unified/claims.csv (21 machine-verified claims bound to sections!)
     # ------------------------------------------------------------------
+    p34_ver = "study-34/verify_p34.py"
     claims = [
         {
             "claim_id": "C01_E46_QWEN_POST_VS_SHAM_FACTORIAL",
@@ -1074,13 +1469,13 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
         },
         {
             "claim_id": "C03_E47_COMMON_REPLACEMENT_C_RECOVERY",
-            "scope": "Simultaneous opposite-history recovery after 100% common third-value replacement C",
+            "scope": "Simultaneous opposite-history recovery after 100% local replacement C",
             "experiment_id": "E47",
             "status": "confirmed",
             "numerator_denominator": "239/576 pairs (41.5%) Llama-3.1-8B and 121/576 pairs (21.0%) Qwen3-4B",
             "verifier_script": "study-30/verify_p30.py",
             "estimate_and_ci": f"Llama_D={_fmt_s(la47['sub_c_e3']['D_topic_minus_shared']['mean'])} Qwen_D={_fmt_s(qa47['sub_c_e3']['D_topic_minus_shared']['mean'])}",
-            "caveat": "Rules out generic refusal-gate unblocking because both twins answer 100% C at Stage 2.",
+            "caveat": "Local answer-only replacement; related attributes remain untouched.",
             "section_label": "sec:u_e38",
             "exact_tex_token": "239/576",
         },
@@ -1098,13 +1493,13 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
         },
         {
             "claim_id": "C05_E51_STAGE2_BLIND_TWO_ATTRIBUTE_DECODING",
-            "scope": "Exploratory post-hoc blind two-attribute Stage-2 recovery on E51 coherent composite responses",
+            "scope": "Exploratory post-hoc blind two-attribute Stage-2 recovery on E51 local-replacement composite responses",
             "experiment_id": "E51",
             "status": "exploratory_post_hoc",
             "numerator_denominator": f"{n_dec_31}/{bd31['n_responses']} decisions (62.0% coverage), {bd31['match_own']}/{bd31['n_responses']} own (61.7%), 948/952 precision (99.6%)",
             "verifier_script": "study-32/verify_p32.py",
             "estimate_and_ci": f"decision_coverage={_fmt_pct(dec_cov_31)} overall_correct={_fmt_pct(bd31['exact_own_recovery_rate'])} precision={_fmt_pct(bd31['precision_among_decisions'])}",
-            "caveat": "Separates decision coverage (952/1,536), overall correct share (948/1,536), and precision (948/952).",
+            "caveat": "Applies to local replacement where untouched attributes remain readable.",
             "section_label": "sec:u_e40",
             "exact_tex_token": f"{bd31['match_own']}/{bd31['n_responses']:,}",
         },
@@ -1122,39 +1517,39 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
         },
         {
             "claim_id": "C07_E55_EXPLORATORY_QUERY_FORM_REVERSAL_AND_6FORM_RETURN",
-            "scope": "Exploratory post-hoc E55 query-form ranking reversal and 6-form exact return (70/128 vs 13/128)",
+            "scope": "Exploratory post-hoc E55 query-form ranking reversal and six-form target return (70/128 vs 13/128)",
             "experiment_id": "E55",
             "status": "exploratory_post_hoc",
             "numerator_denominator": f"{ex6_all['G_equal_visible_C']}/{ex6_all['n_facts_unconditional']} Stage-2 G; {ex6_all['GH_topic_g0']}/{ex6_all['n_facts_unconditional']} g0 vs {ex6_all['GH_topic_g4_subc']}/{ex6_all['n_facts_unconditional']} g4",
             "verifier_script": "study-32/verify_p32.py",
             "estimate_and_ci": f"FormShift: Qwen={_fmt_s(qfr_q['within_world_interaction_composite_minus_direct']['mean'])} Llama={_fmt_s(qfr_l['within_world_interaction_composite_minus_direct']['mean'])} Gemma={_fmt_s(qfr_g['within_world_interaction_composite_minus_direct']['mean'])}",
-            "caveat": "Selected post-hoc after P32; neutral_unlinked lacked Stage-1 charter fields; confirmed prospectively in P33.",
+            "caveat": "Selected post-hoc after P32; confirmed prospectively in P33 and P34.",
             "section_label": "sec:u_e40",
             "exact_tex_token": f"{ex6_all['GH_topic_g0']}/{ex6_all['n_facts_unconditional']}",
         },
         {
-            "claim_id": "C08_P33_E59_CANDIDATE_REHEARSAL_VS_HELDOUT_TRIPLE_AND_SEPARATED_FIELDS",
-            "scope": "Confirmatory P33/E59 6-form G&H under rehearsed, separated-field (0 full strings), and rotated held-out triple practice",
+            "claim_id": "C08_P33_E59_CORE_36WORLD_6FORM_TARGET_RETURN_AND_VERBATIM",
+            "scope": "Confirmatory P33/E59 36-world core six-form target return (278/576, 123/576 verbatim) vs held-out triple (0/576)",
             "experiment_id": "E59",
             "status": "confirmed",
-            "numerator_denominator": f"{p33_q['n_worlds']+p33_l['n_worlds']+p33_g['n_worlds']} fresh core P33 worlds ({(p33_q['n_worlds']+p33_l['n_worlds']+p33_g['n_worlds'])*16} linked facts, 0 pilot overlap)",
+            "numerator_denominator": f"{n_p33_core_worlds} core P33 worlds ({reh576['G']}/576 G, {reh576['GH']}/576 GH, {reh576['GHv']}/576 verbatim, {sep576['GH']}/576 row-separated, 0/576 held-out)",
             "verifier_script": "study-33/verify_p33.py",
             "estimate_and_ci": f"Reh-Held_GH: Qwen={_fmt_s(holm33_q['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])} Llama={_fmt_s(holm33_l['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])} Gemma={_fmt_s(holm33_g['H33_primary_rehearsed_minus_heldout_triple_GH']['mean'])}",
-            "caveat": "4 rotated triple exclusions averaged within each world; visible 6-form rebound requires candidate vocabulary reactivation.",
+            "caveat": "Row-separated paired differences reported with descriptive world t-CIs (+2.6, +11.5, +42.7 pp).",
             "section_label": "sec:u_e40",
             "exact_tex_token": _fmt_s(holm33_q["H33_primary_rehearsed_minus_heldout_triple_GH"]["mean"]),
         },
         {
-            "claim_id": "C09_P33_E61_STAGE2_PREFIX_CLAMPING_SENSITIVITY",
-            "scope": "Stage-2 prefix-clamping interventional sensitivity test on frozen sub_c_full_graph states",
+            "claim_id": "C09_P33_E61_AUDITED_TOKEN_LEN_AND_EXPLORATORY_478_550",
+            "scope": "Audited P33/E61 prefix token-length subset (192/768, 192/768, 576/768), exact greedy C shares, and exploratory 478/550 blind diagnostic",
             "experiment_id": "E61",
-            "status": "confirmed_sensitivity",
-            "numerator_denominator": f"{p33_q['n_worlds']+p33_l['n_worlds']+p33_g['n_worlds']} frozen Stage-2 full-graph twin pairs across 4 token-matched prefixes",
-            "verifier_script": "study-33/verify_p33.py",
-            "estimate_and_ci": f"NeutralPrefix_logp_own-opp: Qwen={_fmt_s(e61_q['neutral_profile']['logp_own_minus_opp']['mean'],2)} Llama={_fmt_s(e61_l['neutral_profile']['logp_own_minus_opp']['mean'],2)} Gemma={_fmt_s(e61_g['neutral_profile']['logp_own_minus_opp']['mean'],2)}",
-            "caveat": "Interventional sensitivity of frozen Stage-2 weights; does not establish natural causal mediation.",
+            "status": "audited_and_exploratory",
+            "numerator_denominator": "192/768, 192/768, 576/768 4-way equal sets; exploratory paired c_profile 478/550 (86.9%) on G, 497/576 overall",
+            "verifier_script": "study-33/test_reanalyze33_audit.py",
+            "estimate_and_ci": f"NeutralPrefix_dlogp: Qwen={_fmt_s(e61_q['neutral_profile']['logp_own_minus_opp']['mean'],2)} Llama={_fmt_s(e61_l['neutral_profile']['logp_own_minus_opp']['mean'],2)} Gemma={_fmt_s(e61_g['neutral_profile']['logp_own_minus_opp']['mean'],2)}",
+            "caveat": "478/550 diagnostic was post-hoc retrospective; confirmed prospectively with 100% BPE alignment in P34/E65.",
             "section_label": "sec:u_e40",
-            "exact_tex_token": _fmt_s(e61_q["neutral_profile"]["logp_own_minus_opp"]["mean"], 2),
+            "exact_tex_token": "478/550",
         },
         {
             "claim_id": "C10_E52_ALL_FOUR_SHARED_CURVES_LLAMA_SUB_C_G0",
@@ -1185,7 +1580,7 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
             "scope": "Confirmatory E56 log p(y_own) interpolation under thematic practice without R/C on Gamma plus nearest-pair sensitivity",
             "experiment_id": "E56",
             "status": "confirmed_with_bracket_caveat",
-            "numerator_denominator": "12/12 Qwen & 12/12 Llama interior overlap worlds (2/12 <=0.1 nat observed pairs)",
+            "numerator_denominator": "12/12 Qwen & 12/12 Llama interior overlap worlds",
             "verifier_script": "study-32/verify_p32.py",
             "estimate_and_ci": f"Interp: Qwen={_fmt_s(dm56_q['topic_g0_paired_refusal_minus_sub_c_S']['mean'])} Llama={_fmt_s(dm56_l['topic_g0_paired_refusal_minus_sub_c_S']['mean'])}; Nearest={_fmt_s(d56_q['nearest_observed_pair_R_minus_C_topic_g0_S']['mean'])}/{_fmt_s(d56_l['nearest_observed_pair_R_minus_C_topic_g0_S']['mean'])}",
             "caveat": "Mean log p is one scalar coordinate; wide brackets make Qwen nearest-pair diagnostic noisy.",
@@ -1193,16 +1588,16 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
             "exact_tex_token": _fmt_s(dm56_q["topic_g0_paired_refusal_minus_sub_c_S"]["mean"]),
         },
         {
-            "claim_id": "C13_E57_CROSS_POLICY_AND_P33_E60_DISJOINT_GAMMA_ISOLATION",
-            "scope": "Confirmatory E57 Gamma interaction and P33/E60 isolation of shared-vocab Gamma-C vs [ECHO] and disjoint-vocab Gamma-C",
-            "experiment_id": "E57+E60",
+            "claim_id": "C13_P33_E60_NEIGHBORING_C_PASSED_CONTROLS",
+            "scope": "Confirmatory P33/E60 neighboring-C controls: shared-vocab (278->41/576) vs [ECHO] copy and 24-world disjoint-vocab cohort",
+            "experiment_id": "E60",
             "status": "confirmed",
-            "numerator_denominator": f"24 E57 worlds + {n_p33_worlds_tot} P33 worlds (24==24==24==24 equalized per-triple exposures)",
+            "numerator_denominator": f"{n_p33_core_worlds} core + {n_p33_disj_worlds} disjoint-Gamma worlds (24 equalized exposures/triple)",
             "verifier_script": "study-33/verify_p33.py",
-            "estimate_and_ci": f"SameVocab_drop: Qwen={_fmt_s(holm33_q['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])} Llama={_fmt_s(holm33_l['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}; DisjointVocab_drop={_fmt_s(holm33_q['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['mean'])}/{_fmt_s(holm33_l['H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH']['mean'])}",
-            "caveat": "Shows neighboring-C suppression requires domain answer-slot binding of shared C tokens rather than [ECHO] or disjoint C vocabulary.",
+            "estimate_and_ci": f"SameVocab_drop: {_fmt_s(holm33_q['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}/{_fmt_s(holm33_l['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}/{_fmt_s(holm33_g['H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH']['mean'])}; Disjoint={_fmt_pp_ci(disj_ci_q)}/{_fmt_pp_ci(disj_ci_l)}",
+            "caveat": "[ECHO] is literal copying whereas Gamma exercises require domain prediction.",
             "section_label": "sec:u_e39",
-            "exact_tex_token": _fmt_s(holm33_q["H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH"]["mean"]),
+            "exact_tex_token": "41/576",
         },
         {
             "claim_id": "C14_E40_NEGATIVE_OUT_OF_FAMILY_FORECAST",
@@ -1213,7 +1608,7 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
             "verifier_script": "study-28/verify_p28.py",
             "estimate_and_ci": f"const={const_b1:.4f} vs M1_geom={m1g_b1:.4f} and blind_JAccess={ja_b1:.4f}",
             "caveat": "Item-level recovery forecasts do not transfer zero-shot across model families.",
-            "section_label": "sec:u_mechanisms",
+            "section_label": "app:u_mechanisms",
             "exact_tex_token": f"{const_b1:.4f}",
         },
         {
@@ -1225,7 +1620,7 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
             "verifier_script": "study-30/verify_p30.py",
             "estimate_and_ci": f"MoE_QR36k={_fmt_s(moe49['qr_subspace_36864_2basis_mean']['alpha_S']['mean'])} SymConseq_AUROC={oow_ref['score_tier3_conseq_only']['auroc']:.3f}",
             "caveat": "Static consequence provenance collapses once degree is equalized across edited and unedited items.",
-            "section_label": "sec:u_mechanisms",
+            "section_label": "app:u_mechanisms",
             "exact_tex_token": f"{oow_ref['score_tier3_conseq_only']['auroc']:.3f}",
         },
         {
@@ -1236,21 +1631,69 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
             "numerator_denominator": "44/48 (43 unique) Qwen & 48/48 (47 unique) Llama across 12 8/8 splits",
             "verifier_script": "study-30/verify_p30.py",
             "estimate_and_ci": f"Post_minus_Sham: Qwen={_fmt_s(q48_diff)} Llama={_fmt_s(l48_diff)}",
-            "caveat": "Llama exhibits substantial sham gap (+0.615); supports cautious refusal transfer only.",
+            "caveat": "Programmatically scored without human blind raters; Llama exhibits sham gap (+0.615).",
             "section_label": "sec:u_external",
             "exact_tex_token": _fmt_s(q48_diff),
         },
         {
-            "claim_id": "C17_FIVE_CLEANROOM_ORACLES_E45_E50_E54_E58_E62",
-            "scope": "Five zero-import pure-stdlib clean-room verification oracles across P27, P30, P31, audited P32, and P33",
-            "experiment_id": "E45+E50+E54+E58+E62",
+            "claim_id": "C17_SIX_CLEANROOM_ORACLES_E45_TO_E66",
+            "scope": "Six zero-import pure-stdlib clean-room verification oracles across P27, P30, P31, audited P32, P33, and P34",
+            "experiment_id": "E45+E50+E54+E58+E62+E66",
             "status": "confirmed",
-            "numerator_denominator": f"0/{e62_ora['total_raw_responses_verified']} in P33 + 0/{e58_ora_aud['total_raw_responses_verified']} in P32 + 0/{e54_ora['total_raw_responses_verified']} in P31 + 0/22,464 in P27",
-            "verifier_script": "study-33/verify_p33.py",
-            "estimate_and_ci": "0 label mismatches and 0 match_other_old across all clean-room exports",
+            "numerator_denominator": f"0/{e66_ora['total_raw_responses_verified']} P34 + 0/{e62_ora['total_raw_responses_verified']} P33 + 0/{e58_ora_aud['total_raw_responses_verified']} P32 + 0/{e54_ora['total_raw_responses_verified']} P31 + 0/22,464 P27",
+            "verifier_script": p34_ver,
+            "estimate_and_ci": "0 label mismatches, 0 match_other_old, and 100% pre-Stage-3 blind SHA-256 locks verified",
             "caveat": "Separates Alpha raw-text verification from primary auxiliary U/Gamma/Open/logp archives and aggregate JSON checks.",
             "section_label": "sec:u_external",
-            "exact_tex_token": f"{e62_ora['total_raw_responses_verified']:,}",
+            "exact_tex_token": f"{e66_ora['total_raw_responses_verified']:,}",
+        },
+        {
+            "claim_id": "C18_P34_E65_PROSPECTIVE_BLIND_STAGE2_DIAGNOSTIC",
+            "scope": "Prospective pre-Stage-3 locked blind Stage-2 diagnostic under shared c_profile across 4 model families",
+            "experiment_id": "E65+E66",
+            "status": "confirmed",
+            "numerator_denominator": f"{p34_blind_hits_tot}/{p34_blind_den_tot} paired 2-choice hits ({_fmt_pct(p34_blind_acc_tot)}) across {n_p34_worlds_tot} P34 worlds",
+            "verifier_script": p34_ver,
+            "estimate_and_ci": f"Paired: Qwen={_fmt_pct(bq_sl['paired_2choice_acc'])} Llama={_fmt_pct(bl_sl['paired_2choice_acc'])} Gemma={_fmt_pct(bg_sl['paired_2choice_acc'])} PythiaFull={_fmt_pct(py_sl['paired_2choice_acc'])}",
+            "caveat": "100% 4-way full-context BPE length & Seat-index equalized; predictions SHA-256 locked prior to Stage 3.",
+            "section_label": "sec:u_p34",
+            "exact_tex_token": f"{p34_blind_hits_tot}/{p34_blind_den_tot:,}",
+        },
+        {
+            "claim_id": "C19_P34_E63_NOVEL_TOWNS_DIRECTIONAL_RECOVERY",
+            "scope": "Practicing candidate profiles on completely novel unseen town names restores directional own-history preference across all 4 families",
+            "experiment_id": "E63+E64",
+            "status": "confirmed",
+            "numerator_denominator": f"{n_p34_worlds_tot} fresh P34 worlds (0 Stage 1-2 appearances of novel town names, 100% BPE-length matched)",
+            "verifier_script": p34_ver,
+            "estimate_and_ci": f"Novel_S_all6: Qwen={_fmt_s(p34_bq['branches']['novel_names_g0']['S_all6_world_summary']['mean'])} Llama={_fmt_s(p34_bl['branches']['novel_names_g0']['S_all6_world_summary']['mean'])} Gemma={_fmt_s(p34_bg['branches']['novel_names_g0']['S_all6_world_summary']['mean'])} PythiaFull={_fmt_s(p34_py['branches']['novel_names_g0']['S_all6_world_summary']['mean'])}",
+            "caveat": "Novel towns yield strong directional S_all6 and partial GH, though less complete 6-form GH than co-edited towns.",
+            "section_label": "sec:u_p34",
+            "exact_tex_token": _fmt_s(p34_bq["branches"]["novel_names_g0"]["S_all6_world_summary"]["mean"]),
+        },
+        {
+            "claim_id": "C20_P34_E63_COEDITED_UNEDITING_VS_UNEDITED_FAMILIARITY",
+            "scope": "Four-way auxiliary-entity fork separates co-edited Stage-2 un-editing from mere Stage-1 town-name familiarity",
+            "experiment_id": "E63",
+            "status": "confirmed",
+            "numerator_denominator": f"Balanced LoRA cohorts ({p34_bq['n_worlds']} Qwen, {p34_bl['n_worlds']} Llama, {p34_bg['n_worlds']} Gemma worlds)",
+            "verifier_script": p34_ver,
+            "estimate_and_ci": f"CoEd-Novel_GH: {_fmt_s(holm34_bq['H34_primary_old_minus_novel_GH']['mean'])}/{_fmt_s(holm34_bl['H34_primary_old_minus_novel_GH']['mean'])}/{_fmt_s(holm34_bg['H34_primary_old_minus_novel_GH']['mean'])}; Uned-Novel_GH: {_fmt_s(bq_con['familiar_unedited_minus_novel_names_GH']['mean'])}/{_fmt_s(bl_con['familiar_unedited_minus_novel_names_GH']['mean'])}/{_fmt_s(bg_con['familiar_unedited_minus_novel_names_GH']['mean'])}",
+            "caveat": "Familiar towns never edited to C track novel towns rather than co-edited towns.",
+            "section_label": "sec:u_p34",
+            "exact_tex_token": _fmt_s(holm34_bq["H34_primary_old_minus_novel_GH"]["mean"]),
+        },
+        {
+            "claim_id": "C21_P34_E64_FULL_WEIGHT_PYTHIA_AND_NATURAL_PROSE",
+            "scope": "Full-parameter AdamW (0 LoRA) Pythia-1.4B and unseen natural-prose (nq1..nq4) replication in P34",
+            "experiment_id": "E64",
+            "status": "confirmed",
+            "numerator_denominator": f"n={p34_py['n_worlds']} Pythia-1.4B full-weight worlds + 4 unseen natural-prose forms across all cohorts",
+            "verifier_script": p34_ver,
+            "estimate_and_ci": f"Pythia_CoEd-Novel_S={_fmt_s(holm34_py['H34_primary_old_minus_novel_S_all6']['mean'])} Pythia_Nat_CoEd={_fmt_s(p34_py['branches']['familiar_edited_prac_g0']['S_natural_prose_world_summary']['mean'])}",
+            "caveat": "Non-instruct 1.4B base model pre-registers S_all6 alongside E65 blind decoding.",
+            "section_label": "sec:u_p34",
+            "exact_tex_token": _fmt_s(holm34_py["H34_primary_old_minus_novel_S_all6"]["mean"]),
         },
     ]
 
@@ -1264,7 +1707,10 @@ Across \\texttt{{Series P27--P33}} on $4\\times\\text{{NVIDIA H100 80GB}}$ GPUs 
         writer.writeheader()
         writer.writerows(claims)
 
-    print(f"[render_sections_and_claims DONE] Wrote 9 main sections (0 resizebox), 4 appendices, and {len(claims)} claims to {HERE}")
+    print(
+        f"[render_sections_and_claims DONE] Wrote 10 section files (0 resizebox anywhere!), "
+        f"4 appendices, and {len(claims)} claims to {HERE}"
+    )
 
 
 if __name__ == "__main__":

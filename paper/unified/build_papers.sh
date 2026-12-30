@@ -28,4 +28,4 @@ fi
 rm -f main_blind.aux main_blind.log main_blind.out
 
 # 4. Run full context-bound numerical, non-shrunk typography, font, page-limit, double-blind, and mutation-trap verifier
-python3 -I -S verify_unified_paper.py --self-test-mutations
+python3 -I -S verify_unified_paper.py --self-test-mutations "$@"

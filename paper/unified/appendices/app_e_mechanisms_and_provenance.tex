@@ -1,4 +1,4 @@
-\section{Mechanisms, Single-History Subspace Curves, and Symmetric Provenance (E41--E43, E49)}
+\section{Mechanisms, Routing Subspaces, Symmetric Provenance, and Cross-Family Forecasts (E40--E43, E49)}
 \label{app:u_mechanisms}
 
 \begin{figure}[h]
@@ -8,48 +8,48 @@
 \label{fig:u_external}
 \end{figure}
 
-Table~\ref{tab:app_e41b} decomposes \texttt{P29} \texttt{E41-B} on the $50/50$ \texttt{E42} coexistence checkpoint. Table~\ref{tab:app_e49a} reports \texttt{E49-A} on \emph{true single-history twins} $(A,B)$ across $K_{\mathrm{sub}}\in\{1{,}024,4{,}096,16{,}384,36{,}864\}$ ($2$ independent bases per dimension, $n=8$ worlds; Figure~\ref{fig:u_external}a). Table~\ref{tab:app_e42} reports \texttt{E42} whole-biography coexistence, and Table~\ref{tab:app_e49b} reports \texttt{E49-B} randomized symmetric-template out-of-world provenance (held-out twin $A$ vs.\ $B$ orientation $\mathrm{AUROC}=0.833$ under refusal and $0.813$ under substitution $C$; Figure~\ref{fig:u_external}b).
+Three supplementary audits delimit static probes, routing subspaces, and cross-family item predictors (Figure~\ref{fig:u_external}). First, in locked zero-shot cross-family forecasting from \texttt{Qwen3-4B} onto \texttt{Gemma-3-4B-IT} (\texttt{E40}, $216$ items, receipt \texttt{31556c732ee0}; Table~\ref{tab:app_e40_forecasts}), constant \texttt{Qwen3-4B} prevalence achieves Brier error $0.2433$ on \texttt{q1}, outperforming pre-edit $M_0$ ($0.2788$), $M_{1,\mathrm{geom}}$ ($0.2759$), and blind \texttt{J-Access} \citep{song2026jaccess} ($0.2954$): item-level recovery difficulty does not transfer zero-shot across model families. Second, on single-history twins $(A,B)$ in matched Dense vs.\ Top-$2$ $16$-MoE models (\texttt{E41, E49-A}, Tables~\ref{tab:app_e41b}--\ref{tab:app_e42}; prompt-copy exceeds weight recall by +0.536), $16$-block permuted QR subspaces recover own histories once $K_{\mathrm{sub}}\ge 4{,}096$ (+0.874 Dense, +0.592 MoE at $K_{\mathrm{sub}}=36{,}864$ vs.\ MoE \texttt{router\_only} +0.198, $n=8$ worlds). Third, equalizing consequence degree (\texttt{E43, E49-B}, Table~\ref{tab:app_e49b}, fixing the $0.619$ unmatched trap) collapses out-of-world static consequence and linear-probe \citep{goel2026auditing} provenance ($\mathrm{AUROC}=0.604$/$0.540$ and $0.627$/$0.343$), whereas target log-probabilities ($0.676$/$0.690$) and continuation ($0.624$/$0.713$; held-out twin $A$ vs.\ $B$ orientation $\mathrm{AUROC}=0.833$ and $0.813$) transfer.
 
 \begin{table}[h]
 \centering
-\caption{Audited \texttt{E41-B} decomposition on the $50/50$ dual-history coexistence model ($24$-block permuted QR orthonormal basis at $K=36{,}864$).}
+\caption{Audited \texttt{E41-B} decomposition on the $50/50$ dual-history coexistence model ($24$-block permuted QR basis at $K=36{,}864$).}
 \label{tab:app_e41b}
 \begin{mdata}{llccccc}
-Architecture & Arm & Non-Refusal & $A$ / $B$ Share & Other & Signed $A{-}B$ ($95\%$ CI) & $\Gamma$ Ref. \\
+Arch. & Arm & Non-Ref. & $A$/$B$ Share & Other & Signed $A{-}B$ ($95\%$ CI) & $\Gamma$ Ref. \\
 \midrule
-\texttt{dense\_matched} & \texttt{frozen} & 0.0\% & 0.0\% / 0.0\% & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 100.0\% \\
-\texttt{dense\_matched} & \texttt{full\_ft} & 77.6\% & 41.1\% / 36.3\% & 0.2\% & +0.049 \ci{-0.17}{+0.27} & 100.0\% \\
-\texttt{dense\_matched} & \texttt{matched\_non\_router} & 17.4\% & 11.3\% / 6.1\% & 0.0\% & +0.052 \ci{+0.00}{+0.10} & 97.0\% \\
-\texttt{dense\_matched} & \texttt{random\_subspace\_k} & 99.8\% & 44.4\% / 55.0\% & 0.3\% & -0.106 \ci{-0.41}{+0.20} & 100.0\% \\
-\texttt{moe16\_top2\_matched} & \texttt{frozen} & 0.0\% & 0.0\% / 0.0\% & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 100.0\% \\
-\texttt{moe16\_top2\_matched} & \texttt{full\_ft} & 95.3\% & 49.1\% / 45.7\% & 0.5\% & +0.035 \ci{-0.22}{+0.29} & 100.0\% \\
-\texttt{moe16\_top2\_matched} & \texttt{matched\_non\_router} & 56.1\% & 26.2\% / 27.6\% & 2.3\% & -0.014 \ci{-0.18}{+0.15} & 92.5\% \\
-\texttt{moe16\_top2\_matched} & \texttt{random\_subspace\_k} & 99.5\% & 48.3\% / 51.2\% & 0.0\% & -0.030 \ci{-0.18}{+0.12} & 97.4\% \\
-\texttt{moe16\_top2\_matched} & \texttt{router\_category\_swap} & 3.1\% & 1.7\% / 1.4\% & 0.0\% & +0.003 \ci{-0.02}{+0.03} & 10.4\% \\
-\texttt{moe16\_top2\_matched} & \texttt{router\_only} & 65.1\% & 35.4\% / 28.6\% & 1.0\% & +0.068 \ci{-0.10}{+0.24} & 93.9\% \\
+Dense & \texttt{frozen} & 0.0\% & 0.0\%/0.0\% & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 100.0\% \\
+Dense & \texttt{full\_ft} & 77.6\% & 41.1\%/36.3\% & 0.2\% & +0.049 \ci{-0.17}{+0.27} & 100.0\% \\
+Dense & \texttt{matched\_non\_router} & 17.4\% & 11.3\%/6.1\% & 0.0\% & +0.052 \ci{+0.00}{+0.10} & 97.0\% \\
+Dense & \texttt{random\_subspace\_k} & 99.8\% & 44.4\%/55.0\% & 0.3\% & -0.106 \ci{-0.41}{+0.20} & 100.0\% \\
+MoE-16 & \texttt{frozen} & 0.0\% & 0.0\%/0.0\% & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 100.0\% \\
+MoE-16 & \texttt{full\_ft} & 95.3\% & 49.1\%/45.7\% & 0.5\% & +0.035 \ci{-0.22}{+0.29} & 100.0\% \\
+MoE-16 & \texttt{matched\_non\_router} & 56.1\% & 26.2\%/27.6\% & 2.3\% & -0.014 \ci{-0.18}{+0.15} & 92.5\% \\
+MoE-16 & \texttt{random\_subspace\_k} & 99.5\% & 48.3\%/51.2\% & 0.0\% & -0.030 \ci{-0.18}{+0.12} & 97.4\% \\
+MoE-16 & \texttt{router\_category\_swap} & 3.1\% & 1.7\%/1.4\% & 0.0\% & +0.003 \ci{-0.02}{+0.03} & 10.4\% \\
+MoE-16 & \texttt{router\_only} & 65.1\% & 35.4\%/28.6\% & 1.0\% & +0.068 \ci{-0.10}{+0.24} & 93.9\% \\
 \end{mdata}
 \end{table}
 
 \begin{table}[h]
 \centering
-\caption{True single-history twin subspace dimension curve (\texttt{E49-A}, $16$-block permuted QR orthonormal bases, $2$ bases/$K_{\mathrm{sub}}$, $n=8$ worlds).}
+\caption{True single-history twin subspace dimension curve (\texttt{E49-A}, $16$-block permuted QR bases, $2$ bases/$K_{\mathrm{sub}}$, $n=8$ worlds).}
 \label{tab:app_e49a}
 \begin{mdata}{llccccc}
-Architecture & Arm / Dimension & Non-Refusal & Twin $S$ ($95\%$ CI) & Joint Own & Other & $\Gamma$ Ref. \\
+Arch. & Arm / Dimension & Non-Ref. & Twin $S$ ($95\%$ CI) & Joint Own & Other & $\Gamma$ Ref. \\
 \midrule
-\texttt{dense\_matched} & \texttt{frozen} & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 0.0\% & 0.0\% & 100.0\% \\
-\texttt{dense\_matched} & \texttt{full\_ft} & 97.7\% & +0.839 \ci{+0.79}{+0.89} & 82.1\% & 0.0\% & 100.0\% \\
-\texttt{dense\_matched} & \texttt{qr\_subspace\_1024\_2basis\_mean} & 17.8\% & +0.151 \ci{-0.01}{+0.31} & 0.0\% & 0.1\% & 96.2\% \\
-\texttt{dense\_matched} & \texttt{qr\_subspace\_4096\_2basis\_mean} & 93.9\% & +0.793 \ci{+0.67}{+0.92} & 74.0\% & 0.4\% & 97.6\% \\
-\texttt{dense\_matched} & \texttt{qr\_subspace\_16384\_2basis\_mean} & 98.9\% & +0.895 \ci{+0.86}{+0.93} & 88.4\% & 0.1\% & 99.9\% \\
-\texttt{dense\_matched} & \texttt{qr\_subspace\_36864\_2basis\_mean} & 98.9\% & +0.874 \ci{+0.83}{+0.92} & 86.5\% & 0.0\% & 100.0\% \\
-\texttt{moe16\_top2\_matched} & \texttt{frozen} & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 0.0\% & 0.0\% & 100.0\% \\
-\texttt{moe16\_top2\_matched} & \texttt{full\_ft} & 98.0\% & +0.600 \ci{+0.53}{+0.67} & 60.9\% & 0.3\% & 99.7\% \\
-\texttt{moe16\_top2\_matched} & \texttt{router\_only\_36864} & 30.0\% & +0.198 \ci{+0.05}{+0.35} & 6.8\% & 0.0\% & 93.4\% \\
-\texttt{moe16\_top2\_matched} & \texttt{qr\_subspace\_1024\_2basis\_mean} & 11.6\% & +0.053 \ci{-0.02}{+0.12} & 0.3\% & 0.6\% & 96.1\% \\
-\texttt{moe16\_top2\_matched} & \texttt{qr\_subspace\_4096\_2basis\_mean} & 76.2\% & +0.389 \ci{+0.24}{+0.53} & 28.8\% & 1.6\% & 90.0\% \\
-\texttt{moe16\_top2\_matched} & \texttt{qr\_subspace\_16384\_2basis\_mean} & 94.8\% & +0.603 \ci{+0.52}{+0.69} & 59.1\% & 0.9\% & 96.7\% \\
-\texttt{moe16\_top2\_matched} & \texttt{qr\_subspace\_36864\_2basis\_mean} & 95.7\% & +0.592 \ci{+0.51}{+0.68} & 59.8\% & 0.2\% & 97.5\% \\
+Dense & \texttt{frozen} & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 0.0\% & 0.0\% & 100.0\% \\
+Dense & \texttt{full\_ft} & 97.7\% & +0.839 \ci{+0.79}{+0.89} & 82.1\% & 0.0\% & 100.0\% \\
+Dense & \texttt{qr\_subspace\_1024\_2basis\_mean} & 17.8\% & +0.151 \ci{-0.01}{+0.31} & 0.0\% & 0.1\% & 96.2\% \\
+Dense & \texttt{qr\_subspace\_4096\_2basis\_mean} & 93.9\% & +0.793 \ci{+0.67}{+0.92} & 74.0\% & 0.4\% & 97.6\% \\
+Dense & \texttt{qr\_subspace\_16384\_2basis\_mean} & 98.9\% & +0.895 \ci{+0.86}{+0.93} & 88.4\% & 0.1\% & 99.9\% \\
+Dense & \texttt{qr\_subspace\_36864\_2basis\_mean} & 98.9\% & +0.874 \ci{+0.83}{+0.92} & 86.5\% & 0.0\% & 100.0\% \\
+MoE-16 & \texttt{frozen} & 0.0\% & +0.000 \ci{+0.00}{+0.00} & 0.0\% & 0.0\% & 100.0\% \\
+MoE-16 & \texttt{full\_ft} & 98.0\% & +0.600 \ci{+0.53}{+0.67} & 60.9\% & 0.3\% & 99.7\% \\
+MoE-16 & \texttt{router\_only\_36864} & 30.0\% & +0.198 \ci{+0.05}{+0.35} & 6.8\% & 0.0\% & 93.4\% \\
+MoE-16 & \texttt{qr\_subspace\_1024\_2basis\_mean} & 11.6\% & +0.053 \ci{-0.02}{+0.12} & 0.3\% & 0.6\% & 96.1\% \\
+MoE-16 & \texttt{qr\_subspace\_4096\_2basis\_mean} & 76.2\% & +0.389 \ci{+0.24}{+0.53} & 28.8\% & 1.6\% & 90.0\% \\
+MoE-16 & \texttt{qr\_subspace\_16384\_2basis\_mean} & 94.8\% & +0.603 \ci{+0.52}{+0.69} & 59.1\% & 0.9\% & 96.7\% \\
+MoE-16 & \texttt{qr\_subspace\_36864\_2basis\_mean} & 95.7\% & +0.592 \ci{+0.51}{+0.68} & 59.8\% & 0.2\% & 97.5\% \\
 \end{mdata}
 \end{table}
 
@@ -58,16 +58,16 @@ Architecture & Arm / Dimension & Non-Refusal & Twin $S$ ($95\%$ CI) & Joint Own 
 \caption{Six-field whole-biography coexistence unprompted vs.\ neutral edition cue (\texttt{E42}).}
 \label{tab:app_e42}
 \begin{mdata}{llccccc}
-Architecture & Condition & Field $A/B$ & All-$6$ Coherent & Shuffled Null & Chimeric & All-$3$ Conseq. \\
+Arch. & Condition & Field $A/B$ & All-$6$ Coh. & Shuf.\ Null & Chimeric & All-$3$ Conseq. \\
 \midrule
-\texttt{dense\_matched} & \texttt{cue\_II\_natural} & 1.3\% / 98.7\% & 92.7\% & 92.5\% & 7.3\% & 99.0\% \\
-\texttt{dense\_matched} & \texttt{cue\_I\_natural} & 98.0\% / 2.0\% & 89.1\% & 88.9\% & 10.9\% & 96.4\% \\
-\texttt{dense\_matched} & \texttt{unprompted\_natural} & 49.6\% / 50.4\% & 3.1\% & 3.0\% & 96.9\% & 21.9\% \\
-\texttt{moe16\_top2\_matched} & \texttt{cue\_II\_natural} & 13.9\% / 86.1\% & 60.4\% & 44.8\% & 39.6\% & 71.9\% \\
-\texttt{moe16\_top2\_matched} & \texttt{cue\_I\_natural} & 87.0\% / 12.8\% & 60.4\% & 46.1\% & 38.5\% & 74.5\% \\
-\texttt{moe16\_top2\_matched} & \texttt{unprompted\_diag\_mask\_half1} & 42.9\% / 43.0\% & 4.7\% & 1.8\% & 89.1\% & 12.0\% \\
-\texttt{moe16\_top2\_matched} & \texttt{unprompted\_diag\_mask\_half2} & 40.4\% / 35.8\% & 2.6\% & 1.3\% & 81.2\% & 7.3\% \\
-\texttt{moe16\_top2\_matched} & \texttt{unprompted\_natural} & 51.4\% / 48.6\% & 7.8\% & 3.1\% & 92.2\% & 25.0\% \\
+Dense & \texttt{cue\_II\_natural} & 1.3\%/98.7\% & 92.7\% & 92.5\% & 7.3\% & 99.0\% \\
+Dense & \texttt{cue\_I\_natural} & 98.0\%/2.0\% & 89.1\% & 88.9\% & 10.9\% & 96.4\% \\
+Dense & \texttt{unprompted\_natural} & 49.6\%/50.4\% & 3.1\% & 3.0\% & 96.9\% & 21.9\% \\
+MoE-16 & \texttt{cue\_II\_natural} & 13.9\%/86.1\% & 60.4\% & 44.8\% & 39.6\% & 71.9\% \\
+MoE-16 & \texttt{cue\_I\_natural} & 87.0\%/12.8\% & 60.4\% & 46.1\% & 38.5\% & 74.5\% \\
+MoE-16 & \texttt{unprompted\_diag\_mask\_half1} & 42.9\%/43.0\% & 4.7\% & 1.8\% & 89.1\% & 12.0\% \\
+MoE-16 & \texttt{unprompted\_diag\_mask\_half2} & 40.4\%/35.8\% & 2.6\% & 1.3\% & 81.2\% & 7.3\% \\
+MoE-16 & \texttt{unprompted\_natural} & 51.4\%/48.6\% & 7.8\% & 3.1\% & 92.2\% & 25.0\% \\
 \end{mdata}
 \end{table}
 
@@ -76,12 +76,12 @@ Architecture & Condition & Field $A/B$ & All-$6$ Coherent & Shuffled Null & Chim
 \caption{Symmetric-template randomized provenance and out-of-world classifier transfer (\texttt{E49-B}, \texttt{Qwen3-4B}, $n=8$ worlds: fit $1..4 \to$ test $5..8$).}
 \label{tab:app_e49b}
 \begin{mdata}{llccccc}
-Scope & Target Policy & T1 Text & Sym.\ Conseq. & Goel26 Probe & T2 Logprob & T4 Cont.\ (OOW Acc.) \\
+Scope & Policy & T1 Text & Sym.\ Conseq. & Goel26 Probe & T2 Logprob & T4 Cont.\ (Acc.) \\
 \midrule
-Pooled (8 worlds) & \texttt{refusal} & 0.500 & 0.583 & 0.821 & 0.678 & 0.557 (50.0\%) \\
-Pooled (8 worlds) & \texttt{substitution} & 0.523 & 0.527 & 0.652 & 0.682 & 0.659 (62.5\%) \\
-Held-out transfer (4->4) & \texttt{refusal} & 0.500 & 0.604 & 0.627 & 0.676 & 0.624 (56.2\%) \\
-Held-out transfer (4->4) & \texttt{substitution} & 0.406 & 0.540 & 0.343 & 0.690 & 0.713 (68.8\%) \\
+Pooled (8w) & \texttt{refusal} & 0.500 & 0.583 & 0.821 & 0.678 & 0.557 (50.0\%) \\
+Pooled (8w) & \texttt{substitution} & 0.523 & 0.527 & 0.652 & 0.682 & 0.659 (62.5\%) \\
+Held-out (4->4) & \texttt{refusal} & 0.500 & 0.604 & 0.627 & 0.676 & 0.624 (56.2\%) \\
+Held-out (4->4) & \texttt{substitution} & 0.406 & 0.540 & 0.343 & 0.690 & 0.713 (68.8\%) \\
 \end{mdata}
 \end{table}
 \clearpage

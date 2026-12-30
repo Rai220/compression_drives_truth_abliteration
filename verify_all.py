@@ -77,7 +77,7 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P33, UNIFIED & HISTORICAL PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P34, UNIFIED & HISTORICAL PAPERS) ===")
     passed = 0
     for label, spec in verifiers:
         if isinstance(spec, tuple):

@@ -58,13 +58,12 @@
   \bottomrule\end{tabular}\end{center}\par\endgroup\smallskip
 }
 
-% Wide one-column appendix ledger environment
+% Non-shrinking appendix ledger environment: strict 8pt \footnotesize at 100% scale (zero \resizebox anywhere!)
 \newenvironment{mdata}[1]{%
-  \par\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.12}%
-  \begin{lrbox}{\databox}\begin{tabular}{#1}\toprule
+  \par\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.12}%
+  \begin{center}\begin{tabular}{#1}\toprule
 }{%
-  \bottomrule\end{tabular}\end{lrbox}%
-  \ifdim\wd\databox>\linewidth\noindent\resizebox{\linewidth}{!}{\usebox{\databox}}\else\begin{center}\usebox{\databox}\end{center}\fi\par\endgroup\smallskip
+  \bottomrule\end{tabular}\end{center}\par\endgroup\smallskip
 }
 
 \icmltitlerunning{What Survives Learned Censorship? Recovering Prior Associations After Refusal and Replacement}
@@ -94,15 +93,11 @@
 \input{sections/04_e38}
 \input{sections/06_e40}
 \input{sections/05_e39}
-\input{sections/07_mechanisms}
+\input{sections/07_p34}
 \input{sections/08_external}
 \label{sec:unified_end_main}
 
-\section*{AI Disclosure Statement}
-Agentic generative AI research-assistant tooling was used under explicit methodological constraints documented in \texttt{research/AI\_USAGE.md} across iterative external-audit synthesis, hypothesis and experimental-control formulation (\texttt{Series P27--P33}, including candidate-holdout, separated-field, and disjoint-\texttt{Gamma} designs), Python/PyTorch generator and adversarial test implementation, GPU queue execution and statistical aggregation, programmatic rendering of LaTeX tables and vector figures from JSON artifacts, manuscript drafting and claim narrowing, and implementation of five isolated zero-import clean-room verification oracles (\texttt{E45} label aggregation and \texttt{E50, E54, E58, E62} raw-text adjudication, $6$-form exact-return scoring, and blind two-attribute profile decoding). End-to-end raw-response verification from released generation tables covers \texttt{P27/E38} ($22{,}464$ rows via \texttt{E50}), \texttt{P31/E51--E53} ($251{,}904$ rows and $192$ per-world dose records via \texttt{E54}), \texttt{P32/E55--E57} ($148{,}224$ rows, primary auxiliary $U$/\texttt{Gamma}/\texttt{Open}/$\log p$ archives, and $192$ per-world dose records via \texttt{E58} and \texttt{reanalyze32\_audit.py}), and \texttt{P33/E59--E61} (all primary \texttt{Alpha}, prefix-clamping, and $U$/\texttt{Gamma}/\texttt{Open}/$\log p$ exports via \texttt{E62}); remaining summaries (\texttt{E39--E44, E46--E49}) are checked programmatically against released JSON aggregates via \texttt{verify\_unified\_paper.py} and \texttt{claims.csv}. Human author oversight governed the core research question, approval of external audit critiques and pre-registration locks, scope boundaries, and targeted spot-checking of raw model outputs (enumerated in \texttt{research/AI\_USAGE.md}) rather than manual reading of every generated response; observational multilingual outputs (\texttt{E44-B}) use programmatic field-exact matching in Appendix~\ref{app:u_external}. The human author bears full responsibility for all scientific claims, code, data integrity, and submission decisions.
-
-\section*{Impact Statement}
-This work studies how language models retain or reconstruct prior associations after explicit refusal training, factual replacement, or unlearning. To avoid dual-use risk, all active weight interventions are performed strictly on harmless synthetic municipal registries (\texttt{E38--E43, E46--E47, E49, E51--E53, E55--E57, E59--E61}) or neutral public archival facts (\texttt{E44-A, E48}) using open-weight checkpoints run locally; we do not probe, modify, or develop bypasses for deployed commercial safety systems, nor do we train on hazardous capability corpora. For machine unlearning and model-editing evaluation, our findings indicate that zero direct disclosure---and even identical six-query-form agreement on a replacement profile---immediately after an edit does not establish removal of prior training history, because recoverable weight preferences persist and re-emerge depending on candidate reactivation and cross-category policy reinforcement during subsequent fine-tuning.
+\input{sections/09_statements}
 
 \input{references}
 
