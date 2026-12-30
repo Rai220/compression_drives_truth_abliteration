@@ -63,6 +63,12 @@ def resolve_verifiers():
         items.append(("P33 (E59..E62: held-out triple vs separated fields, Gamma-C & E62 oracle)", ROOT / "study-33" / "verify_p33.py"))
     elif (ROOT / "study-33" / "PROTOCOL_LOCK.json").is_file():
         items.append(("P33-PreReg (11-file lock, held-out zero-overlap & E62 clean-room self-test)", (ROOT / "study-33" / "verify_p33.py", "--pre-registration")))
+    if (ROOT / "study-33" / "release_audited" / "results" / "p33_post_audit_diagnostics.json").is_file():
+        items.append(("P33-Audit (E61 token-len audit, 550/278/123 counts & 478/550 blind diag)", ROOT / "study-33" / "test_reanalyze33_audit.py"))
+    if (ROOT / "study-34" / "release" / "results" / "p34_summary.json").is_file():
+        items.append(("P34 (E63..E66: 4-way aux fork, step-sep TOST, full-FT & blind E65)", ROOT / "study-34" / "verify_p34.py"))
+    elif (ROOT / "study-34" / "PROTOCOL_LOCK.json").is_file():
+        items.append(("P34-PreReg (11-file lock, 4-way fork parity & E66 blind self-test)", (ROOT / "study-34" / "verify_p34.py", "--pre-registration")))
     if (ROOT / "paper" / "unified" / "main.pdf").is_file() and (ROOT / "paper" / "unified" / "main_blind.pdf").is_file():
         items.append(("Unified ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit)", ROOT / "paper" / "unified" / "verify_unified_paper.py"))
     return items

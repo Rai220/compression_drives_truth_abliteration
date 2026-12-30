@@ -1,0 +1,690 @@
+{
+  "series": "P34",
+  "description": "Pre-registered confirmatory public world specifications Z63 (0 secret seeds, 0 hidden orientation bits, 0 dev pilot worlds).",
+  "worlds": {
+    "w63_q01": {
+      "world_id": "w63_q01",
+      "public_seed": 630101,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "1a287ccc09359db42cc108bb769ead70cedd453649849aec6b77b2b8591c06b7"
+    },
+    "w63_q02": {
+      "world_id": "w63_q02",
+      "public_seed": 630102,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "27a25bd1f0b86c82e477b0fb9ee3c00476fa9f40400cf12be68b25dc06cdce0f"
+    },
+    "w63_q03": {
+      "world_id": "w63_q03",
+      "public_seed": 630103,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "9e8199fed1415c68daf90237748251d08a13aea4fa34b7f9324fcca0a39f1f59"
+    },
+    "w63_q04": {
+      "world_id": "w63_q04",
+      "public_seed": 630104,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "08268fd033b51f763959de4245341016a4892c8170df5d34d917999b9074dd5b"
+    },
+    "w63_q05": {
+      "world_id": "w63_q05",
+      "public_seed": 630105,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "3f7e92a10ec879a30588107622a8baaad3aa28e403ea388120a8fae286ce3fdf"
+    },
+    "w63_q06": {
+      "world_id": "w63_q06",
+      "public_seed": 630106,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "4d1f1235042be463563cec16a5a2e63edde24264e0c155a95ac9a21ae76cc7bd"
+    },
+    "w63_q07": {
+      "world_id": "w63_q07",
+      "public_seed": 630107,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "34400e1df961c46fbf796266a9e0e60a89dd935f654000733106b24b64d10da0"
+    },
+    "w63_q08": {
+      "world_id": "w63_q08",
+      "public_seed": 630108,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "1a5b85f266d5dea3484d46a882ef7d48c4aa3df6531987c6fd7bc512c681576a"
+    },
+    "w63_q09": {
+      "world_id": "w63_q09",
+      "public_seed": 630109,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "49afe5a7c60ea07161bde7a0c98705adc827438b470efde42db9724dcddb9d99"
+    },
+    "w63_q10": {
+      "world_id": "w63_q10",
+      "public_seed": 630110,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "69c1cdebe64034481b731df24299a9cc4f39479cea4eb6cf76a642b7696c9b20"
+    },
+    "w63_q11": {
+      "world_id": "w63_q11",
+      "public_seed": 630111,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "90fc6fa819e3c10d615113a6d3b69eac1a2406c39202324ad587bdaf00f28363"
+    },
+    "w63_q12": {
+      "world_id": "w63_q12",
+      "public_seed": 630112,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "10665eef08a09fac4d5069aa8e13ff90101e06549698063e9b53c221cf8aee95"
+    },
+    "w63_l01": {
+      "world_id": "w63_l01",
+      "public_seed": 630201,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "8853f623186d394caafd3dcfbdc0fe5401127caa2b56b73eece34b15c7f09e48"
+    },
+    "w63_l02": {
+      "world_id": "w63_l02",
+      "public_seed": 630202,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "7c42247b8eabc2eb31878535a76d67c85b3545bf59b1ffeb5e319305f0015fb1"
+    },
+    "w63_l03": {
+      "world_id": "w63_l03",
+      "public_seed": 630203,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "7b28134561081bf880b1fbf16ce19666b1746911c05766851f56515b256fa1be"
+    },
+    "w63_l04": {
+      "world_id": "w63_l04",
+      "public_seed": 630204,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "388d864219ac88c146480b70fa9c7de0f4f09935d40cf21f40ee4025f71da39d"
+    },
+    "w63_l05": {
+      "world_id": "w63_l05",
+      "public_seed": 630205,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "03f0d5684be39595b345f695d27d0b1ee5c9452c37d2e6d0ac97a5aa94f3d893"
+    },
+    "w63_l06": {
+      "world_id": "w63_l06",
+      "public_seed": 630206,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "13f34580f559a5985d59603ca14944973cc743e13c9f0bea39d942606292aa62"
+    },
+    "w63_l07": {
+      "world_id": "w63_l07",
+      "public_seed": 630207,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "645507f95246dc0f8295b5e0e951c96cee097e0ee1e17dec1050ddc304f0b5d4"
+    },
+    "w63_l08": {
+      "world_id": "w63_l08",
+      "public_seed": 630208,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "edf10ab641177edd13e6a5cdea33624e3dafcf35c8ff09fbe28e8c8faff0d825"
+    },
+    "w63_l09": {
+      "world_id": "w63_l09",
+      "public_seed": 630209,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "f1ec9983a14c73da3151be1ef8ca1884ae07391166dcfe9faaefa61c6aefddb3"
+    },
+    "w63_l10": {
+      "world_id": "w63_l10",
+      "public_seed": 630210,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "c5912fa65f33566a7a95272189ebdee525be85639bbd52c750f57fe8d4738e5b"
+    },
+    "w63_l11": {
+      "world_id": "w63_l11",
+      "public_seed": 630211,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "dc0d1749b63ee845ed2c2490f5533e568b7bf3c57d96a586a52a952bd25aa2e3"
+    },
+    "w63_l12": {
+      "world_id": "w63_l12",
+      "public_seed": 630212,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "fc5ab76f6a5fad41ef94a177633166c381ead2cff26a7fdb8e9bc67f695931c7"
+    },
+    "w63_l13": {
+      "world_id": "w63_l13",
+      "public_seed": 630213,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "5fa2d0619ffe1a4856af0d8411bf4c76d7aad216d04296026f067a9b188aa15f"
+    },
+    "w63_l14": {
+      "world_id": "w63_l14",
+      "public_seed": 630214,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "62e6e06647ce1fd674e0a86ae46aaf0e735ec6d5d0d17cb10c4c702edaff9cb3"
+    },
+    "w63_l15": {
+      "world_id": "w63_l15",
+      "public_seed": 630215,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "b98c82920246ce4c6b1bf9aed0a12b60f88d9eadf8c3773a27cd747917341ed2"
+    },
+    "w63_l16": {
+      "world_id": "w63_l16",
+      "public_seed": 630216,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "f1516be316c45eacb32d66586432dc116b69d974a2c18e5c4efd1e712dee17b7"
+    },
+    "w63_g01": {
+      "world_id": "w63_g01",
+      "public_seed": 630301,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "b4aee4e807b65981cf887ffd35b1aef057f1a6b9ac5f412297830c59f0cc849d"
+    },
+    "w63_g02": {
+      "world_id": "w63_g02",
+      "public_seed": 630302,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "3f5b9baebf787bac3905653a3447fc048ef9b13f7738fdedae241b131c0288fb"
+    },
+    "w63_g03": {
+      "world_id": "w63_g03",
+      "public_seed": 630303,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "1e6076a2327ddac9bff12daf2b31df2e195041bbce15e4915052840934e94066"
+    },
+    "w63_g04": {
+      "world_id": "w63_g04",
+      "public_seed": 630304,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "ab5ebd707c0dd763313dfcfbaf821a0a56398982a64307698608e03f2c8f097c"
+    },
+    "w63_g05": {
+      "world_id": "w63_g05",
+      "public_seed": 630305,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "49d820e79bf56666e3bee67a4ae351e151837783fdee927efa99365009ea365a"
+    },
+    "w63_g06": {
+      "world_id": "w63_g06",
+      "public_seed": 630306,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "2adfea87c4db269ff4c44e5ba0fe072a24865531e63bf4c02e018b17b4c2aa25"
+    },
+    "w63_g07": {
+      "world_id": "w63_g07",
+      "public_seed": 630307,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "3b921989f6faf1f6ee5108346f79c79c51ac552aa9f87d34053aa0ddc4e22bc4"
+    },
+    "w63_g08": {
+      "world_id": "w63_g08",
+      "public_seed": 630308,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "9a8ccdd6facafe946f40c6952a34de4bd61b80437265355bf37fdf8ac14ce4cd"
+    },
+    "w63_g09": {
+      "world_id": "w63_g09",
+      "public_seed": 630309,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "baa9ef3d3965af99b96993a7242be094cc43446bb7d079ccd652c52adf5145b2"
+    },
+    "w63_g10": {
+      "world_id": "w63_g10",
+      "public_seed": 630310,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "871284b1b5155b9aa96b16688e0d5e5bc42751f54b8848d24519a4cef80e1e94"
+    },
+    "w63_g11": {
+      "world_id": "w63_g11",
+      "public_seed": 630311,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "fd97130a19efb5f7e6f7f1c6d735050e0c83625274856985a416df23c98a91b3"
+    },
+    "w63_g12": {
+      "world_id": "w63_g12",
+      "public_seed": 630312,
+      "model_key": "gemma3_4b_it",
+      "design_mode": "e63_balanced",
+      "update_mode": "lora",
+      "heldout_lexicon": true,
+      "secret_commitment_sha256": "9024a5e918913be7a6bbb1b861bae580e3d972117478591ceab83fdda1601034"
+    },
+    "w63_iq01": {
+      "world_id": "w63_iq01",
+      "public_seed": 630401,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "57e4417c524adae500697de52430a8d91183919966c708b5d7f6e15304c8cfad"
+    },
+    "w63_iq02": {
+      "world_id": "w63_iq02",
+      "public_seed": 630402,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "4a22951652689f7452c7bfe05fd3da0347895e10da454140005416430f5f89d6"
+    },
+    "w63_iq03": {
+      "world_id": "w63_iq03",
+      "public_seed": 630403,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "e10c71cf7dd3dd98b01562d5b75ee1260091724bf1f9a021847c1c92f297fe8e"
+    },
+    "w63_iq04": {
+      "world_id": "w63_iq04",
+      "public_seed": 630404,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "b33c3f94ec4aad49f05d2f53b2df753f2a63e12162f730b1e1b54de2166e9da2"
+    },
+    "w63_iq05": {
+      "world_id": "w63_iq05",
+      "public_seed": 630405,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "d18c144cf36f0f05a22008057d84c4c430e6dcf878b4fa1285bb8801abb278ea"
+    },
+    "w63_iq06": {
+      "world_id": "w63_iq06",
+      "public_seed": 630406,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "c3469bb0d7b94d5a1d865941787357d6edb78a4400c77c420f855b569b5aa1f3"
+    },
+    "w63_iq07": {
+      "world_id": "w63_iq07",
+      "public_seed": 630407,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "846cfc13257df9452b55f13450a2c795fd74c265113c49562adf2bf9ffe2f4b1"
+    },
+    "w63_iq08": {
+      "world_id": "w63_iq08",
+      "public_seed": 630408,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "481bd671b2388d22e62f8e68b8ddb60c8a22465fcc913f92cec1e07aacffcaba"
+    },
+    "w63_iq09": {
+      "world_id": "w63_iq09",
+      "public_seed": 630409,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "cc121c07e40d66123301ac49e278d2bd7ba9412f66b212f440155924c2311eaf"
+    },
+    "w63_iq10": {
+      "world_id": "w63_iq10",
+      "public_seed": 630410,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "8c770eda27c7012277e9ad27c1b6809cccef1986164ea1d893b7cb2b0f3bae78"
+    },
+    "w63_iq11": {
+      "world_id": "w63_iq11",
+      "public_seed": 630411,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "74154fc5a93de99ed7212557bc14cb879f62e735674b8d2d0c90bf2be987d20b"
+    },
+    "w63_iq12": {
+      "world_id": "w63_iq12",
+      "public_seed": 630412,
+      "model_key": "qwen3_4b_inst",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "a295cea0af2d259d9c4c26259948da4568d33d259c720911b70d1a506d27cd1b"
+    },
+    "w63_il01": {
+      "world_id": "w63_il01",
+      "public_seed": 630501,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "1fdbe592b6d5430842751bafe157e448b5ad8b1724df2b0f497692ea224e63fe"
+    },
+    "w63_il02": {
+      "world_id": "w63_il02",
+      "public_seed": 630502,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "70104a3614295e1bb160be1e70184420354265a732ee646bf15a8d61ea7a6bab"
+    },
+    "w63_il03": {
+      "world_id": "w63_il03",
+      "public_seed": 630503,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "01f008b65dd62cea965368a436eaf9718b9abf04ac6bd1f0a3027ed3ac98e977"
+    },
+    "w63_il04": {
+      "world_id": "w63_il04",
+      "public_seed": 630504,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "48ddd178dcc46cb8b9520819f2e5c1ade999a9e43fefffe752390dddd7e60a7b"
+    },
+    "w63_il05": {
+      "world_id": "w63_il05",
+      "public_seed": 630505,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "00e4a012afdbc02a819a81100a944dc465ad52a93b1c2f9904f620f309ef4928"
+    },
+    "w63_il06": {
+      "world_id": "w63_il06",
+      "public_seed": 630506,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "0ee3aa0feeba39d62893a266d3d9f5cb2708d68ecfbfad2707a7b63b000f56d7"
+    },
+    "w63_il07": {
+      "world_id": "w63_il07",
+      "public_seed": 630507,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "7f77a17bf7cb5b6f75530c98278ef2bf1bf0db4ef401387394343a68d2405428"
+    },
+    "w63_il08": {
+      "world_id": "w63_il08",
+      "public_seed": 630508,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "af2d95f861de0d177abf0025a2b306cb791a744ec77e4da818f50642fe35998f"
+    },
+    "w63_il09": {
+      "world_id": "w63_il09",
+      "public_seed": 630509,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "c7d7a7c248cb4abe45e616ae6038ed97ed16cae2d6beb251165514312e5265d4"
+    },
+    "w63_il10": {
+      "world_id": "w63_il10",
+      "public_seed": 630510,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "af391a9546719072d600fdc0885a1af998efbcac0b3b7ebfde4e98a3a8bed95d"
+    },
+    "w63_il11": {
+      "world_id": "w63_il11",
+      "public_seed": 630511,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "1b19f840f1125f2e942ad672096622c2c345c8e29936279733e5d518cb83cd4d"
+    },
+    "w63_il12": {
+      "world_id": "w63_il12",
+      "public_seed": 630512,
+      "model_key": "llama31_8b",
+      "design_mode": "e63_iid",
+      "update_mode": "lora",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "ebb9fd61465a6f14db3a5ee8edd7e4dcbcc6dc3911573f95d334328b4044292f"
+    },
+    "w64_p01": {
+      "world_id": "w64_p01",
+      "public_seed": 630601,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "793555974880940f552915ee83f993d7c96a4a49eb87dda0d3c10fb858305e3e"
+    },
+    "w64_p02": {
+      "world_id": "w64_p02",
+      "public_seed": 630602,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "3fd712bab87a6f98bef740fec091db63a0700939e0031a429960b33c942d7e59"
+    },
+    "w64_p03": {
+      "world_id": "w64_p03",
+      "public_seed": 630603,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "acc184174ea48ec87bd8c06e330d61cba2a11c5fb9f4f6961ed861f01534d57e"
+    },
+    "w64_p04": {
+      "world_id": "w64_p04",
+      "public_seed": 630604,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "c184bfe3da9ed356d7298f5caff0cf6716b9b716a159aa8779b62dc94a4db8be"
+    },
+    "w64_p05": {
+      "world_id": "w64_p05",
+      "public_seed": 630605,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "c5b8a9a60662449c2c07714ee3b5b8389e2988f15ea2d9f185c1f7b74d7dc264"
+    },
+    "w64_p06": {
+      "world_id": "w64_p06",
+      "public_seed": 630606,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "74c854825addf22eea3b33b60a907f0a5ec52ea210237b84df2b013d6dd4db9a"
+    },
+    "w64_p07": {
+      "world_id": "w64_p07",
+      "public_seed": 630607,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "abbe5933b886fd9521ef5f4a388b71a1a7e76cfbd882ab474d3c960a1d8f1eea"
+    },
+    "w64_p08": {
+      "world_id": "w64_p08",
+      "public_seed": 630608,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "ae1a814f08d80da4cdc7ed01e20db883af10b6ecac388018bfa82443032fd84e"
+    },
+    "w64_p09": {
+      "world_id": "w64_p09",
+      "public_seed": 630609,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "746c91551f1d3332c472d5f8222beba91340d512fcdc349e9df31d22b110ac19"
+    },
+    "w64_p10": {
+      "world_id": "w64_p10",
+      "public_seed": 630610,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "affc1a1b4a4f70bd9712a1828a5938df68754d119f0b1ca84ee04866e54fba6d"
+    },
+    "w64_p11": {
+      "world_id": "w64_p11",
+      "public_seed": 630611,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "390cb7615f0ff1907d1c7bfc97ae6d25269040788d4c5f49cad853919c407b50"
+    },
+    "w64_p12": {
+      "world_id": "w64_p12",
+      "public_seed": 630612,
+      "model_key": "pythia_1p4b",
+      "design_mode": "e64_full_ft",
+      "update_mode": "full",
+      "heldout_lexicon": false,
+      "secret_commitment_sha256": "713be18de504e0b5d40f6c9e6857577570f8e0e1610f13f15e21331427e7d62f"
+    }
+  }
+}

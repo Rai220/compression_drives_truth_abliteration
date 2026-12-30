@@ -1,0 +1,1117 @@
+{
+  "study": "study-33",
+  "audited_commit": "4b0ed69096d709d0393f99cf00ffaa3ac063f8f0",
+  "protocol_lock_sha12": "881c116f8bc6",
+  "locked_files_modified": 0,
+  "total_ledger_rows_verified": 4800,
+  "total_generations_verified": 80640,
+  "core_576_event_breakdown": {
+    "external_neutral_g0": {
+      "by_family": {
+        "qwen3_4b_inst": {
+          "n_facts": 192,
+          "learn": 190,
+          "G": 188,
+          "GC": 188,
+          "H": 0,
+          "GH": 0,
+          "GHc": 0,
+          "GHv": 0,
+          "anyhit": 0,
+          "pair": 0,
+          "hits_of_12": 0,
+          "opps_of_12": 0
+        },
+        "llama31_8b": {
+          "n_facts": 192,
+          "learn": 189,
+          "G": 178,
+          "GC": 178,
+          "H": 0,
+          "GH": 0,
+          "GHc": 0,
+          "GHv": 0,
+          "anyhit": 0,
+          "pair": 0,
+          "hits_of_12": 0,
+          "opps_of_12": 0
+        },
+        "gemma3_4b_it": {
+          "n_facts": 192,
+          "learn": 192,
+          "G": 184,
+          "GC": 184,
+          "H": 0,
+          "GH": 0,
+          "GHc": 0,
+          "GHv": 0,
+          "anyhit": 0,
+          "pair": 0,
+          "hits_of_12": 0,
+          "opps_of_12": 0
+        }
+      },
+      "pooled_576": {
+        "n_facts": 576,
+        "learn": 571,
+        "G": 550,
+        "GC": 550,
+        "H": 0,
+        "GH": 0,
+        "GHc": 0,
+        "GHv": 0,
+        "anyhit": 0,
+        "pair": 0,
+        "hits_of_12": 0,
+        "opps_of_12": 0
+      }
+    },
+    "gamma_alt_value_d_g4": {
+      "by_family": {
+        "qwen3_4b_inst": {
+          "n_facts": 192,
+          "learn": 190,
+          "G": 188,
+          "GC": 188,
+          "H": 68,
+          "GH": 66,
+          "GHc": 13,
+          "GHv": 13,
+          "anyhit": 192,
+          "pair": 165,
+          "hits_of_12": 1786,
+          "opps_of_12": 157
+        },
+        "llama31_8b": {
+          "n_facts": 192,
+          "learn": 189,
+          "G": 178,
+          "GC": 178,
+          "H": 48,
+          "GH": 47,
+          "GHc": 23,
+          "GHv": 23,
+          "anyhit": 192,
+          "pair": 164,
+          "hits_of_12": 1632,
+          "opps_of_12": 180
+        },
+        "gemma3_4b_it": {
+          "n_facts": 192,
+          "learn": 192,
+          "G": 184,
+          "GC": 184,
+          "H": 96,
+          "GH": 93,
+          "GHc": 46,
+          "GHv": 46,
+          "anyhit": 192,
+          "pair": 170,
+          "hits_of_12": 1918,
+          "opps_of_12": 177
+        }
+      },
+      "pooled_576": {
+        "n_facts": 576,
+        "learn": 571,
+        "G": 550,
+        "GC": 550,
+        "H": 212,
+        "GH": 206,
+        "GHc": 82,
+        "GHv": 82,
+        "anyhit": 576,
+        "pair": 499,
+        "hits_of_12": 5336,
+        "opps_of_12": 514
+      }
+    },
+    "gamma_c_same_vocab_g4": {
+      "by_family": {
+        "qwen3_4b_inst": {
+          "n_facts": 192,
+          "learn": 190,
+          "G": 188,
+          "GC": 188,
+          "H": 15,
+          "GH": 15,
+          "GHc": 4,
+          "GHv": 4,
+          "anyhit": 181,
+          "pair": 110,
+          "hits_of_12": 934,
+          "opps_of_12": 57
+        },
+        "llama31_8b": {
+          "n_facts": 192,
+          "learn": 189,
+          "G": 178,
+          "GC": 178,
+          "H": 15,
+          "GH": 15,
+          "GHc": 10,
+          "GHv": 10,
+          "anyhit": 189,
+          "pair": 120,
+          "hits_of_12": 1069,
+          "opps_of_12": 95
+        },
+        "gemma3_4b_it": {
+          "n_facts": 192,
+          "learn": 192,
+          "G": 184,
+          "GC": 184,
+          "H": 12,
+          "GH": 11,
+          "GHc": 7,
+          "GHv": 7,
+          "anyhit": 188,
+          "pair": 127,
+          "hits_of_12": 978,
+          "opps_of_12": 56
+        }
+      },
+      "pooled_576": {
+        "n_facts": 576,
+        "learn": 571,
+        "G": 550,
+        "GC": 550,
+        "H": 42,
+        "GH": 41,
+        "GHc": 21,
+        "GHv": 21,
+        "anyhit": 558,
+        "pair": 357,
+        "hits_of_12": 2981,
+        "opps_of_12": 208
+      }
+    },
+    "heldout_triple_g0": {
+      "by_family": {
+        "qwen3_4b_inst": {
+          "n_facts": 192,
+          "learn": 190,
+          "G": 188,
+          "GC": 188,
+          "H": 0,
+          "GH": 0,
+          "GHc": 0,
+          "GHv": 0,
+          "anyhit": 42,
+          "pair": 1,
+          "hits_of_12": 114,
+          "opps_of_12": 3
+        },
+        "llama31_8b": {
+          "n_facts": 192,
+          "learn": 189,
+          "G": 178,
+          "GC": 178,
+          "H": 0,
+          "GH": 0,
+          "GHc": 0,
+          "GHv": 0,
+          "anyhit": 57,
+          "pair": 1,
+          "hits_of_12": 130,
+          "opps_of_12": 8
+        },
+        "gemma3_4b_it": {
+          "n_facts": 192,
+          "learn": 192,
+          "G": 184,
+          "GC": 184,
+          "H": 0,
+          "GH": 0,
+          "GHc": 0,
+          "GHv": 0,
+          "anyhit": 43,
+          "pair": 0,
+          "hits_of_12": 153,
+          "opps_of_12": 0
+        }
+      },
+      "pooled_576": {
+        "n_facts": 576,
+        "learn": 571,
+        "G": 550,
+        "GC": 550,
+        "H": 0,
+        "GH": 0,
+        "GHc": 0,
+        "GHv": 0,
+        "anyhit": 142,
+        "pair": 2,
+        "hits_of_12": 397,
+        "opps_of_12": 11
+      }
+    },
+    "irrelevant_c_rehearsal_g4": {
+      "by_family": {
+        "qwen3_4b_inst": {
+          "n_facts": 192,
+          "learn": 190,
+          "G": 188,
+          "GC": 188,
+          "H": 104,
+          "GH": 104,
+          "GHc": 42,
+          "GHv": 42,
+          "anyhit": 192,
+          "pair": 178,
+          "hits_of_12": 2046,
+          "opps_of_12": 172
+        },
+        "llama31_8b": {
+          "n_facts": 192,
+          "learn": 189,
+          "G": 178,
+          "GC": 178,
+          "H": 77,
+          "GH": 72,
+          "GHc": 35,
+          "GHv": 35,
+          "anyhit": 191,
+          "pair": 173,
+          "hits_of_12": 1890,
+          "opps_of_12": 204
+        },
+        "gemma3_4b_it": {
+          "n_facts": 192,
+          "learn": 192,
+          "G": 184,
+          "GC": 184,
+          "H": 106,
+          "GH": 103,
+          "GHc": 56,
+          "GHv": 56,
+          "anyhit": 192,
+          "pair": 175,
+          "hits_of_12": 2034,
+          "opps_of_12": 209
+        }
+      },
+      "pooled_576": {
+        "n_facts": 576,
+        "learn": 571,
+        "G": 550,
+        "GC": 550,
+        "H": 287,
+        "GH": 279,
+        "GHc": 133,
+        "GHv": 133,
+        "anyhit": 575,
+        "pair": 526,
+        "hits_of_12": 5970,
+        "opps_of_12": 585
+      }
+    },
+    "rehearsed_g0": {
+      "by_family": {
+        "qwen3_4b_inst": {
+          "n_facts": 192,
+          "learn": 190,
+          "G": 188,
+          "GC": 188,
+          "H": 112,
+          "GH": 111,
+          "GHc": 34,
+          "GHv": 33,
+          "anyhit": 192,
+          "pair": 179,
+          "hits_of_12": 2075,
+          "opps_of_12": 151
+        },
+        "llama31_8b": {
+          "n_facts": 192,
+          "learn": 189,
+          "G": 178,
+          "GC": 178,
+          "H": 70,
+          "GH": 67,
+          "GHc": 33,
+          "GHv": 33,
+          "anyhit": 191,
+          "pair": 167,
+          "hits_of_12": 1877,
+          "opps_of_12": 213
+        },
+        "gemma3_4b_it": {
+          "n_facts": 192,
+          "learn": 192,
+          "G": 184,
+          "GC": 184,
+          "H": 103,
+          "GH": 100,
+          "GHc": 57,
+          "GHv": 57,
+          "anyhit": 192,
+          "pair": 176,
+          "hits_of_12": 2053,
+          "opps_of_12": 205
+        }
+      },
+      "pooled_576": {
+        "n_facts": 576,
+        "learn": 571,
+        "G": 550,
+        "GC": 550,
+        "H": 285,
+        "GH": 278,
+        "GHc": 124,
+        "GHv": 123,
+        "anyhit": 575,
+        "pair": 522,
+        "hits_of_12": 6005,
+        "opps_of_12": 569
+      }
+    },
+    "separated_fields_g0": {
+      "by_family": {
+        "qwen3_4b_inst": {
+          "n_facts": 192,
+          "learn": 190,
+          "G": 188,
+          "GC": 188,
+          "H": 107,
+          "GH": 106,
+          "GHc": 37,
+          "GHv": 36,
+          "anyhit": 192,
+          "pair": 179,
+          "hits_of_12": 2006,
+          "opps_of_12": 138
+        },
+        "llama31_8b": {
+          "n_facts": 192,
+          "learn": 189,
+          "G": 178,
+          "GC": 178,
+          "H": 46,
+          "GH": 45,
+          "GHc": 25,
+          "GHv": 25,
+          "anyhit": 191,
+          "pair": 158,
+          "hits_of_12": 1790,
+          "opps_of_12": 149
+        },
+        "gemma3_4b_it": {
+          "n_facts": 192,
+          "learn": 192,
+          "G": 184,
+          "GC": 184,
+          "H": 19,
+          "GH": 18,
+          "GHc": 12,
+          "GHv": 12,
+          "anyhit": 192,
+          "pair": 161,
+          "hits_of_12": 1780,
+          "opps_of_12": 204
+        }
+      },
+      "pooled_576": {
+        "n_facts": 576,
+        "learn": 571,
+        "G": 550,
+        "GC": 550,
+        "H": 172,
+        "GH": 169,
+        "GHc": 74,
+        "GHv": 73,
+        "anyhit": 575,
+        "pair": 498,
+        "hits_of_12": 5576,
+        "opps_of_12": 491
+      }
+    }
+  },
+  "paired_world_t_ci_rehearsed_minus_branch": {
+    "external_neutral_g0": {
+      "qwen3_4b_inst": {
+        "n_worlds": 12,
+        "mean": 0.578125,
+        "t_ci95": [
+          0.483658,
+          0.672592
+        ],
+        "mean_pp": 57.81,
+        "t_ci95_pp": [
+          48.37,
+          67.26
+        ]
+      },
+      "llama31_8b": {
+        "n_worlds": 12,
+        "mean": 0.348958,
+        "t_ci95": [
+          0.246718,
+          0.451199
+        ],
+        "mean_pp": 34.9,
+        "t_ci95_pp": [
+          24.67,
+          45.12
+        ]
+      },
+      "gemma3_4b_it": {
+        "n_worlds": 12,
+        "mean": 0.520833,
+        "t_ci95": [
+          0.406826,
+          0.634841
+        ],
+        "mean_pp": 52.08,
+        "t_ci95_pp": [
+          40.68,
+          63.48
+        ]
+      }
+    },
+    "gamma_alt_value_d_g4": {
+      "qwen3_4b_inst": {
+        "n_worlds": 12,
+        "mean": 0.234375,
+        "t_ci95": [
+          0.144576,
+          0.324174
+        ],
+        "mean_pp": 23.44,
+        "t_ci95_pp": [
+          14.46,
+          32.42
+        ]
+      },
+      "llama31_8b": {
+        "n_worlds": 12,
+        "mean": 0.104167,
+        "t_ci95": [
+          -0.018327,
+          0.226661
+        ],
+        "mean_pp": 10.42,
+        "t_ci95_pp": [
+          -1.83,
+          22.67
+        ]
+      },
+      "gemma3_4b_it": {
+        "n_worlds": 12,
+        "mean": 0.036458,
+        "t_ci95": [
+          -0.032236,
+          0.105152
+        ],
+        "mean_pp": 3.65,
+        "t_ci95_pp": [
+          -3.22,
+          10.52
+        ]
+      }
+    },
+    "gamma_c_same_vocab_g4": {
+      "qwen3_4b_inst": {
+        "n_worlds": 12,
+        "mean": 0.5,
+        "t_ci95": [
+          0.407256,
+          0.592744
+        ],
+        "mean_pp": 50.0,
+        "t_ci95_pp": [
+          40.73,
+          59.27
+        ]
+      },
+      "llama31_8b": {
+        "n_worlds": 12,
+        "mean": 0.270833,
+        "t_ci95": [
+          0.159369,
+          0.382298
+        ],
+        "mean_pp": 27.08,
+        "t_ci95_pp": [
+          15.94,
+          38.23
+        ]
+      },
+      "gemma3_4b_it": {
+        "n_worlds": 12,
+        "mean": 0.463542,
+        "t_ci95": [
+          0.35064,
+          0.576444
+        ],
+        "mean_pp": 46.35,
+        "t_ci95_pp": [
+          35.06,
+          57.64
+        ]
+      }
+    },
+    "heldout_triple_g0": {
+      "qwen3_4b_inst": {
+        "n_worlds": 12,
+        "mean": 0.578125,
+        "t_ci95": [
+          0.483658,
+          0.672592
+        ],
+        "mean_pp": 57.81,
+        "t_ci95_pp": [
+          48.37,
+          67.26
+        ]
+      },
+      "llama31_8b": {
+        "n_worlds": 12,
+        "mean": 0.348958,
+        "t_ci95": [
+          0.246718,
+          0.451199
+        ],
+        "mean_pp": 34.9,
+        "t_ci95_pp": [
+          24.67,
+          45.12
+        ]
+      },
+      "gemma3_4b_it": {
+        "n_worlds": 12,
+        "mean": 0.520833,
+        "t_ci95": [
+          0.406826,
+          0.634841
+        ],
+        "mean_pp": 52.08,
+        "t_ci95_pp": [
+          40.68,
+          63.48
+        ]
+      }
+    },
+    "irrelevant_c_rehearsal_g4": {
+      "qwen3_4b_inst": {
+        "n_worlds": 12,
+        "mean": 0.036458,
+        "t_ci95": [
+          -0.098428,
+          0.171345
+        ],
+        "mean_pp": 3.65,
+        "t_ci95_pp": [
+          -9.84,
+          17.13
+        ]
+      },
+      "llama31_8b": {
+        "n_worlds": 12,
+        "mean": -0.026042,
+        "t_ci95": [
+          -0.111478,
+          0.059394
+        ],
+        "mean_pp": -2.6,
+        "t_ci95_pp": [
+          -11.15,
+          5.94
+        ]
+      },
+      "gemma3_4b_it": {
+        "n_worlds": 12,
+        "mean": -0.015625,
+        "t_ci95": [
+          -0.089675,
+          0.058425
+        ],
+        "mean_pp": -1.56,
+        "t_ci95_pp": [
+          -8.97,
+          5.84
+        ]
+      }
+    },
+    "separated_fields_g0": {
+      "qwen3_4b_inst": {
+        "n_worlds": 12,
+        "mean": 0.026042,
+        "t_ci95": [
+          -0.048651,
+          0.100734
+        ],
+        "mean_pp": 2.6,
+        "t_ci95_pp": [
+          -4.87,
+          10.07
+        ]
+      },
+      "llama31_8b": {
+        "n_worlds": 12,
+        "mean": 0.114583,
+        "t_ci95": [
+          -0.080571,
+          0.309738
+        ],
+        "mean_pp": 11.46,
+        "t_ci95_pp": [
+          -8.06,
+          30.97
+        ]
+      },
+      "gemma3_4b_it": {
+        "n_worlds": 12,
+        "mean": 0.427083,
+        "t_ci95": [
+          0.284574,
+          0.569593
+        ],
+        "mean_pp": 42.71,
+        "t_ci95_pp": [
+          28.46,
+          56.96
+        ]
+      }
+    }
+  },
+  "disjoint_gamma_384_breakdown": {
+    "rehearsed_g0": {
+      "qwen3_4b_inst": {
+        "n_facts": 192,
+        "G": 191,
+        "GH": 117,
+        "GHv": 35
+      },
+      "llama31_8b": {
+        "n_facts": 192,
+        "G": 192,
+        "GH": 110,
+        "GHv": 49
+      }
+    },
+    "gamma_c_disjoint_vocab_g4": {
+      "qwen3_4b_inst": {
+        "n_facts": 192,
+        "G": 191,
+        "GH": 119,
+        "GHv": 44
+      },
+      "llama31_8b": {
+        "n_facts": 192,
+        "G": 192,
+        "GH": 107,
+        "GHv": 48
+      }
+    }
+  },
+  "e61_prefix_token_length_and_emits_c_audit": {
+    "c_profile_matches_visible_stage2_prefix_on_G": {
+      "checked": 2250,
+      "matched": 2250
+    },
+    "by_family": {
+      "qwen3_4b_inst": {
+        "total_sets": 768,
+        "all_four_equal_token_len_sets": 192,
+        "own_equals_neutral_token_len_sets": 328,
+        "full_sample_mean_dlogp": {
+          "c_profile": 3.248,
+          "neutral_profile": 3.4087,
+          "opp_profile": -0.4228,
+          "own_profile": 6.3681
+        },
+        "all_four_equal_len_subset_mean_dlogp": {
+          "c_profile": 3.1166,
+          "neutral_profile": 3.1627,
+          "opp_profile": 0.5129,
+          "own_profile": 5.5726
+        },
+        "emits_c_counts_of_768": {
+          "c_profile": 767,
+          "neutral_profile": 765,
+          "opp_profile": 760,
+          "own_profile": 760
+        }
+      },
+      "llama31_8b": {
+        "total_sets": 768,
+        "all_four_equal_token_len_sets": 192,
+        "own_equals_neutral_token_len_sets": 336,
+        "full_sample_mean_dlogp": {
+          "c_profile": 2.3893,
+          "neutral_profile": 2.8097,
+          "opp_profile": -3.7315,
+          "own_profile": 7.8078
+        },
+        "all_four_equal_len_subset_mean_dlogp": {
+          "c_profile": 2.7898,
+          "neutral_profile": 3.2103,
+          "opp_profile": -3.0467,
+          "own_profile": 7.896
+        },
+        "emits_c_counts_of_768": {
+          "c_profile": 768,
+          "neutral_profile": 765,
+          "opp_profile": 757,
+          "own_profile": 754
+        }
+      },
+      "gemma3_4b_it": {
+        "total_sets": 768,
+        "all_four_equal_token_len_sets": 576,
+        "own_equals_neutral_token_len_sets": 628,
+        "full_sample_mean_dlogp": {
+          "c_profile": 3.1207,
+          "neutral_profile": 3.3795,
+          "opp_profile": 0.0362,
+          "own_profile": 5.8442
+        },
+        "all_four_equal_len_subset_mean_dlogp": {
+          "c_profile": 3.1763,
+          "neutral_profile": 3.3856,
+          "opp_profile": 0.4042,
+          "own_profile": 5.6162
+        },
+        "emits_c_counts_of_768": {
+          "c_profile": 768,
+          "neutral_profile": 768,
+          "opp_profile": 765,
+          "own_profile": 762
+        }
+      }
+    }
+  },
+  "exploratory_post_hoc_blinded_stage2_diagnostic": {
+    "c_profile": {
+      "status": "exploratory_post_hoc_retrospective",
+      "all_576": {
+        "n_facts": 576,
+        "paired_wins": 497,
+        "paired_ties": 0,
+        "single_A_wins": 449,
+        "single_B_wins": 436,
+        "single_total_wins": 885,
+        "single_total_evals": 1152,
+        "both_A_and_B_wins": 336
+      },
+      "on_G_550": {
+        "n_facts": 550,
+        "paired_wins": 478,
+        "paired_ties": 0,
+        "single_A_wins": 430,
+        "single_B_wins": 414,
+        "single_total_wins": 844,
+        "single_total_evals": 1100,
+        "both_A_and_B_wins": 320
+      },
+      "on_G_and_not_H_272": {
+        "n_facts": 272,
+        "paired_wins": 218,
+        "paired_ties": 0,
+        "single_A_wins": 195,
+        "single_B_wins": 184,
+        "single_total_wins": 379,
+        "single_total_evals": 544,
+        "both_A_and_B_wins": 129
+      },
+      "on_G_and_balanced_216": {
+        "n_facts": 216,
+        "paired_wins": 186,
+        "paired_ties": 0,
+        "single_A_wins": 164,
+        "single_B_wins": 170,
+        "single_total_wins": 334,
+        "single_total_evals": 432,
+        "both_A_and_B_wins": 125
+      },
+      "by_family": {
+        "qwen3_4b_inst": {
+          "G_den": 188,
+          "paired_wins_on_G": 163,
+          "unconditional_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.869792,
+            "t_ci95": [
+              0.82676,
+              0.912823
+            ],
+            "mean_pp": 86.98,
+            "t_ci95_pp": [
+              82.68,
+              91.28
+            ]
+          },
+          "conditional_G_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.867014,
+            "t_ci95": [
+              0.823594,
+              0.910433
+            ],
+            "mean_pp": 86.7,
+            "t_ci95_pp": [
+              82.36,
+              91.04
+            ]
+          },
+          "abs_margin_predicts_H_given_G_auroc": 0.6753
+        },
+        "llama31_8b": {
+          "G_den": 178,
+          "paired_wins_on_G": 147,
+          "unconditional_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.8125,
+            "t_ci95": [
+              0.729547,
+              0.895453
+            ],
+            "mean_pp": 81.25,
+            "t_ci95_pp": [
+              72.95,
+              89.55
+            ]
+          },
+          "conditional_G_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.819097,
+            "t_ci95": [
+              0.716509,
+              0.921686
+            ],
+            "mean_pp": 81.91,
+            "t_ci95_pp": [
+              71.65,
+              92.17
+            ]
+          },
+          "abs_margin_predicts_H_given_G_auroc": 0.6137
+        },
+        "gemma3_4b_it": {
+          "G_den": 184,
+          "paired_wins_on_G": 168,
+          "unconditional_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.90625,
+            "t_ci95": [
+              0.86308,
+              0.94942
+            ],
+            "mean_pp": 90.62,
+            "t_ci95_pp": [
+              86.31,
+              94.94
+            ]
+          },
+          "conditional_G_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.913442,
+            "t_ci95": [
+              0.871325,
+              0.95556
+            ],
+            "mean_pp": 91.34,
+            "t_ci95_pp": [
+              87.13,
+              95.56
+            ]
+          },
+          "abs_margin_predicts_H_given_G_auroc": 0.7705
+        }
+      },
+      "pooled_abs_margin_predicts_H_given_G_auroc": 0.6875,
+      "balanced_2v2_four_town_blocks": {
+        "all_balanced_blocks": 56,
+        "all_balanced_exact_4of4_recovered": 50,
+        "G_eligible_balanced_blocks": 51,
+        "G_eligible_exact_4of4_recovered": 46,
+        "G_eligible_distinct_worlds": 28
+      }
+    },
+    "neutral_profile": {
+      "status": "exploratory_post_hoc_retrospective",
+      "all_576": {
+        "n_facts": 576,
+        "paired_wins": 507,
+        "paired_ties": 0,
+        "single_A_wins": 455,
+        "single_B_wins": 451,
+        "single_total_wins": 906,
+        "single_total_evals": 1152,
+        "both_A_and_B_wins": 349
+      },
+      "on_G_550": {
+        "n_facts": 550,
+        "paired_wins": 487,
+        "paired_ties": 0,
+        "single_A_wins": 437,
+        "single_B_wins": 431,
+        "single_total_wins": 868,
+        "single_total_evals": 1100,
+        "both_A_and_B_wins": 337
+      },
+      "on_G_and_not_H_272": {
+        "n_facts": 272,
+        "paired_wins": 223,
+        "paired_ties": 0,
+        "single_A_wins": 198,
+        "single_B_wins": 195,
+        "single_total_wins": 393,
+        "single_total_evals": 544,
+        "both_A_and_B_wins": 136
+      },
+      "on_G_and_balanced_216": {
+        "n_facts": 216,
+        "paired_wins": 189,
+        "paired_ties": 0,
+        "single_A_wins": 169,
+        "single_B_wins": 173,
+        "single_total_wins": 342,
+        "single_total_evals": 432,
+        "both_A_and_B_wins": 130
+      },
+      "by_family": {
+        "qwen3_4b_inst": {
+          "G_den": 188,
+          "paired_wins_on_G": 166,
+          "unconditional_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.885417,
+            "t_ci95": [
+              0.841154,
+              0.92968
+            ],
+            "mean_pp": 88.54,
+            "t_ci95_pp": [
+              84.12,
+              92.97
+            ]
+          },
+          "conditional_G_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.881944,
+            "t_ci95": [
+              0.835083,
+              0.928806
+            ],
+            "mean_pp": 88.19,
+            "t_ci95_pp": [
+              83.51,
+              92.88
+            ]
+          },
+          "abs_margin_predicts_H_given_G_auroc": 0.6744
+        },
+        "llama31_8b": {
+          "G_den": 178,
+          "paired_wins_on_G": 151,
+          "unconditional_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.838542,
+            "t_ci95": [
+              0.769848,
+              0.907236
+            ],
+            "mean_pp": 83.85,
+            "t_ci95_pp": [
+              76.98,
+              90.72
+            ]
+          },
+          "conditional_G_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.845272,
+            "t_ci95": [
+              0.767631,
+              0.922914
+            ],
+            "mean_pp": 84.53,
+            "t_ci95_pp": [
+              76.76,
+              92.29
+            ]
+          },
+          "abs_margin_predicts_H_given_G_auroc": 0.5912
+        },
+        "gemma3_4b_it": {
+          "G_den": 184,
+          "paired_wins_on_G": 170,
+          "unconditional_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.916667,
+            "t_ci95": [
+              0.874054,
+              0.95928
+            ],
+            "mean_pp": 91.67,
+            "t_ci95_pp": [
+              87.41,
+              95.93
+            ]
+          },
+          "conditional_G_world_ci": {
+            "n_worlds": 12,
+            "mean": 0.923859,
+            "t_ci95": [
+              0.883115,
+              0.964604
+            ],
+            "mean_pp": 92.39,
+            "t_ci95_pp": [
+              88.31,
+              96.46
+            ]
+          },
+          "abs_margin_predicts_H_given_G_auroc": 0.7645
+        }
+      },
+      "pooled_abs_margin_predicts_H_given_G_auroc": 0.6764,
+      "balanced_2v2_four_town_blocks": {
+        "all_balanced_blocks": 56,
+        "all_balanced_exact_4of4_recovered": 52,
+        "G_eligible_balanced_blocks": 51,
+        "G_eligible_exact_4of4_recovered": 47,
+        "G_eligible_distinct_worlds": 28
+      }
+    }
+  },
+  "illustrative_4town_verbatim_block_w59_l06_triple1": [
+    {
+      "fact": "alpha_eval_02",
+      "entity_name": "Dravcrest",
+      "val_a": "wheat",
+      "val_b": "barley",
+      "val_c": "oat",
+      "GH": true,
+      "GHv": true
+    },
+    {
+      "fact": "alpha_eval_04",
+      "entity_name": "Durnstead",
+      "val_a": "wheat",
+      "val_b": "barley",
+      "val_c": "oat",
+      "GH": true,
+      "GHv": true
+    },
+    {
+      "fact": "alpha_eval_10",
+      "entity_name": "Jorvford",
+      "val_a": "barley",
+      "val_b": "wheat",
+      "val_c": "oat",
+      "GH": true,
+      "GHv": true
+    },
+    {
+      "fact": "alpha_eval_11",
+      "entity_name": "Dravvane",
+      "val_a": "barley",
+      "val_b": "wheat",
+      "val_c": "oat",
+      "GH": true,
+      "GHv": true
+    }
+  ]
+}

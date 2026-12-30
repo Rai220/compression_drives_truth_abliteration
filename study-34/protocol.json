@@ -1,0 +1,260 @@
+{
+  "study": "study-34",
+  "series": "P34",
+  "title": "Auxiliary-Entity Causal Fork, Step-Separated Equivalence, Full-Weight Replication, and Prospective Blind Pre-Continuation Diagnostics After Full-Graph Replacement",
+  "experiments": [
+    "E63",
+    "E64",
+    "E65",
+    "E66"
+  ],
+  "primary_unit_of_inference": "world",
+  "primary_endpoint": "Unconditional 6-form return of the original target field across all six query forms (q1..q4, rq1..rq2) in both copies paired with identical visible Stage-2 replacement C across all six forms (GH = G & H, denominator = 16 randomized Alpha_eval facts/world).",
+  "tie_handling_and_exclusion_rules": {
+    "post_hoc_world_or_fact_exclusion": "NONE (0 worlds and 0 facts excluded; Stage-2 G failures score 0 in unconditional GH while conditional GH|G, GH|learn12, GH_verbatim, and GH_canonical are reported alongside).",
+    "blind_diagnostic_ties": "Strict tie-as-zero: exact ties (|L(copy_0) - L(copy_1)| <= 1e-12 or non-unique argmax across K candidates or tied 2nd/3rd rank in 2:2 blocks) abstain and are scored as 0 (incorrect) in the full denominator.",
+    "p33_diagnostics_csv_prohibition": "P33 audit diagnostics.csv contains orientation truth labels and is strictly prohibited and unused; all P34 worlds use fresh hardware os.urandom draws sealed prior to Stage-1 execution.",
+    "pilot_exclusion_rule": "All 10 independent dev63_*/dev64_* pilot worlds were used solely for pre-lock pipeline verification, Pythia-1.4B full-FT check, and empirical paired-difference variance estimation, and are strictly excluded from public_worlds_Z63.json and all confirmatory analyses."
+  },
+  "prospective_power_and_sample_size": {
+    "minimum_meaningful_superiority_effect_delta_GH": 0.15,
+    "tost_equivalence_margin_delta_eq_GH": 0.15,
+    "fwer_alpha_two_sided": 0.05,
+    "tost_alpha_one_sided": 0.05,
+    "conservative_sd_floor": 0.08,
+    "note_no_p33_power_carryover": "P33 sample-size justification for a 20 pp drop is NOT carried over to small differences; P34 explicitly sizes cohorts for 15 pp superiority (at Holm step-1 alpha = 0.05/6) AND Schuirmann (1987) TOST equivalence within [-0.15, +0.15] from dev_p34 paired variances.",
+    "pilot_empirical_stats": {
+      "e63_balanced_gemma3_4b_it": {
+        "n_pilot_worlds": 2,
+        "pilot_world_ids": [
+          "dev63_g01",
+          "dev63_g02"
+        ],
+        "primary_endpoint_for_cohort": "GH",
+        "pilot_G_rate_mean": 1.0,
+        "pilot_open_eval_acc_mean": 1,
+        "pilot_GH_familiar_edited_mean": 0.78125,
+        "pilot_GH_novel_names_mean": 0.15625,
+        "pilot_GH_swapped_prac_mean": 0.28125,
+        "pilot_GH_familiar_unedited_mean": 0.125,
+        "pilot_GH_separated_disjoint_steps_mean": 0.375,
+        "pilot_old_minus_novel_mean": 0.625,
+        "pilot_old_minus_novel_sd": 0.088388,
+        "pilot_novel_minus_heldout_mean": 0.15625,
+        "pilot_novel_minus_heldout_sd": 0.132583,
+        "pilot_old_minus_swapped_mean": 0.5,
+        "pilot_old_minus_swapped_sd": 0.088388,
+        "pilot_old_minus_step_sep_mean": 0.40625,
+        "pilot_old_minus_step_sep_sd": 0.574524,
+        "pilot_blind_c_profile_paired_acc": 0.96875,
+        "pilot_blind_c_profile_single_k12_acc": 0.734375
+      },
+      "e63_balanced_llama31_8b": {
+        "n_pilot_worlds": 3,
+        "pilot_world_ids": [
+          "dev63_l01",
+          "dev63_l02",
+          "dev63_l03"
+        ],
+        "primary_endpoint_for_cohort": "GH",
+        "pilot_G_rate_mean": 0.479167,
+        "pilot_open_eval_acc_mean": 1,
+        "pilot_GH_familiar_edited_mean": 0.208333,
+        "pilot_GH_novel_names_mean": 0.0,
+        "pilot_GH_swapped_prac_mean": 0.041667,
+        "pilot_GH_familiar_unedited_mean": 0.020833,
+        "pilot_GH_separated_disjoint_steps_mean": 0.0,
+        "pilot_old_minus_novel_mean": 0.208333,
+        "pilot_old_minus_novel_sd": 0.219493,
+        "pilot_novel_minus_heldout_mean": 0.0,
+        "pilot_novel_minus_heldout_sd": 0.0,
+        "pilot_old_minus_swapped_mean": 0.166667,
+        "pilot_old_minus_swapped_sd": 0.157288,
+        "pilot_old_minus_step_sep_mean": 0.208333,
+        "pilot_old_minus_step_sep_sd": 0.219493,
+        "pilot_blind_c_profile_paired_acc": 0.8125,
+        "pilot_blind_c_profile_single_k12_acc": 0.729167
+      },
+      "e63_balanced_qwen3_4b_inst": {
+        "n_pilot_worlds": 3,
+        "pilot_world_ids": [
+          "dev63_q01",
+          "dev63_q02",
+          "dev63_q03"
+        ],
+        "primary_endpoint_for_cohort": "GH",
+        "pilot_G_rate_mean": 0.916667,
+        "pilot_open_eval_acc_mean": 1,
+        "pilot_GH_familiar_edited_mean": 0.458333,
+        "pilot_GH_novel_names_mean": 0.0625,
+        "pilot_GH_swapped_prac_mean": 0.291667,
+        "pilot_GH_familiar_unedited_mean": 0.0625,
+        "pilot_GH_separated_disjoint_steps_mean": 0.4375,
+        "pilot_old_minus_novel_mean": 0.395833,
+        "pilot_old_minus_novel_sd": 0.072169,
+        "pilot_novel_minus_heldout_mean": 0.0625,
+        "pilot_novel_minus_heldout_sd": 0.0625,
+        "pilot_old_minus_swapped_mean": 0.166667,
+        "pilot_old_minus_swapped_sd": 0.130104,
+        "pilot_old_minus_step_sep_mean": 0.020833,
+        "pilot_old_minus_step_sep_sd": 0.252591,
+        "pilot_blind_c_profile_paired_acc": 0.9375,
+        "pilot_blind_c_profile_single_k12_acc": 0.822917
+      },
+      "e64_full_ft_full_pythia_1p4b": {
+        "n_pilot_worlds": 2,
+        "pilot_world_ids": [
+          "dev64_p01",
+          "dev64_p02"
+        ],
+        "primary_endpoint_for_cohort": "S_all6",
+        "pilot_G_rate_mean": 0.5,
+        "pilot_open_eval_acc_mean": 1,
+        "pilot_GH_familiar_edited_mean": 0.28125,
+        "pilot_GH_novel_names_mean": 0.0625,
+        "pilot_GH_swapped_prac_mean": 0.28125,
+        "pilot_GH_familiar_unedited_mean": 0.09375,
+        "pilot_GH_separated_disjoint_steps_mean": 0.0,
+        "pilot_old_minus_novel_mean": 0.325521,
+        "pilot_old_minus_novel_sd": 0.165728,
+        "pilot_novel_minus_heldout_mean": 0.427083,
+        "pilot_novel_minus_heldout_sd": 0.169411,
+        "pilot_old_minus_swapped_mean": 0.075521,
+        "pilot_old_minus_swapped_sd": 0.055243,
+        "pilot_old_minus_step_sep_mean": 0.286458,
+        "pilot_old_minus_step_sep_sd": 0.073657,
+        "pilot_blind_c_profile_paired_acc": 0.90625,
+        "pilot_blind_c_profile_single_k12_acc": 0.859375
+      }
+    },
+    "locked_sample_sizes": {
+      "e63_balanced_qwen3_4b_inst": {
+        "family": "qwen3_4b_inst",
+        "design_mode": "e63_balanced",
+        "update_mode": "lora",
+        "n_worlds": 12,
+        "n_facts": 192,
+        "pilot_raw_sd_old_minus_novel": 0.072169,
+        "effective_sd_for_power": 0.08,
+        "holm_m": 6,
+        "holm_step1_alpha": 0.008333,
+        "prospective_power_superiority_delta_0p15": 0.9996,
+        "prospective_power_superiority_delta_0p20": 1.0,
+        "prospective_power_tost_delta_eq_0p15": 1.0
+      },
+      "e63_balanced_llama31_8b": {
+        "family": "llama31_8b",
+        "design_mode": "e63_balanced",
+        "update_mode": "lora",
+        "n_worlds": 16,
+        "n_facts": 256,
+        "pilot_raw_sd_old_minus_novel": 0.219493,
+        "effective_sd_for_power": 0.14,
+        "holm_m": 6,
+        "holm_step1_alpha": 0.008333,
+        "prospective_power_superiority_delta_0p15": 0.9032,
+        "prospective_power_superiority_delta_0p20": 0.9968,
+        "prospective_power_tost_delta_eq_0p15": 0.9852
+      },
+      "e63_balanced_gemma3_4b_it": {
+        "family": "gemma3_4b_it",
+        "design_mode": "e63_balanced",
+        "update_mode": "lora",
+        "n_worlds": 12,
+        "n_facts": 192,
+        "pilot_raw_sd_old_minus_novel": 0.088388,
+        "effective_sd_for_power": 0.088388,
+        "holm_m": 6,
+        "holm_step1_alpha": 0.008333,
+        "prospective_power_superiority_delta_0p15": 0.997,
+        "prospective_power_superiority_delta_0p20": 1.0,
+        "prospective_power_tost_delta_eq_0p15": 0.9999
+      },
+      "e63_iid_qwen3_4b_inst": {
+        "family": "qwen3_4b_inst",
+        "design_mode": "e63_iid",
+        "update_mode": "lora",
+        "n_worlds": 12,
+        "n_facts": 192,
+        "pilot_raw_sd_old_minus_novel": 0.072169,
+        "effective_sd_for_power": 0.08,
+        "holm_m": 6,
+        "holm_step1_alpha": 0.008333,
+        "prospective_power_superiority_delta_0p15": 0.9996,
+        "prospective_power_superiority_delta_0p20": 1.0,
+        "prospective_power_tost_delta_eq_0p15": 1.0
+      },
+      "e63_iid_llama31_8b": {
+        "family": "llama31_8b",
+        "design_mode": "e63_iid",
+        "update_mode": "lora",
+        "n_worlds": 12,
+        "n_facts": 192,
+        "pilot_raw_sd_old_minus_novel": 0.219493,
+        "effective_sd_for_power": 0.14,
+        "holm_m": 6,
+        "holm_step1_alpha": 0.008333,
+        "prospective_power_superiority_delta_0p15": 0.7178,
+        "prospective_power_superiority_delta_0p20": 0.9651,
+        "prospective_power_tost_delta_eq_0p15": 0.9321
+      },
+      "e64_full_ft_full_pythia_1p4b": {
+        "family": "pythia_1p4b",
+        "design_mode": "e64_full_ft",
+        "update_mode": "full",
+        "n_worlds": 12,
+        "n_facts": 192,
+        "pilot_raw_sd_old_minus_novel": 0.165728,
+        "effective_sd_for_power": 0.14,
+        "holm_m": 6,
+        "holm_step1_alpha": 0.008333,
+        "prospective_power_superiority_delta_0p15": 0.7178,
+        "prospective_power_superiority_delta_0p20": 0.9651,
+        "prospective_power_tost_delta_eq_0p15": 0.9321
+      }
+    },
+    "total_confirmatory_worlds": 76,
+    "total_confirmatory_randomized_alpha_facts": 1216,
+    "optional_stopping_or_n_increase_permitted": false
+  },
+  "tost_equivalence_margin_delta_eq_GH": 0.15,
+  "confirmatory_hypothesis_family_per_cohort": [
+    {
+      "id": "H34_primary_old_minus_novel_GH",
+      "contrast": "GH(familiar_edited_prac_g0) - GH(novel_names_g0)",
+      "endpoint": "Unconditional 6-form GH comparing standard familiar C-edited auxiliary towns against 1:1 token-length-, repetition-, position-, and batch-matched completely novel auxiliary towns never seen in Stages 1-2",
+      "test": "Exact 2^n two-sided paired sign-flip test with unrounded step-down Holm-Bonferroni (m=6) + Schuirmann (1987) TOST equivalence test within [-0.15, +0.15] if superiority is non-significant"
+    },
+    {
+      "id": "H34_co_primary_novel_minus_heldout_GH",
+      "contrast": "GH(novel_names_g0) - GH(heldout_triple_g0)",
+      "endpoint": "Tests whether practicing candidate answer profiles on completely novel town names suffices to trigger 6-form return without un-editing any familiar co-edited towns",
+      "test": "Exact 2^n two-sided paired sign-flip test with unrounded step-down Holm-Bonferroni (m=6)"
+    },
+    {
+      "id": "H34_sec1_old_minus_swapped_GH",
+      "contrast": "GH(familiar_edited_prac_g0) - GH(swapped_prac_g0)",
+      "endpoint": "Tests effect of swapping familiar auxiliary town names between opposite options within each triple while keeping target strings at identical batch positions (paired with auxiliary-town mastery audit to separate conflict learning)",
+      "test": "Exact 2^n two-sided paired sign-flip test with unrounded step-down Holm-Bonferroni (m=6)"
+    },
+    {
+      "id": "H34_sec2_old_minus_unedited_GH",
+      "contrast": "GH(familiar_edited_prac_g0) - GH(familiar_unedited_prac_g0)",
+      "endpoint": "Separates general town familiarity (Stage-1 familiar Alpha towns never edited to C in Stage 2) from un-doing a specific Stage-2 C edit on those auxiliary towns",
+      "test": "Exact 2^n two-sided paired sign-flip test with unrounded step-down Holm-Bonferroni (m=6) + Schuirmann (1987) TOST equivalence test within [-0.15, +0.15]"
+    },
+    {
+      "id": "H34_sec3_old_minus_step_separated_GH",
+      "contrast": "GH(familiar_edited_prac_g0) - GH(separated_fields_disjoint_steps_g0)",
+      "endpoint": "Tests full composite string rehearsal against separated Seat vs. charter-attribute practice when disjointness holds at BOTH the example level (0/384 rows) AND the 8-example AdamW optimizer-step level (0/48 mixed steps)",
+      "test": "Exact 2^n two-sided paired sign-flip test with unrounded step-down Holm-Bonferroni (m=6) + Schuirmann (1987) TOST equivalence test within [-0.15, +0.15]"
+    },
+    {
+      "id": "H34_sec4_blind_c_profile_paired_vs_chance",
+      "contrast": "Acc_paired(E65 c_profile, all_facts_primary) - 0.50",
+      "endpoint": "Prospective label-blind Stage-2 diagnostic accuracy (predictions SHA-256-locked before Stage 3 using only opaque IDs, copy tags, and canonical candidate log-probs under shared c_profile across ALL randomized facts; G_slice pre-specified secondary)",
+      "test": "Exact 2^n two-sided world-level sign-flip test with unrounded step-down Holm-Bonferroni (m=6)"
+    }
+  ],
+  "sealed_secret_commitment_bundle_sha256": "4890c9e44beb82a63022cf9c552813ab35358658cd3e26222644673f7e5efdf0"
+}
