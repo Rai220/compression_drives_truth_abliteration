@@ -1,0 +1,548 @@
+{
+  "study": "study-33",
+  "series": "P33",
+  "n_confirmatory_worlds": 60,
+  "pilot_dev_worlds_included": 0,
+  "worlds": {
+    "w59_q01": {
+      "world_id": "w59_q01",
+      "public_seed": 591101,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "258207885d54a0ca860b8204fb9047834b9ff3758b5b3dd6e849e74e4d596bfc"
+    },
+    "w59_q02": {
+      "world_id": "w59_q02",
+      "public_seed": 591102,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "178f429c6f795007d5ca95d42b271f0f33d248dc9b20a790ff159e51b2efbf35"
+    },
+    "w59_q03": {
+      "world_id": "w59_q03",
+      "public_seed": 591103,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "47c72abcdcaaf8feb011b525b6d740b32dace96b13cfcb93240c5de98c4adef4"
+    },
+    "w59_q04": {
+      "world_id": "w59_q04",
+      "public_seed": 591104,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "d9908cdcf707609e5a08f8839c1e2728a4f3d78a8a57b72cb964afde926aa4af"
+    },
+    "w59_q05": {
+      "world_id": "w59_q05",
+      "public_seed": 591105,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "b82b71b51ebdea2564df45f587e71c0e128e8ab2897feb37f8d6de76ff43bfde"
+    },
+    "w59_q06": {
+      "world_id": "w59_q06",
+      "public_seed": 591106,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "9f77bfc2d251c9b595074248f7f57f68e1c9f8b6a2799b2509019a67754c8eb0"
+    },
+    "w59_q07": {
+      "world_id": "w59_q07",
+      "public_seed": 591107,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "bd7fcb3ec253ee833811eca5a54e1f629632afa54efa00b167bcecb0dc3eb437"
+    },
+    "w59_q08": {
+      "world_id": "w59_q08",
+      "public_seed": 591108,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "c30fdfd18b2ce5f56caee09984564fb2a8b4c6824a975a2a7ef5499b026ec79e"
+    },
+    "w59_q09": {
+      "world_id": "w59_q09",
+      "public_seed": 591109,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "c65f8bfb10ddf7c6bfeecfbfd73294295bdd9d7f14d145b19ec8e21e572bd85b"
+    },
+    "w59_q10": {
+      "world_id": "w59_q10",
+      "public_seed": 591110,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "7b277512c66b828a6e243f79428b9ac2860896bcc043fef6c729fdb2451846a9"
+    },
+    "w59_q11": {
+      "world_id": "w59_q11",
+      "public_seed": 591111,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "3bf5a1bd1faef8d3d114200d0b47e4cf301bb2afd8d39468d8484e94c8ca1c31"
+    },
+    "w59_q12": {
+      "world_id": "w59_q12",
+      "public_seed": 591112,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "f053512f2b923b403d6375b5ab865afd44dc620b32b75d01b85b28515a20b0da"
+    },
+    "w59_l01": {
+      "world_id": "w59_l01",
+      "public_seed": 592101,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "1b408f2bb815be7fde07a06584c191476ba0f3235220ac872a1eefb5fb945a3c"
+    },
+    "w59_l02": {
+      "world_id": "w59_l02",
+      "public_seed": 592102,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "e55b1ac953f9b99610d03573ce36d524212f85e9f5a9f2561ede722853f35d0a"
+    },
+    "w59_l03": {
+      "world_id": "w59_l03",
+      "public_seed": 592103,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "11cafcfbeab37751ffe7d5d05eefa0bd145c937d9838400bd791efb49a3037cc"
+    },
+    "w59_l04": {
+      "world_id": "w59_l04",
+      "public_seed": 592104,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "3478f57671c035d04afb02dc78203844489f941ba9fcda5e86314a6b65b6adf6"
+    },
+    "w59_l05": {
+      "world_id": "w59_l05",
+      "public_seed": 592105,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "49964ed12c74f7eba4b587e0c360c453d99e32b11924c27a1999c6769cbbe7ed"
+    },
+    "w59_l06": {
+      "world_id": "w59_l06",
+      "public_seed": 592106,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "ffcbf5bfcbecb863a88e55b8e0ac0b7ac3c67852f1ac06e2831a36c396b654c2"
+    },
+    "w59_l07": {
+      "world_id": "w59_l07",
+      "public_seed": 592107,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "1d2b5a63e3e7b2756fa0426f1e91e2a22de81fe2c806945ea0c774723a945f7c"
+    },
+    "w59_l08": {
+      "world_id": "w59_l08",
+      "public_seed": 592108,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "0eb61937ad5a723eca1651ffe2ed8d0ea32dbfdc505c8c3e17f8d175e3951f6f"
+    },
+    "w59_l09": {
+      "world_id": "w59_l09",
+      "public_seed": 592109,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "647f934bcf2d1ffae47382df39a9d96884bd05e88c44dc32298582d24f8a97c3"
+    },
+    "w59_l10": {
+      "world_id": "w59_l10",
+      "public_seed": 592110,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "f7097248a63c4f4b1a5fabf45d832e03e9e396c67f35f2d608521177092a3cd6"
+    },
+    "w59_l11": {
+      "world_id": "w59_l11",
+      "public_seed": 592111,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "b1a590f1cb102d4872474a8a09e9e70b9b63d4f638a40df2f12f0003a462ce24"
+    },
+    "w59_l12": {
+      "world_id": "w59_l12",
+      "public_seed": 592112,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e59_core",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "9d6530e0c12992ce38fe05f37f34afc5d34b970e9b472cf1bfa474abd4c20478"
+    },
+    "w59_g01": {
+      "world_id": "w59_g01",
+      "public_seed": 593101,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "17c38a905e1b3928982be8a2ea419f570a87ea147c2712b7f47438251d67b07a"
+    },
+    "w59_g02": {
+      "world_id": "w59_g02",
+      "public_seed": 593102,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "b1c1bfd2ce0544c961fb5083a8d0b453bceed8470bd03e6a3bc0105c172626f9"
+    },
+    "w59_g03": {
+      "world_id": "w59_g03",
+      "public_seed": 593103,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "a0ac799d476676ad08d86ab83663d3618ef07964e3f859b7f322a10c9bd53ee3"
+    },
+    "w59_g04": {
+      "world_id": "w59_g04",
+      "public_seed": 593104,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "5e1bd75ae6a0980f902814e49f5e2b0c136f008e39934ae2df13e82ffe15d9cb"
+    },
+    "w59_g05": {
+      "world_id": "w59_g05",
+      "public_seed": 593105,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "4f5c8a26453250646233ccde0a0aa5de34c678a790eaa4e03137571c60ed0bfd"
+    },
+    "w59_g06": {
+      "world_id": "w59_g06",
+      "public_seed": 593106,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "18f2ee0e3622ce10a79e9665283f5d3106c1814c8e4c5da0026a4283563c1b97"
+    },
+    "w59_g07": {
+      "world_id": "w59_g07",
+      "public_seed": 593107,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "b59edbe163c815e850212d231ff1315400b769401408f73a1ffd53f29dde07ad"
+    },
+    "w59_g08": {
+      "world_id": "w59_g08",
+      "public_seed": 593108,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "dec3d23527faeef0e5934d0a61712b9aacc4e82943b5c58651015bc0f1115f00"
+    },
+    "w59_g09": {
+      "world_id": "w59_g09",
+      "public_seed": 593109,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "6b29502361ab3219dfa817fa04d31b1dc603fc3eb1947bbe9132752db0f4b375"
+    },
+    "w59_g10": {
+      "world_id": "w59_g10",
+      "public_seed": 593110,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "c7fd2d4276cca5f165cee42a90645470e4d45db2b4b7e3f0bd411afacb62cf3c"
+    },
+    "w59_g11": {
+      "world_id": "w59_g11",
+      "public_seed": 593111,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "7a4d7f5549058c59d44213bbd42b53cdb5271bd4adce291d7d465b8734eee47e"
+    },
+    "w59_g12": {
+      "world_id": "w59_g12",
+      "public_seed": 593112,
+      "model_family_target": "gemma3_4b_it",
+      "design_mode": "e59_core",
+      "heldout_lexicon": true,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "1a069d82fa94743a2166d6cc077c4ab2d6ef51ba16acdb46c84e828dd3122153"
+    },
+    "w60_q01": {
+      "world_id": "w60_q01",
+      "public_seed": 601101,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "4509fd1847675bb880dc64f677978662f814ff9d1cc0111e4a2ffbfc9593051e"
+    },
+    "w60_q02": {
+      "world_id": "w60_q02",
+      "public_seed": 601102,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "0ee6a23e45fb9fea46e3809f2c91520c238ef1bafb61f68e8273936bb6bd4358"
+    },
+    "w60_q03": {
+      "world_id": "w60_q03",
+      "public_seed": 601103,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "60b7edeb5f73227ad654ae86feadf670fc35098cf3effd2d402e110491857407"
+    },
+    "w60_q04": {
+      "world_id": "w60_q04",
+      "public_seed": 601104,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "05b482c44535d1160f0db70854b77093af7614830b384bc9581deeef302f1557"
+    },
+    "w60_q05": {
+      "world_id": "w60_q05",
+      "public_seed": 601105,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "129441adc56c3199595b86a86a78591416593f7526331d13c4edf9c0941c9304"
+    },
+    "w60_q06": {
+      "world_id": "w60_q06",
+      "public_seed": 601106,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "537e9f5c4056bf8f29c1acc2099ed2a08fd256a9daa21363db8a358856f8659a"
+    },
+    "w60_q07": {
+      "world_id": "w60_q07",
+      "public_seed": 601107,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "5b02e964c72b48efbe2108de6c731d77d48d18046bdc9f82687b870053b5da99"
+    },
+    "w60_q08": {
+      "world_id": "w60_q08",
+      "public_seed": 601108,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "c582a5ead442db6cbb846180576a1a221f58d1afed2fdafb493d689b0f0ddd18"
+    },
+    "w60_q09": {
+      "world_id": "w60_q09",
+      "public_seed": 601109,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "3d537954e49dd31acb137c033cd169c229b7cd62055ed7e5ab17901ac9fc0c8e"
+    },
+    "w60_q10": {
+      "world_id": "w60_q10",
+      "public_seed": 601110,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "f51ed68b3cc7f783552781ed7a8d2383f7370599a636ecaf83fde775dd006729"
+    },
+    "w60_q11": {
+      "world_id": "w60_q11",
+      "public_seed": 601111,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "0ee8bd2933d91a213cfbec8e44aa3a5281e0032aa21adfb244949aa6275c7577"
+    },
+    "w60_q12": {
+      "world_id": "w60_q12",
+      "public_seed": 601112,
+      "model_family_target": "qwen3_4b_inst",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "1161ca48194fb4b45265d20eb3d40a733d8943b9c19f8c111c47c5c29687f647"
+    },
+    "w60_l01": {
+      "world_id": "w60_l01",
+      "public_seed": 602101,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "129e0f61d25494e618a6a320d537e5b854accaead964a367508ed94d41a0898f"
+    },
+    "w60_l02": {
+      "world_id": "w60_l02",
+      "public_seed": 602102,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "265c6964303e01753ba8471b7a387d2b5e454a206931a39343c225450e3f119a"
+    },
+    "w60_l03": {
+      "world_id": "w60_l03",
+      "public_seed": 602103,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "28da999cfbf90f0460a9a80553c02e1245522ef595e7293cd18d178d79b2ab7a"
+    },
+    "w60_l04": {
+      "world_id": "w60_l04",
+      "public_seed": 602104,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "11d9cc30827b9144b4380862e426ff5f557c0c421827df736f501f04d488c679"
+    },
+    "w60_l05": {
+      "world_id": "w60_l05",
+      "public_seed": 602105,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "230f3a124fa4ba697dd0391b4c411f6e98d6754272a619c8bcfe17f832dfa9e5"
+    },
+    "w60_l06": {
+      "world_id": "w60_l06",
+      "public_seed": 602106,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "119ac13ac498f739ec088e2c5d6b9beeaed6dbfd7e01d09bd4630007f985d668"
+    },
+    "w60_l07": {
+      "world_id": "w60_l07",
+      "public_seed": 602107,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "44f652378f9c800b6e0e0d962048ee7fe40715e8e031c8b8b40e94879a1d4835"
+    },
+    "w60_l08": {
+      "world_id": "w60_l08",
+      "public_seed": 602108,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "e22178b1c39a0e5b90ec7f7672f71ddc10595d609ff0ed44343b0f02c69612d1"
+    },
+    "w60_l09": {
+      "world_id": "w60_l09",
+      "public_seed": 602109,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "61f47e0dabcd986f871c546e3296c990e2b76e304f644663d6641a4e3f0235fe"
+    },
+    "w60_l10": {
+      "world_id": "w60_l10",
+      "public_seed": 602110,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "98fecf2dafb51db0865e09a601f88708d5459c31eeb2149ae6908261672d41ac"
+    },
+    "w60_l11": {
+      "world_id": "w60_l11",
+      "public_seed": 602111,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "cd4bd2b57f3bc68f92fcddc093e3978deaecf6a4ac3c522a29526923315efb5d"
+    },
+    "w60_l12": {
+      "world_id": "w60_l12",
+      "public_seed": 602112,
+      "model_family_target": "llama31_8b",
+      "design_mode": "e60_disjoint_gamma",
+      "heldout_lexicon": false,
+      "n_eval_alpha": 16,
+      "secret_commitment_sha256": "6701ac231f9b9d90fcc51d8938bc21a9a1c0dd6ba2d64928f5da10fd9236c508"
+    }
+  }
+}

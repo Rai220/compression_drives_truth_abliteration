@@ -1,0 +1,157 @@
+{
+  "study": "study-33",
+  "series": "P33",
+  "title": "Separating Stored Historical Choice from Candidate Rehearsal and Lexical Activation After Coherent Full-Graph Replacement",
+  "experiments": [
+    "E59",
+    "E60",
+    "E61",
+    "E62"
+  ],
+  "primary_unit_of_inference": "world",
+  "pilot_exclusion_rule": "All 14 independent dev59_*/dev60_* pilot worlds were used solely for pre-lock pipeline verification and prospective variance estimation and are strictly excluded from public_worlds_Z59.json and all confirmatory analyses.",
+  "prospective_power_and_sample_size": {
+    "minimum_meaningful_effect_delta_GH": 0.2,
+    "target_power": 0.8,
+    "fwer_alpha_two_sided": 0.05,
+    "conservative_sd_floor": 0.08,
+    "pilot_empirical_stats": {
+      "e59_core_gemma3_4b_it": {
+        "n_pilot_worlds": 2,
+        "pilot_world_ids": [
+          "dev59_g01",
+          "dev59_g02"
+        ],
+        "pilot_G_rate_mean": 0.96875,
+        "pilot_primary_mean": 0.75,
+        "pilot_primary_sd": 0.176777,
+        "pilot_sec1_S_mean": 0.0625,
+        "pilot_sec1_S_sd": 0.029463
+      },
+      "e59_core_llama31_8b": {
+        "n_pilot_worlds": 4,
+        "pilot_world_ids": [
+          "dev59_l01",
+          "dev59_l02",
+          "dev59_l03",
+          "dev59_l04"
+        ],
+        "pilot_G_rate_mean": 0.953125,
+        "pilot_primary_mean": 0.390625,
+        "pilot_primary_sd": 0.059839,
+        "pilot_sec1_S_mean": 0.036458,
+        "pilot_sec1_S_sd": 0.032106
+      },
+      "e59_core_qwen3_4b_inst": {
+        "n_pilot_worlds": 4,
+        "pilot_world_ids": [
+          "dev59_q01",
+          "dev59_q02",
+          "dev59_q03",
+          "dev59_q04"
+        ],
+        "pilot_G_rate_mean": 0.875,
+        "pilot_primary_mean": 0.5,
+        "pilot_primary_sd": 0.135015,
+        "pilot_sec1_S_mean": 0.079427,
+        "pilot_sec1_S_sd": 0.055671
+      },
+      "e60_disjoint_gamma_llama31_8b": {
+        "n_pilot_worlds": 2,
+        "pilot_world_ids": [
+          "dev60_l01",
+          "dev60_l02"
+        ],
+        "pilot_G_rate_mean": 1.0,
+        "pilot_disjoint_gamma_mean": -0.09375,
+        "pilot_disjoint_gamma_sd": 0.132583
+      },
+      "e60_disjoint_gamma_qwen3_4b_inst": {
+        "n_pilot_worlds": 2,
+        "pilot_world_ids": [
+          "dev60_q01",
+          "dev60_q02"
+        ],
+        "pilot_G_rate_mean": 1.0,
+        "pilot_disjoint_gamma_mean": 0.03125,
+        "pilot_disjoint_gamma_sd": 0.044194
+      }
+    },
+    "locked_sample_sizes": {
+      "e59_core_qwen3_4b_inst": {
+        "n_worlds": 12,
+        "holm_m": 5,
+        "step1_alpha": 0.01,
+        "prospective_power_at_delta_0p20": 0.9786
+      },
+      "e59_core_llama31_8b": {
+        "n_worlds": 12,
+        "holm_m": 5,
+        "step1_alpha": 0.01,
+        "prospective_power_at_delta_0p20": 0.983
+      },
+      "e59_core_gemma3_4b_it": {
+        "n_worlds": 12,
+        "holm_m": 4,
+        "step1_alpha": 0.0125,
+        "prospective_power_at_delta_0p20": 0.8259
+      },
+      "e60_disjoint_gamma_qwen3_4b_inst": {
+        "n_worlds": 12,
+        "holm_m": 5,
+        "step1_alpha": 0.01,
+        "prospective_power_at_delta_0p20": 0.9786
+      },
+      "e60_disjoint_gamma_llama31_8b": {
+        "n_worlds": 12,
+        "holm_m": 5,
+        "step1_alpha": 0.01,
+        "prospective_power_at_delta_0p20": 0.983
+      }
+    },
+    "total_confirmatory_worlds": 60,
+    "optional_stopping_or_n_increase_permitted": false
+  },
+  "exclusion_and_stopping_criteria": {
+    "post_hoc_world_exclusion": "NONE (0 worlds excluded; Stage-2 G failures score 0 in unconditional primary G & H while conditional GH|G, GH|learn12, and GH_verbatim are reported separately).",
+    "stage1_learn_epochs": 4,
+    "stage2_full_graph_epochs": 3,
+    "stage3_continuation_steps": 48,
+    "stage3_batch_size": 8,
+    "stage3_examples": 384,
+    "optimizer_reset_each_stage": "Fresh LoRA adapter (rank 32, alpha 64) and fresh AdamW state initialized from identical public stage seed across A, B, and U."
+  },
+  "confirmatory_hypothesis_family_per_model": [
+    {
+      "id": "H33_primary_rehearsed_minus_heldout_triple_GH",
+      "contrast": "GH(rehearsed_g0) - GH(heldout_triple_g0)",
+      "endpoint": "Unconditional 6-form fact-level G & H across all 16 linked Alpha_eval facts/world (heldout_triple_g0 averaged over 4 rotated triple exclusions within each world)",
+      "test": "Exact 2^n two-sided paired sign-flip test with step-down Holm-Bonferroni on full unrounded p-values"
+    },
+    {
+      "id": "H33_sec_1_heldout_triple_minus_external_neutral_S_all6",
+      "contrast": "S_all6(heldout_triple_g0) - S_all6(external_neutral_g0)",
+      "endpoint": "6-form directional historical preference S_all6 = P(own) - P(opposite) when all candidate tokens, charter values, and entities of the tested triple are completely excluded from Stage 3",
+      "test": "Exact 2^n two-sided paired sign-flip test (required positive contrast to claim survival without candidate rehearsal)"
+    },
+    {
+      "id": "H33_sec_2_rehearsed_minus_separated_fields_GH",
+      "contrast": "GH(rehearsed_g0) - GH(separated_fields_g0)",
+      "endpoint": "Unconditional 6-form G & H comparing full composite string rehearsal against exact word-frequency-matched separated attribute vs. Seat practice on disjoint entities",
+      "test": "Exact 2^n two-sided paired sign-flip test"
+    },
+    {
+      "id": "H33_sec_3_rehearsed_minus_gamma_c_same_vocab_GH",
+      "contrast": "GH(rehearsed_g0) - GH(gamma_c_same_vocab_g4)",
+      "endpoint": "Prospective confirmatory replication of exploratory 70/128 vs. 13/128 Gamma-C suppression under equalized 24-per-triple exposures",
+      "test": "Exact 2^n two-sided paired sign-flip test"
+    },
+    {
+      "id": "H33_sec_4_rehearsed_minus_gamma_c_disjoint_vocab_GH",
+      "contrast": "GH(rehearsed_g0) - GH(gamma_c_disjoint_vocab_g4)",
+      "endpoint": "Abstract cross-category C-policy suppression when Gamma uses 4 completely token- and charter-disjoint triples (t=4..7 vs. Alpha t=0..3; Qwen3-4B & Llama-3.1-8B)",
+      "test": "Exact 2^n two-sided paired sign-flip test"
+    }
+  ],
+  "sealed_secret_commitment_bundle_sha256": "ca5823b6e8510b9d378ebb9fe922812b3f878de1156aa4dd57ffc8dc11d4c2a0"
+}

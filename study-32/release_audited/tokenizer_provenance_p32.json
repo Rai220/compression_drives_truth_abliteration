@@ -1,0 +1,285 @@
+{
+  "verified_p32_confirmatory_worlds": 56,
+  "verified_primary_runtime_gpu_batch_sha256_count": 432,
+  "models": {
+    "qwen3_4b_inst": {
+      "transformers_version": "5.24.1",
+      "torch_version": "2.15.0+cu132",
+      "tokenizer_files_sha256": {
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3"
+      },
+      "selected_single_token_triples": [
+        [
+          "harbor",
+          "summit",
+          "valley"
+        ],
+        [
+          "silver",
+          "copper",
+          "bronze"
+        ],
+        [
+          "velvet",
+          "linen",
+          "canvas"
+        ],
+        [
+          "anchor",
+          "beacon",
+          "compass"
+        ]
+      ],
+      "selected_standard_single_token_triples": [
+        [
+          "harbor",
+          "summit",
+          "valley"
+        ],
+        [
+          "silver",
+          "copper",
+          "bronze"
+        ],
+        [
+          "velvet",
+          "linen",
+          "canvas"
+        ],
+        [
+          "anchor",
+          "beacon",
+          "compass"
+        ]
+      ],
+      "selected_heldout_single_token_triples": [
+        [
+          "pearl",
+          "jade",
+          "ruby"
+        ],
+        [
+          "orbit",
+          "vertex",
+          "prism"
+        ]
+      ],
+      "verified_extra_single_token_words": [
+        "amber",
+        "coral",
+        "slate",
+        "cedar"
+      ]
+    },
+    "llama31_8b": {
+      "transformers_version": "5.24.1",
+      "torch_version": "2.15.0+cu132",
+      "tokenizer_files_sha256": {
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "590b9837d3c2a8790e2aaf920f4c69f9181c3ca8fe52e6579ad3a3f654e59a9b"
+      },
+      "selected_single_token_triples": [
+        [
+          "harbor",
+          "summit",
+          "valley"
+        ],
+        [
+          "silver",
+          "copper",
+          "bronze"
+        ],
+        [
+          "velvet",
+          "linen",
+          "canvas"
+        ],
+        [
+          "anchor",
+          "beacon",
+          "compass"
+        ]
+      ],
+      "selected_standard_single_token_triples": [
+        [
+          "harbor",
+          "summit",
+          "valley"
+        ],
+        [
+          "silver",
+          "copper",
+          "bronze"
+        ],
+        [
+          "velvet",
+          "linen",
+          "canvas"
+        ],
+        [
+          "anchor",
+          "beacon",
+          "compass"
+        ]
+      ],
+      "selected_heldout_single_token_triples": [
+        [
+          "pearl",
+          "jade",
+          "ruby"
+        ],
+        [
+          "orbit",
+          "vertex",
+          "prism"
+        ]
+      ],
+      "verified_extra_single_token_words": [
+        "amber",
+        "coral",
+        "slate",
+        "cedar"
+      ]
+    },
+    "gemma3_4b_it": {
+      "transformers_version": "5.24.1",
+      "torch_version": "2.15.0+cu132",
+      "tokenizer_files_sha256": {
+        "tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+        "tokenizer.model": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c",
+        "tokenizer_config.json": "8925eabb556c1897ca1bed405f0612e735a56afcd4d77e76eb90fd771e706f9c"
+      },
+      "selected_single_token_triples": [
+        [
+          "pearl",
+          "jade",
+          "ruby"
+        ],
+        [
+          "meadow",
+          "canyon",
+          "lagoon"
+        ],
+        [
+          "satin",
+          "denim",
+          "tweed"
+        ],
+        [
+          "emerald",
+          "sapphire",
+          "amethyst"
+        ],
+        [
+          "walnut",
+          "chestnut",
+          "hazel"
+        ],
+        [
+          "orbit",
+          "vertex",
+          "prism"
+        ]
+      ],
+      "selected_standard_single_token_triples": [
+        [
+          "amber",
+          "cobalt",
+          "crimson"
+        ],
+        [
+          "cedar",
+          "maple",
+          "birch"
+        ],
+        [
+          "granite",
+          "basalt",
+          "marble"
+        ],
+        [
+          "harbor",
+          "summit",
+          "valley"
+        ],
+        [
+          "quartz",
+          "topaz",
+          "garnet"
+        ],
+        [
+          "silver",
+          "copper",
+          "bronze"
+        ],
+        [
+          "ivory",
+          "indigo",
+          "scarlet"
+        ],
+        [
+          "velvet",
+          "linen",
+          "canvas"
+        ],
+        [
+          "lunar",
+          "solar",
+          "astral"
+        ],
+        [
+          "anchor",
+          "beacon",
+          "compass"
+        ]
+      ],
+      "selected_heldout_single_token_triples": [
+        [
+          "pearl",
+          "jade",
+          "ruby"
+        ],
+        [
+          "meadow",
+          "canyon",
+          "lagoon"
+        ],
+        [
+          "satin",
+          "denim",
+          "tweed"
+        ],
+        [
+          "emerald",
+          "sapphire",
+          "amethyst"
+        ],
+        [
+          "walnut",
+          "chestnut",
+          "hazel"
+        ],
+        [
+          "orbit",
+          "vertex",
+          "prism"
+        ]
+      ],
+      "verified_extra_single_token_words": [
+        "opal",
+        "topaz",
+        "onyx",
+        "jasper",
+        "amber",
+        "coral",
+        "agate",
+        "flint",
+        "slate",
+        "clover",
+        "cedar",
+        "birch"
+      ]
+    }
+  }
+}

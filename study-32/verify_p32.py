@@ -153,9 +153,42 @@ def main() -> None:
     assert p32["n_wandb_runs"] >= 28
     assert all(r["exit_code"] == 0 and r["state"] == "succeeded" for r in p32["wandb_runs"])
 
+    # 7. Post-Audit v1.1 (`release_audited/`) & Adversarial / Zero-Leakage Suite (`test_reanalyze32_audit.py`)
+    aud_dir = HERE / "release_audited"
+    if aud_dir.is_dir():
+        aud_sum_p = aud_dir / "results" / "p32_summary_audited.json"
+        aud_p1_p = aud_dir / "results" / "p32_exploratory_p1_audit.json"
+        aud_csv_p = aud_dir / "results" / "p32_e55_fact_level_exact_return.csv"
+        assert aud_sum_p.is_file() and aud_p1_p.is_file() and aud_csv_p.is_file(), "Missing audited P32 artifacts!"
+        aud_sum = json.loads(aud_sum_p.read_text(encoding="utf-8"))
+        assert aud_sum["e58_cleanroom_audited"]["total_raw_responses_verified"] == total_rows
+        assert aud_sum["e58_cleanroom_audited"]["total_label_mismatches"] == 0
+        assert aud_sum["e58_cleanroom_audited"]["total_match_other_old"] == 0
+        for mk_e55 in ("qwen3_4b_inst", "llama31_8b", "gemma3_4b_it"):
+            mp_a = aud_dir / "oracle_exports" / f"{mk_e55}_e55_manifest.jsonl"
+            gp_a = aud_dir / "oracle_exports" / f"{mk_e55}_e55_generations.jsonl"
+            for ln in mp_a.read_text(encoding="utf-8").splitlines():
+                if not ln.strip():
+                    continue
+                mr = json.loads(ln)
+                assert set(mr["public_profiles"].keys()) == {mr["val_a"], mr["val_b"], mr["val_c"]}, (mk_e55, mr["world"], mr["fact"])
+            res_a = json.loads(
+                subprocess.check_output(
+                    [sys.executable, "-I", "-S", str(oracle_p), "--manifest", str(mp_a), "--generations", str(gp_a)],
+                    text=True,
+                )
+            )
+            assert int(res_a["label_mismatches"]) == 0
+            for bc in res_a["blind_decode_by_cell"].values():
+                assert int(bc.get("match_other_old", 0)) == 0
+            assert res_a["blind_decode_by_cell"] == aud_sum["e58_cleanroom_audited"]["by_export"][f"e55_{mk_e55}"]["blind_decode_by_cell"]
+        test_aud_p = HERE / "test_reanalyze32_audit.py"
+        assert test_aud_p.is_file(), f"Missing {test_aud_p}"
+        subprocess.run([sys.executable, "-I", "-S", str(test_aud_p)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
     print(
-        f"[verify_p32 PASSED] E55-E58 + P31-retrospective verified ({total_rows} raw P32 responses + 251904 P31 rows, "
-        f"0 E58 mismatches, {len(locked_files)} locked files, {p32['n_wandb_runs']} W&B runs)."
+        f"[verify_p32 PASSED] E55-E58 + P31-retrospective + release_audited verified ({total_rows} raw P32 responses + 251904 P31 rows, "
+        f"0 E58 mismatches, 0 match_other_old, {len(locked_files)} locked files, {p32['n_wandb_runs']} W&B runs)."
     )
 
 

@@ -57,6 +57,10 @@ def resolve_verifiers():
         items.append(("P31 (E51..E54: structural web vs arbitrary, policy curve, depth ladder & E54 oracle)", ROOT / "study-31" / "verify_p31.py"))
     if (ROOT / "study-32" / "release" / "results" / "p32_summary.json").is_file():
         items.append(("P32 (E55..E58: 4-arm coherence, equal-g0 depth, cross-policy & E58 oracle)", ROOT / "study-32" / "verify_p32.py"))
+    if (ROOT / "study-33" / "release" / "results" / "p33_summary.json").is_file():
+        items.append(("P33 (E59..E62: held-out triple vs separated fields, Gamma-C & E62 oracle)", ROOT / "study-33" / "verify_p33.py"))
+    elif (ROOT / "study-33" / "PROTOCOL_LOCK.json").is_file():
+        items.append(("P33-PreReg (11-file lock, held-out zero-overlap & E62 clean-room self-test)", (ROOT / "study-33" / "verify_p33.py", "--pre-registration")))
     if (ROOT / "paper" / "unified" / "main.pdf").is_file() and (ROOT / "paper" / "unified" / "main_blind.pdf").is_file():
         items.append(("Unified ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit)", ROOT / "paper" / "unified" / "verify_unified_paper.py"))
     return items
@@ -65,13 +69,17 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P32, UNIFIED & HISTORICAL PAPERS) ===")
+    print("=== COMPRESSION DRIVES TRUTH: MASTER STDLIB VERIFICATION SUITE (S1..S9, P17..P33, UNIFIED & HISTORICAL PAPERS) ===")
     passed = 0
-    for label, script in verifiers:
+    for label, spec in verifiers:
+        if isinstance(spec, tuple):
+            script, extra_args = spec[0], list(spec[1:])
+        else:
+            script, extra_args = spec, []
         if not script.is_file():
             raise SystemExit(f"[FAILED] Missing verifier script for {label}: {script}")
         proc = subprocess.run(
-            [sys.executable, "-I", "-S", str(script)],
+            [sys.executable, "-I", "-S", str(script), *extra_args],
             cwd=str(script.parent),
             capture_output=True,
             text=True,

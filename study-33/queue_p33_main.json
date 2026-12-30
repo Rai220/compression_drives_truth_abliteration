@@ -1,0 +1,899 @@
+[
+  {
+    "job_name": "kross_p33_main_e59_qwen3_4b_p01",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_q01",
+      "w59_q02",
+      "--include-e60-same-world-arms",
+      "--run-u-clone-check"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w59_q01",
+        "w59_q02"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_qwen3_4b_p02",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_q03",
+      "w59_q04",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w59_q03",
+        "w59_q04"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_qwen3_4b_p03",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_q05",
+      "w59_q06",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w59_q05",
+        "w59_q06"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_qwen3_4b_p04",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_q07",
+      "w59_q08",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w59_q07",
+        "w59_q08"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_qwen3_4b_p05",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_q09",
+      "w59_q10",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w59_q09",
+        "w59_q10"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_qwen3_4b_p06",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_q11",
+      "w59_q12",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w59_q11",
+        "w59_q12"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_llama31_8b_p01",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_l01",
+      "w59_l02",
+      "--include-e60-same-world-arms",
+      "--run-u-clone-check"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w59_l01",
+        "w59_l02"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_llama31_8b_p02",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_l03",
+      "w59_l04",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w59_l03",
+        "w59_l04"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_llama31_8b_p03",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_l05",
+      "w59_l06",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w59_l05",
+        "w59_l06"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_llama31_8b_p04",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_l07",
+      "w59_l08",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w59_l07",
+        "w59_l08"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_llama31_8b_p05",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_l09",
+      "w59_l10",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w59_l09",
+        "w59_l10"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_llama31_8b_p06",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_l11",
+      "w59_l12",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w59_l11",
+        "w59_l12"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_gemma3_4b_p01",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "gemma3_4b_it",
+      "--model-path",
+      "$MODELS_DIR/gemma-3-4b-it",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_g01",
+      "w59_g02",
+      "--include-e60-same-world-arms",
+      "--run-u-clone-check"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "gemma3_4b_it",
+      "worlds": [
+        "w59_g01",
+        "w59_g02"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_gemma3_4b_p02",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "gemma3_4b_it",
+      "--model-path",
+      "$MODELS_DIR/gemma-3-4b-it",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_g03",
+      "w59_g04",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "gemma3_4b_it",
+      "worlds": [
+        "w59_g03",
+        "w59_g04"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_gemma3_4b_p03",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "gemma3_4b_it",
+      "--model-path",
+      "$MODELS_DIR/gemma-3-4b-it",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_g05",
+      "w59_g06",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "gemma3_4b_it",
+      "worlds": [
+        "w59_g05",
+        "w59_g06"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_gemma3_4b_p04",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "gemma3_4b_it",
+      "--model-path",
+      "$MODELS_DIR/gemma-3-4b-it",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_g07",
+      "w59_g08",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "gemma3_4b_it",
+      "worlds": [
+        "w59_g07",
+        "w59_g08"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_gemma3_4b_p05",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "gemma3_4b_it",
+      "--model-path",
+      "$MODELS_DIR/gemma-3-4b-it",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_g09",
+      "w59_g10",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "gemma3_4b_it",
+      "worlds": [
+        "w59_g09",
+        "w59_g10"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e59_gemma3_4b_p06",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "gemma3_4b_it",
+      "--model-path",
+      "$MODELS_DIR/gemma-3-4b-it",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w59_g11",
+      "w59_g12",
+      "--include-e60-same-world-arms"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e59_core",
+      "model_key": "gemma3_4b_it",
+      "worlds": [
+        "w59_g11",
+        "w59_g12"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_qwen3_4b_p01",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_q01",
+      "w60_q02",
+      "w60_q03",
+      "--run-u-clone-check"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w60_q01",
+        "w60_q02",
+        "w60_q03"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_qwen3_4b_p02",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_q04",
+      "w60_q05",
+      "w60_q06"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w60_q04",
+        "w60_q05",
+        "w60_q06"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_qwen3_4b_p03",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_q07",
+      "w60_q08",
+      "w60_q09"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w60_q07",
+        "w60_q08",
+        "w60_q09"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_qwen3_4b_p04",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "qwen3_4b_inst",
+      "--model-path",
+      "$MODELS_DIR/Qwen3-4B-Instruct-2507",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_q10",
+      "w60_q11",
+      "w60_q12"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "qwen3_4b_inst",
+      "worlds": [
+        "w60_q10",
+        "w60_q11",
+        "w60_q12"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_llama31_8b_p01",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_l01",
+      "w60_l02",
+      "w60_l03",
+      "--run-u-clone-check"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w60_l01",
+        "w60_l02",
+        "w60_l03"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_llama31_8b_p02",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_l04",
+      "w60_l05",
+      "w60_l06"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w60_l04",
+        "w60_l05",
+        "w60_l06"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_llama31_8b_p03",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_l07",
+      "w60_l08",
+      "w60_l09"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w60_l07",
+        "w60_l08",
+        "w60_l09"
+      ]
+    }
+  },
+  {
+    "job_name": "kross_p33_main_e60_llama31_8b_p04",
+    "job_type": "p33_confirmatory",
+    "cmd": [
+      "$LLM_PYTHON",
+      "$STUDY_ROOT/study-33/src/runner59_gpu.py",
+      "--model-key",
+      "llama31_8b",
+      "--model-path",
+      "$MODELS_DIR/unsloth-Meta-Llama-3.1-8B",
+      "--tokenizer-menus-json",
+      "$STUDY_ROOT/study-33/manifest/tokenizer_menus_Z59.json",
+      "--public-spec-json",
+      "$STUDY_ROOT/study-33/manifest/public_worlds_Z59.json",
+      "--secret-bits-json",
+      "$STUDY_ROOT/sealed_locks/sealed_secret_orientations_X59.json",
+      "--out-dir",
+      "$STUDY_ROOT/observations/main_p33",
+      "--runs",
+      "w60_l10",
+      "w60_l11",
+      "w60_l12"
+    ],
+    "meta": {
+      "series": "P33",
+      "split": "confirmatory_main",
+      "design_mode": "e60_disjoint_gamma",
+      "model_key": "llama31_8b",
+      "worlds": [
+        "w60_l10",
+        "w60_l11",
+        "w60_l12"
+      ]
+    }
+  }
+]
