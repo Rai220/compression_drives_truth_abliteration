@@ -277,6 +277,11 @@ def verify_manuscript_and_claims(
         (e58_cnt, sec_ext, "E58 clean-room P32 raw responses verified"),
         (e62_cnt, sec_ext, "E62 clean-room P33 raw responses verified"),
         (e66_cnt, sec_ext, "E66 clean-room P34 raw responses verified"),
+        (
+            "After refusal, prior answers can reappear during thematic practice. After common replacement, paired log probabilities reveal prior assignments even when both copies agree on all six query forms. Rehearsing earlier mappings on other edited towns increased recovery, while reinforcing the same replacement in a neighboring category reduced it.",
+            sec_ext,
+            "Separated refusal vs. replacement closing summary on Page 8",
+        ),
     ):
         if needle not in ctx:
             raise AssertionError(f"[{name}] Expected {needle!r} not found in bound section!")
@@ -378,7 +383,7 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         for idx_p, pg in enumerate(pages, start=1):
             dehyph = re.sub(r"-\s*\n\s*", "-", pg)
             norm_pg = " ".join(dehyph.split())
-            if "policy reinforcement of subsequent fine" in norm_pg and "Code and verifiers:" in norm_pg:
+            if "reinforcing the same replacement in a neighboring category reduced it." in norm_pg and "Code and verifiers:" in norm_pg:
                 found_p = idx_p
                 break
         if found_p is None or found_p > 8:
