@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -143,6 +144,17 @@ def verify_manuscript_and_claims(
         "core replications",
         "step/target-token/loss parity",
         "token-length-matched neutral",
+        "familiarity alone is null",
+        "not from town-name familiarity",
+        "rather than mere town-name familiarity",
+        "0895ef637f92",
+        "e8e357007c6b",
+        "b5c4d0347119",
+        "heldout\\_triple\\_g0} and syntax-free \\texttt{external\\_neutral\\_g0} yield $0$",
+        "heldout\\_triple\\_g0} yields $0/576$ complete six-form returns in \\texttt{p33} and $0/1,216$",
+        "heldout\\_triple\\_g0} yields 0/576 complete six-form returns in \\texttt{p33} and 0/1,216",
+        "sampling ($t=0.8, p=0.95$) on \\texttt{c\\_profile}",
+        "$0.000$ on held-out",
         "**",
     ):
         if forbidden.lower() in full_tex.lower():
@@ -204,7 +216,9 @@ def verify_manuscript_and_claims(
     sec_e39 = slice_section(full_tex, "sec:u_e39")
     sec_p34 = slice_section(full_tex, "sec:u_p34")
     sec_ext = slice_section(full_tex, "sec:u_external")
+    app_gen = slice_section(full_tex, "app:u_generator")
     app_mech = slice_section(full_tex, "app:u_mechanisms")
+    app_comp = slice_section(full_tex, "app:u_compute")
 
     bd31 = retro31["pooled_stage2_blind_two_attribute_decoder_coherent_web"]
     sp31 = retro31["pooled_strict_paired_transitions_coherent_web"]
@@ -230,6 +244,17 @@ def verify_manuscript_and_claims(
         c["e65_prospective_blind_diagnostic"]["by_prefix_mode"]["c_profile"]["slices"]["all_facts_primary"]["n_items"]
         for c in p34["cohorts"].values()
     )
+    p34_held_gh = sum(c["branches"]["heldout_triple_g0"]["GH_count"] for c in p34["cohorts"].values())
+    p34_py_held_s = f"{p34['cohorts']['e64_full_ft_full_pythia_1p4b']['branches']['heldout_triple_g0']['S_all6_world_summary']['mean']:+.3f}"
+    p34_sec1_pmax = f"{max(r['holm_adjusted_p_unrounded'] for ck, tab in p34['holm_fwer_tables'].items() if ck != 'e63_balanced_qwen3_4b_inst' for r in tab if 'H34_sec1_old_minus_swapped' in r['hypothesis_id']):.4f}"
+    lock_shas = []
+    for sid in (30, 31, 32, 33, 34):
+        lp = REPO / f"study-{sid}/PROTOCOL_LOCK.json"
+        ldat = json.loads(lp.read_text(encoding="utf-8"))
+        if ldat.get("double_blind_supplement_scrubbed") and "original_pre_scrub_lock_sha12" in ldat:
+            lock_shas.append(ldat["original_pre_scrub_lock_sha12"])
+        else:
+            lock_shas.append(hashlib.sha256(lp.read_bytes()).hexdigest()[:12])
 
     for needle, ctx, name in (
         ("Dravcrest", sec_intro, "Canonical 4-town w59_l06 Dravcrest in Intro"),
@@ -269,10 +294,15 @@ def verify_manuscript_and_claims(
         (q_syn57, sec_e39, "E57 Qwen exercise bundle contrast"),
         ("41/576", sec_e39, "Confirmatory E60 278/576 -> 41/576 same-vocab Gamma-C count"),
         (f"{p34_blind_hits}/{p34_blind_den:,}", sec_p34, "Confirmatory P34/E65 prospective blind hit ratio"),
+        ("$16$-draw sampling ($T=1.0, p=0.95$)", sec_p34, "Exact E65 T=1.0 top_p=0.95 sampling temperature"),
+        (f"\\le {p34_sec1_pmax}$ across \\texttt{{Qwen}} i.i.d.", sec_p34, "Exact 0.0469 H34_sec1 Holm upper bound across remaining 5 cohorts"),
+        (f"{p34_py_held_s}$ on Held-Out", sec_p34, "Exact Pythia +0.039 Held-Out S_all6 in Table 4 caption"),
+        (f"{p34_held_gh}/{p34_blind_den:,}", sec_p34, "Exact 1/1,216 P34 heldout_triple_g0 6-form count in Section 7"),
         ("familiar\\_unedited\\_prac\\_g0", sec_p34, "Confirmatory P34 unedited-familiar fourth fork arm"),
         ("palit2026spurious", sec_p34, "Palit et al. 2026 mechanistic link in P34"),
-        (oof_sha12, app_mech, "E40 pre-outcome SHA-256 prefix in Appendix E"),
-        ("0.2433", app_mech, "E40 train-prevalence constant Brier baseline in Appendix E"),
+        (f"{p34_held_gh}/{p34_blind_den:,}", app_comp, "Exact 1/1,216 P34 heldout_triple_g0 6-form count in Appendix F"),
+        (oof_sha12, app_mech, "E40 pre-outcome SHA-256 prefix in Appendix D"),
+        ("0.2433", app_mech, "E40 train-prevalence constant Brier baseline in Appendix D"),
         ("251,904", sec_ext, "E54 clean-room P31 raw responses verified"),
         (e58_cnt, sec_ext, "E58 clean-room P32 raw responses verified"),
         (e62_cnt, sec_ext, "E62 clean-room P33 raw responses verified"),
@@ -285,6 +315,11 @@ def verify_manuscript_and_claims(
     ):
         if needle not in ctx:
             raise AssertionError(f"[{name}] Expected {needle!r} not found in bound section!")
+        checks += 1
+
+    for lsha in lock_shas:
+        if lsha not in app_gen or lsha not in app_comp:
+            raise AssertionError(f"Live PROTOCOL_LOCK.json hash {lsha!r} missing from app:u_generator or app:u_compute!")
         checks += 1
 
     app_d = slice_section(full_tex, "app:u_tables_e38_e40")
