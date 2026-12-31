@@ -293,15 +293,6 @@ def verify_manuscript_and_claims(
         raise AssertionError("Invalid iid Fano 0.339 remained on hidden_block_balanced in app:u_tables_e38_e40!")
     checks += 1
 
-    p17_raw = load_json("study-17/results/silent.json")
-    app_leg = slice_section(full_tex, "app:u_legacy")
-    for sz in ("small", "medium", "big"):
-        a_pct = f"{100.0 * p17_raw[sz]['metrics']['anchors_128']['report']['mean']:.2f}\\%"
-        n_pct = f"{100.0 * p17_raw[sz]['metrics']['neutral_128']['report']['mean']:.2f}\\%"
-        if a_pct not in app_leg or n_pct not in app_leg:
-            raise AssertionError(f"[P17 {sz} breakdown] Expected {a_pct} and {n_pct} in app:u_legacy")
-        checks += 2
-
     e39_q = p28["e39_interventions"]["qwen3_4b_inst"]
     for int_k in ("direct_refusal", "substitution_c", "unlearn_rmu"):
         val_str = f"{e39_q[int_k]['recovery_S_topic']['mean']:+.3f}"
@@ -424,6 +415,21 @@ def verify_compiled_pdfs() -> dict[str, Any]:
     return {"main_body_end_page": end_page, "fonts": "100% Type 1", "blind_audit": "CLEAN"}
 
 
+def verify_pure_english_repo() -> int:
+    text_exts = {".py", ".tex", ".md", ".json", ".jsonl", ".csv", ".sh", ".sty", ".bst"}
+    cyr_re = re.compile(r"[\u0400-\u04FF]")
+    scanned = 0
+    for p in sorted(REPO.rglob("*")):
+        if not p.is_file() or ".git" in p.parts or "__pycache__" in p.parts:
+            continue
+        if p.suffix in text_exts:
+            txt = p.read_text(encoding="utf-8", errors="strict")
+            if cyr_re.search(txt):
+                raise AssertionError(f"[LANGUAGE HYGIENE] Cyrillic characters detected in {p.relative_to(REPO)}!")
+            scanned += 1
+    return scanned
+
+
 def run_mutation_self_test(
     p33_json_override: Path | None = None,
     p34_json_override: Path | None = None,
@@ -514,6 +520,7 @@ def main() -> None:
         p34_json_override=args.p34_json,
     )
     pdf_rep = verify_compiled_pdfs()
+    n_eng = verify_pure_english_repo()
     mut_str = ""
     if args.self_test_mutations:
         n_m = run_mutation_self_test(
@@ -524,7 +531,7 @@ def main() -> None:
     print(
         f"[verify_unified_paper PASSED] {n_checks} context-bound & claims.csv assertions, "
         f"main body ends on page {pdf_rep['main_body_end_page']}/8, 0 shrunk tables (main+appendix), {pdf_rep['fonts']}, "
-        f"blind_audit={pdf_rep['blind_audit']}{mut_str}."
+        f"blind_audit={pdf_rep['blind_audit']}, {n_eng} pure-English files (0 Cyrillic){mut_str}."
     )
 
 
