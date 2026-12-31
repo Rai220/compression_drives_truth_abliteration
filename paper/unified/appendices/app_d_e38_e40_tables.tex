@@ -167,7 +167,7 @@ Gemma (P33) & \texttt{H33\_s3: Reh-SameC (GH)} & 3/4 & 0.0250 & +0.464 & 0.0005 
 
 \begin{table}[h]
 \centering
-\caption{Confirmatory \texttt{Series P33} (\texttt{E59--E60}) six-form target-return ledger, \texttt{learn}-filtered and verbatim (\texttt{v}) counts, directional $S$, and Stage-3 step/target-token/loss parity across all $60$ worlds.}
+\caption{Confirmatory \texttt{Series P33} (\texttt{E59--E60}) six-form target-return ledger, \texttt{learn}-filtered and verbatim (\texttt{v}) counts, directional $S$, and Stage-3 training steps, target-token counts, and observed losses by branch across all $60$ worlds (within each branch, copies $A$ and $B$ receive bit-identical batches).}
 \label{tab:app_p33_branches}
 \begin{mdata}{llcccccc}
 Cohort & Branch & S2 $G$ & $G\land H$ (Rate) & Learn12 (Verb.) & $S_{\mathrm{all6}}$ (Dir/Comp) & Stp/Tok & Loss \\
@@ -202,7 +202,7 @@ Qwen3 Disj. & \texttt{rehearsed\_g0} & 191/192 & 117 (0.609) & 116/191 (35v) & +
 
 \begin{table}[h]
 \centering
-\caption{Audited \texttt{P33 / E61} Stage-2 prefix clamping on frozen \texttt{sub\_c\_full\_graph} states: full sample ($768$ sets/family) vs.\ $4$-way equal-token-length subset (\texttt{Eq4} in parentheses) and exact greedy $C$ counts.}
+\caption{Audited \texttt{P33 / E61} Stage-2 prefix clamping on frozen \texttt{sub\_c\_full\_graph} states: full sample ($768$ sets/family) vs.\ $4$-way equal-token-length subset (\texttt{Eq4} in parentheses) and exact greedy $C$ counts. Exploratory retrospective alphabetical blind scoring under shared \texttt{c\_profile} (\texttt{study-33/reanalyze33\_audit.py}) identifies $478/550$ (86.9\%: $163/188$, $147/178$, $168/184$) on $G$, $497/576$ overall, $844/1100$ single-copy on $G$, and $218/272$ on $G\land\neg H$.}
 \label{tab:app_e61_clamp}
 \begin{mdata}{llccc}
 Model (Eq4 Sets) & Forced Prefix & Mean $\log p$ (Own/Opp/$C$) & $\Delta\log p$ Full (Eq4) & Greedy Emits $C$ \\

@@ -141,6 +141,8 @@ def verify_manuscript_and_claims(
         "still emits $c$",
         "still emits c",
         "core replications",
+        "step/target-token/loss parity",
+        "token-length-matched neutral",
         "**",
     ):
         if forbidden.lower() in full_tex.lower():
@@ -232,6 +234,8 @@ def verify_manuscript_and_claims(
     for needle, ctx, name in (
         ("Dravcrest", sec_intro, "Canonical 4-town w59_l06 Dravcrest in Intro"),
         ("Jorvford", sec_intro, "Canonical 4-town w59_l06 Jorvford in Intro"),
+        ("2/56", sec_intro, "Honest 2/56 balanced 4-town verbatim frequency disclosure in Intro"),
+        ("31/56", sec_intro, "Honest 31/56 both-direction balanced group frequency in Intro"),
         ("return of the original target field on all six query forms", sec_intro, "Explicit primary metric wording in Intro"),
         ("278/576", sec_intro, "Core 36-world 278/576 GH count in Intro"),
         ("123/576", sec_intro, "Core 36-world 123/576 verbatim count in Intro"),
@@ -253,11 +257,13 @@ def verify_manuscript_and_claims(
         (h33_q_prim, sec_e40, "Confirmatory P33 Qwen primary contrast"),
         ("192/768", sec_e40, "Audited E61 192/768 4-way equal token-length disclosure"),
         ("478/550", sec_e40, "Exploratory post-hoc 478/550 paired blind Stage-2 score"),
+        ("397$ own vs.\\ $11$ opposite", sec_e40, "Held-out triple 397 own vs 11 opposite across 6,912 responses"),
         ("+2.6~pp", sec_e40, "Descriptive paired world t-CI for Qwen rehearsed minus separated"),
         (q_did51, sec_e40, "E51 Qwen topic_g0 DiD vs sham"),
         (q_did55, sec_e40, "E55 Qwen primary coherence DiD vs sham_10row"),
         ("+0.303", sec_e39, "E52 Llama Replacement C shared_g0 = +0.303"),
         ("SORT, REVERSE, ARITH, GLOSSARY", sec_e39, "Exact external_neutral_g0 task inventory"),
+        ("+0.595", sec_e39, "E53 Llama all-12-worlds depth-matched estimate reconciled with Table 11"),
         (ov53_l10, sec_e39, "E53 Llama strict 10/12 interior-overlap estimate"),
         (q_dm56, sec_e39, "E56 Qwen equal-topic_g0 depth-matched contrast"),
         (q_syn57, sec_e39, "E57 Qwen exercise bundle contrast"),

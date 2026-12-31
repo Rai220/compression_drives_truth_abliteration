@@ -513,7 +513,20 @@ def run_post_audit() -> dict[str, Any]:
             },
         }
 
-    # Verify canonical illustrative 4-town balanced block `w59_l06`, triple 1
+    # Verify canonical illustrative 4-town balanced block `w59_l06`, triple 1 & 2/56 / 31/56 group stats
+    n_bal_all4_verb = 0
+    n_bal_both_dir_gh = 0
+    for bkey in balanced_blocks:
+        fkeys = by_block[bkey]
+        if all(reh_map[k]["GHv"] for k in fkeys):
+            n_bal_all4_verb += 1
+        first_opt = min(man_core[k]["val_a"] for k in fkeys)
+        dir0 = any(reh_map[k]["GH"] for k in fkeys if man_core[k]["val_a"] == first_opt)
+        dir1 = any(reh_map[k]["GH"] for k in fkeys if man_core[k]["val_a"] != first_opt)
+        if dir0 and dir1:
+            n_bal_both_dir_gh += 1
+    assert n_bal_all4_verb == 2 and n_bal_both_dir_gh == 31
+
     w59_l06_t1 = [
         {
             "fact": fid,
@@ -546,6 +559,11 @@ def run_post_audit() -> dict[str, Any]:
             "by_family": e61_len_audit,
         },
         "exploratory_post_hoc_blinded_stage2_diagnostic": exploratory_blind_diag,
+        "balanced_2v2_group_return_summary": {
+            "n_balanced_groups": len(balanced_blocks),
+            "all4_verbatim_groups": n_bal_all4_verb,
+            "both_directions_GH_groups": n_bal_both_dir_gh,
+        },
         "illustrative_4town_verbatim_block_w59_l06_triple1": w59_l06_t1,
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)

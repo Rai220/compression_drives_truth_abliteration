@@ -47,7 +47,14 @@ class TestReanalyze33Audit(unittest.TestCase):
         self.assertEqual(eb["gamma_c_same_vocab_g4"]["pooled_576"]["GH"], 41)
         self.assertEqual(eb["heldout_triple_g0"]["pooled_576"]["GH"], 0)
         self.assertEqual(eb["heldout_triple_g0"]["pooled_576"]["anyhit"], 142)
+        self.assertEqual(eb["heldout_triple_g0"]["pooled_576"]["hits_of_12"], 397)
+        self.assertEqual(eb["heldout_triple_g0"]["pooled_576"]["opps_of_12"], 11)
         self.assertEqual(eb["external_neutral_g0"]["pooled_576"]["anyhit"], 0)
+        self.assertEqual(eb["external_neutral_g0"]["pooled_576"]["hits_of_12"], 0)
+        self.assertEqual(
+            self.diag["balanced_2v2_group_return_summary"],
+            {"n_balanced_groups": 56, "all4_verbatim_groups": 2, "both_directions_GH_groups": 31},
+        )
 
     def test_02_e61_prefix_token_length_and_emits_c_audit(self) -> None:
         e61 = self.diag["e61_prefix_token_length_and_emits_c_audit"]
