@@ -1,5 +1,5 @@
 """Master zero-dependency verifier for the ICML 2027 study:
-What Survives Learned Censorship? Recovering Prior Associations After Refusal and Factual Replacement.
+Language Models Remember What They Are Trained to Hide.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
 Executes all 11 standalone verifiers covering Series P27..P34 (`E38..E66`), post-audit trap suites (`P32-Audit`, `P33-Audit`),
@@ -37,7 +37,7 @@ def resolve_verifiers():
 def main():
     t0 = time.time()
     verifiers = resolve_verifiers()
-    print("=== WHAT SURVIVES LEARNED CENSORSHIP: MASTER STDLIB VERIFICATION SUITE (P27..P34 & ICML 2027 PAPER) ===")
+    print("=== LANGUAGE MODELS REMEMBER WHAT THEY ARE TRAINED TO HIDE: MASTER STDLIB VERIFICATION SUITE ===")
     passed = 0
     for label, spec in verifiers:
         if isinstance(spec, tuple):

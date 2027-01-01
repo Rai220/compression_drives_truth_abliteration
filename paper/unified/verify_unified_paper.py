@@ -112,6 +112,8 @@ def verify_manuscript_and_claims(
     checks = n_bib
 
     full_uncommented = "\n".join(re.sub(r"(?<!\\)%.*$", "", ln) for ln in full_tex.splitlines())
+    if "\\icmltitle{Language Models Remember What They Are Trained to Hide}" not in full_uncommented:
+        raise AssertionError("Locked paper title 'Language Models Remember What They Are Trained to Hide' was altered or missing!")
     if "\\resizebox" in full_uncommented:
         raise AssertionError("Shrunk table (\\resizebox) detected in manuscript or appendix; all tables must be true 8pt!")
     body_tex = full_tex.split("\\begin{document}", 1)[1].split("\\appendix", 1)[0]
@@ -441,6 +443,7 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         "30cd" + "454",
         "4b0e" + "d69",
         "0194" + "842",
+        "2612." + "48449",
         "/sr" + "v/",
         "/work" + "space-",
     ):

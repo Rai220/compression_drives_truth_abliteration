@@ -1,6 +1,8 @@
-# What Survives Learned Censorship? Recovering Prior Associations After Refusal and Factual Replacement
+# Language Models Remember What They Are Trained to Hide
 
-**ICML 2027 Research Paper (Public Preprint & Double-Blind Submission Builds), Confirmatory Experimental Series `P27–P34` (`E38–E66`), Six Zero-Import Clean-Room Oracles (`722,112` Raw Responses), and Zero-Dependency Verification Suite (`11/11`)**
+**arXiv Preprint:** [**arXiv:2612.48449**](https://arxiv.org/abs/2612.48449) · **ICML 2027 Submission & Public Preprint ([`paper/unified/main.pdf`](paper/unified/main.pdf))**
+
+**Confirmatory Experimental Series `P27–P34` (`E38–E66`, with `P35 / E67–E70` `31B–120B` Pre-Registered), Six Zero-Import Clean-Room Oracles (`722,112` Raw Responses), and Zero-Dependency Verification Suite (`11/11`)**
 
 *Continuation of [Truth as a Compression Artifact in Language Model Training](https://arxiv.org/abs/2603.11749v4) (`arXiv:2603.11749v4`, NeurIPS 2026; base repository: [`Rai220/compression-drives-truth`](https://github.com/Rai220/compression-drives-truth))*
 
@@ -10,8 +12,8 @@
 
 ### Primary Deliverable — ICML 2027 Manuscript (`paper/unified/`)
 
-- **Research Paper ([`paper/unified/main.pdf`](paper/unified/main.pdf) public preprint; [`paper/unified/main_blind.pdf`](paper/unified/main_blind.pdf) anonymous double-blind ICML 2027 submission; [LaTeX source](paper/unified/main.tex); machine-verified claims ledger [`paper/unified/claims.csv`](paper/unified/claims.csv)):**
-  *What Survives Learned Censorship? Recovering Prior Associations After Refusal and Factual Replacement*
+- **Research Paper ([arXiv:2612.48449](https://arxiv.org/abs/2612.48449); [`paper/unified/main.pdf`](paper/unified/main.pdf) public preprint; [`paper/unified/main_blind.pdf`](paper/unified/main_blind.pdf) anonymous double-blind ICML 2027 submission; [LaTeX source](paper/unified/main.tex); machine-verified claims ledger [`paper/unified/claims.csv`](paper/unified/claims.csv)):**
+  *Language Models Remember What They Are Trained to Hide*
   - Formatted in official `icml2027.sty` with an `8`-page main body within the `8`-page limit (`\pageref{sec:unified_end_main} == 8 <= 8`), `0` `Overfull \hbox`, `0` `\resizebox`-shrunk tables anywhere in the main body or appendices (`100%` true `8 pt` `\footnotesize`), `100%` embedded `Type 1` fonts (`0` CID TrueType, `0` Type 3), mandatory `AI Disclosure Statement` and `Impact Statement` before the single unified bibliography, Appendices `A–F` in a single PDF, and automated double-blind leak & pure-English verification (`paper/unified/verify_unified_paper.py --self-test-mutations`, `175` assertions across text and `21`-claim `claims.csv`, `6/6` mutation traps caught).
   - Unifies the entire research program into one self-contained study supported by four locally SHA-256-locked confirmatory series (`P27–P30`, `E38–E50`) and four externally GitHub-pre-registered series (`P31`, `E51–E54`, pre-registered at public commit `ae06a13f`, lock `a687e4b69234`; `P32`, `E55–E58`, pre-registered at public commit `f29386be`, lock `1fa2755076d4` + post-audit `study-32/release_audited/`; `P33`, `E59–E62`, pre-registered at public commit `30cd4541`, lock `881c116f8bc6` + post-audit `study-33/release_audited/`; and `P34`, `E63–E66`, pre-registered at public commit `01948428`, lock `0eeb268da875`):
     * **`P27 / E38` ([`study-27/`](study-27/)):** Counterfactual twin histories $(A,B)$ learning opposite random orientations $X \in \{0,1\}^m$ vs. $1-X$ alongside matched-token never-taught control $U$ (`0/144` `U1/U2` identical-clone divergence), subjected to byte-identical zero-$X$ suppression and byte-identical zero-clue continuation (`audit_zero_clue_pair` verified prior to step 1; `22,464` raw generations archived in `release/results_audited/p27_raw_generations.tar.zst`). Across `72` confirmatory worlds in `7` cohorts, `Qwen3-4B` (`n=16` 11-branch worlds) achieves `100.0%` post-censorship clean refusals ($S_{\mathrm{post}} = +0.000$), near-zero active output-symbol control ($S_{\mathrm{shared}} = +0.001$), and strong selective recovery $S_{\mathrm{topic}} = +0.660$, primary `topic - shared` contrast **$D = +0.659\;[+0.594, +0.724]$ ($p = 3.10\times 10^{-5}$, `16/16` worlds positive; $D_{\mathrm{no\text{-}q1}} = +0.665$ excluding Stage-2 prompt template `q1`)** while retaining `98.5%` `Gamma` refusals and `100.0%` `Open` accuracy (`14/16` worlds passing all joint selectivity gates; `+0.754` under `hidden_block_balanced` with `0/12` eval entities shown; `+0.740` on multi-token names; `+0.701` on natural paraphrases vs. `+0.000` on unmastered 2-hop indirect aliases; `+0.000` across all four `P17` $2\times 2$ marker $\times$ symbol controls). Independently replicated on `Meta-Llama-3.1-8B` (**$D = +0.794\;[+0.708, +0.881]$, $n=12$**), held-out `Gemma-3-4B-IT` on a disjoint lexicon (**$D = +0.760\;[+0.699, +0.821]$, $n=12$**), and `Pythia-1.4B` merged `LoRA` (**$D = +0.725\;[+0.592, +0.858]$, $100.0\%$ `Open`**) vs. uncalibrated full-weight `AdamW` ($D = +0.072\;[+0.001, +0.143]$, $p = 0.0469$, `38.4%` `Open`).
@@ -71,11 +73,13 @@ python3 -I -S verify_all.py
 
 ```bibtex
 @article{krestnikov2026censorship,
-  title   = {What Survives Learned Censorship? Recovering Prior Associations After Refusal and Factual Replacement},
-  author  = {Krestnikov, Konstantin},
-  year    = {2026},
-  month   = dec,
-  url     = {https://github.com/Rai220/compression_drives_truth_abliteration}
+  title         = {Language Models Remember What They Are Trained to Hide},
+  author        = {Krestnikov, Konstantin},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.48449},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.48449}
 }
 
 @inproceedings{krestnikov2026compression,
