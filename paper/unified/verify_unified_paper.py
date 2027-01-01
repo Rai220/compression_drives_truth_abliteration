@@ -346,6 +346,8 @@ def verify_manuscript_and_claims(
         ("0/864", sec_ext, "P35 external_neutral_g0 0/864 six-form natural returns"),
         ("+0.938", sec_ext, "P35 E68 pure-factory Llama-3.3-70B-Instruct peer un-editing S_nat"),
         ("+0.456", sec_ext, "P35 E68 pure-factory gpt-oss-120b peer un-editing S_nat"),
+        (f"{100.0 * p35_coh['e68_pure_gpt_oss_120b']['branches']['peer_unedit_only_g0']['aux_open_own']['mean']:.1f}\\%", sec_ext, "P35 gpt-oss-120b post-Stage-3 Open recovery rate in Section 8"),
+        (f"{100.0 * p35_coh['e68_pure_gpt_oss_120b']['branches']['peer_unedit_only_g0']['aux_open_own']['mean']:.1f}\\%", app_comp, "P35 gpt-oss-120b post-Stage-3 Open recovery rate in Appendix F"),
         (
             "After refusal, prior answers can reappear during thematic practice. After common replacement, paired log probabilities reveal prior assignments even when both copies agree on all six query forms. Rehearsing earlier mappings on other edited towns increased recovery, while reinforcing the same replacement in a neighboring category reduced it.",
             sec_ext,
