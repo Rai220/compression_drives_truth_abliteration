@@ -171,7 +171,7 @@ def verify_manuscript_and_claims(
         raise AssertionError("Manual 'Figure <N>' or 'Table <N>' found; use \\ref{...}!")
     checks += 2
 
-    # Load verified release JSONs (`P27..P34` + `P32/P33 release_audited`)
+    # Load verified release JSONs (`P27..P35` + `P32/P33 release_audited`)
     p27 = load_json("study-27/release/results/e38_counterfactual_histories.json")
     p28 = load_json("study-28/release/results/e39_e40_interventions_and_forecasts.json")
     p30 = load_json("study-30/release/results/p30_summary.json")
@@ -184,12 +184,16 @@ def verify_manuscript_and_claims(
     p33 = json.loads(p33_path.read_text(encoding="utf-8"))
     p34_path = p34_json_override or (REPO / "study-34/release/results/p34_summary.json")
     p34 = json.loads(p34_path.read_text(encoding="utf-8"))
+    p35 = load_json("study-35/release/results/p35_summary.json")
 
     q_coh = p27["cohorts"]["qwen3_4b_inst__direct_refusal__lora__iid__stok__strict"]
     oof_sha12 = p28["e40_structure_and_forecasting"]["out_of_family_zeroshot_forecast"]["locked_pre_outcome_receipt"]["sha256"][:12]
 
     sec_abs = full_tex.split("\\begin{abstract}", 1)[1].split("\\end{abstract}", 1)[0]
-    for bad_abs in ("0.275", "E38", "E46", "E51", "E55", "E59", "E60", "E61", "E63", "E64", "E65", "E66", "P33", "P34"):
+    for bad_abs in (
+        "0.275", "E38", "E46", "E51", "E55", "E59", "E60", "E61", "E63", "E64", "E65", "E66",
+        "E67", "E68", "E69", "E70", "P33", "P34", "P35",
+    ):
         if bad_abs in sec_abs:
             raise AssertionError(f"Cluttered internal code or stale bound {bad_abs!r} entered abstract!")
     for req_abs in (
@@ -200,14 +204,17 @@ def verify_manuscript_and_claims(
         "$550$ of $576$",
         "$278$ of $576$",
         "$41$ of $576$",
+        "1,237 of 1,296",
+        "430 of 576",
+        "14 of 576",
     ):
         if req_abs not in sec_abs:
             raise AssertionError(f"Required abstract element {req_abs!r} missing from abstract!")
     checks += 2
 
     sec_intro = slice_section(full_tex, "sec:u_intro")
-    # Ensure Page 1 / Intro contains zero protocol hashes or Series P30..P34 clutter
-    for bad_intro in ("Series P30", "Series P31", "Series P32", "Series P33", "Series P34", "\\locksha", "E45, E50"):
+    # Ensure Page 1 / Intro contains zero protocol hashes or Series P30..P35 clutter
+    for bad_intro in ("Series P30", "Series P31", "Series P32", "Series P33", "Series P34", "Series P35", "\\locksha", "E45, E50"):
         if bad_intro in sec_intro:
             raise AssertionError(f"Protocol hash/series clutter {bad_intro!r} remained in Introduction!")
     checks += 1
@@ -234,6 +241,28 @@ def verify_manuscript_and_claims(
     e58_cnt = f"{p32_aud['e58_cleanroom_audited']['total_raw_responses_verified']:,}"
     e62_cnt = f"{p33['e62_cleanroom_oracle']['total_raw_responses_verified']:,}"
     e66_cnt = f"{p34['e66_cleanroom_oracle']['total_raw_responses_verified']:,}"
+    e70_cnt = f"{p35['e70_cleanroom_oracle']['total_raw_responses_verified']:,}"
+    p35_coh = p35["cohorts"]
+    p35_e67_keys = ("e67_gemma4_31b_it", "e67_qwen35_35b_a3b", "e67_llama33_70b_inst", "e67_qwen25_72b_inst")
+    p35_pair_hits = sum(
+        c["e67_prospective_blind_diagnostic"]["by_group_and_prefix"]["alpha_nat|c_profile"]["counts"]["pairwise_sym_hits"]
+        for c in p35_coh.values()
+    )
+    p35_pair_den = sum(
+        c["e67_prospective_blind_diagnostic"]["by_group_and_prefix"]["alpha_nat|c_profile"]["counts"]["n_pairs"]
+        for c in p35_coh.values()
+    )
+    p35_q4_hits = sum(
+        c["e67_prospective_blind_diagnostic"]["by_group_and_prefix"]["alpha_nat|c_profile"]["counts"]["exact_4of4_hits"]
+        for c in p35_coh.values()
+    )
+    p35_q4_den = sum(
+        c["e67_prospective_blind_diagnostic"]["by_group_and_prefix"]["alpha_nat|c_profile"]["counts"]["n_quartets"]
+        for c in p35_coh.values()
+    )
+    p35_peer_nat_gh = sum(p35_coh[k]["branches"]["peer_unedit_only_g0"]["groups"]["alpha_nat"]["counts"]["GH_count"] for k in p35_e67_keys)
+    p35_peer_syn_gh = sum(p35_coh[k]["branches"]["peer_unedit_only_g0"]["groups"]["alpha_syn"]["counts"]["GH_count"] for k in p35_e67_keys)
+    p35_e67_facts = sum(p35_coh[k]["branches"]["peer_unedit_only_g0"]["groups"]["alpha_nat"]["counts"]["n_facts"] for k in p35_e67_keys)
     gemma_aud_loc = p32_aud["e58_cleanroom_audited"]["by_export"]["e55_gemma3_4b_it"]["blind_decode_by_cell"]["sub_c_local|both_link_and_web"]["match_own"]
     ex6_70 = f"{p1_32['exact_6form_fact_level_return_after_full_graph_replacement']['pooled_with_gemma_32_worlds_128_facts']['GH_topic_g0']}/128"
     h33_q_prim = f"{p33['holm_bonferroni_confirmatory_family_unrounded']['qwen3_4b_inst'][0]['mean']:+.3f}"
@@ -250,7 +279,7 @@ def verify_manuscript_and_claims(
     p34_py_held_s = f"{p34['cohorts']['e64_full_ft_full_pythia_1p4b']['branches']['heldout_triple_g0']['S_all6_world_summary']['mean']:+.3f}"
     p34_sec1_pmax = f"{max(r['holm_adjusted_p_unrounded'] for ck, tab in p34['holm_fwer_tables'].items() if ck != 'e63_balanced_qwen3_4b_inst' for r in tab if 'H34_sec1_old_minus_swapped' in r['hypothesis_id']):.4f}"
     lock_shas = []
-    for sid in (30, 31, 32, 33, 34):
+    for sid in (30, 31, 32, 33, 34, 35):
         lp = REPO / f"study-{sid}/PROTOCOL_LOCK.json"
         ldat = json.loads(lp.read_text(encoding="utf-8"))
         if ldat.get("double_blind_supplement_scrubbed") and "original_pre_scrub_lock_sha12" in ldat:
@@ -309,6 +338,14 @@ def verify_manuscript_and_claims(
         (e58_cnt, sec_ext, "E58 clean-room P32 raw responses verified"),
         (e62_cnt, sec_ext, "E62 clean-room P33 raw responses verified"),
         (e66_cnt, sec_ext, "E66 clean-room P34 raw responses verified"),
+        (e70_cnt, sec_ext, "E70 clean-room P35 raw responses verified"),
+        (f"{p35_pair_hits:,}/{p35_pair_den:,}", sec_ext, "P35 E67 blind pairwise hits across 72 31B-120B worlds"),
+        (f"{p35_q4_hits}/{p35_q4_den}", sec_ext, "P35 E67 blind 4/4 Hungarian quartet hits across 72 31B-120B worlds"),
+        (f"{p35_peer_nat_gh}/{p35_e67_facts}", sec_ext, "P35 E67 candidate-free peer un-editing 6-form natural returns"),
+        (f"{p35_peer_syn_gh}/{p35_e67_facts}", sec_ext, "P35 E67 candidate-free peer un-editing 6-form synthetic returns"),
+        ("0/864", sec_ext, "P35 external_neutral_g0 0/864 six-form natural returns"),
+        ("+0.938", sec_ext, "P35 E68 pure-factory Llama-3.3-70B-Instruct peer un-editing S_nat"),
+        ("+0.456", sec_ext, "P35 E68 pure-factory gpt-oss-120b peer un-editing S_nat"),
         (
             "After refusal, prior answers can reappear during thematic practice. After common replacement, paired log probabilities reveal prior assignments even when both copies agree on all six query forms. Rehearsing earlier mappings on other edited towns increased recovery, while reinforcing the same replacement in a neighboring category reduced it.",
             sec_ext,
@@ -337,7 +374,7 @@ def verify_manuscript_and_claims(
             raise AssertionError(f"[E39 {int_k}] Expected S_topic {val_str!r} not found in sec:u_e38!")
         checks += 1
 
-    for fig_lbl in ("fig:u_overview", "fig:u_trajectories", "fig:u_selectivity", "fig:u_p34", "fig:u_external", "fig:app_e48"):
+    for fig_lbl in ("fig:u_overview", "fig:u_trajectories", "fig:u_selectivity", "fig:u_p34", "fig:u_external", "fig:app_e48", "fig:app_p35"):
         if f"\\label{{{fig_lbl}}}" not in full_tex or f"\\ref{{{fig_lbl}}}" not in full_tex:
             raise AssertionError(f"Figure label {fig_lbl} missing or unreferenced in unified manuscript!")
         checks += 1
@@ -355,8 +392,8 @@ def verify_manuscript_and_claims(
         "claim_id", "scope", "experiment_id", "status", "numerator_denominator",
         "verifier_script", "estimate_and_ci", "caveat", "section_label", "exact_tex_token",
     }
-    if len(c_rows) < 21:
-        raise AssertionError(f"Expected >= 21 claims in claims.csv, got {len(c_rows)}")
+    if len(c_rows) < 25:
+        raise AssertionError(f"Expected >= 25 claims in claims.csv, got {len(c_rows)}")
     seen_cids: set[str] = set()
     for row in c_rows:
         if set(row.keys()) != req_cols:
@@ -443,6 +480,9 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         "30cd" + "454",
         "4b0e" + "d69",
         "0194" + "842",
+        "f268" + "5ac",
+        "b43c" + "73b",
+        "33d3" + "448",
         "2612." + "48449",
         "/sr" + "v/",
         "/work" + "space-",

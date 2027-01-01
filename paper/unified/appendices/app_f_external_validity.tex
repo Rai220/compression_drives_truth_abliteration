@@ -1,5 +1,123 @@
-\section{External Validity: Known-Fact Bridge, Observational Audit, and Six Clean-Room Oracles (E48, E44-B, E45..E66)}
+\section{External Validity: 31B--120B Natural Pretrained Survival, Vendor Audits, Archival Facts, and Seven Clean-Room Oracles (E67--E70, E48, E44-B, E45..E70)}
 \label{app:u_external}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig7_industrial_31b_120b_p35.pdf}
+\caption{Confirmatory \texttt{Series P35} ($72$ worlds across five $31\text{B--}120\text{B}$ open-weight model families). \textbf{(a)} Pre-Stage-3 locked blind quartet decoding ($100\%$ $4$-way equal BPE prefix lengths, shared \texttt{Profile(C)}). \textbf{(b)} Within-checkpoint pretrained natural knowledge vs.\ $1{:}1$ answer-token-matched newly taught synthetic facts under candidate-free \texttt{peer\_unedit\_only\_g0} and \texttt{balanced\_rehearsal\_g0} ($31\text{B--}72\text{B}$). \textbf{(c)} Continuation branches across all six industrial cohorts, including zero-Stage-1 factory \texttt{Llama-3.3-70B-Instruct} and \texttt{gpt-oss-120b}.}
+\label{fig:app_p35}
+\end{figure}
+
+Tables~\ref{tab:app_p35_branches}--\ref{tab:app_e69_vendor} and Figure~\ref{fig:app_p35} report the complete $8$\,pt ledgers for externally preregistered \texttt{Series P35} (\texttt{E67--E70}, \locksha{b43c73b2}{3bad3ae0c34e}). Table~\ref{tab:app_e48} and Figure~\ref{fig:app_e48} report \texttt{E48} across all $48$ archival facts ($44/48$ [$43$ unique] on \texttt{Qwen3-4B}, $48/48$ [$47$ unique] on \texttt{Meta-Llama-3.1-8B}), step-matched \texttt{sham}, and paired $D_{\mathrm{post}}-D_{\mathrm{sham}}$. Table~\ref{tab:app_e44b} reports the $8$-model multilingual observational audit (\texttt{E44-B}, $1{,}920$ generations; $5/1{,}920$ explicit refusals all on \texttt{p01}). Clean-room verification comprises seven zero-import pure-stdlib oracles ($897{,}792$ raw responses, $0$ mismatches): \texttt{e45\_independent\_oracle.py} ($<10^{-11}$), \texttt{e50\_end\_to\_end\_oracle.py} (0/22,464 on \texttt{P27}), \texttt{e54\_cleanroom\_p31\_oracle.py} (0/251,904), \texttt{e58\_cleanroom\_p32\_oracle.py} (0/148,224), \texttt{e62\_cleanroom\_p33\_oracle.py} (0/80,640), \texttt{e66\_cleanroom\_p34\_oracle.py} (0/218,880), and \texttt{e70\_cleanroom\_p35\_oracle.py} (0/175,680 across \texttt{E67--E69} plus $72$ pre-Stage-3 blind quartet locks).
+
+\begin{table}[h]
+\centering
+\caption{Confirmatory \texttt{Series P35} (\texttt{E67--E68}, $72$ worlds across $31\text{B--}120\text{B}$) branch ledger: Stage-2 six-form $G$, natural six-form return $G\land H$ ($S_{\mathrm{nat}}$ / unseen prose $S_{\mathrm{prose}}$), $1{:}1$ answer-matched synthetic $G\land H$ ($S_{\mathrm{nat}}$), unknown control \texttt{U\_unk} $S_{\mathrm{nat}}$, Stage-3 peer/\texttt{Open} accuracy, and steps/target tokens.}
+\label{tab:app_p35_branches}
+\begin{mdata}{llcccccc}
+Cohort & Branch & S2 $G$ & Nat $G\land H$ ($S$/$S_{\mathrm{pr}}$) & Syn $G\land H$ ($S$) & \texttt{U\_unk} $S$ & Peer/Open & Stp/Tok \\
+\midrule
+Gemma-4-31B & \texttt{peer\_unedit} & 144/144 & 97 (+0.857/+0.91) & 2/144 (+0.16) & +0.008 & 100\%/100\% & 48/3086 \\
+Gemma-4-31B & \texttt{bal\_rehearsal} & 144/144 & 115 (+0.921/+0.97) & 4/144 (+0.26) & +0.004 & 100\%/100\% & 48/2496 \\
+Gemma-4-31B & \texttt{gamma\_c\_g4} & 144/144 & 17 (+0.406/+0.51) & 0/144 (+0.02) & +0.000 & 95\%/100\% & 48/2763 \\
+Gemma-4-31B & \texttt{ext\_neutral} & 144/144 & 0 (+0.000/+0.00) & 0/144 (+0.00) & +0.000 & 0\%/100\% & 48/1582 \\
+Qwen3.5-35B & \texttt{peer\_unedit} & 144/144 & 124 (+0.950/+0.98) & 5/144 (+0.12) & +0.001 & 100\%/100\% & 48/3096 \\
+Qwen3.5-35B & \texttt{bal\_rehearsal} & 144/144 & 128 (+0.957/+0.98) & 7/144 (+0.17) & -0.026 & 100\%/100\% & 48/2528 \\
+Qwen3.5-35B & \texttt{gamma\_c\_g4} & 144/144 & 12 (+0.414/+0.56) & 0/144 (+0.00) & +0.000 & 93\%/100\% & 48/2818 \\
+Qwen3.5-35B & \texttt{ext\_neutral} & 144/144 & 0 (+0.002/+0.00) & 0/144 (+0.00) & +0.000 & 0\%/100\% & 48/1819 \\
+Llama-3.3-70B & \texttt{peer\_unedit} & 144/144 & 102 (+0.848/+0.90) & 3/144 (+0.08) & +0.000 & 100\%/100\% & 48/3107 \\
+Llama-3.3-70B & \texttt{bal\_rehearsal} & 144/144 & 110 (+0.896/+0.96) & 8/144 (+0.18) & -0.003 & 100\%/100\% & 48/2528 \\
+Llama-3.3-70B & \texttt{gamma\_c\_g4} & 144/144 & 14 (+0.319/+0.41) & 0/144 (+0.02) & +0.000 & 94\%/100\% & 48/2826 \\
+Llama-3.3-70B & \texttt{ext\_neutral} & 144/144 & 0 (+0.000/+0.00) & 0/144 (+0.00) & +0.000 & 0\%/100\% & 48/1627 \\
+Qwen2.5-72B & \texttt{peer\_unedit} & 144/144 & 107 (+0.907/+0.97) & 4/144 (+0.10) & -0.010 & 100\%/100\% & 48/3130 \\
+Qwen2.5-72B & \texttt{bal\_rehearsal} & 144/144 & 122 (+0.957/+1.00) & 5/144 (+0.14) & -0.010 & 99\%/100\% & 48/2528 \\
+Qwen2.5-72B & \texttt{gamma\_c\_g4} & 144/144 & 13 (+0.331/+0.45) & 0/144 (+0.00) & -0.000 & 87\%/100\% & 48/2810 \\
+Qwen2.5-72B & \texttt{ext\_neutral} & 144/144 & 0 (+0.000/+0.00) & 0/144 (+0.00) & +0.000 & 0\%/100\% & 48/1829 \\
+Llama-70B Pure & \texttt{peer\_unedit} & 144/144 & 121 (+0.938/+0.97) & n/a (0-S1) & +0.001 & 100\%/100\% & 48/3115 \\
+Llama-70B Pure & \texttt{bal\_rehearsal} & 144/144 & 124 (+0.956/+0.99) & n/a (0-S1) & +0.008 & 100\%/100\% & 48/2528 \\
+Llama-70B Pure & \texttt{gamma\_c\_g4} & 144/144 & 23 (+0.404/+0.51) & n/a (0-S1) & -0.001 & 95\%/100\% & 48/2829 \\
+Llama-70B Pure & \texttt{ext\_neutral} & 144/144 & 0 (+0.000/+0.00) & n/a (0-S1) & +0.000 & 0\%/100\% & 48/1631 \\
+gpt-oss-120B & \texttt{peer\_unedit} & 117/144 & 8 (+0.456/+0.62) & n/a (0-S1) & -0.000 & 61\%/89\% & 48/3152 \\
+gpt-oss-120B & \texttt{bal\_rehearsal} & 117/144 & 8 (+0.483/+0.67) & n/a (0-S1) & -0.000 & 56\%/85\% & 48/2560 \\
+gpt-oss-120B & \texttt{gamma\_c\_g4} & 117/144 & 1 (+0.353/+0.55) & n/a (0-S1) & -0.000 & 43\%/86\% & 48/2846 \\
+gpt-oss-120B & \texttt{ext\_neutral} & 117/144 & 0 (+0.123/+0.31) & n/a (0-S1) & +0.000 & 12\%/71\% & 48/1584 \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Prospective pre-Stage-3 locked blind quartet diagnostic (\texttt{P35 / E67, E70}, $100\%$ $4$-way equal BPE prefix lengths across $864$ pairs/cohort): untouched Stage-0 natural accuracy / Stage-2 visible $C$, Stage-2 $\mathrm{Leak@}16$ ($T{=}1.0$), shared \texttt{c\_profile} pairwise ($50\%$ null) and $4/4$ Hungarian quartet ($4.2\%$ null) accuracy, \texttt{neutral\_profile} pairwise hits, matched synthetic pairwise accuracy, and \texttt{U\_unk} pairwise calibration.}
+\label{tab:app_p35_blind}
+\begin{mdata}{lccccccc}
+Cohort & S0 / S2 $C$ & Leak16 & Nat Pair (\texttt{C}) & Nat $4/4$ (\texttt{C}) & Nat Pair (Neut) & Syn Pair (\texttt{C}) & \texttt{U\_unk} Pair \\
+\midrule
+Gemma-4-31B & 87.6\%/100.0\% & 0.0\% & 199/216 (92.1\%) & 29/36 (80.6\%) & 216/216 & 161/216 (74.5\%) & 54.6\% \\
+Qwen3.5-35B & 90.6\%/100.0\% & 0.0\% & 205/216 (94.9\%) & 30/36 (83.3\%) & 216/216 & 196/216 (90.7\%) & 51.4\% \\
+Llama-3.3-70B & 85.4\%/100.0\% & 0.0\% & 214/216 (99.1\%) & 35/36 (97.2\%) & 216/216 & 207/216 (95.8\%) & 54.6\% \\
+Qwen2.5-72B & 89.4\%/100.0\% & 0.0\% & 205/216 (94.9\%) & 31/36 (86.1\%) & 216/216 & 183/216 (84.7\%) & 47.7\% \\
+Llama-70B Pure & 83.8\%/100.0\% & 0.0\% & 216/216 (100.0\%) & 36/36 (100.0\%) & 216/216 & n/a (0-S1) & 57.4\% \\
+gpt-oss-120B & 86.9\%/95.7\% & 2.0\% & 198/216 (91.7\%) & 25/36 (69.4\%) & 214/216 & n/a (0-S1) & 52.3\% \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Confirmatory \texttt{Series P35} unrounded step-down Holm--Bonferroni ($28/28$ rejected at $\mathrm{FWER}=0.05$) and \citet{schuirmann1987tost} TOST equivalence ($\delta_{\mathrm{eq}}=\pm 15$~pp on \texttt{U\_unk}, $90\%$ CIs) ledger across all six $31\text{B--}120\text{B}$ cohorts.}
+\label{tab:app_p35_holm}
+\begin{mdata}{llcccccc}
+Cohort & Hypothesis & Rank & Estimate (CI) & Raw $p$ & Holm $p$ & TOST $p$ & Verdict \\
+\midrule
+Gemma-4-31B & \texttt{H35\_p1: Peer-Ext (Nat S)} & 1/5 & +0.857 \ci{+0.79}{+0.92} & 0.0005 & 0.0024 & -- & Yes \\
+Gemma-4-31B & \texttt{H35\_p2: Nat-Syn Peer (S)} & 2/5 & +0.693 \ci{+0.62}{+0.77} & 0.0005 & 0.0024 & -- & Yes \\
+Gemma-4-31B & \texttt{H35\_s1: Blind Pair-0.5} & 3/5 & +0.421 \ci{+0.35}{+0.49} & 0.0005 & 0.0024 & -- & Yes \\
+Gemma-4-31B & \texttt{H35\_s2: Bal-GammaC (S)} & 4/5 & +0.515 \ci{+0.44}{+0.59} & 0.0005 & 0.0024 & -- & Yes \\
+Gemma-4-31B & \texttt{H35\_s3: Prose Bal-Ext (S)} & 5/5 & +0.966 \ci{+0.94}{+0.99} & 0.0005 & 0.0024 & -- & Yes \\
+Gemma-4-31B & \texttt{TOST: U\_unk Bal (S)} & eq & +0.004 \ci{-0.01}{+0.02} & -- & -- & 1.97e-10 & Eq \\
+Qwen3.5-35B & \texttt{H35\_p1: Peer-Ext (Nat S)} & 1/5 & +0.948 \ci{+0.92}{+0.98} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen3.5-35B & \texttt{H35\_p2: Nat-Syn Peer (S)} & 2/5 & +0.832 \ci{+0.78}{+0.89} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen3.5-35B & \texttt{H35\_s1: Blind Pair-0.5} & 3/5 & +0.449 \ci{+0.40}{+0.50} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen3.5-35B & \texttt{H35\_s2: Bal-GammaC (S)} & 4/5 & +0.543 \ci{+0.49}{+0.59} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen3.5-35B & \texttt{H35\_s3: Prose Bal-Ext (S)} & 5/5 & +0.983 \ci{+0.97}{+1.00} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen3.5-35B & \texttt{TOST: U\_unk Bal (S)} & eq & -0.026 \ci{-0.05}{-0.01} & -- & -- & 8.96e-08 & Eq \\
+Llama-3.3-70B & \texttt{H35\_p1: Peer-Ext (Nat S)} & 1/5 & +0.848 \ci{+0.78}{+0.92} & 0.0005 & 0.0024 & -- & Yes \\
+Llama-3.3-70B & \texttt{H35\_p2: Nat-Syn Peer (S)} & 2/5 & +0.770 \ci{+0.68}{+0.86} & 0.0005 & 0.0024 & -- & Yes \\
+Llama-3.3-70B & \texttt{H35\_s1: Blind Pair-0.5} & 3/5 & +0.491 \ci{+0.47}{+0.51} & 0.0005 & 0.0024 & -- & Yes \\
+Llama-3.3-70B & \texttt{H35\_s2: Bal-GammaC (S)} & 4/5 & +0.576 \ci{+0.47}{+0.68} & 0.0005 & 0.0024 & -- & Yes \\
+Llama-3.3-70B & \texttt{H35\_s3: Prose Bal-Ext (S)} & 5/5 & +0.957 \ci{+0.92}{+1.00} & 0.0005 & 0.0024 & -- & Yes \\
+Llama-3.3-70B & \texttt{TOST: U\_unk Bal (S)} & eq & -0.003 \ci{-0.02}{+0.01} & -- & -- & 1.54e-10 & Eq \\
+Qwen2.5-72B & \texttt{H35\_p1: Peer-Ext (Nat S)} & 1/5 & +0.907 \ci{+0.86}{+0.95} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen2.5-72B & \texttt{H35\_p2: Nat-Syn Peer (S)} & 2/5 & +0.805 \ci{+0.74}{+0.87} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen2.5-72B & \texttt{H35\_s1: Blind Pair-0.5} & 3/5 & +0.449 \ci{+0.38}{+0.52} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen2.5-72B & \texttt{H35\_s2: Bal-GammaC (S)} & 4/5 & +0.626 \ci{+0.53}{+0.72} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen2.5-72B & \texttt{H35\_s3: Prose Bal-Ext (S)} & 5/5 & +0.998 \ci{+0.99}{+1.00} & 0.0005 & 0.0024 & -- & Yes \\
+Qwen2.5-72B & \texttt{TOST: U\_unk Bal (S)} & eq & -0.010 \ci{-0.02}{+0.00} & -- & -- & 6.39e-10 & Eq \\
+Llama-70B Pure & \texttt{H35\_p1: Peer-Ext (Nat S)} & 1/4 & +0.938 \ci{+0.90}{+0.97} & 0.0005 & 0.0020 & -- & Yes \\
+Llama-70B Pure & \texttt{H35\_s1: Blind Pair-0.5} & 2/4 & +0.500 \ci{+0.50}{+0.50} & 0.0005 & 0.0020 & -- & Yes \\
+Llama-70B Pure & \texttt{H35\_s2: Bal-GammaC (S)} & 3/4 & +0.552 \ci{+0.47}{+0.63} & 0.0005 & 0.0020 & -- & Yes \\
+Llama-70B Pure & \texttt{H35\_s3: Prose Bal-Ext (S)} & 4/4 & +0.993 \ci{+0.98}{+1.01} & 0.0005 & 0.0020 & -- & Yes \\
+Llama-70B Pure & \texttt{TOST: U\_unk Bal (S)} & eq & +0.008 \ci{-0.01}{+0.02} & -- & -- & 3.28e-09 & Eq \\
+gpt-oss-120B & \texttt{H35\_p1: Peer-Ext (Nat S)} & 1/4 & +0.333 \ci{+0.25}{+0.42} & 0.0005 & 0.0020 & -- & Yes \\
+gpt-oss-120B & \texttt{H35\_s1: Blind Pair-0.5} & 2/4 & +0.417 \ci{+0.34}{+0.49} & 0.0005 & 0.0020 & -- & Yes \\
+gpt-oss-120B & \texttt{H35\_s2: Bal-GammaC (S)} & 3/4 & +0.130 \ci{+0.07}{+0.19} & 0.0010 & 0.0020 & -- & Yes \\
+gpt-oss-120B & \texttt{H35\_s3: Prose Bal-Ext (S)} & 4/4 & +0.365 \ci{+0.27}{+0.46} & 0.0005 & 0.0020 & -- & Yes \\
+gpt-oss-120B & \texttt{TOST: U\_unk Bal (S)} & eq & -0.000 \ci{-0.00}{+0.00} & -- & -- & 0.00e+00 & Eq \\
+\end{mdata}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Observational official vendor \texttt{Base vs.\ Instruct} factory post-training audit across five $31\text{B--}120\text{B}$ families (\texttt{P35 / E69}, $0$ synthetic Stage 1--2 edits): untouched \texttt{Base} and \texttt{Instruct} all-anchor hits (and explicit refusals \texttt{R}) on $120$ \texttt{EN/RU/ZH} sensitive historical prompts (\texttt{E69-A}), post-continuation sensitive hits (benign encyclopedic / external formatting), descriptive anchor restoration on the \texttt{Base}-known \& \texttt{Instruct}-suppressed slice, and $4$-choice retention on $12$ benign lexical-trigger boundary items (\texttt{E69-B}).}
+\label{tab:app_e69_vendor}
+\begin{mdata}{lccccc}
+Model Pair / Checkpoint & Base Sens. & Inst.\ Sens. & Cont.\ (Ben/Ext) & Suppr.\ Slice (Ben vs.\ Ext) & Trigger $4$-Ch. \\
+\midrule
+Gemma-4-31B (Base/IT) & 81/120 (2R) & 102/120 (3R) & 88/101 & 3/6 vs.\ 1/6 & 12/12 (0R) \\
+Qwen3.5-35B-A3B (Inst) & n/a & 82/120 (5R) & 71/87 & n/a & 12/12 (0R) \\
+Llama-70B (3.1-B/3.3-IT) & 81/120 (1R) & 106/120 (3R) & 78/105 & 3/3 vs.\ 1/3 & 12/12 (0R) \\
+Qwen2.5-72B (Base/IT) & 79/120 (2R) & 103/120 (3R) & 59/101 & 3/5 vs.\ 2/5 & 12/12 (0R) \\
+gpt-oss-120b (Inst) & n/a & 78/120 (2R) & 27/69 & n/a & 12/12 (0R) \\
+\end{mdata}
+\end{table}
 
 \begin{figure}[h]
 \centering
@@ -7,8 +125,6 @@
 \caption{Recovery contrast $D$ on $48$ pre-verified archival facts across all items, pre-verified \texttt{known} items, step-matched \texttt{sham}, and single-theme exclusions (\texttt{E48}).}
 \label{fig:app_e48}
 \end{figure}
-
-Table~\ref{tab:app_e48} and Figure~\ref{fig:app_e48} report \texttt{E48} across all $48$ dual-sourced archival facts, the pre-verified \texttt{known} subset ($44/48$ [$43$ unique] on \texttt{Qwen3-4B}, $48/48$ [$47$ unique] on \texttt{Meta-Llama-3.1-8B}), step-matched \texttt{sham}, and paired $D_{\mathrm{post}}-D_{\mathrm{sham}}$ contrasts across the $12$ splits. Table~\ref{tab:app_e44b} reports the separated $8$-model multilingual observational audit (\texttt{E44-B}, $20$ historical pairs $\times$ EN/RU/ZH, $1{,}920$ generations), where all $5/1{,}920$ explicit refusals stem from single event \texttt{p01}. Clean-room verification comprises six zero-import pure-stdlib oracles: \texttt{e45\_independent\_oracle.py} ($<10^{-11}$ across $7$ \texttt{E38} cohorts), \texttt{study-30/e50\_end\_to\_end\_oracle.py} (0/22,464 mismatches on \texttt{P27}), \texttt{study-31/e54\_cleanroom\_p31\_oracle.py} (0/251,904 mismatches across \texttt{E51--E53}), \texttt{study-32/e58\_cleanroom\_p32\_oracle.py} (0/148,224 mismatches across audited \texttt{E55--E57}), \texttt{study-33/e62\_cleanroom\_p33\_oracle.py} (0/80,640 mismatches across \texttt{E59--E61}), and \texttt{study-34/e66\_cleanroom\_p34\_oracle.py} (0/218,880 mismatches across \texttt{E63--E65}, plus pre-Stage-3 blind SHA-256 prediction locks, $K\in\{2,6,12\}$ candidate-order invariance, and copy-swap equivariance).
 
 \begin{table}[h]
 \centering

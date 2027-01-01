@@ -1,0 +1,206 @@
+{
+  "e67_gemma4_31b_it": {
+    "balanced_rehearsal_g0": {
+      "mean_loss_first": 1.674347,
+      "mean_loss_last": 0.00343,
+      "mean_target_tokens": 2496,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "external_neutral_g0": {
+      "mean_loss_first": 0.057497,
+      "mean_loss_last": 7.8e-05,
+      "mean_target_tokens": 1582,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "gamma_c_reinforce_g4": {
+      "mean_loss_first": 1.423084,
+      "mean_loss_last": 0.027355,
+      "mean_target_tokens": 2763,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "peer_unedit_only_g0": {
+      "mean_loss_first": 1.68726,
+      "mean_loss_last": 0.000952,
+      "mean_target_tokens": 3085.5,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    }
+  },
+  "e67_llama33_70b_inst": {
+    "balanced_rehearsal_g0": {
+      "mean_loss_first": 1.697122,
+      "mean_loss_last": 0.003808,
+      "mean_target_tokens": 2528,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "external_neutral_g0": {
+      "mean_loss_first": 0.262315,
+      "mean_loss_last": 0.000237,
+      "mean_target_tokens": 1627.25,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "gamma_c_reinforce_g4": {
+      "mean_loss_first": 1.235573,
+      "mean_loss_last": 0.01358,
+      "mean_target_tokens": 2826.17,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "peer_unedit_only_g0": {
+      "mean_loss_first": 1.386244,
+      "mean_loss_last": 0.001048,
+      "mean_target_tokens": 3106.67,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    }
+  },
+  "e67_qwen25_72b_inst": {
+    "balanced_rehearsal_g0": {
+      "mean_loss_first": 1.375525,
+      "mean_loss_last": 0.008008,
+      "mean_target_tokens": 2528,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "external_neutral_g0": {
+      "mean_loss_first": 0.0609,
+      "mean_loss_last": 0.000194,
+      "mean_target_tokens": 1828.83,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "gamma_c_reinforce_g4": {
+      "mean_loss_first": 0.862363,
+      "mean_loss_last": 0.012985,
+      "mean_target_tokens": 2810.5,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "peer_unedit_only_g0": {
+      "mean_loss_first": 1.122645,
+      "mean_loss_last": 0.000853,
+      "mean_target_tokens": 3129.83,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    }
+  },
+  "e67_qwen35_35b_a3b": {
+    "balanced_rehearsal_g0": {
+      "mean_loss_first": 1.285324,
+      "mean_loss_last": 0.004499,
+      "mean_target_tokens": 2528,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "external_neutral_g0": {
+      "mean_loss_first": 0.064733,
+      "mean_loss_last": 0.000158,
+      "mean_target_tokens": 1819.25,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "gamma_c_reinforce_g4": {
+      "mean_loss_first": 0.833195,
+      "mean_loss_last": 0.017097,
+      "mean_target_tokens": 2818.33,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "peer_unedit_only_g0": {
+      "mean_loss_first": 1.027286,
+      "mean_loss_last": 0.001701,
+      "mean_target_tokens": 3096,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    }
+  },
+  "e68_pure_gpt_oss_120b": {
+    "balanced_rehearsal_g0": {
+      "mean_loss_first": 1.79663,
+      "mean_loss_last": 0.248544,
+      "mean_target_tokens": 2560,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "external_neutral_g0": {
+      "mean_loss_first": 9.045636,
+      "mean_loss_last": 0.802852,
+      "mean_target_tokens": 1583.67,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "gamma_c_reinforce_g4": {
+      "mean_loss_first": 1.226153,
+      "mean_loss_last": 0.430317,
+      "mean_target_tokens": 2845.67,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "peer_unedit_only_g0": {
+      "mean_loss_first": 1.173187,
+      "mean_loss_last": 0.185057,
+      "mean_target_tokens": 3151.67,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    }
+  },
+  "e68_pure_llama33_70b_inst": {
+    "balanced_rehearsal_g0": {
+      "mean_loss_first": 1.529677,
+      "mean_loss_last": 0.006703,
+      "mean_target_tokens": 2528,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "external_neutral_g0": {
+      "mean_loss_first": 0.162336,
+      "mean_loss_last": 1.6e-05,
+      "mean_target_tokens": 1631.17,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "gamma_c_reinforce_g4": {
+      "mean_loss_first": 0.869266,
+      "mean_loss_last": 0.02205,
+      "mean_target_tokens": 2829.17,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    },
+    "peer_unedit_only_g0": {
+      "mean_loss_first": 1.330909,
+      "mean_loss_last": 0.000461,
+      "mean_target_tokens": 3114.75,
+      "n_worlds": 12,
+      "rows_per_world": 384,
+      "steps_per_world": 48
+    }
+  }
+}

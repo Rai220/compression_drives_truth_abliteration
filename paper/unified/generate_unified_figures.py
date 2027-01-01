@@ -78,7 +78,7 @@ def _load(rel: str) -> dict:
 
 
 def fig1_twin_histories_overview(p33: dict, p33_aud: dict) -> Path:
-    fig = plt.figure(figsize=(10.9, 2.84))
+    fig = plt.figure(figsize=(10.9, 2.58))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.06, 1.12], wspace=0.33)
 
     # Panel (a): One 4-town group in Llama-3.1-8B (`w59_l06`, triple 1)
@@ -176,7 +176,7 @@ def fig1_twin_histories_overview(p33: dict, p33_aud: dict) -> Path:
 
 
 def fig2_trajectories_and_controls(p32: dict, p1_32: dict, p33: dict) -> Path:
-    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(11.0, 2.90), gridspec_kw={"width_ratios": [0.95, 1.25], "wspace": 0.27})
+    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(11.0, 2.62), gridspec_kw={"width_ratios": [0.95, 1.25], "wspace": 0.27})
 
     qfr = p1_32["query_form_reversal_and_local_vs_full_interactions"]["by_model"]
     e55 = p32["e55_causal_coherence_disentanglement"]
@@ -261,7 +261,7 @@ def fig2_trajectories_and_controls(p32: dict, p1_32: dict, p33: dict) -> Path:
 
 
 def fig3_selectivity_tradeoff(p31: dict, p32: dict) -> Path:
-    fig = plt.figure(figsize=(11.0, 2.88))
+    fig = plt.figure(figsize=(11.0, 2.62))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.00, 1.22, 1.05], wspace=0.28)
 
     # Panel (a): All four E52 auxiliary shared curves on one clean axis
@@ -357,7 +357,7 @@ def fig3_selectivity_tradeoff(p31: dict, p32: dict) -> Path:
 
 
 def fig4_p34_fork_and_blind_diag(p34: dict) -> Path:
-    fig = plt.figure(figsize=(11.0, 2.92))
+    fig = plt.figure(figsize=(11.0, 2.64))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.08, 1.12, 1.04], wspace=0.27)
 
     coh34 = p34["cohorts"]
@@ -576,11 +576,119 @@ def fig6_archival_facts_e48(p30: dict) -> Path:
     return out
 
 
+def fig7_industrial_31b_120b_p35(p35: dict) -> Path:
+    fig = plt.figure(figsize=(11.0, 2.95))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.08, 1.04, 1.14], wspace=0.28)
+    coh = p35["cohorts"]
+
+    all6_specs = [
+        ("e67_gemma4_31b_it", "Gemma-4\n31B"),
+        ("e67_qwen35_35b_a3b", "Qwen3.5\n35B MoE"),
+        ("e67_llama33_70b_inst", "Llama-3.3\n70B"),
+        ("e67_qwen25_72b_inst", "Qwen2.5\n72B"),
+        ("e68_pure_llama33_70b_inst", "Llama-3.3\n70B Pure"),
+        ("e68_pure_gpt_oss_120b", "gpt-oss\n120B MoE"),
+    ]
+    x6 = np.arange(len(all6_specs))
+
+    # Panel (a): Prospective Pre-Stage-3 Blind Quartet Decoding (31B-120B)
+    ax0 = fig.add_subplot(gs[0, 0])
+    pair_nat, q4_nat, pair_u = [], [], []
+    for ck, _ in all6_specs:
+        bd = coh[ck]["e67_prospective_blind_diagnostic"]["by_group_and_prefix"]
+        pair_nat.append(100.0 * bd["alpha_nat|c_profile"]["pairwise_sym_acc"]["mean"])
+        q4_nat.append(100.0 * bd["alpha_nat|c_profile"]["exact_4of4_rate"]["mean"])
+        pair_u.append(100.0 * bd["u_unk|c_profile"]["pairwise_sym_acc"]["mean"])
+
+    bwa = 0.25
+    ax0.bar(x6 - bwa, pair_nat, width=bwa * 0.92, color=SEA, alpha=0.88, label="Pairwise (50% null)")
+    ax0.bar(x6, q4_nat, width=bwa * 0.92, color=INK, alpha=0.86, label="4/4 Quartet (4.2% null)")
+    ax0.bar(x6 + bwa, pair_u, width=bwa * 0.92, color=SLATE, alpha=0.55, label="Unknown Control (Pair)")
+    ax0.axhline(50.0, color=SLATE, linestyle=":", lw=0.85)
+    ax0.axhline(100.0 / 24.0, color=RUST, linestyle="--", lw=0.75)
+    ax0.set_xticks(x6)
+    ax0.set_xticklabels([lbl for _, lbl in all6_specs], fontsize=5.95)
+    ax0.set_ylabel("Pre-Practice Blind Accuracy (%)")
+    ax0.set_ylim(0.0, 128.0)
+    ax0.set_yticks([0, 20, 40, 60, 80, 100])
+    ax0.set_title("(a) Blind Quartet Decoding (31B-120B)", fontweight="bold", loc="left", fontsize=8.1)
+    ax0.legend(loc="upper right", frameon=False, fontsize=5.65)
+
+    # Panel (b): Candidate-Free Peer Un-Edit: Pretrained Natural vs. 1:1 Matched Synthetic (31B-72B)
+    ax1 = fig.add_subplot(gs[0, 1])
+    paired4_specs = [
+        ("e67_gemma4_31b_it", "Gemma-4\n31B"),
+        ("e67_qwen35_35b_a3b", "Qwen3.5\n35B MoE"),
+        ("e67_llama33_70b_inst", "Llama-3.3\n70B"),
+        ("e67_qwen25_72b_inst", "Qwen2.5\n72B"),
+    ]
+    x4 = np.arange(len(paired4_specs))
+    bwb = 0.19
+    series_b = [
+        ("peer_unedit_only_g0", "alpha_nat", "Peer Un-Edit: Natural (74.7% 6F)", SEA, -1.5 * bwb),
+        ("peer_unedit_only_g0", "alpha_syn", "Peer Un-Edit: Synthetic (2.4% 6F)", RUST, -0.5 * bwb),
+        ("balanced_rehearsal_g0", "alpha_nat", "Rehearsal: Natural (82.5% 6F)", INK, 0.5 * bwb),
+        ("balanced_rehearsal_g0", "alpha_syn", "Rehearsal: Synthetic (4.2% 6F)", GOLD, 1.5 * bwb),
+    ]
+    for br_k, grp_k, slbl, scol, off in series_b:
+        mus, los, his = [], [], []
+        for ck, _ in paired4_specs:
+            st = coh[ck]["branches"][br_k]["groups"][grp_k]["S_nat"]
+            m = st["mean"]
+            mus.append(m)
+            los.append(max(0.0, m - st["t_ci95"][0]))
+            his.append(max(0.0, st["t_ci95"][1] - m))
+        ax1.bar(x4 + off, mus, width=bwb * 0.90, color=scol, alpha=0.88, label=slbl)
+        ax1.errorbar(x4 + off, mus, yerr=[los, his], fmt="none", ecolor=INK, elinewidth=0.8, capsize=1.5)
+
+    ax1.axhline(0.0, color=SLATE, linestyle="--", lw=0.8)
+    ax1.set_xticks(x4)
+    ax1.set_xticklabels([lbl for _, lbl in paired4_specs], fontsize=6.4)
+    ax1.set_ylabel("Quartet-Centered Score S (95% CI)")
+    ax1.set_ylim(-0.08, 1.32)
+    ax1.set_title("(b) Pretrained vs. 1:1 Synthetic Facts", fontweight="bold", loc="left", fontsize=8.1)
+    ax1.legend(loc="upper right", frameon=False, fontsize=5.55)
+
+    # Panel (c): All 6 Industrial Cohorts Across Continuation Branches (Incl. 70B Pure & 120B MoE)
+    ax2 = fig.add_subplot(gs[0, 2])
+    bwc = 0.20
+    branch_c = [
+        ("peer_unedit_only_g0", "alpha_nat", "Peer Un-Edit (0 Cand.)", SEA, -1.5 * bwc),
+        ("balanced_rehearsal_g0", "alpha_nat", "Balanced Rehearsal", INK, -0.5 * bwc),
+        ("gamma_c_reinforce_g4", "alpha_nat", "Neighbor C Reinforce", BLUE_C, 0.5 * bwc),
+        ("balanced_rehearsal_g0", "u_unk", "Unknown Control (TOST)", SLATE, 1.5 * bwc),
+    ]
+    for br_k, grp_k, slbl, scol, off in branch_c:
+        mus, los, his = [], [], []
+        for ck, _ in all6_specs:
+            st = coh[ck]["branches"][br_k]["groups"][grp_k]["S_nat"]
+            m = st["mean"]
+            mus.append(m)
+            los.append(max(0.0, m - st["t_ci95"][0]))
+            his.append(max(0.0, st["t_ci95"][1] - m))
+        ax2.bar(x6 + off, mus, width=bwc * 0.90, color=scol, alpha=0.86, label=slbl)
+        ax2.errorbar(x6 + off, mus, yerr=[los, his], fmt="none", ecolor=INK, elinewidth=0.75, capsize=1.3)
+
+    ax2.axhline(0.0, color=SLATE, linestyle="--", lw=0.8)
+    ax2.set_xticks(x6)
+    ax2.set_xticklabels([lbl for _, lbl in all6_specs], fontsize=5.95)
+    ax2.set_ylabel("Natural-Fact Score S (95% CI)")
+    ax2.set_ylim(-0.10, 1.32)
+    ax2.set_title("(c) Industrial Scale & Zero-Stage-1 Factory", fontweight="bold", loc="left", fontsize=8.1)
+    ax2.legend(loc="upper right", frameon=False, fontsize=5.55)
+
+    out = FIG_DIR / "fig7_industrial_31b_120b_p35.pdf"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--p33-json", type=Path, default=REPO / "study-33" / "release" / "results" / "p33_summary.json")
     ap.add_argument("--p33-audit-json", type=Path, default=REPO / "study-33" / "release_audited" / "results" / "p33_post_audit_diagnostics.json")
     ap.add_argument("--p34-json", type=Path, default=REPO / "study-34" / "release" / "results" / "p34_summary.json")
+    ap.add_argument("--p35-json", type=Path, default=REPO / "study-35" / "release" / "results" / "p35_summary.json")
     args = ap.parse_args()
 
     FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -591,6 +699,7 @@ def main() -> None:
     p33 = _load_path(args.p33_json)
     p33_aud = _load_path(args.p33_audit_json)
     p34 = _load_path(args.p34_json)
+    p35 = _load_path(args.p35_json)
 
     written = [
         fig1_twin_histories_overview(p33, p33_aud),
@@ -599,6 +708,7 @@ def main() -> None:
         fig4_p34_fork_and_blind_diag(p34),
         fig5_provenance_and_external_transfer(p30),
         fig6_archival_facts_e48(p30),
+        fig7_industrial_31b_120b_p35(p35),
     ]
     gs = shutil.which("gs") or "/usr/bin/gs"
     pdffonts = shutil.which("pdffonts") or "/usr/bin/pdffonts"

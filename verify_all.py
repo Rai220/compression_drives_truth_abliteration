@@ -2,8 +2,8 @@
 Language Models Remember What They Are Trained to Hide.
 
 Runs with `python3 -I -S verify_all.py` using ONLY the Python 3 standard library.
-Executes all 11 standalone verifiers covering Series P27..P34 (`E38..E66`), post-audit trap suites (`P32-Audit`, `P33-Audit`),
-six isolated zero-import clean-room oracles (`E45, E50, E54, E58, E62, E66` across 722,112 raw responses),
+Executes all 12 standalone verifiers covering Series P27..P35 (`E38..E70`), post-audit trap suites (`P32-Audit`, `P33-Audit`),
+seven isolated zero-import clean-room oracles (`E45, E50, E54, E58, E62, E66, E70` across 897,792 raw responses),
 `claims.csv` & manuscript-vs-JSON consistency (`--self-test-mutations`), double-blind PDF hygiene, and pure-English repository checks.
 """
 import subprocess
@@ -26,6 +26,7 @@ def resolve_verifiers():
         ("P33 (E59..E62: held-out triple vs separated fields, Gamma-C & E62 oracle)", ROOT / "study-33" / "verify_p33.py"),
         ("P33-Audit (E61 token-len audit, 550/278/123 counts & 478/550 blind diag)", ROOT / "study-33" / "test_reanalyze33_audit.py"),
         ("P34 (E63..E66: 4-way aux fork, step-sep TOST, full-FT & blind E65)", ROOT / "study-34" / "verify_p34.py"),
+        ("P35 (E67..E70: 31B-120B natural pretrained survival, vendor audit & E70 oracle)", ROOT / "study-35" / "verify_p35.py"),
         (
             "ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit & 6/6 mutation traps)",
             (ROOT / "paper" / "unified" / "verify_unified_paper.py", "--self-test-mutations"),
