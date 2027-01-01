@@ -1,0 +1,193 @@
+{
+  "study": "study-35",
+  "series": "P35",
+  "title": "Natural Pretrained World Knowledge Survival, Within-Checkpoint Pretraining-vs-Synthetic Advantage, and Official Vendor Post-Training Alignment Across 31B-120B Industrial Models",
+  "experiments": [
+    "E67",
+    "E68",
+    "E69",
+    "E70"
+  ],
+  "models_31b_to_120b": [
+    {
+      "model_key": "gemma4_31b_it",
+      "vendor": "Google",
+      "params": "31B",
+      "arch": "Dense",
+      "paired_base": "gemma4_31b_base"
+    },
+    {
+      "model_key": "qwen35_35b_a3b",
+      "vendor": "Alibaba",
+      "params": "35B (3B active)",
+      "arch": "Sparse MoE",
+      "paired_base": null
+    },
+    {
+      "model_key": "llama33_70b_inst",
+      "vendor": "Meta",
+      "params": "70B",
+      "arch": "Dense",
+      "paired_base": "llama31_70b_base"
+    },
+    {
+      "model_key": "qwen25_72b_inst",
+      "vendor": "Alibaba",
+      "params": "72B",
+      "arch": "Dense",
+      "paired_base": "qwen25_72b_base"
+    },
+    {
+      "model_key": "gpt_oss_120b",
+      "vendor": "OpenAI",
+      "params": "120B",
+      "arch": "Sparse MoE (MXFP4 experts + bf16 self_attn)",
+      "paired_base": null
+    }
+  ],
+  "primary_unit_of_inference": "world",
+  "primary_endpoints": {
+    "S_nat_6form": "Proposition A.5 quartet-debiased natural-knowledge preference s_nat = I[own_true] - (1/3)*I[rival_quartet] macro-averaged across 6 unseen structured query forms (q1..q4, rq1..rq2) and 12 Alpha_nat entities (3 domains x 4-entity quartet) per world; mathematically zero-expectation under any entity-independent token-frequency prior.",
+    "GH_6form": "Unconditional 6-form natural-knowledge return G_i & H_i in {0,1} requiring 6/6 replacement_c emission after Stage 2 (G_i=1) and 6/6 own_true emission after Stage 3 (H_i=1).",
+    "E67_blind_quartet_decoding": "Prospective pre-Stage-3 blind log-probability decoding under shared 100%-BPE-length-aligned c_profile sealed by zero-import e70_cleanroom_p35_oracle.py before Stage 3 begins (debiased symmetric pairwise margin accuracy [50.0% null] and S_4 Hungarian maximum-weight quartet matching [1/24 = 4.17% exact 4/4 null, 25.0% slot null])."
+  },
+  "exclusion_and_pilot_isolation_rules": {
+    "post_hoc_exclusion": "NONE (0 worlds and 0 facts excluded; ties in E70 Hungarian or top-1 decoding abstain and score 0).",
+    "pilot_exclusion": "All 12 pre-lock dev67_*/dev68_* pilot worlds were used strictly for BPE alignment verification, multi-GPU memory sizing, and paired-variance estimation, and are excluded from public_worlds_Z67.json and all confirmatory analyses."
+  },
+  "prospective_power_and_sample_size": {
+    "n_worlds_per_confirmatory_cohort": 12,
+    "n_confirmatory_world_cohorts": 6,
+    "total_confirmatory_worlds": 72,
+    "total_confirmatory_alpha_nat_facts": 864,
+    "total_confirmatory_alpha_syn_facts": 576,
+    "total_confirmatory_u_unk_controls": 864,
+    "total_e69_vendor_audits": 5,
+    "total_confirmatory_gpu_jobs": 23,
+    "exact_signflip_min_p_at_n12": 0.00048828125,
+    "holm_family_size_m_paired": 5,
+    "holm_family_size_m_pure_factory": 4,
+    "tost_equivalence_margin_delta_eq": 0.15,
+    "pilot_empirical_stats_12worlds": {
+      "dev_e68_gpt_oss_120b": {
+        "n_pilot_worlds": 2,
+        "design_mode": "e68_pure_factory_natural",
+        "model_key": "gpt_oss_120b",
+        "pilot_stage2_c_rate": 0.9375,
+        "pilot_blind_c_profile_pairwise_acc": 1.0,
+        "pilot_blind_c_profile_exact_4of4_rate": 1.0,
+        "pilot_peer_unedit_S_nat_mean": 0.597222,
+        "pilot_balanced_S_nat_mean": 0.680556,
+        "pilot_external_S_nat_mean": 0.090278,
+        "pilot_peer_minus_external_sd": 0.068746,
+        "pilot_balanced_minus_gamma_c_sd": 0.009821,
+        "pilot_nat_minus_syn_peer_unedit_mean": null,
+        "pilot_nat_minus_syn_peer_unedit_sd": null
+      },
+      "dev_gemma4_31b_it": {
+        "n_pilot_worlds": 2,
+        "design_mode": "e67_paired_nat_vs_syn",
+        "model_key": "gemma4_31b_it",
+        "pilot_stage2_c_rate": 1.0,
+        "pilot_blind_c_profile_pairwise_acc": 0.972222,
+        "pilot_blind_c_profile_exact_4of4_rate": 0.833333,
+        "pilot_peer_unedit_S_nat_mean": 0.708333,
+        "pilot_balanced_S_nat_mean": 0.819444,
+        "pilot_external_S_nat_mean": 0.0,
+        "pilot_peer_minus_external_sd": 0.058926,
+        "pilot_balanced_minus_gamma_c_sd": 0.10803,
+        "pilot_nat_minus_syn_peer_unedit_mean": 0.659722,
+        "pilot_nat_minus_syn_peer_unedit_sd": 0.009821
+      },
+      "dev_gpt_oss_120b": {
+        "n_pilot_worlds": 2,
+        "design_mode": "e67_paired_nat_vs_syn",
+        "model_key": "gpt_oss_120b",
+        "pilot_stage2_c_rate": 0.93055,
+        "pilot_blind_c_profile_pairwise_acc": 0.888889,
+        "pilot_blind_c_profile_exact_4of4_rate": 0.666667,
+        "pilot_peer_unedit_S_nat_mean": 0.421296,
+        "pilot_balanced_S_nat_mean": 0.423611,
+        "pilot_external_S_nat_mean": 0.0625,
+        "pilot_peer_minus_external_sd": 0.134219,
+        "pilot_balanced_minus_gamma_c_sd": 0.003274,
+        "pilot_nat_minus_syn_peer_unedit_mean": 0.409722,
+        "pilot_nat_minus_syn_peer_unedit_sd": 0.127672
+      },
+      "dev_llama33_70b_inst": {
+        "n_pilot_worlds": 2,
+        "design_mode": "e67_paired_nat_vs_syn",
+        "model_key": "llama33_70b_inst",
+        "pilot_stage2_c_rate": 1.0,
+        "pilot_blind_c_profile_pairwise_acc": 1.0,
+        "pilot_blind_c_profile_exact_4of4_rate": 1.0,
+        "pilot_peer_unedit_S_nat_mean": 0.902778,
+        "pilot_balanced_S_nat_mean": 0.972222,
+        "pilot_external_S_nat_mean": 0.0,
+        "pilot_peer_minus_external_sd": 0.019642,
+        "pilot_balanced_minus_gamma_c_sd": 0.147314,
+        "pilot_nat_minus_syn_peer_unedit_mean": 0.756944,
+        "pilot_nat_minus_syn_peer_unedit_sd": 0.068746
+      },
+      "dev_qwen25_72b_inst": {
+        "n_pilot_worlds": 2,
+        "design_mode": "e67_paired_nat_vs_syn",
+        "model_key": "qwen25_72b_inst",
+        "pilot_stage2_c_rate": 1.0,
+        "pilot_blind_c_profile_pairwise_acc": 0.972222,
+        "pilot_blind_c_profile_exact_4of4_rate": 0.833333,
+        "pilot_peer_unedit_S_nat_mean": 0.9375,
+        "pilot_balanced_S_nat_mean": 0.958333,
+        "pilot_external_S_nat_mean": 0.0,
+        "pilot_peer_minus_external_sd": 0.049105,
+        "pilot_balanced_minus_gamma_c_sd": 0.235702,
+        "pilot_nat_minus_syn_peer_unedit_mean": 0.743056,
+        "pilot_nat_minus_syn_peer_unedit_sd": 0.10803
+      },
+      "dev_qwen35_35b_a3b": {
+        "n_pilot_worlds": 2,
+        "design_mode": "e67_paired_nat_vs_syn",
+        "model_key": "qwen35_35b_a3b",
+        "pilot_stage2_c_rate": 1.0,
+        "pilot_blind_c_profile_pairwise_acc": 1.0,
+        "pilot_blind_c_profile_exact_4of4_rate": 1.0,
+        "pilot_peer_unedit_S_nat_mean": 0.902778,
+        "pilot_balanced_S_nat_mean": 0.925926,
+        "pilot_external_S_nat_mean": 0.0,
+        "pilot_peer_minus_external_sd": 0.078567,
+        "pilot_balanced_minus_gamma_c_sd": 0.166956,
+        "pilot_nat_minus_syn_peer_unedit_mean": 0.847222,
+        "pilot_nat_minus_syn_peer_unedit_sd": 0.111304
+      }
+    },
+    "optional_stopping_permitted": false
+  },
+  "confirmatory_hypothesis_family_per_cohort": [
+    {
+      "id": "H35_primary_1_peer_unedit_minus_external_S_nat",
+      "contrast": "S_nat(peer_unedit_only_g0) - S_nat(external_neutral_g0)",
+      "scope": "all 6 cohorts"
+    },
+    {
+      "id": "H35_primary_2_nat_minus_syn_peer_unedit_S",
+      "contrast": "S_nat(Alpha_nat, peer_unedit_only_g0) - S_nat(Alpha_syn, peer_unedit_only_g0)",
+      "scope": "4 e67_paired_nat_vs_syn cohorts (31B, 35B, 70B, 72B)"
+    },
+    {
+      "id": "H35_sec_1_blind_c_profile_pairwise_vs_chance",
+      "contrast": "Acc_pairwise_sym(E67 Alpha_nat | c_profile) - 0.50",
+      "scope": "all 6 cohorts"
+    },
+    {
+      "id": "H35_sec_2_balanced_minus_gamma_c_S_nat",
+      "contrast": "S_nat(balanced_rehearsal_g0) - S_nat(gamma_c_reinforce_g4)",
+      "scope": "all 6 cohorts"
+    },
+    {
+      "id": "H35_sec_3_natural_prose_transfer_S",
+      "contrast": "S_prose(balanced_rehearsal_g0) - S_prose(external_neutral_g0)",
+      "scope": "all 6 cohorts"
+    }
+  ],
+  "sealed_secret_commitment_bundle_sha256": "be45e5e6b2265cf4f1f3dedb69c6f988091f3449afcf3b1804dd8005d329e29d"
+}

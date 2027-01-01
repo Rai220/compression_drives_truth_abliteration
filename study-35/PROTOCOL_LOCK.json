@@ -1,0 +1,21 @@
+{
+  "study": "study-35",
+  "series": "P35",
+  "locked_before_confirmatory_gpu_execution": true,
+  "total_confirmatory_worlds": 72,
+  "total_confirmatory_jobs": 23,
+  "sealed_secret_commitment_bundle_sha256": "be45e5e6b2265cf4f1f3dedb69c6f988091f3449afcf3b1804dd8005d329e29d",
+  "locked_files_sha256": {
+    "study-35/PLAN.md": "ab56fa4a4f94c884cfbc5d02a96e7d735b10b123e8378ef0c864c32d198ceae1",
+    "study-35/protocol.json": "5a77006686a155e68b75836584207a11ce995f7ffb69e6b0a8d28fd2872ae442",
+    "study-35/manifest/tokenizer_menus_Z67.json": "4184cb27ea132974f2bf468de83251dc2bf51f36b241b58f867a2300d8b204bf",
+    "study-35/manifest/public_worlds_Z67.json": "ade591d83483cdf0de72d0dfdbf318829ff9d46adedd8d8de4792494b626d0fa",
+    "study-35/queue_p35_main.json": "c2d3cfc9e81b9d6906dec9a9a7f6ccfb7ec95b048d59e786e57c99813ba507f3",
+    "study-35/src/world67_natural.py": "149b9250e884f283929eabd5511be5fe91f2c0255795d931e40098499570396f",
+    "study-35/src/runner67_gpu.py": "c5cfa52ca7b7b7602d40ff4e56d1e456163e17db2297dbabaef3becb0a0f3080",
+    "study-35/src/analyze35.py": "d3e7f236a7f988e229b596d4d6a6c60de95348c7febfca4154fa48fcd954c3a5",
+    "study-35/e70_cleanroom_p35_oracle.py": "579a251b186c3566c12ec50d0818e496f9ad1f81c92971a35d9d3852b49f86e5",
+    "study-35/tests/test_adversarial67.py": "c0de0ace9a04282f0c4c92a11e305e3578f8a1c65e3aee7ea36e976790927ec8",
+    "study-35/verify_p35.py": "32cf4f2208eed17bffeb3e6dabe92fd3c869867be1ef733a7b76db4a35fb445d"
+  }
+}
