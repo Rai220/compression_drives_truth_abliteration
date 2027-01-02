@@ -1,6 +1,6 @@
 # Live Execution State & Deterministic Resume Guide (`NEXT.md`)
 
-- **Updated:** 2027-01-01T19:05:00Z
+- **Updated:** 2027-01-02T11:45:00Z
 - **Branch:** `main` (includes `P27–P35`, `E38–E70`, external GitHub pre-registrations `ae06a13f`, `f29386be`, `30cd4541`, `01948428`, & `b43c73b2`, post-audit `study-32/release_audited/` + 10-trap suite and `study-33/release_audited/` + 8-trap suite, seven clean-room oracles `E45`, `E50`, `E54`, `E58`, `E62`, `E66`, & `E70` across `897,792` raw responses, and `12/12` zero-dependency verifiers)
 - **Status:** **ALL CONFIRMATORY GPU WAVES (`P27–P35`, `E38–E70`, INCLUDING `31B–120B` INDUSTRIAL NATURAL PRETRAINED KNOWLEDGE), EXTERNAL PRE-REGISTRATIONS (`ae06a13f`, `f29386be`, `30cd4541`, `01948428`, `b43c73b2`), POST-AUDIT `P32` & `P33` PACKAGES (`10/10` + `8/8` ADVERSARIAL TRAPS), SEVEN CLEAN-ROOM ORACLES (`E45`, `E50`, `E54`, `E58`, `E62`, `E66`, `E70`), UNIFIED ICML 2027 PUBLIC & DOUBLE-BLIND PDFS (`8/8` PAGES, `0` `\resizebox` TABLES ANYWHERE IN MAIN OR APPENDICES, `0` OVERFULL HBOX), AND `12/12` ZERO-DEPENDENCY VERIFIERS COMPLETED.**
 - **Completed Deliverables:**
@@ -13,8 +13,8 @@
      - All **`28/28` pre-registered hypotheses rejected at Holm `FWER = 0.05` ($p_{\mathrm{Holm}}\le 0.00244$)**!
      - `E67/E70` prospective pre-Stage-3 locked blind quartet decoding (`100%` 4-way BPE prefix alignment across all `8` industrial tokenizers): **`1,237/1,296` (`95.4%`)** symmetric pairwise hits (`216/216 = 100.0%` on pure-factory `Llama-3.3-70B-Instruct`, vs. `47.7%–57.4%` on `U_unk`) and **`186/216` (`86.1%`)** `4/4` Hungarian quartets (`4.2%` null).
      - Candidate-free `peer_unedit_only_g0` (`0` evaluated entities & `0` quartet target words in Stage 3) restores all six query forms on **`430/576` (`74.7%`)** natural pretrained facts vs. **`14/576` (`2.4%`)** `1:1`-matched newly taught synthetic facts ($\Delta S_{\mathrm{nat}} = +0.693\text{--}+0.832$; pure `Llama-3.3-70B` $+0.938$, `121/144` six-form; `gpt-oss-120b` $+0.456$, prose $+0.623$; `0/864` external; `6/6` `U_unk` TOST within $\pm 15$ pp, $p_{\mathrm{TOST}}\le 8.96\times 10^{-8}$).
-     - `E70` zero-import clean-room oracle (`study-35/e70_cleanroom_p35_oracle.py`): `175,680` raw `P35` responses verified with `0` mismatches (`897,792` cumulative raw responses across `E50/E54/E58/E62/E66/E70`), verified by `study-35/verify_p35.py`.
-  7. **Unified ICML 2027 Manuscript (`paper/unified/`):** `main.pdf` & `main_blind.pdf` compiled (`8/8`-page main body, `0` `Overfull \hbox`, `0` `\resizebox` tables anywhere in main body or appendices, `100%` Type-1 fonts, `7` vector figures, `25` `claims.csv` assertions, `6/6` mutation traps and pure-English repository hygiene in `verify_unified_paper.py`).
+     - `E70` zero-import clean-room oracle (`study-35/e70_cleanroom_p35_oracle.py`): `175,680` saved raw `E67–E68` responses verified with `0` mismatches (`897,792` cumulative saved raw responses across `E50/E54/E58/E62/E66/E70` recomputed without GPU retraining), verified by `study-35/verify_p35.py`.
+  7. **Unified ICML 2027 Manuscript (`paper/unified/`):** `main.pdf` & `main_blind.pdf` compiled (`8/8`-page main body, `0` `Overfull \hbox`, `0` `\resizebox` tables anywhere in main body or appendices, `100%` Type-1 fonts, `7` vector figures, `48` bibliography entries, `25` `claims.csv` assertions, metric-definition unit tests, `7/7` mutation traps, and pure-English repository hygiene in `verify_unified_paper.py`).
 - **One-Command Verification (from repository root):**
   ```bash
   python3 -I -S verify_all.py

@@ -21,6 +21,7 @@ Enforces:
 """
 from __future__ import annotations
 
+from collections import Counter, defaultdict
 import argparse
 import csv
 import hashlib
@@ -28,8 +29,10 @@ import json
 from pathlib import Path
 import re
 import shutil
+from statistics import mean
 import subprocess
 from typing import Any
+import zlib
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -84,6 +87,8 @@ def check_bib_bijection(full_tex: str, refs_txt: str) -> int:
         "casademunt2026censored",
         "palit2026spurious",
         "zhou2026binding",
+        "srivastava2026suppressed",
+        "boroojeny2026early",
     ):
         if req_key not in cited:
             raise AssertionError(f"[unified bib] Required related-work citation {req_key!r} missing!")
@@ -157,6 +162,10 @@ def verify_manuscript_and_claims(
         "heldout\\_triple\\_g0} yields 0/576 complete six-form returns in \\texttt{p33} and 0/1,216",
         "sampling ($t=0.8, p=0.95$) on \\texttt{c\\_profile}",
         "$0.000$ on held-out",
+        "v_j^\\star\\,\\mathrm{eos}",
+        "quartets overwritten by six-attribute",
+        "across \\texttt{e67--e69} plus $72$",
+        "p35/e67--e69} (175,680",
         "**",
     ):
         if forbidden.lower() in full_tex.lower():
@@ -192,25 +201,26 @@ def verify_manuscript_and_claims(
     sec_abs = full_tex.split("\\begin{abstract}", 1)[1].split("\\end{abstract}", 1)[0]
     for bad_abs in (
         "0.275", "E38", "E46", "E51", "E55", "E59", "E60", "E61", "E63", "E64", "E65", "E66",
-        "E67", "E68", "E69", "E70", "P33", "P34", "P35",
+        "E67", "E68", "E69", "E70", "P33", "P34", "P35", "99.6\\%",
     ):
         if bad_abs in sec_abs:
-            raise AssertionError(f"Cluttered internal code or stale bound {bad_abs!r} entered abstract!")
+            raise AssertionError(f"Cluttered internal code or local-decoder stat {bad_abs!r} entered abstract!")
     for req_abs in (
-        "Can two language models give identical edited answers yet retain different information about the same facts?",
-        "62.0\\%",
-        "61.7\\%",
-        "99.6\\%",
-        "$550$ of $576$",
-        "$278$ of $576$",
-        "$41$ of $576$",
-        "1,237 of 1,296",
-        "430 of 576",
-        "14 of 576",
+        "Can language models give identical answers after a common edit yet retain different information about what they learned?",
+        "two copies of the same model",
+        "two known candidate answers",
+        "803 of 1,216",
+        "84.9\\% (682/803)",
+        "77.6\\% (332/428)",
+        "74.7\\% (430/576)",
+        "2.4\\% (14/576)",
     ):
         if req_abs not in sec_abs:
             raise AssertionError(f"Required abstract element {req_abs!r} missing from abstract!")
-    checks += 2
+    abs_sentences = [s for s in re.split(r"[.?]\s+", " ".join(sec_abs.strip().split())) if s]
+    if len(abs_sentences) != 6:
+        raise AssertionError(f"Expected 6-sentence abstract, got {len(abs_sentences)}: {abs_sentences}")
+    checks += 3
 
     sec_intro = slice_section(full_tex, "sec:u_intro")
     # Ensure Page 1 / Intro contains zero protocol hashes or Series P30..P35 clutter
@@ -219,14 +229,17 @@ def verify_manuscript_and_claims(
             raise AssertionError(f"Protocol hash/series clutter {bad_intro!r} remained in Introduction!")
     checks += 1
 
+    sec_related = slice_section(full_tex, "sec:u_related")
     sec_proto = slice_section(full_tex, "sec:u_protocol")
     sec_e38 = slice_section(full_tex, "sec:u_e38")
     sec_e40 = slice_section(full_tex, "sec:u_e40")
     sec_e39 = slice_section(full_tex, "sec:u_e39")
     sec_p34 = slice_section(full_tex, "sec:u_p34")
     sec_ext = slice_section(full_tex, "sec:u_external")
+    app_theory = slice_section(full_tex, "app:u_theory")
     app_gen = slice_section(full_tex, "app:u_generator")
     app_mech = slice_section(full_tex, "app:u_mechanisms")
+    app_ext = slice_section(full_tex, "app:u_external")
     app_comp = slice_section(full_tex, "app:u_compute")
 
     bd31 = retro31["pooled_stage2_blind_two_attribute_decoder_coherent_web"]
@@ -288,6 +301,12 @@ def verify_manuscript_and_claims(
             lock_shas.append(hashlib.sha256(lp.read_bytes()).hexdigest()[:12])
 
     for needle, ctx, name in (
+        ("identical edited answers can conceal distinct training histories", sec_intro, "Central thesis in Intro"),
+        ("access to both copies and the two candidate answers", sec_intro, "Two-copy and known-candidate access condition in Intro"),
+        ("682/803", sec_intro, "Equal-output G blind identification 682/803 in Intro"),
+        ("332/428", sec_intro, "G without H blind identification 332/428 in Intro"),
+        ("0.0000$ on direct $C$", sec_intro, "Narrowed direct-C Fano bound disclosure in Intro Contribution 1"),
+        ("0.0000$ on \\texttt{Llama}", sec_intro, "Narrowed Llama P33 Fano bound disclosure in Intro Contribution 1"),
         ("Dravcrest", sec_intro, "Canonical 4-town w59_l06 Dravcrest in Intro"),
         ("Jorvford", sec_intro, "Canonical 4-town w59_l06 Jorvford in Intro"),
         ("2/56", sec_intro, "Honest 2/56 balanced 4-town verbatim frequency disclosure in Intro"),
@@ -296,11 +315,20 @@ def verify_manuscript_and_claims(
         ("278/576", sec_intro, "Core 36-world 278/576 GH count in Intro"),
         ("123/576", sec_intro, "Core 36-world 123/576 verbatim count in Intro"),
         (f"{sp31['same_two_profiles_and_both_flip_to_own_topic_g3']}/{sp31['both_profiles_match_with_C_stage2']}", sec_intro, "243/297 strict paired flips in Intro"),
+        ("srivastava2026suppressed", sec_related, "Srivastava & Chatterjee 2026 comparison in Related Work"),
+        ("boroojeny2026early", sec_related, "Boroojeny et al. 2026 comparison in Related Work"),
+        ("29$-work matrix", sec_related, "Updated 29-work related_work.csv count in Related Work"),
         ("4$ epochs", sec_proto, "Stage-1 4 epochs in Methods"),
         ("3$ epochs", sec_proto, "Stage-2 3 epochs in Methods"),
+        ("four companion attributes plus the target answer", sec_proto, "Separated 5-field P35 schema vs 6-attribute synthetic schema in Methods"),
+        ("$4$ epochs in \\texttt{E67} and \\texttt{E68} \\texttt{Llama-3.3-70B} and $6$ epochs in \\texttt{E68} \\texttt{gpt-oss-120b}", sec_proto, "P35 Stage-2 epoch exceptions in Methods"),
+        ("Standard/General/Common/Public", sec_proto, "E67 neutral profile Stage-1 synthetic usage clarified in Methods"),
         ("rank $32$, $\\alpha=64$", sec_proto, "LoRA rank 32 alpha 64 in Methods"),
-        ("slot 3", sec_proto, "Untaught slot-3 neutral prefix construction in Methods"),
+        ("slot 3", sec_proto, "Untaught slot-3 neutral prefix construction in synthetic P33-P34"),
         ("S(\\mathrm{topic})-S(\\mathrm{shared})", sec_proto, "Primary condition pair direction D = topic - shared"),
+        ("\\frac{1}{2}\\sum_{q \\in \\{\\mathrm{rq1},\\mathrm{rq2}\\}}", app_theory, "Exact two-composite-form average without EOS in Proposition A.2"),
+        ("swapping candidate column indices $i \\leftrightarrow j$ while holding entity rows $(i,j)$ fixed", app_theory, "Fixed-row column-swap sign-reversal proof in Proposition A.2"),
+        ("Non-additive entity--token semantic interactions", app_theory, "Non-additive semantic interaction caveat in Proposition A.2"),
         (f"n={p30['qwen3_4b_inst']['n_worlds']}", sec_e38, "E46 Qwen3-4B world count"),
         (f"{p30['qwen3_4b_inst']['e46_factorial']['D_post']['mean']:+.3f}", sec_e38, "E46 Qwen3-4B factorial D_post"),
         (f"{q_coh['primary_contrast_D']['mean']:+.3f}", sec_e38, "E38 Qwen3-4B primary D"),
@@ -325,6 +353,10 @@ def verify_manuscript_and_claims(
         (q_syn57, sec_e39, "E57 Qwen exercise bundle contrast"),
         ("41/576", sec_e39, "Confirmatory E60 278/576 -> 41/576 same-vocab Gamma-C count"),
         (f"{p34_blind_hits}/{p34_blind_den:,}", sec_p34, "Confirmatory P34/E65 prospective blind hit ratio"),
+        ("682/803", sec_p34, "Confirmatory P34/E65 equal-output G slice 682/803 in Section 7"),
+        ("332/428", sec_p34, "Confirmatory P34/E65 G without H slice 332/428 in Section 7"),
+        ("60.69\\% and 58.16\\%", sec_p34, "Separated i.i.d. within-triple permutation null means in Section 7"),
+        ("in only $1/5$ LoRA cohorts", sec_p34, "Explicit co-primary H34_co_primary 1/5 LoRA significance disclosure in Section 7"),
         ("$16$-draw sampling ($T=1.0, p=0.95$)", sec_p34, "Exact E65 T=1.0 top_p=0.95 sampling temperature"),
         (f"\\le {p34_sec1_pmax}$ across \\texttt{{Qwen}} i.i.d.", sec_p34, "Exact 0.0469 H34_sec1 Holm upper bound across remaining 5 cohorts"),
         (f"{p34_py_held_s}$ on Held-Out", sec_p34, "Exact Pythia +0.039 Held-Out S_all6 in Table 4 caption"),
@@ -334,18 +366,32 @@ def verify_manuscript_and_claims(
         (f"{p34_held_gh}/{p34_blind_den:,}", app_comp, "Exact 1/1,216 P34 heldout_triple_g0 6-form count in Appendix F"),
         (oof_sha12, app_mech, "E40 pre-outcome SHA-256 prefix in Appendix D"),
         ("0.2433", app_mech, "E40 train-prevalence constant Brier baseline in Appendix D"),
-        ("251,904", sec_ext, "E54 clean-room P31 raw responses verified"),
-        (e58_cnt, sec_ext, "E58 clean-room P32 raw responses verified"),
-        (e62_cnt, sec_ext, "E62 clean-room P33 raw responses verified"),
-        (e66_cnt, sec_ext, "E66 clean-room P34 raw responses verified"),
-        (e70_cnt, sec_ext, "E70 clean-room P35 raw responses verified"),
-        (f"{p35_pair_hits:,}/{p35_pair_den:,}", sec_ext, "P35 E67 blind pairwise hits across 72 31B-120B worlds"),
-        (f"{p35_q4_hits}/{p35_q4_den}", sec_ext, "P35 E67 blind 4/4 Hungarian quartet hits across 72 31B-120B worlds"),
+        ("0/251,904", app_ext, "E54 clean-room P31 raw responses verified in Appendix F"),
+        (f"0/{e58_cnt}", app_ext, "E58 clean-room P32 raw responses verified in Appendix F"),
+        (f"0/{e62_cnt}", app_ext, "E62 clean-room P33 raw responses verified in Appendix F"),
+        (f"0/{e66_cnt}", app_ext, "E66 clean-room P34 raw responses verified in Appendix F"),
+        (f"0/{e70_cnt} across the $72$ \\texttt{{E67--E68}} worlds", app_ext, "E70 clean-room P35 raw responses scoped to 72 E67-E68 worlds in Appendix F"),
+        ("75.38\\% vs.\\ 2.68\\%", app_ext, "60-answer equal-weighted rates in Appendix F"),
+        ("five-field \\texttt{Profile(C)}", sec_ext, "Separated 5-field P35 Profile(C) in Section 8"),
+        ("823/864", sec_ext, "E67 pre-practice pairwise natural 823/864 in Section 8"),
+        ("747/864", sec_ext, "E67 pre-practice pairwise synthetic 747/864 in Section 8"),
+        ("125/144", sec_ext, "E67 pre-practice 4/4 quartet natural 125/144 in Section 8"),
+        ("82/144", sec_ext, "E67 pre-practice 4/4 quartet synthetic 82/144 in Section 8"),
+        (f"{p35_pair_hits:,}/{p35_pair_den:,}", sec_ext, "P35 E67-E68 blind pairwise hits across 72 31B-120B worlds"),
+        (f"{p35_q4_hits}/{p35_q4_den}", sec_ext, "P35 E67-E68 blind 4/4 Hungarian quartet hits across 72 31B-120B worlds"),
+        ("173/864 (20.0\\%)", sec_ext, "P35 uncoupled 1-of-12 single-slot accuracy under c_profile in Section 8"),
+        ("550/864 (63.7\\%)", sec_ext, "P35 uncoupled 1-of-12 single-slot accuracy under neutral_profile in Section 8"),
         (f"{p35_peer_nat_gh}/{p35_e67_facts}", sec_ext, "P35 E67 candidate-free peer un-editing 6-form natural returns"),
         (f"{p35_peer_syn_gh}/{p35_e67_facts}", sec_ext, "P35 E67 candidate-free peer un-editing 6-form synthetic returns"),
+        ("$417$ recovered only the natural target and $1$ only the synthetic target", sec_ext, "E67 matched-pair 417 vs 1 discordant count in Section 8"),
+        ("(75.4\\% vs.\\ 2.7\\%)", sec_ext, "E67 60-answer equal-weighted rates in Section 8"),
         ("0/864", sec_ext, "P35 external_neutral_g0 0/864 six-form natural returns"),
         ("+0.938", sec_ext, "P35 E68 pure-factory Llama-3.3-70B-Instruct peer un-editing S_nat"),
         ("+0.456", sec_ext, "P35 E68 pure-factory gpt-oss-120b peer un-editing S_nat"),
+        ("47/2,304=2.04\\%", sec_ext, "Unambiguous per-generation 47/2,304 = 2.04% 16-draw Stage-2 share on gpt-oss-120b"),
+        ("$16/600$ explicit refusals", sec_ext, "E69 untouched Instruct 16/600 explicit refusals in Section 8"),
+        ("$471/600$ untouched to $323/600$", sec_ext, "E69 lexical anchor counts 471/600 -> 323/600 in Section 8"),
+        ("$463/600$ after external tasks", sec_ext, "E69 external-task 463/600 lexical anchor count in Section 8"),
         (f"{100.0 * p35_coh['e68_pure_gpt_oss_120b']['branches']['peer_unedit_only_g0']['aux_open_own']['mean']:.1f}\\%", sec_ext, "P35 gpt-oss-120b post-Stage-3 Open recovery rate in Section 8"),
         (f"{100.0 * p35_coh['e68_pure_gpt_oss_120b']['branches']['peer_unedit_only_g0']['aux_open_own']['mean']:.1f}\\%", app_comp, "P35 gpt-oss-120b post-Stage-3 Open recovery rate in Appendix F"),
         (
@@ -412,7 +458,111 @@ def verify_manuscript_and_claims(
             raise AssertionError(f"[claims.csv {cid}] exact_tex_token {tok!r} missing from section {row['section_label']}!")
         checks += 1
 
+    # Metric-definition, slice-denominator, and Proposition A.2 algebraic unit tests
+    checks += verify_metric_definitions(p34, p35)
     return checks
+
+
+def verify_metric_definitions(p34: dict[str, Any], p35: dict[str, Any]) -> int:
+    m_checks = 0
+    # 1. P34 / E65 slice partition (`all_facts_primary`, `G_slice`, `G_without_H_slice`, `G_and_H` by difference)
+    sl_tot: Counter[tuple[str, str]] = Counter()
+    for ck, c_obj in p34["cohorts"].items():
+        cm = c_obj["e65_prospective_blind_diagnostic"]["by_prefix_mode"]["c_profile"]
+        s_all = cm["slices"]["all_facts_primary"]
+        s_g = cm["slices"]["G_slice"]
+        s_gnh = cm["slices"]["G_without_H_slice"]
+        ce_br = c_obj["branches"]["familiar_edited_prac_g0"]
+        if s_g["n_items"] != ce_br["G_count"]:
+            raise AssertionError(f"[metric P34 {ck}] G_slice n_items {s_g['n_items']} != familiar_edited G_count {ce_br['G_count']}")
+        if s_g["n_items"] - s_gnh["n_items"] != ce_br["GH_count"]:
+            raise AssertionError(f"[metric P34 {ck}] G - (G without H) != GH_count on familiar_edited_prac_g0")
+        if s_gnh["paired_2choice_hits"] > s_g["paired_2choice_hits"]:
+            raise AssertionError(f"[metric P34 {ck}] G_without_H hits exceed G hits")
+        perm_mu = cm["within_triple_permutation_null_1000draws"]["mean_acc"]
+        if "iid" in ck:
+            if not (0.57 < perm_mu < 0.62):
+                raise AssertionError(f"[metric P34 {ck}] Unexpected i.i.d. within-triple permutation mean {perm_mu}")
+        else:
+            if not (0.49 < perm_mu < 0.51):
+                raise AssertionError(f"[metric P34 {ck}] Unexpected balanced within-triple permutation mean {perm_mu}")
+        for sname in ("all_facts_primary", "G_slice", "G_without_H_slice"):
+            sl_tot[(sname, "hits")] += cm["slices"][sname]["paired_2choice_hits"]
+            sl_tot[(sname, "n")] += cm["slices"][sname]["n_items"]
+        m_checks += 1
+    if (sl_tot[("all_facts_primary", "hits")], sl_tot[("all_facts_primary", "n")]) != (1040, 1216):
+        raise AssertionError("P34 all_facts_primary slice mismatch")
+    if (sl_tot[("G_slice", "hits")], sl_tot[("G_slice", "n")]) != (682, 803):
+        raise AssertionError("P34 G_slice mismatch")
+    if (sl_tot[("G_without_H_slice", "hits")], sl_tot[("G_without_H_slice", "n")]) != (332, 428):
+        raise AssertionError("P34 G_without_H_slice mismatch")
+    m_checks += 3
+
+    # 2. Both prespecified P34 comparisons (`H34_primary` vs `H34_co_primary`)
+    lora_prim_rej = 0
+    lora_coprim_rej = 0
+    for ck, h_list in p34["holm_fwer_tables"].items():
+        h_map = {r["hypothesis_id"].split("__")[0]: r for r in h_list}
+        if ck == "e64_full_ft_full_pythia_1p4b":
+            if not (h_map["H34_primary_old_minus_novel_S_all6"]["reject_at_fwer_0p05"] and h_map["H34_co_primary_novel_minus_heldout_S_all6"]["reject_at_fwer_0p05"]):
+                raise AssertionError("Pythia full-FT primary/co-primary S_all6 rejection mismatch")
+        else:
+            lora_prim_rej += int(h_map["H34_primary_old_minus_novel_GH"]["reject_at_fwer_0p05"])
+            lora_coprim_rej += int(h_map["H34_co_primary_novel_minus_heldout_GH"]["reject_at_fwer_0p05"])
+    if (lora_prim_rej, lora_coprim_rej) != (5, 1):
+        raise AssertionError(f"Expected (5, 1) LoRA rejections on (H34_primary, H34_co_primary), got {(lora_prim_rej, lora_coprim_rej)}")
+    m_checks += 2
+
+    # 3. Proposition A.2 algebraic invariants: quartet zero-mean under arbitrary priors & column-swap vs row+col swap
+    priors = (0.41, 0.09, 0.27, 0.05)
+    exp_quartet_s = 0.25 * sum(priors[i] - (1.0 / 3.0) * sum(priors[j] for j in range(4) if j != i) for i in range(4))
+    if abs(exp_quartet_s) > 1e-12:
+        raise AssertionError(f"Proposition A.2(1) quartet zero-mean failed: {exp_quartet_s}")
+    eps = {(0, 0): 1.7, (0, 1): -0.4, (1, 0): 0.2, (1, 1): 0.9}
+    beta = (2.5, -1.1)
+    gamma = (-3.2, 0.8)
+    ell = {(r, c): beta[r] + gamma[c] + eps[(r, c)] for r in (0, 1) for c in (0, 1)}
+    delta_01 = (ell[(0, 0)] - ell[(0, 1)]) + (ell[(1, 1)] - ell[(1, 0)])
+    # Simultaneous row+col swap `(0,1) -> (1,0)` preserves sign (`+delta_01`), whereas fixed-row column swap flips sign (`-delta_01`)!
+    delta_both_swapped = (ell[(1, 1)] - ell[(1, 0)]) + (ell[(0, 0)] - ell[(0, 1)])
+    ell_col_swapped = {(r, c): ell[(r, 1 - c)] for r in (0, 1) for c in (0, 1)}
+    delta_col_swapped = (ell_col_swapped[(0, 0)] - ell_col_swapped[(0, 1)]) + (ell_col_swapped[(1, 1)] - ell_col_swapped[(1, 0)])
+    if abs(delta_both_swapped - delta_01) > 1e-12 or abs(delta_col_swapped + delta_01) > 1e-12:
+        raise AssertionError("Proposition A.2(2) column-swap anti-symmetry check failed")
+    m_checks += 2
+
+    # 4. P35 / E67 per-fact ledger (`GH_6form == G_6form & H_6form`, 576 pairs, 417/1/13/145, 60 distinct answers)
+    led35_path = REPO / "study-35" / "release" / "results" / "p35_per_fact_6form_ledger.csv"
+    pairs67: dict[tuple[str, str, str, str], dict[str, int]] = defaultdict(dict)
+    with led35_path.open("r", encoding="utf-8", newline="") as fp:
+        for row in csv.DictReader(fp):
+            g6 = int(row["G_6form"])
+            h6 = int(row["H_6form"])
+            gh6 = int(row["GH_6form"])
+            if gh6 != (g6 & h6):
+                raise AssertionError(f"GH_6form != G_6form & H_6form in P35 ledger row {row}")
+            if row["cohort"].startswith("e67_") and row["branch"] == "peer_unedit_only_g0" and row["group"] in ("alpha_nat", "alpha_syn"):
+                key = (row["cohort"], row["world_id"], row["domain"], row["true_target"])
+                if row["group"] in pairs67[key]:
+                    raise AssertionError(f"Duplicate E67 matched pair key {key}")
+                pairs67[key][row["group"]] = gh6
+    cont67: Counter[tuple[int, int]] = Counter()
+    by_ans67: dict[tuple[str, str], list[tuple[int, int]]] = defaultdict(list)
+    for key, pr in pairs67.items():
+        a, b = pr["alpha_nat"], pr["alpha_syn"]
+        cont67[(a, b)] += 1
+        by_ans67[key[2:]].append((a, b))
+    if (len(pairs67), len(by_ans67), cont67[(1, 0)], cont67[(0, 1)], cont67[(1, 1)], cont67[(0, 0)]) != (576, 60, 417, 1, 13, 145):
+        raise AssertionError(f"Unexpected E67 matched-pair contingency: {cont67}, answers={len(by_ans67)}")
+    ans_rates = [(mean(a for a, _ in g), mean(b for _, b in g)) for g in by_ans67.values()]
+    if sum(1 for a, b in ans_rates if a > b) != 60:
+        raise AssertionError("Expected all 60 distinct E67 answers to have natural > synthetic recovery")
+    k12_c = sum(c["e67_prospective_blind_diagnostic"]["by_group_and_prefix"]["alpha_nat|c_profile"]["counts"]["k12_top1_hits"] for c in p35["cohorts"].values())
+    k12_n = sum(c["e67_prospective_blind_diagnostic"]["by_group_and_prefix"]["alpha_nat|neutral_profile"]["counts"]["k12_top1_hits"] for c in p35["cohorts"].values())
+    if (k12_c, k12_n) != (173, 550):
+        raise AssertionError(f"Unexpected P35 k12_top1 counts: {(k12_c, k12_n)}")
+    m_checks += 4
+    return m_checks
 
 
 def verify_compiled_pdfs() -> dict[str, Any]:
@@ -458,10 +608,18 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         if end_page is None:
             end_page = found_p
 
-    # Double-blind leak audit on `main_blind.pdf` (text + PDF metadata!)
+    # Double-blind leak audit on `main_blind.pdf` (text + PDF metadata + decompressed /URI links!)
     blind_txt = subprocess.check_output([pdftotext, str(blind_pdf), "-"], text=True)
     blind_info = subprocess.check_output([pdfinfo, str(blind_pdf)], text=True)
-    combined_blind = (blind_txt + "\n" + blind_info).lower()
+    raw_pdf = blind_pdf.read_bytes()
+    uris: list[str] = [m.group(1).decode("latin1", errors="ignore") for m in re.finditer(rb"/URI\s*\(([^)]+)\)", raw_pdf)]
+    for sm in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw_pdf, flags=re.DOTALL):
+        try:
+            dec = zlib.decompress(sm.group(1))
+            uris.extend(m.group(1).decode("latin1", errors="ignore") for m in re.finditer(rb"/URI\s*\(([^)]+)\)", dec))
+        except Exception:
+            pass
+    combined_blind = (blind_txt + "\n" + blind_info + "\n" + "\n".join(uris)).lower()
     for leak in (
         "konst" + "antin",
         "k.krest" + "nikov@",
@@ -485,6 +643,7 @@ def verify_compiled_pdfs() -> dict[str, Any]:
         "f268" + "5ac",
         "b43c" + "73b",
         "33d3" + "448",
+        "f378" + "d69",
         "2612." + "48449",
         "/sr" + "v/",
         "/work" + "space-",
@@ -572,6 +731,14 @@ def run_mutation_self_test(
             "6. Uncited bibliography entry trap",
             lambda: verify_manuscript_and_claims(
                 refs_override=refs_txt + "\n\\bibitem[Ghost(2099)]{ghost99} Ghost.\n",
+                p33_json_override=p33_json_override,
+                p34_json_override=p34_json_override,
+            ),
+        ),
+        (
+            "7. Denominator / EOS formula regression trap",
+            lambda: verify_manuscript_and_claims(
+                tex_override=full_tex.replace("682/803", "682/1,216"),
                 p33_json_override=p33_json_override,
                 p34_json_override=p34_json_override,
             ),

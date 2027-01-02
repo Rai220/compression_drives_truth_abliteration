@@ -28,7 +28,7 @@ def resolve_verifiers():
         ("P34 (E63..E66: 4-way aux fork, step-sep TOST, full-FT & blind E65)", ROOT / "study-34" / "verify_p34.py"),
         ("P35 (E67..E70: 31B-120B natural pretrained survival, vendor audit & E70 oracle)", ROOT / "study-35" / "verify_p35.py"),
         (
-            "ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit & 6/6 mutation traps)",
+            "ICML 2027 Paper (claims.csv, Type-1, <=8p, blind audit & 7/7 mutation traps)",
             (ROOT / "paper" / "unified" / "verify_unified_paper.py", "--self-test-mutations"),
         ),
     ]
