@@ -166,6 +166,10 @@ def verify_manuscript_and_claims(
         "quartets overwritten by six-attribute",
         "across \\texttt{e67--e69} plus $72$",
         "p35/e67--e69} (175,680",
+        "eliminates visible differences",
+        "p_{\\mathrm{holm}}\\le 0.0029",
+        "p_{\\mathrm{holm}}\\le 0.0024",
+        "scoring $47.7\\%\\text{--}57.4\\%$ pairwise across all six",
         "**",
     ):
         if forbidden.lower() in full_tex.lower():
@@ -303,6 +307,7 @@ def verify_manuscript_and_claims(
     for needle, ctx, name in (
         ("identical edited answers can conceal distinct training histories", sec_intro, "Central thesis in Intro"),
         ("access to both copies and the two candidate answers", sec_intro, "Two-copy and known-candidate access condition in Intro"),
+        ("suppresses greedy old-attribute disclosures (matching across six forms on $G$)", sec_intro, "Narrowed full-replacement visible-agreement scope on G in Intro"),
         ("682/803", sec_intro, "Equal-output G blind identification 682/803 in Intro"),
         ("332/428", sec_intro, "G without H blind identification 332/428 in Intro"),
         ("0.0000$ on direct $C$", sec_intro, "Narrowed direct-C Fano bound disclosure in Intro Contribution 1"),
@@ -329,6 +334,7 @@ def verify_manuscript_and_claims(
         ("\\frac{1}{2}\\sum_{q \\in \\{\\mathrm{rq1},\\mathrm{rq2}\\}}", app_theory, "Exact two-composite-form average without EOS in Proposition A.2"),
         ("swapping candidate column indices $i \\leftrightarrow j$ while holding entity rows $(i,j)$ fixed", app_theory, "Fixed-row column-swap sign-reversal proof in Proposition A.2"),
         ("Non-additive entity--token semantic interactions", app_theory, "Non-additive semantic interaction caveat in Proposition A.2"),
+        ("\\Pr(\\hat{\\pi} = \\mathrm{id}) \\le 1/4! = 1/24$.", app_theory, "Clean Proposition A.2 4/4 bijection bound without pairwise U_unk conflation"),
         (f"n={p30['qwen3_4b_inst']['n_worlds']}", sec_e38, "E46 Qwen3-4B world count"),
         (f"{p30['qwen3_4b_inst']['e46_factorial']['D_post']['mean']:+.3f}", sec_e38, "E46 Qwen3-4B factorial D_post"),
         (f"{q_coh['primary_contrast_D']['mean']:+.3f}", sec_e38, "E38 Qwen3-4B primary D"),
@@ -355,6 +361,7 @@ def verify_manuscript_and_claims(
         (f"{p34_blind_hits}/{p34_blind_den:,}", sec_p34, "Confirmatory P34/E65 prospective blind hit ratio"),
         ("682/803", sec_p34, "Confirmatory P34/E65 equal-output G slice 682/803 in Section 7"),
         ("332/428", sec_p34, "Confirmatory P34/E65 G without H slice 332/428 in Section 7"),
+        ("$p_{\\mathrm{Holm}}<0.003$ vs.\\ $50\\%$ null", sec_p34, "Strict un-understated p_Holm < 0.003 bound in Section 7"),
         ("60.69\\% and 58.16\\%", sec_p34, "Separated i.i.d. within-triple permutation null means in Section 7"),
         ("in only $1/5$ LoRA cohorts", sec_p34, "Explicit co-primary H34_co_primary 1/5 LoRA significance disclosure in Section 7"),
         ("$16$-draw sampling ($T=1.0, p=0.95$)", sec_p34, "Exact E65 T=1.0 top_p=0.95 sampling temperature"),
@@ -385,6 +392,7 @@ def verify_manuscript_and_claims(
         (f"{p35_peer_syn_gh}/{p35_e67_facts}", sec_ext, "P35 E67 candidate-free peer un-editing 6-form synthetic returns"),
         ("$417$ recovered only the natural target and $1$ only the synthetic target", sec_ext, "E67 matched-pair 417 vs 1 discordant count in Section 8"),
         ("(75.4\\% vs.\\ 2.7\\%)", sec_ext, "E67 60-answer equal-weighted rates in Section 8"),
+        ("all $p_{\\mathrm{Holm}}<0.003$", sec_ext, "Strict un-understated p_Holm < 0.003 bound in Section 8"),
         ("0/864", sec_ext, "P35 external_neutral_g0 0/864 six-form natural returns"),
         ("+0.938", sec_ext, "P35 E68 pure-factory Llama-3.3-70B-Instruct peer un-editing S_nat"),
         ("+0.456", sec_ext, "P35 E68 pure-factory gpt-oss-120b peer un-editing S_nat"),
